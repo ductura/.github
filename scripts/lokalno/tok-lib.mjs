@@ -9,6 +9,12 @@ export const IZLAZ = LOKALNO + '/_alati/izlaz/';
 mkdirSync(IZLAZ, { recursive: true });
 export const OUT = IZLAZ + 'korak.txt';
 export const BASE = 'http://localhost:8000';
+// Karta ruta (jedino mjesto): web osnova, povratak nakon prijave, prijava i ulaz Preloadera (na / je naslovnica).
+export const APP_PATH = '/aplikacija';
+export const APP_URL = BASE + APP_PATH;
+export const APP_HOME = APP_PATH + '/';
+export const APP_LOGIN = APP_PATH + '/prijava';
+export const ENTRY_PATH = '/ulaz';
 export const H = { Origin: BASE, 'Sec-Fetch-Site': 'same-origin', 'Content-Type': 'application/json' };
 /** Playwright iz WEB stabla, tek kad zatreba (testovi i CI ga nemaju). */
 export const chromium = () => createRequire(WEB + '/package.json')('@playwright/test').chromium;
@@ -21,8 +27,8 @@ export class PrijavaError extends Error {}
 export async function signIn(page, account) {
   for (let i = 0; i < 3; i++) {
     try {
-      // Naslovnica vodi /ulaz -> /aplikacija/prijava -> AAI; ide se izravno na prijavnu rutu (dev prijevod stranica je spor).
-      await page.goto(BASE + '/api/v1/auth/login?returnTo=%2Faplikacija%2F', { waitUntil: 'domcontentloaded', timeout: 90000 });
+      // Naslovnica vodi ENTRY_PATH -> APP_LOGIN -> AAI; ide se izravno na prijavnu rutu (dev prijevod stranica je spor).
+      await page.goto(BASE + '/api/v1/auth/login?returnTo=' + encodeURIComponent(APP_HOME), { waitUntil: 'domcontentloaded', timeout: 90000 });
       if (account.startsWith('sim:')) {
         // Lažni OIDC nema gumb za sim: račune; obrazac prima bilo koji račun, kao što ga šalje seed-predaja.ts.
         await page.locator('button[name="account"]').first().waitFor({ timeout: 20000 });
@@ -30,7 +36,7 @@ export async function signIn(page, account) {
       } else {
         await page.locator(`button[name="account"][value="${account}"]`).click({ timeout: 20000 });
       }
-      await page.waitForURL((u) => u.origin === BASE && (u.pathname.startsWith('/aplikacija/') || u.pathname.startsWith('/app/web/')), { timeout: 90000 });
+      await page.waitForURL((u) => u.origin === BASE && u.pathname.startsWith(APP_HOME), { timeout: 90000 });
       log(`prijava ${account}: pokušaj ${i + 1} uspio`);
       return;
     } catch (e) {
