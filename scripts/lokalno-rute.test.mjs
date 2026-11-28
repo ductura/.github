@@ -23,8 +23,8 @@ test("tok-lib.mjs defines the current route map once", () => {
   assert.match(lib, /export const APP_URL = BASE \+ APP_PATH;/);
   assert.match(lib, /export const APP_LOGIN = APP_PATH \+ '\/prijava';/);
   assert.match(lib, /export const ENTRY_PATH = '\/ulaz';/);
-  // sign-in starts at the Preloader entry and waits for the return under the app base
-  assert.match(lib, /page\.goto\(BASE \+ ENTRY_PATH\)/);
+  // sign-in goes straight to the login API with the app home as returnTo and waits for the return under the app base
+  assert.match(lib, /auth\/login\?returnTo=' \+ encodeURIComponent\(APP_HOME\)/);
   assert.match(lib, /startsWith\(APP_HOME\)/);
 });
 
