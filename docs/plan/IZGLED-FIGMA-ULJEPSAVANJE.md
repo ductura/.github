@@ -144,3 +144,42 @@ Skupljeno iz izvještaja crtača 27. i 28. 11. 2026. Stavke označene s Kod (faz
 - K7 (8 okvira): dijalog i Zatamnjenje skriveni; kartica kolegija prikazuje kod, codeOnce, codeHowTo i gumb „Kopiraj kod”, pa „Kod za upis” (AssignmentCards.tsx:198-203, 257-266). Kod označen kao izmišljeni podatak. Okviri 390 visine 1111.
 - Stanje „Kod je kopiran.” nije nacrtano (opcionalno, za završni prolaz).
 - Lokalno za završni prolaz: N-03 dijalozi M6 do M9 i M15; N-01 K8 (nema utora za grešku ni ispis); Steps na N-05; N-00 odjeljci „Nastavni tim i grupe” i „Upitnici”; točka stanja na N-08.
+
+### Završni prolaz, N-00 do N-09
+- Pravilo kartice izmjereno na svim okvirima (padding 24, radijus 10, staklo kao S-04, skupina Meta gap 6, radnja desno od 834); bez ispravaka. N-00 preimenovan sloj s „·” u Napomenama.
+- Odluka: N-04 potvrda (receipt) i „Način unosa teksta” ostaju bez stakla, kao u prototipu (docs/prototip/editor/editor.css, isprekidani rub).
+- Ostaje lokalno: N-03 M6 do M9 i M15; N-01 K8; Steps na N-05 (112 lokalnih crteža); N-00 „Nastavni tim i grupe” i „Upitnici”; točka stanja na N-08.
+- Rupe knjižnice: Steps s proizvoljnim nazivima; naziv stupca radnje u Tablici; utor dijaloga za grešku i ispis.
+
+### Završni prolaz, N-10 do N-24 i U (djelomično, ograničenje poziva Figma MCP)
+- N-10: 764 sloja s „·” preimenovana („srednjom točkom”). N-17: 4 kartice padding 16 na 24, zaglavlja s gap 6. N-15: ćelije „Gumbi” u tablicama utora HUG (gumbi više nisu odrezani). N-23: na 390 Select „Odlomak” u novi red.
+- N-24 mrvica: odgovara kodu (TeacherShellFrame.tsx, currentTeacherItem daje „Moji kolegiji”); zatvoreno.
+- Nije napravljeno: snimke 390 tamno i 1440 svijetlo; provjera skupine gap 6 i radnje; N-24, N-AI-ATT i U-01 do U-09 nedirnuti.
+- Napomene za ispraviti: U-02 do U-09 (bočna traka ustanove sad ima nove stavke); N-20 Q8 („Izjava potvrđena” je obični tekst, TeacherAiAttachments.tsx).
+- Ostaje lokalno: N-15 Details Etape; N-11 K14 i K19; otvoreni Details na N-10 i N-17; N-22 DiffView; N-23 klizač.
+
+### Završni prolaz, S, J, O, L, V (djelomično, ograničenje poziva Figma MCP)
+- Slojevi s „·” preimenovani: S-44 (4), V19 (16). Rezanje visine popravljeno: S-03 M5/M6 na 390, S-04 „Činjenice” (10), S-08 K1 na 390. 22 ghost gumba u stupcima na S-03 i S-08 poravnata ulijevo. J-08 kartice na 390 padding 24. J-03 i O-04 retci tablice 2 px uži. O-01 trake skalirane unutar okvira.
+- Odluka: J-01 do J-03 „section.panel” (traka zaglavlja i tijelo, bez stakla) ostaju kao u kodu; pravilo kartice ne vrijedi za njih.
+- Nije napravljeno: snimke S-06 do S-08, S-43 do S-48, J, O, 1440 svijetlo; MarkedText; okviri grešaka Q7/S2/R3; utori dijaloga; V13, V15 do V21 i L-01 prelijevanje i skupina gap 6.
+- Rupa knjižnice: ghost Button bez lijevog poravnanja (zaobiđeno paddingom 0).
+- Drugi krug (S, L, J, O, V): V13 20 „Podrucje slajdova” HUG i 72 „Slajd (section)” padding 24; V18 22 retka s prelamanjem prvog teksta. Snimke S-06 i S-07 (390 tamno, 1440 svijetlo) i L-01 A1 1440 pregledane, ok.
+- Ostaje za idući krug: snimke S-08 K1 i I1, L-01 390 tamno, S-43 do S-48, J-01 do J-07, O, sve V; gap 6 na S-08, L-01, V; MarkedText; Q7/S2/R3; utori dijaloga; Napomene. Ponovo ograničenje poziva Figma MCP.
+- Rupe knjižnice dopuna: Alert bez FILL; Popover bez utora; Dialog Uski FILL gumbi na 358.
+- Drugi krug (N-10 do N-24, U): „Zaglavlje kartice” (gap 6) na N-24 (12), N-AI-ATT (32), U-01 (16), U-02 (28), U-04 (12), U-05 (84), U-07 (40), U-08 (44); U-03 i U-06 već imali. N-20 Q8 Napomena dopunjena. U Napomene već točne. Svi 390 tamni okviri N-24, N-AI-ATT, U pregledani.
+- Ostaje: 8 snimki 1440 svijetlo za U-01, U-02, U-03, U-04, U-05, U-07, U-08, U-09; radnja desno od 834 na grupiranim karticama izmjeriti.
+
+## Završni prolaz, U svijetle snimke (dovršeno)
+
+- U-01 do U-09 (bez U-06 koji je već bio), N-24, N-AI-ATT: svijetle 1440 snimke pregledane očima; bez rezanja, preklapanja i problema kontrasta. Bez novih izmjena.
+- Radnja desno od 834: izmjereno na U-03 (kartice 880, zaglavlje gap 6, gumbi uz desni rub). U-04 samo vizualno.
+- Za fazu koda (tekst iz koda, Figma ga slijedi): U-04 „Čuvanje podataka” ponavlja naslov podebljanim retkom ispod; U-01 polje „Identifikator nositelja” prikazuje UUID ljudima (pravilo: bez hasha za ljude); U-06 meta redak spaja datum i „Samo za čitanje” zarezom.
+- Mjerenje po strukturi (U): padding 24 i gap 6 svugdje gdje je izmjereno (U-02, U-04 390, U-05, U-08, U-09). Otvoreno nakon ograničenja: položaj radnje na U-04 1440, U-07 (i gap zaglavlja), U-08; U-07 kartice s više radnji i U-09 „Pokreni izvoz” imaju radnju ispod teksta i na 1440. U-01 je forma bez kartice.
+
+## Završni prolaz, S, L, J, O, V (treći krug, prekinut ograničenjem)
+
+- Pregledano očima bez nalaza: S-06 N1, S-07 E1, S-08 I1, L-01 A1 (1440 svijetlo); S-43 do S-48 i J-01, J-02, J-03, J-06 (390 tamno). S-45 D1 i J-04 pregledao Design Studio sa snimke: bez rezanja.
+- J-04: četiri okvira „Kako izgleda” su prazni (snimke zaslona dolaze ručno, kroz laboratorij alata).
+- J-07: kartica „Izvoz mojih podataka” ima zaglavlje s crtom (Card s naslovom), a ne skupinu eyebrow, naslov i činjenice; provjeriti prema pravilu kartice.
+- S-43: „4 % nepoznato podrijetlo Nepoznato podrijetlo nije prekršaj” bez razdjelnika (tekst iz koda; za fazu koda).
+- Otvoreno: S-08 K1 mjerenje, L-01 390 tamno, J-05, J-08, O-01 do O-06, svi V; gap 6 i položaj radnje na S-08, L-01 i V; V18, MarkedText, Q7/S2/R3, utori dijaloga, Napomene.
