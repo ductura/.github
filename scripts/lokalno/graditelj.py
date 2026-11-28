@@ -3,7 +3,7 @@
 Upotreba (C:\\Python314\\python.exe, PYTHONIOENCODING=utf-8):
   graditelj.py pocetak            jedan sažet pregled nakon pokretanja ili kompresije konteksta:
                                   kontrolna točka, RAM i stog, CI mojih PR-ova, nove poruke za
-                                  graditelja na Ductus #2055, neuređena radna stabla
+                                  graditelja na Ductus kanalu (koord.mjs), neuređena radna stabla
   graditelj.py zapis [polje=vrijednost ...] [+pr=web#638] [-pr=web#638] [+stablo=g-pocetna] [-stablo=...]
                                   ažurira kontrolnu točku (polja: zadatak, korak, sljedece, blokada)
   graditelj.py ci <repo#broj>     zašto PR pada: neuspjele provjere i prvi redovi greške iz loga
@@ -17,7 +17,7 @@ Upotreba (C:\\Python314\\python.exe, PYTHONIOENCODING=utf-8):
   graditelj.py samotest           provjera čistih funkcija bez mreže (pokreće je CI test)
 
 Kontrolna točka je u DUCTURA_LOKALNO/_alati/graditelj.json. Nije izvor istine: zadatak, status i
-nositelja vode Linear i #2055; `pocetak` ih uspoređuje s točkom i javlja razliku.
+nositelja vode Linear i kanal na Ductusu; `pocetak` ih uspoređuje s točkom i javlja razliku.
 Alat samo čita GitHub; ništa ne objavljuje, ne spaja i ne gasi. Jedino `ocisti --obrisi` briše
 izgradne mape koje se ponovno izgrade.
 """
@@ -40,17 +40,34 @@ REPOI = {
     "gh": "ductura/.github",
     "ductus": "danielrisavi77-create/Ductus",
 }
-KOORDINACIJA = ("ductus", 2058)  # orkestrator 25. 11.: #2055 je arhiva
+# Kanal za pisanje čita se iz `_raspored/koord.mjs` (jedini izvor, D:\Ductura\CLAUDE.md §3):
+# tvrdi broj je zaostao na punom #2058 i `pocetak` nije vidio naloge na #2059 (28. 11.).
+KOORD_MJS = Path(os.environ.get("DUCTURA_KOORD_MJS", r"D:\Ductura\_raspored\koord.mjs"))
+KOORD_ZADANO = 2059
 POLJA = ("zadatak", "korak", "sljedece", "blokada")
 LOSE = {"failure", "timed_out", "cancelled", "action_required", "startup_failure"}
 
 
 # ---------- čiste funkcije (samotest) ----------
 
+def koord_iz(tekst: str | None) -> int:
+    """Broj kanala iz `export const KOORD = N;` u koord.mjs; bez datoteke zadani broj."""
+    m = re.search(r"^export\s+const\s+KOORD\s*=\s*(\d+)\s*;", tekst or "", re.M)
+    return int(m.group(1)) if m else KOORD_ZADANO
+
+
+def koordinacija() -> tuple[str, int]:
+    try:
+        tekst = KOORD_MJS.read_text(encoding="utf-8")
+    except OSError:
+        tekst = None
+    return ("ductus", koord_iz(tekst))
+
+
 def pr_ref(s: str) -> tuple[str, int]:
     m = re.fullmatch(r"(web|srv|gh|ductus)#(\d+)", s.strip())
     if not m:
-        raise ValueError(f"neispravan PR '{s}'; oblik: web#638, srv#697, gh#83, ductus#2055")
+        raise ValueError(f"neispravan PR '{s}'; oblik: web#638, srv#697, gh#83, ductus#2059")
     return m.group(1), int(m.group(2))
 
 
@@ -84,7 +101,7 @@ def sazmi_provjere(runs: list[dict]) -> tuple[str, list[str]]:
 
 
 def za_graditelja(tijelo: str) -> bool:
-    """Poruka na #2055 koja se tiče graditelja, a nije moja vlastita predaja."""
+    """Poruka na kanalu koja se tiče graditelja, a nije moja vlastita predaja."""
     prvi = tijelo.lstrip().split("\n", 1)[0][:200]
     if re.match(r"\**\s*GRADITELJ\b", prvi) or re.search(r"·\s*GRADITELJ\s*\**\s*$", prvi):
         return False
@@ -129,7 +146,7 @@ def stanje_pr(ref: str) -> tuple[str, list[str], str]:
 
 
 def nove_poruke(od: str | None) -> list[dict]:
-    kratko, broj = KOORDINACIJA
+    kratko, broj = koordinacija()
     od = od or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 86400))  # prvi put: zadnja 24 h
     return [c for c in gh(f"repos/{REPOI[kratko]}/issues/{broj}/comments?since={od}&per_page=100") if c["created_at"] > od]
 
@@ -195,13 +212,13 @@ def pocetak() -> int:
         poruke = [c for c in nove_poruke(t.get("procitano_2055")) if za_graditelja(c["body"])]
         for c in poruke[-5:]:
             prvi = c["body"].strip().splitlines()[0][:160]
-            print(f"  #2055 {c['created_at']} {c['html_url'].rsplit('-', 1)[-1]}: {prvi}")
+            print(f"  #{koordinacija()[1]} {c['created_at']} {c['html_url'].rsplit('-', 1)[-1]}: {prvi}")
         if not poruke:
-            print("  #2055: ništa novo za graditelja")
+            print(f"  #{koordinacija()[1]}: ništa novo za graditelja")
         t["procitano_2055"] = sada()
         spremi(t)
     except Exception as e:
-        print(f"  #2055 NEPROVJERENO ({e})")
+        print(f"  #{koordinacija()[1]} NEPROVJERENO ({e})")
     return 0
 
 
@@ -248,7 +265,7 @@ def prati(argv: list[str]) -> int:
         try:
             for c in nove_poruke(t.get("procitano_2055")):
                 if za_graditelja(c["body"]):
-                    print(f"#2055 nova poruka {c['html_url']}: {c['body'].strip().splitlines()[0][:140]}", flush=True)
+                    print(f"#{koordinacija()[1]} nova poruka {c['html_url']}: {c['body'].strip().splitlines()[0][:140]}", flush=True)
             t["procitano_2055"] = sada()
             spremi(t)
         except Exception:
@@ -391,6 +408,8 @@ def samotest() -> int:
     assert stablo_pod(r"node D:\buildsX\g-z\a.js", k) is None
     assert aktivna_stabla([r"x D:\Ductura\_lokalno\g-a\b", "y"], Path(r"D:\Ductura\_lokalno")) == {"g-a"}
     assert pr_ref("web#638") == ("web", 638)
+    assert koord_iz("// KOORD_STARI\nexport const KOORD = 2061; // pun\nexport const KOORD_STARI = [2059];") == 2061
+    assert koord_iz(None) == KOORD_ZADANO and koord_iz("const KOORD = 7;") == KOORD_ZADANO
     for los in ("x#1", "web638", "web#"):
         try:
             pr_ref(los)
