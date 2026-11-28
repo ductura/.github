@@ -4,12 +4,14 @@ Upotreba (C:\\Python314\\python.exe, PYTHONIOENCODING=utf-8):
   stog.py status                 RAM, portovi, Docker, iz kojeg stabla rade SRV i WEB i
                                  koliko su commita iza svoje baze (zastarjela kopija daje
                                  „Stranica ne postoji” za rute koje su u bazi već spojene)
-  stog.py start <stablo> [--local-iz <stablo>] [--seed redovni --web <web-stablo>]
+  stog.py start <stablo> [--local-iz <stablo>] [--seed redovni --web <web-stablo>] [--pdf]
                                  pokreće `pnpm lokalno` u stablu i ostaje u prvom planu;
                                  pokreći kao pozadinski Bash zadatak (odvojeni proces tiho umre).
                                  --seed redovni: podaci kao u CI poslu sistem (WEB sistem.yml):
                                  nova baza ductus_redovni, migracije i seed.sql (pnpm lokalno),
                                  pa e2e/sistem/seed-int04.sql iz WEB stabla preko psql u spremniku
+                                 --pdf: pinani Gotenberg 8.40.0 na 127.0.0.1:8095 (slika mora biti lokalno,
+                                 alat je ne preuzima) i SRV-u DUCTURA_PDF_RENDERER_ORIGIN; bez toga PDF izvoz daje 503
   stog.py upit "<sql>" [...]     upit u glavnu bazu stoga, samo za čitanje (READ ONLY transakcija)
   stog.py stop <port> [...]      gasi stablo procesa koji sluša na portu, samo ako radi iz stabla
                                  pod _lokalno (TaskStop na Windowsu ostavi `next start` živim)
@@ -293,6 +295,66 @@ def cekaj_srv(p: subprocess.Popen, sekundi: int = 600) -> bool:
 # Spremnik compose baze (postgres-main); start ga pali ako je zaustavljen.
 BAZA_KONTEJNER_IME = "ductura-server-postgres-main-1"
 
+# start --pdf: lokalni pretvornik za PDF izvoz (SRV DUCTURA_PDF_RENDERER_ORIGIN). Isti digest kao
+# SRV .github/workflows/verapdf.yml; alat sliku nikad ne preuzima (preuzimanje traži Danielovo dopuštenje).
+GOTENBERG_SLIKA = "gotenberg/gotenberg@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996"  # 8.40.0
+GOTENBERG_IME = "ductura-gotenberg"
+GOTENBERG_PORT = 8095
+# SRV prihvaća samo točno http://127.0.0.1:<port> (server/downloads/export/pdf/slides-pdf.ts LOOPBACK).
+GOTENBERG_ORIGIN = f"http://127.0.0.1:{GOTENBERG_PORT}"
+# Treba samo LibreOffice: Chromium, webhook i preuzimanje s URL-a su ugašeni, port je samo na loopbacku.
+GOTENBERG_ZASTAVICE = ["--chromium-auto-start=false", "--chromium-disable-routes=true", "--webhook-disable=true",
+                       "--api-disable-download-from=true", "--prometheus-disable=true", "--log-level=warn"]
+
+
+def gotenberg_run_args() -> list[str]:
+    return ["run", "-d", "--name", GOTENBERG_IME, "-p", f"127.0.0.1:{GOTENBERG_PORT}:3000",
+            "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--memory", "1g", "--pids-limit", "256",
+            GOTENBERG_SLIKA, "gotenberg", *GOTENBERG_ZASTAVICE]
+
+
+def gotenberg_zdrav() -> bool:
+    try:
+        with urllib.request.urlopen(f"{GOTENBERG_ORIGIN}/health", timeout=5) as r:
+            return r.status == 200
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def gotenberg_upali() -> str | None:
+    """Pali pretvornik i vraća njegov origin; None kad ga nema (SRV tada za PDF vraća 503)."""
+    if subprocess.run(["docker", "image", "inspect", GOTENBERG_SLIKA], capture_output=True, text=True, timeout=60).returncode != 0:
+        print("upozorenje: pinana slika Gotenberga nije lokalno; alat je ne preuzima. PDF izvoz će dati 503")
+        return None
+    d = subprocess.run(["docker", "ps", "-a", "--filter", f"name=^/{GOTENBERG_IME}$", "--format", "{{.Status}}"],
+                       capture_output=True, text=True, timeout=30)
+    if not d.stdout.strip():
+        r = subprocess.run(["docker", *gotenberg_run_args()], capture_output=True, text=True, timeout=120)
+    elif not d.stdout.startswith("Up"):
+        r = subprocess.run(["docker", "start", GOTENBERG_IME], capture_output=True, text=True, timeout=120)
+    else:
+        r = subprocess.CompletedProcess([], 0, "", "")
+    if r.returncode != 0:
+        print(f"upozorenje: Gotenberg se nije pokrenuo ({r.stderr.strip()[:200]}); PDF izvoz će dati 503")
+        return None
+    for _ in range(30):
+        if gotenberg_zdrav():
+            print(f"Gotenberg radi na {GOTENBERG_ORIGIN}", flush=True)
+            return GOTENBERG_ORIGIN
+        time.sleep(2)
+    print("upozorenje: Gotenberg ne odgovara na /health u 60 s; PDF izvoz će dati 503")
+    return None
+
+
+def docker_procesi() -> list[str]:
+    """Imena živih procesa Docker Desktopa (Windows), neovisno o tome odgovara li engine."""
+    try:
+        r = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, timeout=30)
+    except Exception:  # noqa: BLE001
+        return []
+    imena = {l.split(",")[0].strip('"') for l in r.stdout.splitlines() if l.strip()}
+    return sorted(i for i in imena if i in {"Docker Desktop.exe", "com.docker.backend.exe", "com.docker.build.exe"})
+
 
 def docker_radi() -> bool:
     try:
@@ -330,6 +392,13 @@ def docker_upali() -> int:
 
 def docker_ugasi() -> int:
     if not docker_radi():
+        zivi = docker_procesi()
+        if zivi:
+            # 28. 11.: engine nije odgovarao dok je Docker Desktop radio; ne javljaj lažno „ne radi”.
+            r = subprocess.run(["docker", "version"], capture_output=True, text=True, timeout=60)
+            print(f"upozorenje: engine ne odgovara (izlaz {r.returncode}: {(r.stderr or r.stdout).strip()[-200:]}), "
+                  f"a procesi Dockera rade: {', '.join(zivi)}. Ponovi docker-ugasi za minutu")
+            return 1
         print("Docker već ne radi")
         return 0
     zauzeti = [f"{p} {i}" for p, i in PORTOVI.items() if p != 54329 and port_otvoren(p)]
@@ -338,7 +407,7 @@ def docker_ugasi() -> int:
         return 2
     d = subprocess.run(["docker", "ps", "--format", "{{.Names}}"], capture_output=True, text=True, timeout=30)
     baza = kontejner_baze()
-    drugi = [n for n in d.stdout.split() if n != baza]
+    drugi = [n for n in d.stdout.split() if n not in (baza, GOTENBERG_IME)]
     if drugi:
         print("ODBIJENO: rade drugi kontejneri: " + ", ".join(drugi))
         return 2
@@ -349,6 +418,8 @@ def docker_ugasi() -> int:
             print(f"ODBIJENO: bazu koristi klijent ili provjera nije uspjela ({(r.stdout or r.stderr).strip()[:80]})")
             return 2
         subprocess.run(["docker", "stop", baza], capture_output=True, text=True, timeout=120)
+    if GOTENBERG_IME in d.stdout.split():
+        subprocess.run(["docker", "stop", GOTENBERG_IME], capture_output=True, text=True, timeout=120)
     # Prvi `docker desktop stop` zna se vratiti dok Docker još radi (28. 11.); drugi ga ugasi.
     for _ in range(2):
         subprocess.run(["docker", "desktop", "stop", "--timeout", "120"], capture_output=True, text=True, timeout=180)
@@ -360,10 +431,11 @@ def docker_ugasi() -> int:
 
 def start(argv: list[str]) -> int:
     if not argv:
-        raise SystemExit("upotreba: stog.py start <stablo> [--local-iz <stablo>] [--seed redovni --web <web-stablo>]")
+        raise SystemExit("upotreba: stog.py start <stablo> [--local-iz <stablo>] [--seed redovni --web <web-stablo>] [--pdf]")
     stablo = stablo_iz(argv[0])
     local_iz = opcija(argv, "--local-iz")
     seed = opcija(argv, "--seed")
+    pdf = "--pdf" in argv
     baza = baza_za_seed(seed)
     seed_int04 = None
     if seed is not None:
@@ -383,6 +455,7 @@ def start(argv: list[str]) -> int:
         return 2
     if docker_upali() != 0:
         return 2
+    pdf_origin = gotenberg_upali() if pdf else None
     local = stablo / ".local"
     if je_spojnica(local):
         print(f"ODBIJENO: {local} je spojnica; lokalni S3 traži pravu mapu. Ukloni samo poveznicu (cmd rmdir) pa pokreni s --local-iz")
@@ -407,9 +480,12 @@ def start(argv: list[str]) -> int:
         if pripremi_redovni(kontejner) != 0:
             return 2
         print(f"baza {BAZA_REDOVNI} stvorena iznova u {kontejner}", flush=True)
+    if pdf_origin is not None:
+        # SRV pnpm lokalno ovo predaje poslužitelju samo ako je loopback (scripts/lokalno/config.ts localSwitches).
+        env["DUCTURA_PDF_RENDERER_ORIGIN"] = pdf_origin
     env["DATABASE_URL"] = f"postgres://ductus:{quote(lozinka_baze(stablo), safe='')}@127.0.0.1:54329/{baza}"
     log = LOKALNO / f"srv-{stablo.name}.log"
-    STANJE.write_text(json.dumps({"stablo": stablo.name, "log": str(log), "baza": baza, "seed": seed or "demo",
+    STANJE.write_text(json.dumps({"stablo": stablo.name, "log": str(log), "baza": baza, "seed": seed or "demo", "pdf": pdf_origin is not None,
                                   "pokrenuto": time.strftime("%Y-%m-%d %H:%M:%S")}, ensure_ascii=False), encoding="utf-8")
     print(f"pokrećem pnpm lokalno u {stablo.name} (baza {baza}), log {log}", flush=True)
     with open(log, "w", encoding="utf-8") as out:
@@ -518,6 +594,11 @@ def samotest() -> int:
         raise AssertionError("prazna opcija")
     except SystemExit:
         pass
+    a = gotenberg_run_args()
+    assert GOTENBERG_SLIKA in a and "@sha256:" in GOTENBERG_SLIKA and len(GOTENBERG_SLIKA.split(":")[-1]) == 64
+    assert a[a.index("-p") + 1] == f"127.0.0.1:{GOTENBERG_PORT}:3000" and not any("0.0.0.0" in x for x in a)
+    assert re.fullmatch(r"http://(?:127\.0\.0\.1|\[::1\]):[1-9][0-9]{0,4}", GOTENBERG_ORIGIN)
+    assert GOTENBERG_PORT not in PORTOVI and "--webhook-disable=true" in a and "--api-disable-download-from=true" in a
     print("samotest prolazi")
     return 0
 
