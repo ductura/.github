@@ -183,3 +183,22 @@ Skupljeno iz izvještaja crtača 27. i 28. 11. 2026. Stavke označene s Kod (faz
 - J-07: kartica „Izvoz mojih podataka” ima zaglavlje s crtom (Card s naslovom), a ne skupinu eyebrow, naslov i činjenice; provjeriti prema pravilu kartice.
 - S-43: „4 % nepoznato podrijetlo Nepoznato podrijetlo nije prekršaj” bez razdjelnika (tekst iz koda; za fazu koda).
 - Otvoreno: S-08 K1 mjerenje, L-01 390 tamno, J-05, J-08, O-01 do O-06, svi V; gap 6 i položaj radnje na S-08, L-01 i V; V18, MarkedText, Q7/S2/R3, utori dijaloga, Napomene.
+- U mjerenje dovršeno: U-04 1440 radnja u gornjem redu desno (u redu); U-07, U-08, U-09: padding 24, gap 6, radijus 10. Odluka: gumbi obrasca (U-07 Spremi prag, Ukloni prag) i radnje pojedine stavke (U-08 Skini zadržavanje, U-09 Pokreni izvoz) nisu radnje zaglavlja kartice i ostaju ispod svog sadržaja. Pravilo „radnja desno” vrijedi za radnju kartice.
+- S-08 K1 izmjereno: padding 24, radijus 10, skupine gap 6, radnje ispod skupine (gap 12) na 390; bez odstupanja. L-01 390 tamno, J-05 (390 i 1440), J-07, J-08 pregledani očima: u redu.
+- Odluka J-07: kartica sa zaglavljem s crtom ostaje kao u kodu, isto kao J-01 do J-03 (javne stranice ujednačene).
+- S-08 i L-01: dijalozi su već instance (R9, D6, D7, K8; K8 lokalni omot oko instance). L-01 A1 popover ostaje lokalan (Popover nema utor). Napomene: redak završnog prolaza na S-03, S-04, S-08, J-08.
+
+## Završni prolaz, O i V (dovršeno)
+
+- Izmjereno: padding 24 i radijus 10 na svim karticama O i V. Popravljeno zaglavlje (naslov i opis u skupini „Zaglavlje kartice”, gap 6, FILL): O-05 (dvije kartice), V16 (dvije), V17 FormSection, V19 (dvije). Bez odstupanja: O-01 do O-04, O-06, V13, V15, V18, V22; V14 nema kartica.
+- Pregledano očima: V13 do V22 i O-05 nakon popravka; V18 naslov se lomi u dva retka bez rezanja.
+- Radnje obrasca i stavke ostaju ispod sadržaja (kao na U). V20 i V21 dijalozi nisu kartice.
+- O-04, O-05 i V nemaju okvir 1440, pa radnja desno od 834 tamo nije mjerljiva.
+- Knjižnica: nedostaje komponenta „Zaglavlje kartice” (naslov i opis, gap 6); zasad lokalna skupina.
+- N-20 i N-23: MarkedText i dirnuti odlomak već bez accent-soft (tekst ink s crtom ispod, kao u kodu); Figma nema dashed i double crtu, pa se vrste crta razlikuju samo približno. Q7, S2, R3: padding 24, radijus 10, 390 tamno pregledano, bez promjene.
+- N-24: kod nema mrvicu na toj stranici (VIZ-0, bez gornje trake); traka „Početna, Moji kolegiji” sakrivena na J1 do J4 (vraćivo), povratak „Moji kolegiji” na dnu ostaje.
+
+## Pregled cijele datoteke (završni)
+
+- 69 od 74 stranice (bez N-20 do N-24, koje su se tada mijenjale): Napomene na svakoj stranici ekrana (V21 i N-14 preimenovane u „Napomene za pisce …”), 0 „·” u tekstu (i unutar instanci) i u imenima slojeva, 0 ručnih bočnih traka.
+- Mrvica N-16 do N-24 prema kodu: N-20 do N-23 (WorkPage) traka s povratkom („Natrag na zadatak” na N-20, „Natrag na rad” na N-21 do N-23) i mrvicom iz taskHeading (student, vrsta rada „naslov”), na 390 se lomi kao flex-wrap; stanja pogreške (Q7, S2, U4, R3, R4) samo povratak, jer se mrvica čita zasebno (useTaskCrumb) i na nedostupnom radu je nema. N-16 do N-18 nisu WorkPage: traka sakrivena kao na N-24. Redak u Napomenama na N-16 do N-24.
