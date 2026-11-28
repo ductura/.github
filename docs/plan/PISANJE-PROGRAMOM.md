@@ -15,7 +15,7 @@ Student mora pisati sam. Ductura treba prepoznati kad tekst u editor upisuje pro
 
 ## 2. Granice koje plan poštuje
 
-1. **Ustav C-6.** Nema automatskog zaključka o autorstvu: nema „ovo je pisao bot”, nema postotka AI-ja, nema rangiranja i nema oznake koja blokira predaju ili ulazi u ocjenu. Signal se prikazuje kao **činjenica o unosu**, npr. „412 znakova ušlo je bez ijednog pritiska tipke”. Uz svaki prikaz stoji „nije dokaz autorstva”, kao kod podudaranja s pomoćnikom. Odbijanje unosa (odjeljak 7, odluka O-1) traži izmjenu C-6.
+1. **Ustav C-6.** Nema automatskog zaključka o autorstvu: nema „ovo je pisao bot”, nema postotka AI-ja, nema rangiranja i nema oznake koja blokira predaju ili ulazi u ocjenu. Signal se prikazuje kao **činjenica o unosu**, npr. „412 znakova ušlo je bez ijednog pritiska tipke”. Uz svaki prikaz stoji „nije dokaz autorstva”, kao kod podudaranja s pomoćnikom. Unos se ne odbija (odluka O-1, odjeljak 7).
 2. **Pristupačnost.** Diktiranje, mobilne tipkovnice, unos kineskih i drugih znakova (IME) i pomagala za osobe s invaliditetom (glasovno upravljanje, zamjenske tipkovnice) također šalju tekst bez obične tipke. Signal ih ne smije prikazati kao varanje. Zato signal ima vrstu, a ne presudu, a student može napisati objašnjenje, kao kod lijepljenja.
 3. **Privatnost.** Bilježi se kako je unos stigao, nikad što je upisano. Nema sadržaja tipki, kodova tipki ni snimke zaslona. Isto pravilo već vrijedi za ritam (WEB-0910).
 4. **Isti prikaz za studenta i nastavnika.** Student vidi isto što i nastavnik (NF-5).
@@ -70,11 +70,11 @@ Zato plan ne obećava sprječavanje. Obećava da Ductura bilježi i pokazuje sve
 5. **Pristupačnost.** Ručni prolaz s diktiranjem u Chromeu i s mobilnom tipkovnicom. Bez lažne činjenice o programu na tim unosima.
 6. **Pravna provjera.** Signali S5 i S8 diraju otisak preglednika, pa prije pilota idu u DPIA (D-260 t. 5).
 
-## 7. Otvorene odluke (Daniel)
+## 7. Odluke (Daniel, 29. 11. 2026., prihvaćene preporuke iz odjeljka 13)
 
-- **O-1: odbijanje unosa.** Plan samo bilježi i prikazuje. Ako editor treba odbiti tekst koji ulazi bez tipke ili mimo editora, potrebna je izmjena Ustava C-6 i iznimka za pomagala za pristupačnost.
-- **O-2: probni rok.** Hoće li signali u pilotu biti vidljivi samo studentu dok se pragovi ne potvrde.
-- **O-3: prekidač.** Vrijedi li nastavnikov prekidač ritma i za signale S4 i S5.
+- **O-1: odbijanje unosa. Odluka: unos se ne odbija.** Editor samo bilježi i prikazuje. Izmjena Ustava C-6 nije potrebna.
+- **O-2: probni rok. Odluka: da.** U pilotu signale prvo vidi samo student, dok proba ne potvrdi pragove. Zatim ih vidi i nastavnik.
+- **O-3: prekidač. Odluka:** nastavnikov prekidač ritma vrijedi i za S4, jer se S4 računa iz ritma. Ne vrijedi za S5. Ostali signali se ne isključuju, isto kao podrijetlo.
 
 ## 8. Pravila po signalu (razrada za WEB modul `signals`)
 
@@ -120,7 +120,8 @@ Proširenje tijela rute `work.input-rhythm.post`. Postojeća polja i podrijetla 
 - **Objašnjenje studenta:** po radu i po vrsti signala, isti oblik i iste granice kao objašnjenje lijepljenja. Nova ruta se ne otvara ako postojeća ruta objašnjenja može primiti vrstu signala.
 - **Čitanje:** pregled rada za nastavnika i za studenta vraća zbroj po vrsti za cijeli rad i za svaku sesiju. Pojedinačni prozori se ne vraćaju.
 - **Prava (RLS):** iste kao za ritam. Upisuje samo autor rada u svojoj sesiji, a čitaju autor i nastavnik kolegija.
-- **Prekidač nastavnika:** ovisi o odluci O-3. Ako se ne usvoji, signali se bilježe neovisno o prekidaču ritma.
+- **Prekidač nastavnika (O-3):** prekidač ritma isključuje i `machine_rhythm`. Ostale vrste se bilježe neovisno o prekidaču.
+- **Vidljivost u pilotu (O-2):** dok proba ne potvrdi pragove, pregled za nastavnika ne vraća signale. Pregled za studenta ih vraća.
 
 ## 10. Tekstovi prikaza
 
@@ -178,7 +179,7 @@ Studentu se uz signal nudi „Dodaj objašnjenje”, isto kao kod lijepljenja.
 - **Zbrojni „rezultat sumnje”.** Zabranjen po C-6.
 - **Omjer ispravaka kao znak prijepisa.** Preslab znak (odjeljak 5). Ne prikazuje se.
 
-**Preporuke (odlučuje Daniel):**
+**Preporuke (Daniel ih je prihvatio 29. 11., vidi odjeljak 7):**
 
 - **O-1:** ne odbijati unos. Odbijanje bi pogodilo pomagala za pristupačnost i diktiranje, a program bi ga zaobišao na razini sustava. Bilježenje i prikaz daju isto znanje bez štete.
 - **O-2:** da. U pilotu signale prvo vidi samo student, dok proba ne potvrdi pragove. Zatim i nastavnik.
