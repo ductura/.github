@@ -56,6 +56,11 @@ def koord_iz(tekst: str | None) -> int:
     return int(m.group(1)) if m else KOORD_ZADANO
 
 
+def procitano_kljuc(broj: int) -> str:
+    """Kontrolna točka čitanja po kanalu: pri promjeni kanala novi kreće ispočetka (zadnja 24 h)."""
+    return f"procitano_{broj}"
+
+
 def koordinacija() -> tuple[str, int]:
     try:
         tekst = KOORD_MJS.read_text(encoding="utf-8")
@@ -209,13 +214,14 @@ def pocetak() -> int:
     for ime in t.get("stabla", []):
         print("  " + neuredno(ime))
     try:
-        poruke = [c for c in nove_poruke(t.get("procitano_2055")) if za_graditelja(c["body"])]
+        kljuc, pocelo = procitano_kljuc(koordinacija()[1]), sada()  # vrijeme prije dohvata: ništa ne pada u procjep
+        poruke = [c for c in nove_poruke(t.get(kljuc)) if za_graditelja(c["body"])]
         for c in poruke[-5:]:
             prvi = c["body"].strip().splitlines()[0][:160]
             print(f"  #{koordinacija()[1]} {c['created_at']} {c['html_url'].rsplit('-', 1)[-1]}: {prvi}")
         if not poruke:
             print(f"  #{koordinacija()[1]}: ništa novo za graditelja")
-        t["procitano_2055"] = sada()
+        t[kljuc] = pocelo
         spremi(t)
     except Exception as e:
         print(f"  #{koordinacija()[1]} NEPROVJERENO ({e})")
@@ -263,10 +269,11 @@ def prati(argv: list[str]) -> int:
             for red in razlike(prije, sad):
                 print(red, flush=True)
         try:
-            for c in nove_poruke(t.get("procitano_2055")):
+            kljuc, pocelo = procitano_kljuc(koordinacija()[1]), sada()
+            for c in nove_poruke(t.get(kljuc)):
                 if za_graditelja(c["body"]):
                     print(f"#{koordinacija()[1]} nova poruka {c['html_url']}: {c['body'].strip().splitlines()[0][:140]}", flush=True)
-            t["procitano_2055"] = sada()
+            t[kljuc] = pocelo
             spremi(t)
         except Exception:
             pass
@@ -409,6 +416,7 @@ def samotest() -> int:
     assert aktivna_stabla([r"x D:\Ductura\_lokalno\g-a\b", "y"], Path(r"D:\Ductura\_lokalno")) == {"g-a"}
     assert pr_ref("web#638") == ("web", 638)
     assert koord_iz("// KOORD_STARI\nexport const KOORD = 2061; // pun\nexport const KOORD_STARI = [2059];") == 2061
+    assert procitano_kljuc(2059) == "procitano_2059" != procitano_kljuc(2061)
     assert koord_iz(None) == KOORD_ZADANO and koord_iz("const KOORD = 7;") == KOORD_ZADANO
     for los in ("x#1", "web638", "web#"):
         try:
