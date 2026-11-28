@@ -304,7 +304,7 @@ GOTENBERG_PORT = 8095
 GOTENBERG_ORIGIN = f"http://127.0.0.1:{GOTENBERG_PORT}"
 # Treba samo LibreOffice: Chromium, webhook i preuzimanje s URL-a su ugašeni, port je samo na loopbacku.
 GOTENBERG_ZASTAVICE = ["--chromium-auto-start=false", "--chromium-disable-routes=true", "--webhook-disable=true",
-                       "--api-disable-download-from=true", "--prometheus-disable=true", "--log-level=warn"]
+                       "--api-disable-download-from=true", "--prometheus-disable-collect=true", "--log-level=warn"]
 
 
 def gotenberg_run_args() -> list[str]:
