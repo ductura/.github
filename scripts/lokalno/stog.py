@@ -42,6 +42,7 @@ import re
 import shutil
 import socket
 import subprocess
+import tempfile
 import sys
 import time
 import urllib.request
@@ -108,6 +109,14 @@ def stablo_iz(ime: str) -> Path:
     p = Path(ime) if Path(ime).is_absolute() else LOKALNO / ime
     if not (p / "compose.yaml").is_file() or not (p / "package.json").is_file():
         raise SystemExit(f"{p}: nije SRV stablo (nema compose.yaml ili package.json)")
+    return p
+
+
+def web_stablo_iz(ime: str) -> Path:
+    """WEB tree for --web: only the seed file is read from it, so it needs no compose.yaml."""
+    p = Path(ime) if Path(ime).is_absolute() else LOKALNO / ime
+    if not (p / "package.json").is_file():
+        raise SystemExit(f"{p}: nije WEB stablo (nema package.json)")
     return p
 
 
@@ -442,7 +451,7 @@ def start(argv: list[str]) -> int:
         web = opcija(argv, "--web")
         if web is None:
             raise SystemExit("--seed redovni traži --web <web-stablo> (odatle se uzima e2e/sistem/seed-int04.sql)")
-        seed_int04 = stablo_iz(web) / SEED_INT04
+        seed_int04 = web_stablo_iz(web) / SEED_INT04
         if not seed_int04.is_file():
             print(f"ODBIJENO: {seed_int04} ne postoji")
             return 2
@@ -594,6 +603,14 @@ def samotest() -> int:
         raise AssertionError("prazna opcija")
     except SystemExit:
         pass
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "package.json").write_text("{}", encoding="utf-8")
+        assert web_stablo_iz(d) == Path(d)
+        try:
+            stablo_iz(d)
+            raise AssertionError("WEB tree accepted as SRV tree")
+        except SystemExit:
+            pass
     a = gotenberg_run_args()
     assert GOTENBERG_SLIKA in a and "@sha256:" in GOTENBERG_SLIKA and len(GOTENBERG_SLIKA.split(":")[-1]) == 64
     assert a[a.index("-p") + 1] == f"127.0.0.1:{GOTENBERG_PORT}:3000" and not any("0.0.0.0" in x for x in a)
