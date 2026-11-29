@@ -27,9 +27,14 @@ def _parse(path: Path) -> dict:
         for line in m.group(1).splitlines():
             if ":" in line:
                 k, v = line.split(":", 1)
-                meta[k.strip()] = v.strip().strip('"')
+                v = v.strip()
+                if len(v) >= 2 and v[0] == v[-1] == '"':
+                    v = v[1:-1].replace('\\"', '"')
+                meta[k.strip()] = v
+    # The folder name is the only key: resources, list_skills and get_skill all use it,
+    # so a frontmatter `name` that differs from the folder cannot break get_skill.
     return {
-        "name": meta.get("name", path.parent.name),
+        "name": path.parent.name,
         "description": meta.get("description", ""),
         "text": text,
     }

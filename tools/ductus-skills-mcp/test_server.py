@@ -7,7 +7,7 @@ import pytest
 
 import server
 
-EXPECTED = {"ductus-brief", "ductus-vlasnik-naredba", "orkestrator-restart", "ductus-ocisti-ram"}
+EXPECTED = {"ductus-vlasnik"}
 
 
 def test_list():
@@ -65,3 +65,23 @@ def test_server_has_no_write_or_network_calls():
     assert not imported & {"socket", "urllib", "http", "requests", "httpx", "subprocess", "shutil", "os"}
     calls = {n.func.attr for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}
     assert not calls & {"write_text", "write_bytes", "open", "mkdir", "unlink", "touch", "rename"}
+    builtins = {n.func.id for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
+    assert not builtins & {"open", "exec", "eval", "compile", "__import__", "breakpoint", "input"}
+
+
+def test_listed_name_opens_skill_even_if_frontmatter_differs(tmp_path, monkeypatch):
+    # list_skills and get_skill must use the same key (the folder name).
+    d = tmp_path / "mapa-skilla"
+    d.mkdir()
+    (d / "SKILL.md").write_bytes(b'---\nname: drugo-ime\ndescription: "Opis s \\"navodnicima\\""\n---\nTekst\n')
+    monkeypatch.setattr(server, "SKILLS_DIR", tmp_path)
+    listed = server.list_skills()
+    assert [s["name"] for s in listed] == ["mapa-skilla"]
+    assert listed[0]["description"] == 'Opis s "navodnicima"'
+    assert server.get_skill(listed[0]["name"]).endswith("Tekst\n")
+
+
+def test_requirements_pin_exact_versions():
+    lines = [l.strip() for l in (Path(server.__file__).parent / "requirements.txt").read_text(encoding="utf-8").splitlines()]
+    reqs = [l for l in lines if l and not l.startswith("#")]
+    assert reqs and all(re.fullmatch(r"[A-Za-z0-9_.-]+==[0-9][0-9A-Za-z.]*", r) for r in reqs), reqs

@@ -20,6 +20,12 @@ Mali stdio MCP server koji poslužuje Ductus skillove iz `skills/`, tako da putu
 python -m pytest tools/ductus-skills-mcp
 ```
 
-## Oznake umjesto privatnih podataka
+## Izvor skillova
 
-Repo je javan, pa su u kopijama skillova identifikatori računala i sesija zamijenjeni oznakama. Oznake su `<DC-DEVICE-ID>`, `<ORKESTRATOR-SESIJA-URL>`, `<ORKESTRATOR-RAZGOVOR-ID>`, `<STARI-RAZGOVOR-ID>`, `<POKRETAC-ID>`, `<RACUNALO-ORKESTRATORA>` i `<DRUGO-RACUNALO>`, a putanja korisničke mape zamijenjena je s `%USERPROFILE%\`. Stvarne vrijednosti ostaju samo u lokalnim skillovima na računalu. Ostatak teksta je doslovna kopija.
+Server poslužuje kanonski skill `ductus-vlasnik`. Njegov `SKILL.md` je doslovna kopija datoteke `.claude/skills/ductus-vlasnik/SKILL.md` iz Ductus `main`, commit `601657ca`. Taj skill zamjenjuje četiri stara skilla (`ductus-brief`, `ductus-ocisti-ram`, `ductus-vlasnik-naredba` i `orkestrator-restart`). Vrijednosti koje ovise o računalu nisu u repou; skill ih čita iz lokalne datoteke na vlasnikovu računalu. Kad se kanonski skill promijeni, kopiju treba osvježiti istim commitom i u ovom retku upisati novi SHA.
+
+Ime skilla je ime njegove mape. Isti ključ koriste resursi, `list_skills` i `get_skill`, pa `name` u frontmatteru ne može dovesti do razilaženja.
+
+## Ovisnosti
+
+`requirements.txt` prikiva točnu verziju (`mcp==1.30.0`), a test `test_requirements_pin_exact_versions` to provjerava. Hash nije dodan. Uz `--require-hashes` pip traži hash za svaku tranzitivnu ovisnost, a ne samo za `mcp`, pa bi takva datoteka zahtijevala puni zaključani popis svih ovisnosti.
