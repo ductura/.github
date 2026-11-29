@@ -42,6 +42,7 @@ import re
 import shutil
 import socket
 import subprocess
+import tempfile
 import sys
 import time
 import urllib.request
@@ -108,6 +109,14 @@ def stablo_iz(ime: str) -> Path:
     p = Path(ime) if Path(ime).is_absolute() else LOKALNO / ime
     if not (p / "compose.yaml").is_file() or not (p / "package.json").is_file():
         raise SystemExit(f"{p}: nije SRV stablo (nema compose.yaml ili package.json)")
+    return p
+
+
+def web_stablo_iz(ime: str) -> Path:
+    """WEB tree for --web: only the seed file is read from it, so it needs no compose.yaml."""
+    p = Path(ime) if Path(ime).is_absolute() else LOKALNO / ime
+    if not (p / "package.json").is_file():
+        raise SystemExit(f"{p}: nije WEB stablo (nema package.json)")
     return p
 
 
@@ -240,6 +249,24 @@ def baza_za_seed(seed: str | None) -> str:
     return BAZA_REDOVNI
 
 
+def baza_stabla(config_ts: str) -> str | None:
+    """Fixed database of SRV `pnpm lokalno` (`export const DATABASE = "ductura"`, SRV #1032), or None for older trees."""
+    m = re.search(r'export const DATABASE\s*=\s*"([a-z][a-z0-9_]*)"', config_ts)
+    return m.group(1) if m else None
+
+
+def baza_za_stablo(stablo: Path, seed: str | None) -> str:
+    """A newer SRV only runs on its own fixed database, so --seed redovni recreates that one."""
+    zadana = baza_za_seed(seed)
+    cfg = stablo / "scripts" / "lokalno" / "config.ts"
+    fiksna = baza_stabla(cfg.read_text(encoding="utf-8")) if cfg.is_file() else None
+    if fiksna is None:
+        return zadana
+    if fiksna in NEDIRATI_BAZE:
+        raise SystemExit(f"ODBIJENO: SRV traži bazu {fiksna}, koju alat ne dira")
+    return fiksna
+
+
 def psql(kontejner: str, baza: str, ulaz: str) -> subprocess.CompletedProcess:
     """psql preko lokalnog socketa u spremniku (seed-int04.sql to traži), kao CI-jev docker compose exec.
     Piše samo u ductus_redovni; `postgres` služi samo za DROP/CREATE te baze."""
@@ -272,10 +299,12 @@ def ugasi_stablo(p: subprocess.Popen) -> None:
             pass
 
 
-def pripremi_redovni(kontejner: str) -> int:
-    r = psql(kontejner, "postgres", f"DROP DATABASE IF EXISTS {BAZA_REDOVNI} WITH (FORCE);\nCREATE DATABASE {BAZA_REDOVNI} OWNER ductus;\n")
+def pripremi_redovni(kontejner: str, baza: str) -> int:
+    if baza in NEDIRATI_BAZE:
+        raise SystemExit(f"ODBIJENO: alat ne stvara iznova bazu {baza}")
+    r = psql(kontejner, "postgres", f"DROP DATABASE IF EXISTS {baza} WITH (FORCE);\nCREATE DATABASE {baza} OWNER ductus;\n")
     if r.returncode != 0:
-        print(f"ODBIJENO: stvaranje baze {BAZA_REDOVNI} nije uspjelo: {r.stderr.strip()[:300]}")
+        print(f"ODBIJENO: stvaranje baze {baza} nije uspjelo: {r.stderr.strip()[:300]}")
     return r.returncode
 
 
@@ -436,13 +465,13 @@ def start(argv: list[str]) -> int:
     local_iz = opcija(argv, "--local-iz")
     seed = opcija(argv, "--seed")
     pdf = "--pdf" in argv
-    baza = baza_za_seed(seed)
+    baza = baza_za_stablo(stablo, seed)
     seed_int04 = None
     if seed is not None:
         web = opcija(argv, "--web")
         if web is None:
             raise SystemExit("--seed redovni traži --web <web-stablo> (odatle se uzima e2e/sistem/seed-int04.sql)")
-        seed_int04 = stablo_iz(web) / SEED_INT04
+        seed_int04 = web_stablo_iz(web) / SEED_INT04
         if not seed_int04.is_file():
             print(f"ODBIJENO: {seed_int04} ne postoji")
             return 2
@@ -477,9 +506,9 @@ def start(argv: list[str]) -> int:
         if kontejner is None:
             print("ODBIJENO: nije nađen jedan spremnik baze na portu 54329")
             return 2
-        if pripremi_redovni(kontejner) != 0:
+        if pripremi_redovni(kontejner, baza) != 0:
             return 2
-        print(f"baza {BAZA_REDOVNI} stvorena iznova u {kontejner}", flush=True)
+        print(f"baza {baza} stvorena iznova u {kontejner}", flush=True)
     if pdf_origin is not None:
         # SRV pnpm lokalno ovo predaje poslužitelju samo ako je loopback (scripts/lokalno/config.ts localSwitches).
         env["DUCTURA_PDF_RENDERER_ORIGIN"] = pdf_origin
@@ -594,6 +623,22 @@ def samotest() -> int:
         raise AssertionError("prazna opcija")
     except SystemExit:
         pass
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "package.json").write_text("{}", encoding="utf-8")
+        assert web_stablo_iz(d) == Path(d)
+        try:
+            stablo_iz(d)
+            raise AssertionError("WEB tree accepted as SRV tree")
+        except SystemExit:
+            pass
+    assert baza_stabla('export const DATABASE = "ductura";') == "ductura"
+    assert baza_stabla("const x = 1;") is None
+    for los in ("ductus", "postgres"):
+        try:
+            pripremi_redovni("x", los)
+            raise AssertionError(los)
+        except SystemExit:
+            pass
     a = gotenberg_run_args()
     assert GOTENBERG_SLIKA in a and "@sha256:" in GOTENBERG_SLIKA and len(GOTENBERG_SLIKA.split(":")[-1]) == 64
     assert a[a.index("-p") + 1] == f"127.0.0.1:{GOTENBERG_PORT}:3000" and not any("0.0.0.0" in x for x in a)
