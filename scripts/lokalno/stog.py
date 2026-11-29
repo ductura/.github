@@ -59,7 +59,8 @@ HTTP = {8000: "/", 3100: "/"}
 MIN_RAM_START_GB = max(1.5, float(os.environ.get("STOG_MIN_RAM_START_GB", "4.0")))
 MIN_RAM_GB = 1.5
 # Baza grane iz koje radna stabla stoga moraju biti svježa.
-BAZE = {"SRV": "migracija/kopija-ductus-backend", "WEB": "migracija/kopija-ductus-front"}
+# Daniel 29. 11.: migracija je u mainu, sabirne grane migracija/kopija-ductus-* su arhiva.
+BAZE = {"SRV": "main", "WEB": "main"}
 # --seed redovni: zasebna baza koju alat smije obrisati i ponovno stvoriti.
 BAZA_REDOVNI = "ductus_redovni"
 NEDIRATI_BAZE = {"ductus", "ductus_legal", "ductus_pr693_2511", "postgres", "template0", "template1"}
@@ -246,6 +247,7 @@ def baza_za_seed(seed: str | None) -> str:
     if seed != "redovni":
         raise SystemExit(f"nepoznat seed: {seed} (dopušteno: redovni)")
     assert BAZA_REDOVNI not in NEDIRATI_BAZE
+    assert BAZE == {"SRV": "main", "WEB": "main"}, "stabla stoga se mjere prema mainu (Daniel 29. 11.)"
     return BAZA_REDOVNI
 
 
