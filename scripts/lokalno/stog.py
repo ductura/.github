@@ -458,6 +458,19 @@ def docker_ugasi() -> int:
     return 0
 
 
+def makni_stari_s3(stablo: Path) -> Path | None:
+    """Fresh DB means a new institution id; SRV refuses a bucket labelled for the old one.
+
+    The old bucket is moved aside (never deleted) so its objects stay inspectable.
+    """
+    s3 = stablo / ".local" / "s3"
+    if not s3.is_dir():
+        return None
+    cilj = s3.with_name(f"s3-stari-{time.strftime('%Y%m%d-%H%M%S')}")
+    s3.rename(cilj)
+    return cilj
+
+
 def start(argv: list[str]) -> int:
     if not argv:
         raise SystemExit("upotreba: stog.py start <stablo> [--local-iz <stablo>] [--seed redovni --web <web-stablo>] [--pdf]")
@@ -509,6 +522,9 @@ def start(argv: list[str]) -> int:
         if pripremi_redovni(kontejner, baza) != 0:
             return 2
         print(f"baza {baza} stvorena iznova u {kontejner}", flush=True)
+        stari = makni_stari_s3(stablo)
+        if stari is not None:
+            print(f"lokalni S3 iz prošle baze premješten u {stari.name} (nova baza = nova institucija)", flush=True)
     if pdf_origin is not None:
         # SRV pnpm lokalno ovo predaje poslužitelju samo ako je loopback (scripts/lokalno/config.ts localSwitches).
         env["DUCTURA_PDF_RENDERER_ORIGIN"] = pdf_origin
@@ -644,6 +660,12 @@ def samotest() -> int:
     assert a[a.index("-p") + 1] == f"127.0.0.1:{GOTENBERG_PORT}:3000" and not any("0.0.0.0" in x for x in a)
     assert re.fullmatch(r"http://(?:127\.0\.0\.1|\[::1\]):[1-9][0-9]{0,4}", GOTENBERG_ORIGIN)
     assert GOTENBERG_PORT not in PORTOVI and "--webhook-disable=true" in a and "--api-disable-download-from=true" in a
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        assert makni_stari_s3(t) is None
+        (t / ".local" / "s3" / "b").mkdir(parents=True)
+        cilj = makni_stari_s3(t)
+        assert cilj is not None and (cilj / "b").is_dir() and not (t / ".local" / "s3").exists()
     print("samotest prolazi")
     return 0
 
