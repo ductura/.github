@@ -5,7 +5,7 @@ Upotreba (C:\\Python314\\python.exe, PYTHONIOENCODING=utf-8):
                                  samo provjere: RAM, slobodni portovi, svježina stabala prema
                                  origin/main, Preloader stablo sadrži granu koju WEB sistem uzima,
                                  postoje li izgradnje (.next); ništa ne pokreće
-  pregled.py start --srv <stablo> --web <stablo> --pre <stablo>
+  pregled.py start --srv <stablo> --web <stablo> --pre <stablo> [--za prototip]
                                  provjera, pa SRV (stog.py start --seed redovni), WEB (5173),
                                  Preloader (3100) i edge (8000); čeka da edge odgovara na
                                  /, /aplikacija, /api/v1 i /ulaz, ispiše adresu i ostaje u prvom
@@ -20,6 +20,8 @@ Preloader s druge grane nego main) i pao je kad je čuvar memorije ugasio stog n
 
 Pravila ugrađena u alat:
   - start traži >= 6 GB slobodnog RAM-a (stog + preglednik; 4 GB nije bilo dovoljno 30. 11.)
+  - uz --za prototip (prototip.mjs nad stogom) traži >= 7,5 GB: stog sam uzima 3,1-3,6 GB,
+    a prototip.mjs smije raditi samo dok je slobodno >= 4 GB (30. 11.: 7,5 -> 4,4 i 6,5 -> 3,9)
   - stabla se ne prebacuju sama: alat samo javlja zastarjelo stablo i naredbu za popravak
   - nikad ne sluša na 0.0.0.0; sve je na localhostu, prosljeđivanje na drugi uređaj nije dio alata
   - nakon pada procesa (npr. čuvar memorije) ne pokreće ništa ponovno; javlja i gasi ostatak
@@ -39,6 +41,7 @@ sys.path.insert(0, str(OVDJE))
 import stog  # noqa: E402
 
 MIN_RAM_PREGLED_GB = 6.0
+MIN_RAM_PROTOTIP_GB = 7.5
 PORTOVI = [4000, 5173, 3100, 8000]
 EDGE = "http://localhost:8000"
 # Putanja na edgeu -> dopušteni HTTP statusi kad je stog spreman.
@@ -95,12 +98,20 @@ def opcije(argv: list[str]) -> tuple[Path, Path, Path]:
     return stog.stablo_iz(imena[0]), stog.web_stablo_iz(imena[1]), preloader_stablo_iz(imena[2])
 
 
-def provjera(srv: Path, web: Path, pre: Path) -> list[str]:
+def prag_ram(argv: list[str]) -> float:
+    """Najmanji slobodni RAM prije starta: --za prototip traži više (prototip.mjs radi samo iznad 4 GB)."""
+    za = stog.opcija(argv, "--za")
+    if za not in (None, "prototip"):
+        raise SystemExit(f"nepoznato --za {za} (dopušteno: prototip)")
+    return MIN_RAM_PROTOTIP_GB if za == "prototip" else MIN_RAM_PREGLED_GB
+
+
+def provjera(srv: Path, web: Path, pre: Path, prag: float = MIN_RAM_PREGLED_GB) -> list[str]:
     """Popis zapreka; prazno znači da se smije pokrenuti."""
     zapreke = []
     ram = stog.slobodni_ram_gb()
-    if ram < MIN_RAM_PREGLED_GB:
-        zapreke.append(f"slobodno {ram:.1f} GB RAM-a, za pregled treba {MIN_RAM_PREGLED_GB:.0f} GB")
+    if ram < prag:
+        zapreke.append(f"slobodno {ram:.1f} GB RAM-a, za pregled treba {prag:.1f} GB")
     for port in PORTOVI:
         if stog.port_otvoren(port):
             zapreke.append(f"port {port} je zauzet (stog.py status)")
@@ -145,7 +156,7 @@ def cekaj_port(port: int, procesi: list[subprocess.Popen], sekundi: int) -> bool
 
 def start(argv: list[str]) -> int:
     srv, web, pre = opcije(argv)
-    zapreke = provjera(srv, web, pre)
+    zapreke = provjera(srv, web, pre, prag_ram(argv))
     if zapreke:
         print("ODBIJENO:\n  " + "\n  ".join(zapreke))
         return 2
@@ -212,6 +223,13 @@ def samotest() -> int:
     assert spreman({**sve, "/ulaz": 404}) == ["/ulaz"]
     assert spreman({**sve, "/": None}) == ["/"]
     assert MIN_RAM_PREGLED_GB >= stog.MIN_RAM_START_GB
+    assert prag_ram(["--srv", "a"]) == MIN_RAM_PREGLED_GB
+    assert prag_ram(["--za", "prototip"]) == MIN_RAM_PROTOTIP_GB == 7.5
+    try:
+        prag_ram(["--za", "nesto"])
+        raise AssertionError("nepoznat --za prihvaćen")
+    except SystemExit:
+        pass
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         (Path(d) / "package.json").write_text("{}", encoding="utf-8")
@@ -228,7 +246,7 @@ def samotest() -> int:
 
 
 def main() -> int:
-    naredbe = {"provjera": lambda a: (lambda z: print("u redu" if not z else "ZAPREKE:\n  " + "\n  ".join(z)) or (2 if z else 0))(provjera(*opcije(a))),
+    naredbe = {"provjera": lambda a: (lambda z: print("u redu" if not z else "ZAPREKE:\n  " + "\n  ".join(z)) or (2 if z else 0))(provjera(*opcije(a), prag_ram(a))),
                "start": start, "stop": stop, "samotest": lambda _a: samotest()}
     if len(sys.argv) < 2 or sys.argv[1] not in naredbe:
         print(__doc__)
