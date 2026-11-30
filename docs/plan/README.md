@@ -9,6 +9,7 @@
 - [Nacrt stavke plana za ISTR-2: žig vremena RFC 3161 (PRIJEDLOG)](ISTR-2-TSA.md)
 - [Pogon prije pilota: proba povrata baze i rollbacka (PRIJEDLOG)](POGON-PROBA-POVRATA.md)
 - [Izgled aplikacije iz Figme, sve funkcije s localhosta (Design Studio)](IZGLED-FIGMA.md), uz [popis funkcija po ruti](IZGLED-FIGMA-INVENTAR.md)
+- [Pravila dizajna: sučelje, pokret, oblik, tekst i boja (vrijede za sve sesije)](DIZAJN-PRAVILA.md)
 - [Prepoznavanje pisanja programom u editoru, nakon F4 (PRIJEDLOG)](PISANJE-PROGRAMOM.md)
 
 Izmjene se pregledavaju kroz PR u ovom repozitoriju; u `main` ulaze na vlasnikov „Spoji n”.

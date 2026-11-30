@@ -1,0 +1,89 @@
+# Pravila dizajna Ducture
+
+Vrijede za sve sesije koje rade na sučelju: radni stol komponente (HTML), Figmu i VIZ PR-ove u packages/ui. Odobrio vlasnik 30. 11. 2026. Uređuje Design Studio kroz PR u ovom repozitoriju; lokalni priručnik Design Studija samo je kopija.
+
+Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10). Što Figma ne može prikazati (pokret, tablične znamenke, prijelazi), određuje radni stol i opis komponente; u Figmi stoji bilješka.
+
+## 0. Tokeni i osnova
+
+| Token | Vrijednost |
+|---|---|
+| tekst | #faf9f5 |
+| tekst-2 | #dedbd3 |
+| zlato | #c8aa6e |
+| svijetlo zlato | #f0dfb4 |
+| plava | #8fb0e0 |
+| tekst na zlatu | #1d1c1a |
+| staklo | rgba(36,36,34,.6), zamućenje 18 px |
+
+- Slova: Instrument Sans (sučelje), Newsreader (naslovi).
+- Ikone: Lucide (ISC), potez 1,6–1,8.
+- Krivulje: ulaz `cubic-bezier(.2,.8,.2,1)`, izlaz `cubic-bezier(.4,0,1,1)`, pomak `cubic-bezier(.65,0,.35,1)`.
+- Tokeni boja prelaze u OKLCH (§3/8); heks vrijednosti gore su polazne.
+## 1. Deset pravila sučelja
+
+Izvor: video „10 Design tips for better UI/UX” (theecommguy, Instagram). U videu je devet savjeta. Deseti autor šalje samo u poruci, pa je deseto pravilo naše. Pravila vrijede za svaku komponentu na radnom stolu komponenti, za Figmu i za VIZ PR. Svaki stol pokazuje gdje se pravilo primjenjuje, ili navodi zašto se ne primjenjuje.
+
+1. **Puls kao potvrda.** Nakon uspjele radnje (spremi, predaj, kopiraj) element na kojem je radnja jednom kratko pulsira, oko 300 ms, i prikaže se tekst stanja („Spremljeno”). Nema zasebne skočne poruke za ono što se vidi na mjestu.
+2. **Širi se isti element.** Kad nešto otvara više sadržaja, širi se element koji je korisnik dirnuo: gumb postaje ploča, a redak postaje detalj. Novi prozor se ne pojavljuje negdje drugdje. Primjeri su izlet i izbornik avatara, koji izlaze iz ruba trake.
+3. **Zamjena ikona uz pretapanje i zamućenje.** Kad se ikona mijenja (kopiraj → kvačica, zvono → zvono s točkom), stara nestaje, a nova se pojavljuje istodobno. Obje kratko prolaze kroz zamućenje (oko 4 px) i skaliranje (0,8 → 1), ukupno oko 200 ms. Nikad tvrda zamjena.
+4. **Gumeni otpor na rubu.** Povlačenje preko granice ide sa sve većim otporom, pa se element vrati na granicu. Vrijedi za rub trake (64–300 px), klizače i povlačive ploče. Popisi se ne zaustavljaju naglo.
+5. **Otkrivanje maskom.** Novi sadržaj se otkriva maskom (`clip-path`) iz smjera iz kojeg dolazi: izlet s lijeva, padajući izbornik odozgo. Ne pojavljuje se cijeli odjednom kroz prozirnost.
+6. **Usmjeri pažnju.** Kad je jedna stvar važna (dijalog, predaja, prvi korak), sve ostalo se priguši (tamnije, blago zamućeno), a ta stvar ostaje oštra. Istodobno je naglašena samo jedna stvar.
+7. **Fittsov zakon.** Česte radnje su velike i blizu mjesta gdje je pažnja. Mete su najmanje 44 × 44 px. Glavna radnja je uz sadržaj na koji se odnosi, a ne u dalekom kutu. Opasne radnje (Odjava, Obriši) su odvojene od čestih.
+8. **Hickov zakon.** Što manje izbora odjednom. Najviše 4–5 glavnih stavki, rijetko u skupinu koja se otvara, a jedna glavna radnja po ekranu. Ostalo se otkriva tek kad zatreba.
+9. **Dohertyjev prag.** Odgovor na svaku radnju dolazi unutar 400 ms. Ako podaci kasne, odmah se pokaže stanje (kostur, pritisnut gumb, optimistična promjena), a pravi sadržaj stiže poslije. Korisnik nikad ne gleda nepromijenjen ekran.
+10. **Pokret nije jedini nositelj značenja (naše).** Svaki pokret iz pravila 1–6 ima inačicu bez pokreta za `prefers-reduced-motion`. Potvrda, otvaranje i fokus moraju se razumjeti i bez animacije: kroz tekst, boju, obrub i `aria-live`. Animacija traje najviše 300 ms i ne blokira sljedeći klik.
+
+## 2. Deset pravila pokreta
+
+Izvor: drugi video istog autora, „10 design tips for better UI/UX (in under 50 seconds)”. Dopunjuje §1 i vrijedi na isti način (radni stol, Figma, VIZ PR). Kad se dva pravila sukobe, prednost ima pravilo 10 ispod: mirnoća svakodnevnog sučelja.
+
+1. **Redci popisa ulaze stupnjevano.** Svaki redak kasni 30–40 ms za prethodnim, a ukupno se stupnjuje najviše prvih 8 redaka. Ostali ulaze zajedno s osmim. Ne vrijedi za ponovno učitavanje istog popisa.
+2. **Padajući izbornici i izleti u 250 ms.** Otvaranje traje 150–250 ms, nikad dulje. Vrijedi za izbornik avatara, izlet, padajuće popise i skočne ploče.
+3. **Izlaz je kraći od ulaza.** Zatvaranje traje otprilike dvije trećine ulaza (npr. 250 ms ulaz, 150 ms izlaz). Odgoda prije zatvaranja (npr. 200 ms kod izleta) nije trajanje animacije i ostaje.
+4. **Skočna ploča kreće od 0,95, ne od 0.** Ulazi sa skaliranja 0,95 → 1 i prozirnosti, iz točke iz koje izlazi (`transform-origin` prema gumbu ili rubu trake). Uz masku iz §1/5 skaliranje ostaje 0,98–1.
+5. **Gnječenje i rastezanje, jedva vidljivo.** Pritisak smije skupiti element na 0,97 i otpustiti ga natrag, a povlačenje ga smije malo izdužiti. Nikad vidljivo gumeno izobličenje teksta.
+6. **Najava.** Samo kod velikih pomaka (traka se širi, ploča izlazi preko ekrana): kratko, oko 60 ms, malo kretanje u suprotnom smjeru ili zatezanje prije glavnog pokreta. Kod gumba i redaka nema najave.
+7. **Dovršetak pokreta.** Dijelovi se ne zaustavljaju istodobno. Sadržaj ploče stiže 40–60 ms nakon same ploče, a sjena i sjaj se smire zadnji.
+8. **Pokret po luku.** Samo kad element putuje preko ekrana (npr. kartica koja odlazi u traku ili u Spremljeno). Ide po blagom luku, ne ravnom crtom. Svakodnevna otvaranja na mjestu ostaju ravna.
+9. **Ease-in-out za pomake, ease-out za ulaze.** Element koji se pomiče s mjesta na mjesto (svjetlost aktivne stavke, klizač teme) koristi `cubic-bezier(.65,0,.35,1)`. Ulazi koriste `cubic-bezier(.2,.8,.2,1)`, izlazi `cubic-bezier(.4,0,1,1)`. Linearno samo za vrtnju učitavanja.
+10. **Bez odskakanja u svakodnevnom sučelju.** Dijalozi, izbornici, izleti, gumbi i popisi ne odskakuju i nemaju opruge s prebačajem. Iznimka je jedan kratki puls potvrde (§1/1) i uskakanje nove značke, jednom.
+
+Sve vrijedi uz `prefers-reduced-motion`: tada ostaju samo prozirnost i boja, a trajanje je najviše 100 ms (§1/10).
+
+
+## 3. Pravila oblika, teksta i boje
+
+Izvor: dva videa istog autora, „20 Design Terms You Should Know” i „20 Practical Design Tips” (charles.unemployed, Instagram). Izabrano je ono što pristaje Ducturi. Vrijedi kao §1 i §2 (radni stol, Figma, VIZ PR). Izostavljeno je s razlogom: „tekst puni pola gumba” i „razmak = visina malog teksta” su previše kruti, veliki CTA vrijedi samo za javnu naslovnicu, a combobox je obrazac komponente i radi se kad dođe na red.
+
+1. **Pokret kreće iz okidača.** Izbornik, izlet i skočna ploča rastu iz elementa koji ih je otvorio (`transform-origin` prema okidaču) i vraćaju se u njega. Nikad iz sredine ekrana.
+2. **Pokret se smije prekinuti.** Otvaranje, zatvaranje i miš rade prijelazima (`transition`), ne jednokratnim `@keyframes`, pa se pokret usred puta okrene bez skoka. Keyframes samo za puls potvrde i vrtnju učitavanja.
+3. **Raspored ne skače.** Kostur je iste veličine kao sadržaj koji dolazi. Gumb ne mijenja širinu kad se vrti ili kad promijeni tekst. Slike i grafikoni imaju unaprijed zadan omjer. Značka i broj ne pomiču susjede.
+4. **Optimistično samo ono što se lako vrati.** Odmah se prikazuje promjena za male povratne radnje (označi pročitano, spremi u Spremljeno, preimenuj). Ocjena, predaja, evidencija, prava i brisanje uvijek čekaju potvrdu poslužitelja i do tada pokazuju stanje učitavanja. Kad optimistična promjena padne, vraća se uz poruku na istom mjestu.
+5. **Element raste u sljedeći prikaz.** Kad kartica vodi na stranicu (kolegij, zadatak), ista kartica se proširi u zaglavlje te stranice (`view-transition-name`). Bez toga, i uz `prefers-reduced-motion`, samo pretapanje.
+6. **Tipografija.**
+   - Naslovi s proredom 1,1–1,2, tekst 1,5.
+   - Iznad naslova je više prostora nego ispod: naslov pripada onome ispod sebe.
+   - U naslovima i kratkim odlomcima nema jedne riječi u zadnjem retku (`text-wrap: balance` za naslove, `pretty` za tekst).
+   - Dugi tekst je poravnat lijevo i ima 60–75 znakova u retku. Centriraju se samo kratki naslovi i prazna stanja.
+   - Elementi u istom retku poravnati su po osnovnoj crti teksta, ne po sredini kutije.
+   - Veliki naslovi u Newsreaderu imaju blago stisnut razmak slova (oko −0,01 em). Sitna velika slova i oznake imaju blago razmaknut.
+   - Ikona u krugu ili gumbu centrira se optički, ne matematički.
+7. **Tekst.**
+   - Sve je malim početnim slovima, osim prvog slova i imena (sentence case).
+   - Tekst u tijelu je normalne debljine (400). Naglasak je 500, a 600 samo za brojke i oznake.
+   - Gumb kaže što radi: „Spremi ocjenu”, „Predaj esej”, a ne „U redu” ili „Potvrdi”.
+   - Natpis polja uvijek stoji iznad polja. Placeholder je samo primjer i nikad jedini natpis.
+8. **Boje.**
+   - Tokeni se definiraju u OKLCH-u, da svjetlije i tamnije inačice imaju istu jačinu.
+   - Svaka boja ima jedan ton: sve inačice zlata su iz istog tona, kao i sve inačice plave.
+   - U tamnoj temi boje su prigušenije i manje zasićene nego u svijetloj.
+   - Sive su toplo tonirane prema podlozi (#faf9f5, #232322), nikad čisto sive i nikad plavkaste.
+   - Tekst na boji je toniran tom bojom (#1d1c1a na zlatu), ne čisto crn ili bijel.
+9. **Brojke.** Tablične znamenke (`tabular-nums`) svugdje gdje se brojke mijenjaju ili su u stupcu. U tablicama su brojke poravnate desno, a tekst lijevo.
+10. **Odvojenost, prazna stanja i rubovi.**
+    - Opasne radnje (Obriši, Odjava, Povuci predaju) su prostorno odvojene od Spremi i nikad nisu glavni gumb.
+    - Prazno stanje kaže zašto je prazno i nudi idući korak ako postoji („Nema otvorenih rokova.” nema gumb jer nema što napraviti).
+    - Na mobitelu traka, dno i plutajući dijelovi poštuju sigurno područje (`env(safe-area-inset-*)`).
+
