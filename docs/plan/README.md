@@ -11,7 +11,7 @@
 - [Izgled aplikacije iz Figme, sve funkcije s localhosta (Design Studio)](IZGLED-FIGMA.md), uz [popis funkcija po ruti](IZGLED-FIGMA-INVENTAR.md)
 - [Pravila dizajna: sučelje, pokret, oblik, tekst i boja (vrijede za sve sesije)](DIZAJN-PRAVILA.md)
 - [Prepoznavanje pisanja programom u editoru, nakon F4 (PRIJEDLOG)](PISANJE-PROGRAMOM.md)
-- [Korisnikov AI agent preko MCP-a, samo čitanje, nakon F4 (PLAN)](AGENT-MCP.md)
+- [Korisnikov AI agent preko MCP-a, samo čitanje, nakon F4 (PRIJEDLOG)](AGENT-MCP.md)
 
 Izmjene se pregledavaju kroz PR u ovom repozitoriju; u `main` ulaze na vlasnikov „Spoji n”.
 
