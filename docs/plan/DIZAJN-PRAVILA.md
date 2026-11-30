@@ -20,13 +20,21 @@ Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10).
 - Ikone: Lucide (ISC), potez 1,6–1,8.
 - Krivulje: ulaz `cubic-bezier(.2,.8,.2,1)`, izlaz `cubic-bezier(.4,0,1,1)`, pomak `cubic-bezier(.65,0,.35,1)`.
 - Tokeni boja prelaze u OKLCH (§3/8); heks vrijednosti gore su polazne.
+- Tema: zasad je odobrena samo tamna tema, i tokeni gore su tamni. Svijetli tokeni (podloga #faf9f5) dodaju se ovdje kad se odobri svijetla tema; do tada se dio §3/8 o svijetloj temi odnosi samo na nju.
+
+### Pristupačnost (uvijek)
+
+- Kontrast po WCAG 2.2 AA: tekst najmanje 4,5 : 1, veliki tekst, ikone i rubovi kontrola najmanje 3 : 1. CI provjerava axeom; pravilo se ne slabi.
+- Izmjereno na staklu preko tamne podloge (#242422, s mišem #2e2e2b): tekst 14,8 i 12,9; tekst-2 11,2 i 9,8; plava 7,0 i 6,1; zlato 7,0 i 6,1; tekst na zlatu 7,7. Nova boja ili prozirnost ulazi tek kad prođe isti izračun.
+- Fokus je uvijek vidljiv (`:focus-visible`): prsten 2 px bojom teksta uz razmak od 2 px bojom podloge, oko cijelog elementa i ploče koju otvara. Fokus se nikad ne skriva bez zamjene.
+
 ## 1. Deset pravila sučelja
 
 Izvor: video „10 Design tips for better UI/UX” (theecommguy, Instagram). U videu je devet savjeta. Deseti autor šalje samo u poruci, pa je deseto pravilo naše. Pravila vrijede za svaku komponentu na radnom stolu komponenti, za Figmu i za VIZ PR. Svaki stol pokazuje gdje se pravilo primjenjuje, ili navodi zašto se ne primjenjuje.
 
 1. **Puls kao potvrda.** Nakon uspjele radnje (spremi, predaj, kopiraj) element na kojem je radnja jednom kratko pulsira, oko 300 ms, i prikaže se tekst stanja („Spremljeno”). Nema zasebne skočne poruke za ono što se vidi na mjestu.
 2. **Širi se isti element.** Kad nešto otvara više sadržaja, širi se element koji je korisnik dirnuo: gumb postaje ploča, a redak postaje detalj. Novi prozor se ne pojavljuje negdje drugdje. Primjeri su izlet i izbornik avatara, koji izlaze iz ruba trake.
-3. **Zamjena ikona uz pretapanje i zamućenje.** Kad se ikona mijenja (kopiraj → kvačica, zvono → zvono s točkom), stara nestaje, a nova se pojavljuje istodobno. Obje kratko prolaze kroz zamućenje (oko 4 px) i skaliranje (0,8 → 1), ukupno oko 200 ms. Nikad tvrda zamjena.
+3. **Zamjena ikona uz pretapanje i zamućenje.** Kad se ikona mijenja (kopiraj → kvačica, zvono → zvono s točkom), stara nestaje, a nova se pojavljuje istodobno. Obje kratko prolaze kroz zamućenje (oko 4 px) i skaliranje (0,8 → 1), ukupno oko 200 ms. Nikad tvrda zamjena. Skaliranje od 0,8 vrijedi samo za zamjenu ikona; ploče i izbornici kreću od 0,95 (§2/4).
 4. **Gumeni otpor na rubu.** Povlačenje preko granice ide sa sve većim otporom, pa se element vrati na granicu. Vrijedi za rub trake (64–300 px), klizače i povlačive ploče. Popisi se ne zaustavljaju naglo.
 5. **Otkrivanje maskom.** Novi sadržaj se otkriva maskom (`clip-path`) iz smjera iz kojeg dolazi: izlet s lijeva, padajući izbornik odozgo. Ne pojavljuje se cijeli odjednom kroz prozirnost.
 6. **Usmjeri pažnju.** Kad je jedna stvar važna (dijalog, predaja, prvi korak), sve ostalo se priguši (tamnije, blago zamućeno), a ta stvar ostaje oštra. Istodobno je naglašena samo jedna stvar.
