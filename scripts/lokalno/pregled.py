@@ -80,11 +80,19 @@ def http_kod(url: str) -> int | None:
         return None
 
 
+def preloader_stablo_iz(ime: str) -> Path:
+    """Preloader je Next aplikacija bez compose.yaml, pa ga stog.stablo_iz (SRV) odbija."""
+    p = Path(ime) if Path(ime).is_absolute() else stog.LOKALNO / ime
+    if not (p / "package.json").is_file() or not any((p / f"next.config.{k}").is_file() for k in ("ts", "mjs", "js")):
+        raise SystemExit(f"{p}: nije Preloader stablo (nema package.json ili next.config)")
+    return p
+
+
 def opcije(argv: list[str]) -> tuple[Path, Path, Path]:
     imena = [stog.opcija(argv, f"--{k}") for k in ("srv", "web", "pre")]
     if None in imena:
         raise SystemExit("upotreba: pregled.py start|provjera --srv <stablo> --web <stablo> --pre <stablo>")
-    return stog.stablo_iz(imena[0]), stog.web_stablo_iz(imena[1]), stog.stablo_iz(imena[2])
+    return stog.stablo_iz(imena[0]), stog.web_stablo_iz(imena[1]), preloader_stablo_iz(imena[2])
 
 
 def provjera(srv: Path, web: Path, pre: Path) -> list[str]:
@@ -204,6 +212,17 @@ def samotest() -> int:
     assert spreman({**sve, "/ulaz": 404}) == ["/ulaz"]
     assert spreman({**sve, "/": None}) == ["/"]
     assert MIN_RAM_PREGLED_GB >= stog.MIN_RAM_START_GB
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "package.json").write_text("{}", encoding="utf-8")
+        (Path(d) / "next.config.ts").write_text("", encoding="utf-8")
+        assert preloader_stablo_iz(d) == Path(d)
+        (Path(d) / "next.config.ts").unlink()
+        try:
+            preloader_stablo_iz(d)
+            raise AssertionError("stablo bez next.config prihvaćeno")
+        except SystemExit:
+            pass
     print("samotest u redu")
     return 0
 
