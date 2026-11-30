@@ -48,3 +48,12 @@ for (const tool of ['graditelj.py', 'ci.py', 'stog.py', 'cuvar.py']) test(`${too
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /samotest prolazi/);
 });
+
+test('prototip.mjs pure functions pass their self-test', () => {
+  const r = spawnSync(process.execPath, [join(dir, 'prototip.mjs'), 'samotest'], {
+    env: { ...process.env, DUCTURA_LOKALNO: lokalno },
+    encoding: 'utf8',
+  });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /samotest u redu/);
+});
