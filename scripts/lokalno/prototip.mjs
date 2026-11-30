@@ -90,8 +90,11 @@ const TEKSTOVI = `(() => {
   const out = [];
   for (const e of document.querySelectorAll(sel)) {
     if (!vis(e) || e.closest('#proto-bar, .proto-note')) continue; // the prototype's own switcher and notes
-    const t = (e.getAttribute('aria-label') || e.textContent || '').replace(/\\s+/g, ' ').trim();
-    if (t && t.length <= 60) out.push(t);
+    // both the accessible name and the visible text: an aria-label such as "Predaje: <task>" must not hide
+    // the visible "Predaje", and "Otvori rad: <title>" also counts as its action "Otvori rad"
+    const oznaka = (e.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim();
+    const tekst = (e.textContent || '').replace(/\\s+/g, ' ').trim();
+    for (const t of [oznaka, oznaka.split(': ')[0], tekst]) if (t && t.length <= 60) out.push(t);
   }
   return out;
 })()`;
