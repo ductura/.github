@@ -7,7 +7,7 @@
 //
 // usage (C:\Program Files\nodejs\node.exe, cwd anywhere):
 //   node prototip.mjs --web <WEB stablo pod _lokalno> [--par editor,student,nastavnik] [--sirina 1366]
-// Needs the stack from pregled.py (edge on localhost:8000, fake OIDC on :8090); it checks both
+// Needs the stack from `pregled.py start ... --za prototip` (edge on localhost:8000, fake OIDC on :8090); it checks both
 // answer before it starts a browser. Pairs run one at a time, each in its own headless Chromium
 // that is closed before the next pair starts, so only one browser holds memory next to the stack.
 // Writes the
@@ -18,10 +18,14 @@ import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { freemem } from 'node:os';
 
 const EDGE = 'http://localhost:8000';
 const OIDC = 'http://localhost:8090';
 const LOKALNO = process.env.DUCTURA_LOKALNO || 'D:\\Ductura\\_lokalno';
+/** The tool runs only while this much RAM is free; start the stack with pregled.py start --za prototip (>= 7.5 GB). */
+export const MIN_RAM_GB = 4;
+const slobodnoGb = () => freemem() / 1024 ** 3;
 
 /** Pairs: prototype file (relative to WEB docs/prototip), seed account, how to reach the app screen. */
 export const PAROVI = {
@@ -74,10 +78,17 @@ export async function pokreniPreglednik(chromium, { pokusaja = 2, cekanje = 3000
 }
 
 /** Runs `obradi(browser, ime)` for each pair in its own browser, closed before the next pair starts.
- *  A failed pair is reported and the rest still run. Returns the names of the failed pairs. */
-export async function obradiParove(imena, pokreni, obradi, ispis = console.log) {
+ *  A failed pair is reported and the rest still run. Before each pair free RAM is checked: below
+ *  MIN_RAM_GB the run stops and the remaining pairs count as failed. Returns the failed names. */
+export async function obradiParove(imena, pokreni, obradi, ispis = console.log, slobodno = slobodnoGb) {
   const pali = [];
-  for (const ime of imena) {
+  for (const [i, ime] of imena.entries()) {
+    const ram = slobodno();
+    if (ram < MIN_RAM_GB) {
+      ispis(`STOP: slobodno ${ram.toFixed(2)} GB < ${MIN_RAM_GB} GB, preostali parovi se ne pokreću: ${imena.slice(i).join(', ')}`);
+      pali.push(...imena.slice(i));
+      break;
+    }
     let browser;
     try {
       browser = await pokreni();
@@ -191,9 +202,14 @@ async function samotest() {
   // pairs: one browser at a time, closed after each pair, a failed pair does not stop the rest
   let otvoreno = 0, najvise = 0, zatvoreno = 0;
   const pokreni = async () => { otvoreno++; najvise = Math.max(najvise, otvoreno); return { close: async () => { otvoreno--; zatvoreno++; } }; };
-  const pali = await obradiParove(['a', 'b', 'c'], pokreni, async (_b, ime) => { if (ime === 'b') throw new Error('x'); }, tiho);
+  const pali = await obradiParove(['a', 'b', 'c'], pokreni, async (_b, ime) => { if (ime === 'b') throw new Error('x'); }, tiho, () => 6);
   ok(najvise === 1 && zatvoreno === 3 && otvoreno === 0, 'jedan preglednik po paru');
   ok(pali.length === 1 && pali[0] === 'b', 'pad jednog para');
+  // RAM: below MIN_RAM_GB before a pair, no further browser starts
+  const ramovi = [6, 3.9];
+  let pokrenuto = 0;
+  const stop = await obradiParove(['a', 'b', 'c'], async () => { pokrenuto++; return { close: async () => {} }; }, async () => {}, tiho, () => ramovi.shift());
+  ok(pokrenuto === 1 && stop.join() === 'b,c', 'stop ispod 4 GB');
   // readiness: a refused or 5xx endpoint is reported before any browser starts
   ok(await stogSpreman(async () => ({ status: 302 })) === true, 'stog spreman');
   ok(/edge vraća 502/.test(await stogSpreman(async () => ({ status: 502 }))), 'edge 502');
