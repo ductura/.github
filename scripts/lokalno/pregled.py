@@ -5,12 +5,17 @@ Upotreba (C:\\Python314\\python.exe, PYTHONIOENCODING=utf-8):
                                  samo provjere: RAM, slobodni portovi, svježina stabala prema
                                  origin/main, Preloader stablo sadrži granu koju WEB sistem uzima,
                                  postoje li izgradnje (.next); ništa ne pokreće
-  pregled.py start --srv <stablo> --web <stablo> --pre <stablo> [--za prototip]
+  pregled.py start --srv <stablo> --web <stablo> --pre <stablo>
                                  provjera, pa SRV (stog.py start --seed redovni), WEB (5173),
                                  Preloader (3100) i edge (8000); čeka da edge odgovara na
                                  /, /aplikacija, /api/v1 i /ulaz, ispiše adresu i ostaje u prvom
                                  planu (pokreći kao pozadinski zadatak). Kad pregled.py završi,
                                  gasi sve što je pokrenuo.
+  pregled.py start --web <stablo> --za prototip
+  pregled.py provjera --web <stablo> --za prototip
+                                 lagani način za prototip.mjs: samo WEB (next start na 5173, bez SRV-a,
+                                 Dockera, Preloadera i edgea); prototip.mjs poslužitelj ustanove glumi u
+                                 pregledniku izmišljenim e2e vektorima WEB repoa, bez prijave i seeda
   pregled.py stop                gasi 8000, 3100, 5173 i 4000 (samo procese iz stabala pod
                                  _lokalno, preko stog.py stop) pa Docker (stog.py docker-ugasi)
   pregled.py samotest            provjera čistih funkcija
@@ -20,8 +25,9 @@ Preloader s druge grane nego main) i pao je kad je čuvar memorije ugasio stog n
 
 Pravila ugrađena u alat:
   - start traži >= 6 GB slobodnog RAM-a (stog + preglednik; 4 GB nije bilo dovoljno 30. 11.)
-  - uz --za prototip (prototip.mjs nad stogom) traži >= 7,5 GB: stog sam uzima 3,1-3,6 GB,
-    a prototip.mjs smije raditi samo dok je slobodno >= 4 GB (30. 11.: 7,5 -> 4,4 i 6,5 -> 3,9)
+  - --za prototip diže samo WEB i traži >= 5 GB: cijeli stog je 30. 11. dvaput spustio slobodni RAM
+    ispod 4 GB (7,7 -> 3,6), a WEB s jednim preglednikom uzima oko 0,75 GB (izmjereno 30. 11.:
+    8,0 -> 7,25); prag = izmjereno + 4 GB (granica ispod koje prototip.mjs staje), zaokruženo
   - stabla se ne prebacuju sama: alat samo javlja zastarjelo stablo i naredbu za popravak
   - nikad ne sluša na 0.0.0.0; sve je na localhostu, prosljeđivanje na drugi uređaj nije dio alata
   - nakon pada procesa (npr. čuvar memorije) ne pokreće ništa ponovno; javlja i gasi ostatak
@@ -41,7 +47,9 @@ sys.path.insert(0, str(OVDJE))
 import stog  # noqa: E402
 
 MIN_RAM_PREGLED_GB = 6.0
-MIN_RAM_PROTOTIP_GB = 7.5
+MIN_RAM_PROTOTIP_GB = 5.0  # samo WEB + jedan preglednik (0,75 GB izmjereno 30. 11.) + 4 GB granice prototip.mjs
+# Lagani način: nijedan /api/v1 zahtjev ne smije otići nikamo (prototip.mjs ih sve glumi u pregledniku).
+PROTOTIP_ENV = {"INSTITUTION_SERVER_URL": "http://127.0.0.1:9"}
 PORTOVI = [4000, 5173, 3100, 8000]
 EDGE = "http://localhost:8000"
 # Putanja na edgeu -> dopušteni HTTP statusi kad je stog spreman.
@@ -137,6 +145,55 @@ def provjera(srv: Path, web: Path, pre: Path, prag: float = MIN_RAM_PREGLED_GB) 
     return zapreke
 
 
+def provjera_prototip(web: Path, prag: float = MIN_RAM_PROTOTIP_GB) -> list[str]:
+    """Zapreke laganog načina: RAM, port 5173, svježina WEB stabla i njegova izgradnja."""
+    zapreke = []
+    ram = stog.slobodni_ram_gb()
+    if ram < prag:
+        zapreke.append(f"slobodno {ram:.1f} GB RAM-a, za prototip treba {prag:.1f} GB")
+    if stog.port_otvoren(5173):
+        zapreke.append("port 5173 je zauzet (stog.py status)")
+    n = iza_maina(web)
+    if n is None:
+        zapreke.append(f"WEB {web.name}: svježina nepoznata")
+    elif n:
+        zapreke.append(f"WEB {web.name}: {n} commita iza origin/main (git -C {web} checkout --detach origin/main)")
+    if not (web / "packages" / "app" / ".next" / "BUILD_ID").is_file():
+        zapreke.append(f"WEB: nema izgradnje u {web / 'packages' / 'app'} (pnpm build)")
+    return zapreke
+
+
+def web_opcija(argv: list[str]) -> Path:
+    ime = stog.opcija(argv, "--web")
+    if ime is None:
+        raise SystemExit("upotreba: pregled.py start|provjera --web <stablo> --za prototip")
+    return stog.web_stablo_iz(ime)
+
+
+def start_prototip(argv: list[str]) -> int:
+    web = web_opcija(argv)
+    zapreke = provjera_prototip(web)
+    if zapreke:
+        print("ODBIJENO:\n  " + "\n  ".join(zapreke))
+        return 2
+    stog.IZLAZ.mkdir(parents=True, exist_ok=True)
+    prije = stog.slobodni_ram_gb()
+    p = pokreni("pnpm start", web, stog.IZLAZ / "pregled-web.log", PROTOTIP_ENV)
+    try:
+        if not cekaj_port(5173, [p], 180):
+            print("WEB 5173 se nije otvorio (vidi izlaz/pregled-web.log)")
+            return 1
+        print(f"SPREMNO: http://localhost:5173/aplikacija/  (samo WEB, za prototip.mjs); RAM slobodno "
+              f"{stog.slobodni_ram_gb():.1f} GB (prije {prije:.1f} GB)", flush=True)
+        while p.poll() is None:
+            time.sleep(5)
+        print(f"WEB je završio; ništa ne pokrećem ponovno (RAM slobodno {stog.slobodni_ram_gb():.1f} GB)")
+        return 1
+    finally:
+        if p.poll() is None:
+            stog.ugasi_stablo(p)
+
+
 def pokreni(naredba: str, cwd: Path, log: Path, env: dict[str, str] | None = None) -> subprocess.Popen:
     out = open(log, "w", encoding="utf-8")  # noqa: SIM115 - ostaje otvoren dok proces radi
     return subprocess.Popen(naredba, cwd=cwd, env=dict(os.environ, **(env or {})), stdout=out,
@@ -155,6 +212,8 @@ def cekaj_port(port: int, procesi: list[subprocess.Popen], sekundi: int) -> bool
 
 
 def start(argv: list[str]) -> int:
+    if prag_ram(argv) == MIN_RAM_PROTOTIP_GB:
+        return start_prototip(argv)
     srv, web, pre = opcije(argv)
     zapreke = provjera(srv, web, pre, prag_ram(argv))
     if zapreke:
@@ -224,7 +283,14 @@ def samotest() -> int:
     assert spreman({**sve, "/": None}) == ["/"]
     assert MIN_RAM_PREGLED_GB >= stog.MIN_RAM_START_GB
     assert prag_ram(["--srv", "a"]) == MIN_RAM_PREGLED_GB
-    assert prag_ram(["--za", "prototip"]) == MIN_RAM_PROTOTIP_GB == 7.5
+    assert prag_ram(["--za", "prototip"]) == MIN_RAM_PROTOTIP_GB == 5.0
+    assert MIN_RAM_PROTOTIP_GB - 4 >= 0.75  # izmjereno WEB + preglednik iznad granice prototip.mjs
+    assert PROTOTIP_ENV["INSTITUTION_SERVER_URL"] == "http://127.0.0.1:9"
+    try:
+        web_opcija(["--za", "prototip"])
+        raise AssertionError("prototip bez --web prihvaćen")
+    except SystemExit:
+        pass
     try:
         prag_ram(["--za", "nesto"])
         raise AssertionError("nepoznat --za prihvaćen")
@@ -246,7 +312,12 @@ def samotest() -> int:
 
 
 def main() -> int:
-    naredbe = {"provjera": lambda a: (lambda z: print("u redu" if not z else "ZAPREKE:\n  " + "\n  ".join(z)) or (2 if z else 0))(provjera(*opcije(a), prag_ram(a))),
+    def provjeri(a: list[str]) -> int:
+        z = provjera_prototip(web_opcija(a)) if prag_ram(a) == MIN_RAM_PROTOTIP_GB else provjera(*opcije(a), prag_ram(a))
+        print("u redu" if not z else "ZAPREKE:\n  " + "\n  ".join(z))
+        return 2 if z else 0
+
+    naredbe = {"provjera": provjeri,
                "start": start, "stop": stop, "samotest": lambda _a: samotest()}
     if len(sys.argv) < 2 or sys.argv[1] not in naredbe:
         print(__doc__)
