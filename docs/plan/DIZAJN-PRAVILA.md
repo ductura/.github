@@ -18,6 +18,7 @@ Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10).
 
 - Slova: Instrument Sans (sučelje), Newsreader (naslovi).
 - Ikone: Lucide (ISC), potez 1,6–1,8.
+- Radijusi (Daniel 30. 11.): lijeva staklena traka ima ravan desni rub, radijus 0 svugdje gdje je traka (ne 0 20 20 0). Lebdeće ploče ostaju zaobljene: obavijesti 20 px, izlet i izbornik avatara 16 px.
 - Krivulje: ulaz `cubic-bezier(.2,.8,.2,1)`, izlaz `cubic-bezier(.4,0,1,1)`, pomak `cubic-bezier(.65,0,.35,1)`.
 - Tokeni boja prelaze u OKLCH (§3/8); heks vrijednosti gore su polazne.
 - Tema: zasad je odobrena samo tamna tema, i tokeni gore su tamni. Svijetli tokeni (podloga #faf9f5) dodaju se ovdje kad se odobri svijetla tema; do tada se dio §3/8 o svijetloj temi odnosi samo na nju.
