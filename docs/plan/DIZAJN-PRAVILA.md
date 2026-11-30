@@ -10,6 +10,7 @@ Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10).
 |---|---|
 | tekst | #faf9f5 |
 | tekst-2 | #dedbd3 |
+| tekst-3 | #a9a59c |
 | zlato | #c8aa6e |
 | svijetlo zlato | #f0dfb4 |
 | plava | #8fb0e0 |
@@ -17,7 +18,7 @@ Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10).
 | staklo | rgba(36,36,34,.6), zamućenje 18 px |
 
 - Slova: Instrument Sans (sučelje), Newsreader (naslovi).
-- Ikone: Lucide (ISC), potez 1,6–1,8.
+- Ikone: Phosphor Light (MIT), ispuna, viewBox 256, boja `currentColor` (Daniel 30. 11.). Izvor: `@phosphor-icons/core` 2.1.1, mapa `assets/light`.
 - Radijusi (Daniel 30. 11.): lijeva staklena traka ima ravan desni rub, radijus 0 svugdje gdje je traka (ne 0 20 20 0). Lebdeće ploče ostaju zaobljene: obavijesti 20 px, izlet i izbornik avatara 16 px.
 - Krivulje: ulaz `cubic-bezier(.2,.8,.2,1)`, izlaz `cubic-bezier(.4,0,1,1)`, pomak `cubic-bezier(.65,0,.35,1)`.
 - Tokeni boja prelaze u OKLCH (§3/8); heks vrijednosti gore su polazne.
@@ -26,9 +27,18 @@ Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10).
 ### Pristupačnost (uvijek)
 
 - Kontrast po WCAG 2.2 AA: tekst najmanje 4,5 : 1, veliki tekst, ikone i rubovi kontrola najmanje 3 : 1. CI provjerava axeom; pravilo se ne slabi.
-- Izmjereno na staklu preko tamne podloge (#242422, s mišem #2e2e2b): tekst 14,8 i 12,9; tekst-2 11,2 i 9,8; plava 7,0 i 6,1; zlato 7,0 i 6,1; tekst na zlatu 7,7. Nova boja ili prozirnost ulazi tek kad prođe isti izračun.
+- Izmjereno na staklu preko tamne podloge (#242422, s mišem #2e2e2b): tekst 14,8 i 12,9; tekst-2 11,2 i 9,8; plava 7,0 i 6,1; zlato 7,0 i 6,1; tekst na zlatu 7,7. Nova boja ili prozirnost ulazi tek kad prođe isti izračun. Kontrast za tekst-3 na staklu tek treba izmjeriti kao za ostale; brojke još nema.
 - Fokus je uvijek vidljiv (`:focus-visible`): prsten 2 px bojom teksta uz razmak od 2 px bojom podloge, oko cijelog elementa i ploče koju otvara. Fokus se nikad ne skriva bez zamjene.
 
+### Izbor prikaza (kapsula)
+
+Svaki izbor prikaza u aplikaciji (filtar od 2 do 5 mogućnosti, npr. Sve, Ovaj tjedan, Predano) je kapsula s kliznom podlogom (Daniel 30. 11., stol `stol-izbor.html`, varijanta 1). Kartice s podcrtom, čipovi i padajući izbor se za to ne koriste.
+
+- Kapsula: unutarnji razmak 4 px, radijus 14 px, podloga rgba(20,20,19,.35), rub inset 1 px rgba(250,249,245,.08).
+- Gumb: visina 36 px, razmak 0 16 px, radijus 10 px, Instrument Sans 500 14 px; broj 12,5 px, tablične znamenke, boja tekst-3.
+- Tekst: neodabrano tekst-3 (#a9a59c), mišem tekst-2, odabrano tekst.
+- Klizna podloga: rgba(250,249,245,.1), sjaj inset 0 1px rgba(255,255,255,.08), sjena 0 4px 14px -6px rgba(0,0,0,.5). Pomak 300 ms krivuljom pomaka; uz smanjeno kretanje bez animacije.
+- Tipkovnica: strelice mijenjaju izbor, fokus prema §0 Pristupačnost. Na mobitelu se kapsula pomiče vodoravno unutar sebe, stranica ne.
 ## 1. Deset pravila sučelja
 
 Izvor: video „10 Design tips for better UI/UX” (theecommguy, Instagram). U videu je devet savjeta. Deseti autor šalje samo u poruci, pa je deseto pravilo naše. Pravila vrijede za svaku komponentu na radnom stolu komponenti, za Figmu i za VIZ PR. Svaki stol pokazuje gdje se pravilo primjenjuje, ili navodi zašto se ne primjenjuje.
