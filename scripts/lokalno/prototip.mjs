@@ -7,7 +7,10 @@
 //
 // usage (C:\Program Files\nodejs\node.exe, cwd anywhere):
 //   node prototip.mjs --web <WEB stablo pod _lokalno> [--par editor,student,nastavnik] [--sirina 1366]
-// Needs the stack from pregled.py (edge on localhost:8000, fake OIDC on :8090). Writes the
+// Needs the stack from pregled.py (edge on localhost:8000, fake OIDC on :8090); it checks both
+// answer before it starts a browser. Pairs run one at a time, each in its own headless Chromium
+// that is closed before the next pair starts, so only one browser holds memory next to the stack.
+// Writes the
 // report to _lokalno/_alati/izlaz/prototip/<datum>/index.html (outside every repo: screenshots
 // may show seed names, so they are never committed or posted; post only the text summary).
 //   node prototip.mjs samotest        pure-function checks
@@ -53,6 +56,55 @@ const TEKSTOVI = `(() => {
   return out;
 })()`;
 
+/** Launches headless Chromium with a bounded wait. A launch that never answers (seen once next to
+ *  the running stack: the process started but its DevTools pipe stayed silent until Playwright's
+ *  180 s default) is abandoned and retried with a fresh process instead of waiting longer. */
+export async function pokreniPreglednik(chromium, { pokusaja = 2, cekanje = 30000, ispis = console.log } = {}) {
+  for (let i = 1; ; i++) {
+    const t = Date.now();
+    try {
+      const b = await chromium.launch({ headless: true, timeout: cekanje, args: ['--disable-gpu', '--disable-extensions'] });
+      ispis(`preglednik spreman za ${Date.now() - t} ms`);
+      return b;
+    } catch (e) {
+      if (i >= pokusaja) throw e;
+      ispis(`preglednik se nije javio za ${Date.now() - t} ms (${String(e.message).split('\n')[0]}), novi pokušaj`);
+    }
+  }
+}
+
+/** Runs `obradi(browser, ime)` for each pair in its own browser, closed before the next pair starts.
+ *  A failed pair is reported and the rest still run. Returns the names of the failed pairs. */
+export async function obradiParove(imena, pokreni, obradi, ispis = console.log) {
+  const pali = [];
+  for (const ime of imena) {
+    let browser;
+    try {
+      browser = await pokreni();
+      await obradi(browser, ime);
+    } catch (e) {
+      pali.push(ime);
+      ispis(`${ime}: PAD ${String(e.message).split('\n')[0]}`);
+    } finally {
+      if (browser) await browser.close().catch(() => {});
+    }
+  }
+  return pali;
+}
+
+/** True when both the edge and the fake OIDC answer; otherwise the first problem as text. */
+export async function stogSpreman(dohvati = fetch) {
+  for (const [ime, url] of [['edge', EDGE + '/aplikacija'], ['OIDC', OIDC + '/']]) {
+    try {
+      const r = await dohvati(url, { redirect: 'manual', signal: AbortSignal.timeout(10000) });
+      if (r.status >= 500) return `${ime} vraća ${r.status}`;
+    } catch (e) {
+      return `${ime} (${url}) ne odgovara: ${e.message}`;
+    }
+  }
+  return true;
+}
+
 async function prijava(page, racun) {
   await page.goto(EDGE + '/aplikacija/prijava');
   await page.getByRole('link', { name: 'Prijava sustavom AAI@EduHr', exact: true }).click();
@@ -83,35 +135,31 @@ async function main(argv) {
   const dan = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
   const izlaz = join(LOKALNO, '_alati', 'izlaz', 'prototip', dan);
   mkdirSync(izlaz, { recursive: true });
-  const browser = await chromium.launch();
+  const spreman = await stogSpreman();
+  if (spreman !== true) { console.log(`stog nije spreman: ${spreman} (pokreni pregled.py start)`); return 2; }
   const redovi = [];
-  try {
-    for (const ime of parovi) {
-      const par = PAROVI[ime];
-      if (!par) { console.log(`nepoznat par ${ime}`); continue; }
-      const datoteka = join(web, 'docs', 'prototip', par.prototip);
-      if (!existsSync(datoteka)) { console.log(`${ime}: nema ${datoteka}`); continue; }
-      const ctx = await browser.newContext({ viewport: { width: sirina, height: 900 } });
-      const page = await ctx.newPage();
-      // the prototype loads Google Fonts; block every non-file request so it renders offline and leaks nothing
-      await page.route((u) => !u.href.startsWith('file:'), (r) => r.abort());
-      await page.goto(pathToFileURL(datoteka).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
-      await page.waitForTimeout(800);
-      const protoT = await page.evaluate(TEKSTOVI);
-      await page.screenshot({ path: join(izlaz, `${ime}-prototip.png`) });
-      await page.unrouteAll();
-      await prijava(page, par.racun);
-      await doAppa(page, par.put);
-      const appT = await page.evaluate(TEKSTOVI);
-      await page.screenshot({ path: join(izlaz, `${ime}-aplikacija.png`) });
-      const r = usporedi(protoT, appT);
-      redovi.push({ ime, ...r });
-      console.log(`${ime}: ${Math.round(r.udio * 100)} % tekstova prototipa vidljivo u aplikaciji (${r.ukupno - r.nedostaje.length}/${r.ukupno}); nedostaje npr.: ${r.nedostaje.slice(0, 8).join(' | ')}`);
-      await ctx.close();
-    }
-  } finally {
-    await browser.close();
-  }
+  const pali = await obradiParove(parovi, () => pokreniPreglednik(chromium), async (browser, ime) => {
+    const par = PAROVI[ime];
+    if (!par) throw new Error(`nepoznat par ${ime}`);
+    const datoteka = join(web, 'docs', 'prototip', par.prototip);
+    if (!existsSync(datoteka)) throw new Error(`nema ${datoteka}`);
+    const ctx = await browser.newContext({ viewport: { width: sirina, height: 900 } });
+    const page = await ctx.newPage();
+    // the prototype loads Google Fonts; block every non-file request so it renders offline and leaks nothing
+    await page.route((u) => !u.href.startsWith('file:'), (r) => r.abort());
+    await page.goto(pathToFileURL(datoteka).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForTimeout(800);
+    const protoT = await page.evaluate(TEKSTOVI);
+    await page.screenshot({ path: join(izlaz, `${ime}-prototip.png`) });
+    await page.unrouteAll();
+    await prijava(page, par.racun);
+    await doAppa(page, par.put);
+    const appT = await page.evaluate(TEKSTOVI);
+    await page.screenshot({ path: join(izlaz, `${ime}-aplikacija.png`) });
+    const r = usporedi(protoT, appT);
+    redovi.push({ ime, ...r });
+    console.log(`${ime}: ${Math.round(r.udio * 100)} % tekstova prototipa vidljivo u aplikaciji (${r.ukupno - r.nedostaje.length}/${r.ukupno}); nedostaje npr.: ${r.nedostaje.slice(0, 8).join(' | ')}`);
+  });
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   writeFileSync(join(izlaz, 'index.html'), `<!doctype html><meta charset="utf-8"><title>Prototip i aplikacija</title>
 <style>body{font:14px system-ui;margin:16px}img{width:100%;border:1px solid #ccc}.p{display:grid;grid-template-columns:1fr 1fr;gap:12px}</style>
@@ -120,10 +168,10 @@ ${redovi.map((r) => `<h2>${r.ime}: ${Math.round(r.udio * 100)} % (${r.ukupno - r
 <details><summary>nedostaje u aplikaciji (${r.nedostaje.length})</summary><ul>${r.nedostaje.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('\n')}`);
   writeFileSync(join(izlaz, 'sazetak.json'), JSON.stringify(redovi, null, 1));
   console.log(`izvještaj: ${join(izlaz, 'index.html')}`);
-  return 0;
+  return pali.length ? 1 : 0;
 }
 
-function samotest() {
+async function samotest() {
   const ok = (c, m) => { if (!c) throw new Error(m); };
   ok(normaliziraj('  Predaja  rada: ') === 'predaja rada', 'normaliziraj razmake i dvotočku');
   ok(normaliziraj('Komentari (3)') === 'komentari', 'normaliziraj brojač');
@@ -131,9 +179,28 @@ function samotest() {
   ok(r.ukupno === 3 && r.nedostaje.length === 1 && r.nedostaje[0] === 'kako vidi nastavnik', 'usporedi');
   ok(usporedi([], ['a']).udio === 1, 'prazan prototip');
   ok(Object.values(PAROVI).every((p) => p.prototip && p.racun && p.put), 'parovi potpuni');
+  // launch: bounded wait, headless, a silent launch is retried with a fresh process
+  const pozivi = [];
+  const lazni = (odgovori) => ({ launch: async (o) => { pozivi.push(o); const x = odgovori.shift(); if (x instanceof Error) throw x; return x; } });
+  const tiho = () => {};
+  ok(await pokreniPreglednik(lazni([new Error('Timeout 30000ms exceeded.'), 'B']), { ispis: tiho }) === 'B', 'drugi pokušaj');
+  ok(pozivi.length === 2 && pozivi.every((o) => o.headless === true && o.timeout === 30000), 'headless i ograničeno čekanje');
+  let bacio = false;
+  try { await pokreniPreglednik(lazni([new Error('a'), new Error('b'), 'C']), { ispis: tiho }); } catch { bacio = true; }
+  ok(bacio && pozivi.length === 4, 'odustaje nakon dva pokušaja');
+  // pairs: one browser at a time, closed after each pair, a failed pair does not stop the rest
+  let otvoreno = 0, najvise = 0, zatvoreno = 0;
+  const pokreni = async () => { otvoreno++; najvise = Math.max(najvise, otvoreno); return { close: async () => { otvoreno--; zatvoreno++; } }; };
+  const pali = await obradiParove(['a', 'b', 'c'], pokreni, async (_b, ime) => { if (ime === 'b') throw new Error('x'); }, tiho);
+  ok(najvise === 1 && zatvoreno === 3 && otvoreno === 0, 'jedan preglednik po paru');
+  ok(pali.length === 1 && pali[0] === 'b', 'pad jednog para');
+  // readiness: a refused or 5xx endpoint is reported before any browser starts
+  ok(await stogSpreman(async () => ({ status: 302 })) === true, 'stog spreman');
+  ok(/edge vraća 502/.test(await stogSpreman(async () => ({ status: 502 }))), 'edge 502');
+  ok(/OIDC .* ne odgovara/.test(await stogSpreman(async (u) => { if (u.includes('8090')) throw new Error('ECONNREFUSED'); return { status: 200 }; })), 'OIDC ne odgovara');
   console.log('samotest u redu');
   return 0;
 }
 
 const argv = process.argv.slice(2);
-process.exitCode = argv[0] === 'samotest' ? samotest() : await main(argv);
+process.exitCode = argv[0] === 'samotest' ? await samotest() : await main(argv);
