@@ -153,7 +153,9 @@ def start(argv: list[str]) -> int:
             return 1
         print("WEB 5173, Preloader 3100, edge 8000 ...", flush=True)
         procesi.append(pokreni("pnpm start", web, stog.IZLAZ / "pregled-web.log", WEB_ENV))
-        procesi.append(pokreni("pnpm start", pre, stog.IZLAZ / "pregled-pre.log"))
+        # Bez INSTITUTION_SERVER_URL stranica preuzimanja nema poveznica (Preloader src/downloads/manifest.ts).
+        procesi.append(pokreni("pnpm start", pre, stog.IZLAZ / "pregled-pre.log",
+                               {"INSTITUTION_SERVER_URL": "http://127.0.0.1:4000"}))
         procesi.append(pokreni("node deploy/edge/dev-proxy.mjs", pre, stog.IZLAZ / "pregled-edge.log",
                                {"DUCTURA_EDGE_PORT": "8000"}))
         for port in (5173, 3100, 8000):
