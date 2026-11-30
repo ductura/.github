@@ -1,6 +1,6 @@
 # AGENT-MCP · Korisnikov AI agent spojen na Ducturu
 
-Status: **PRIJEDLOG PLANA**. Smjer je odobrio Daniel 30. 11. 2026.: korisnik spaja vlastitog AI agenta preko MCP-a, a Ductura ne gradi ni ne naplaćuje svog agenta. Dvije stvari čekaju njegovu odluku (§6, MCP-O1 i MCP-O2). Gradi se **tek nakon F4** (pravilo „nove funkcije tek nakon F4”). Zadaci iz §8 ulaze u `red.json` tek kad F4 završi.
+Status: **PLAN**. Smjer je odobrio Daniel 30. 11. 2026.: korisnik spaja vlastitog AI agenta preko MCP-a, a Ductura ne gradi ni ne naplaćuje svog agenta. Daniel je isti dan prihvatio MCP-O1 i MCP-O2 kako su predloženi (§6). Otvoreni su MCP-O3 do MCP-O5. Gradi se **tek nakon F4** (pravilo „nove funkcije tek nakon F4”). Zadaci iz §8 ulaze u `red.json` tek kad F4 završi.
 
 Pravna pitanja su označena **ZA DPO**. O njima odlučuju FPZG i službenik za zaštitu podataka, ne Ductura. Gdje se ovaj plan razlikuje od Ustava, vrijedi Ustav, a sukob ide u Owner queue.
 
@@ -56,10 +56,11 @@ Faza 2 (zaseban plan, zasebna odluka): „agent priprema, čovjek potvrdi” sam
 - **Tuđi podaci (ZA DPO):** `komentari_na_moj_rad` šalje pružatelju tekst mentora ili nastavnika, a `korisnici_i_uloge` imena korisnika. To su podaci osoba koje nisu dale pristanak. Do mišljenja DPO-a ti alati ostaju isključeni.
 - Fakultet može MCP potpuno isključiti, po ulozi ili po kolegiju (`mcp_disabled`, kao `ai_disabled`). **Za prave studente zadano je isključeno** dok ne stigne pravno mišljenje (isto kao C15/C16).
 
-## 6. Otvorena pitanja
+## 6. Odluke i otvorena pitanja
 
-- **MCP-O1 (Daniel, Owner queue): Ustav i agenti izvan studenta.** PRODUCT.md §5 pravilo 13 kaže: „AI postoji samo kao pomoćnik studentu, ako ga zadatak dopušta.” Agent koji korisnik sam donosi nije AI unutar Ducture, ali alati za nastavnike i operatere, kao i studentski agent na zadatku koji AI ne dopušta, mogu se čitati kao sukob s tim pravilom. Dok Daniel ne odluči (uz izmjenu Ustava ako treba), nastavnički i operaterski dio (§3, SRV-MCP-3) je **uvjetan**, a studentski alati poštuju `aiSummaryOnly`/`ai_disabled` zadatka.
-- **MCP-O2 (Daniel): doseg.** Daniel je odobrio agenta koji radi „sve osim upisa”, uz ljudsku potvrdu za ocjenu, odobrenje i predaju. Ovaj plan predlaže uže: faza 1 samo čitanje, faza 2 samo radnje koje nisu dokaz, a ocjena, odobrenje i predaja **nikad** kroz agenta. Razlog: svaka radnja agenta s pravom pisanja ruši granicu iz §2.2 i otvara pitanje Akta o UI (Prilog III., ocjenjivanje). Treba Danielovu potvrdu.
+- **MCP-O1 · ODLUČENO (Daniel, 30. 11. 2026.): Ustav i agenti izvan studenta.** Agent koji korisnik sam donese kao vanjski MCP klijent nije AI unutar Ducture. Nastavnički i operaterski alati za čitanje iz §3 su dopušteni. Studentski alati poštuju `aiSummaryOnly`/`ai_disabled` zadatka: na zadatku koji AI ne dopušta agent ne vidi upute, rubriku ni komentare tog zadatka, samo naslov, rok i poveznicu.
+  Predloženo pojašnjenje PRODUCT.md §5 pravila 13 (unosi ga Daniel u Ustav, governance): „AI postoji samo kao pomoćnik studentu, ako ga zadatak dopušta. Vanjski agent kojeg korisnik sam spoji preko MCP-a nije AI u Ducturi: smije samo čitati ono što korisnik vidi, nikad ne upisuje dokaz, a na zadatku bez AI-ja ne dobiva njegov sadržaj.” Dok izmjena ne uđe u Ustav, vrijedi Ustav, a gradnja SRV-MCP-3 čeka tu izmjenu.
+- **MCP-O2 · ODLUČENO (Daniel, 30. 11. 2026.): doseg.** Uži doseg je prihvaćen: faza 1 samo čitanje, faza 2 samo radnje koje nisu dokaz, a ocjena, odobrenje i predaja **nikad** kroz agenta. Razlog: svaka radnja agenta s pravom pisanja ruši granicu iz §2.2 i otvara pitanje Akta o UI (Prilog III., ocjenjivanje).
 - **MCP-O3 (Daniel + DPO): nastavnički agent i studentski radovi.** Prijedlog: **ne** u fazi 1. To prenosi osobne podatke studenata trećoj strani bez njihova pristanka, a ako služi ocjenjivanju, može spadati u visokorizične sustave iz Akta o UI (Prilog III.).
 - **MCP-O4 (Daniel + DPO): student i tekst vlastitog rada.** Prijedlog: ne u fazi 1 (preklapa se s pomoćnikom u editoru, P-1.md); odluka nakon pilota pomoćnika.
 - **MCP-O5 (Daniel): Lab i mobilna aplikacija.** Prijedlog: samo web Ductura u fazi 1.
@@ -79,6 +80,6 @@ Svi SRV zadaci su **kritični** (auth, prava): Opus high, uz ODOBRENO.
 | SRV-MCP-1 | SRV | vrsta tokena `agent`, OAuth 2.1 + PKCE, popis klijenata ustanove, opoziv, `mcp_disabled`; **test nad svim rutama iz openapi × sve metode: token agenta dobiva 403 svugdje osim `/mcp`** | F4 |
 | SRV-MCP-2 | SRV | MCP poslužitelj (Streamable HTTP) na `/mcp`, studentski alati iz §3, evidencija pristupa, kvota | SRV-MCP-1 |
 | WEB-MCP-1 | WEB | zaslon pristanka i stranica „Povezani agenti” (popis, zapis pristupa, opoziv), po DIZAJN-PRAVILA | SRV-MCP-1 |
-| SRV-MCP-3 | SRV | nastavnički i operaterski alati iz §3 (bez sadržaja radova) | SRV-MCP-2, odluke MCP-O1 i MCP-O3 |
+| SRV-MCP-3 | SRV | nastavnički i operaterski alati iz §3 (bez sadržaja radova) | SRV-MCP-2, MCP-O1 u Ustavu, odluka MCP-O3 |
 | E2E-MCP | WEB | Playwright: spajanje, čitanje, opoziv, pokušaj pisanja odbijen | WEB-MCP-1, SRV-MCP-2 |
 | DOC-MCP | .github | redak u DPIA-OBRADE.md, upute za fakultet | SRV-MCP-2 |
