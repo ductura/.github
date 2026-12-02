@@ -7,6 +7,7 @@
 - [Arhiva](PLAN-ARHIVA.md)
 - [Zadaci iz istraživanja repoa (ISTR-1 do ISTR-6)](ISTRAZIVANJE-2511.md)
 - [Nacrt stavke plana za ISTR-2: žig vremena RFC 3161 (PRIJEDLOG)](ISTR-2-TSA.md)
+- [Ideje za poboljšanje editora (samo popis; gradnja tek nakon F4)](EDITOR-IDEJE.md)
 - [Pogon prije pilota: proba povrata baze i rollbacka (PRIJEDLOG)](POGON-PROBA-POVRATA.md)
 - [Produkcijska infrastruktura ductura.org: komponente i redoslijed postavljanja (plan)](PRODUKCIJA-INFRA.md)
 - [Izgled aplikacije iz Figme, sve funkcije s localhosta (Design Studio)](IZGLED-FIGMA.md), uz [popis funkcija po ruti](IZGLED-FIGMA-INVENTAR.md)
