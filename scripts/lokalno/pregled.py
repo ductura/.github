@@ -139,6 +139,10 @@ def provjera(srv: Path, web: Path, pre: Path, prag: float = MIN_RAM_PREGLED_GB) 
             zapreke.append(f"Preloader {pre.name}: {n} commita iza origin/{grana} (WEB main traži tu granu)")
         if grana != "main":
             print(f"napomena: WEB main uzima Preloader s grane {grana}, ne s maina")
+    for stablo in (srv, web, pre):
+        razlog = stog.pnpm_zapreka(stablo)
+        if razlog is not None:
+            zapreke.append(razlog)
     for ime, stablo in (("WEB", web / "packages" / "app"), ("Preloader", pre)):
         if not (stablo / ".next" / "BUILD_ID").is_file():
             zapreke.append(f"{ime}: nema izgradnje u {stablo} (pnpm build)")
@@ -160,6 +164,9 @@ def provjera_prototip(web: Path, prag: float = MIN_RAM_PROTOTIP_GB) -> list[str]
         zapreke.append(f"WEB {web.name}: {n} commita iza origin/main (git -C {web} checkout --detach origin/main)")
     if not (web / "packages" / "app" / ".next" / "BUILD_ID").is_file():
         zapreke.append(f"WEB: nema izgradnje u {web / 'packages' / 'app'} (pnpm build)")
+    razlog = stog.pnpm_zapreka(web)
+    if razlog is not None:
+        zapreke.append(razlog)
     return zapreke
 
 
@@ -178,7 +185,7 @@ def start_prototip(argv: list[str]) -> int:
         return 2
     stog.IZLAZ.mkdir(parents=True, exist_ok=True)
     prije = stog.slobodni_ram_gb()
-    p = pokreni("pnpm start", web, stog.IZLAZ / "pregled-web.log", PROTOTIP_ENV)
+    p = pokreni("pnpm start", web, stog.IZLAZ / "pregled-web.log", {**PROTOTIP_ENV, **stog.pnpm_put(web)})
     try:
         if not cekaj_port(5173, [p], 180):
             print("WEB 5173 se nije otvorio (vidi izlaz/pregled-web.log)")
@@ -230,10 +237,10 @@ def start(argv: list[str]) -> int:
             print("SRV se nije podigao (vidi izlaz/pregled-srv.log)")
             return 1
         print("WEB 5173, Preloader 3100, edge 8000 ...", flush=True)
-        procesi.append(pokreni("pnpm start", web, stog.IZLAZ / "pregled-web.log", WEB_ENV))
+        procesi.append(pokreni("pnpm start", web, stog.IZLAZ / "pregled-web.log", {**WEB_ENV, **stog.pnpm_put(web)}))
         # Bez INSTITUTION_SERVER_URL stranica preuzimanja nema poveznica (Preloader src/downloads/manifest.ts).
         procesi.append(pokreni("pnpm start", pre, stog.IZLAZ / "pregled-pre.log",
-                               {"INSTITUTION_SERVER_URL": "http://127.0.0.1:4000"}))
+                               {"INSTITUTION_SERVER_URL": "http://127.0.0.1:4000", **stog.pnpm_put(pre)}))
         procesi.append(pokreni("node deploy/edge/dev-proxy.mjs", pre, stog.IZLAZ / "pregled-edge.log",
                                {"DUCTURA_EDGE_PORT": "8000"}))
         for port in (5173, 3100, 8000):
