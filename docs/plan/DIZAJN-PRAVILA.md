@@ -18,8 +18,8 @@ Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10).
 | staklo | rgba(36,36,34,.6), zamućenje 18 px |
 
 - Slova: Instrument Sans (sučelje), Newsreader (naslovi).
-- Ikone: Phosphor Light (MIT), ispuna, viewBox 256, boja `currentColor` (Daniel 30. 11.). Izvor: `@phosphor-icons/core` 2.1.1, mapa `assets/light`. Iznimka su mjesta bočne trake, obavijesti i avatar u traci: ravne dvobojne ikone (vidi „Bočna traka”).
-- Radijusi (Daniel 30. 11.): lijeva staklena traka ima ravan desni rub, radijus 0 svugdje gdje je traka (ne 0 20 20 0). Lebdeće ploče ostaju zaobljene: obavijesti 20 px, izbornik avatara 16 px. Izlet nije zaobljen nego je zastavica (vidi „Bočna traka”).
+- Ikone: Phosphor Light (MIT), ispuna, viewBox 256, boja `currentColor` (Daniel 30. 11.). Izvor: `@phosphor-icons/core` 2.1.1, mapa `assets/light`.
+- Radijusi (Daniel 30. 11.): lijeva staklena traka ima ravan desni rub, radijus 0 svugdje gdje je traka (ne 0 20 20 0). Lebdeće ploče ostaju zaobljene: obavijesti 20 px, izlet i izbornik avatara 16 px.
 - Krivulje: ulaz `cubic-bezier(.2,.8,.2,1)`, izlaz `cubic-bezier(.4,0,1,1)`, pomak `cubic-bezier(.65,0,.35,1)`.
 - Tokeni boja prelaze u OKLCH (§3/8); heks vrijednosti gore su polazne.
 - Tema: zasad je odobrena samo tamna tema, i tokeni gore su tamni. Svijetli tokeni (podloga #faf9f5) dodaju se ovdje kad se odobri svijetla tema; do tada se dio §3/8 o svijetloj temi odnosi samo na nju.
@@ -39,17 +39,6 @@ Svaki izbor prikaza u aplikaciji (filtar od 2 do 5 mogućnosti, npr. Sve, Ovaj t
 - Tekst: neodabrano tekst-3 (#a9a59c), mišem tekst-2, odabrano tekst.
 - Klizna podloga: rgba(250,249,245,.1), sjaj inset 0 1px rgba(255,255,255,.08), sjena 0 4px 14px -6px rgba(0,0,0,.5). Pomak 300 ms krivuljom pomaka; uz smanjeno kretanje bez animacije.
 - Tipkovnica: strelice mijenjaju izbor, fokus prema §0 Pristupačnost. Na mobitelu se kapsula pomiče vodoravno unutar sebe, stranica ne.
-
-### Bočna traka (Daniel 3. 12.)
-
-Ista traka (`SideShell`) služi svim ulogama; uloge joj predaju samo svoja mjesta. Editor nema traku i ova pravila za njega ne vrijede (§6 iznimka editora).
-
-- Ikone mjesta: 24 px, ravne dvobojne (set B, `rail-art.tsx`): svijetla pozadina i tamni prednji dio u jednom od četiri tona (indigo #7d6ee8 / #4a3fb5, tirkiz #3fb39a / #1d7466, koralj #ec7070 / #b23a4c, jantar #e0a043 / #9a5b22). Bez prijelaza boja.
-- Raspored: sažimanje trake i mjesta odmah ispod zaglavlja; obavijesti i avatar na dnu. Uska traka pokazuje glavna mjesta, a ostala su iza ikone „Ostalo”.
-- Otvoreno mjesto: tihi indigo ton s rubom, klizi 300 ms krivuljom pomaka, bez prebačaja.
-- Prijelaz mišem: klizna podloga (boje kao u „Izbor prikaza”) klizi od mjesta do mjesta 300 ms krivuljom pomaka i zamjenjuje hover pojedinog mjesta. Pritisak skali ikonu na 94 % (100 ms).
-- Izlet uske trake (varijanta 6A): zastavica bez zaobljenja sa šiljkom prema ikoni, pozadina je tamni ton mjesta, uz naziv mala svijetla kopija ikone (18 px). Bijeli tekst na tamnom tonu ima kontrast iznad 4,5 : 1. Otvara se maskom od ruba trake (200 ms, krivulja ulaza); između mjesta ostaje otvoren, a boja i položaj mu klize 200 ms krivuljom pomaka.
-- Smanjeno kretanje: podloga, oznaka i izlet samo se pojavljuju (prozirnost i boja, najviše 100 ms).
 ## 1. Deset pravila sučelja
 
 Izvor: video „10 Design tips for better UI/UX” (theecommguy, Instagram). U videu je devet savjeta. Deseti autor šalje samo u poruci, pa je deseto pravilo naše. Pravila vrijede za svaku komponentu na radnom stolu komponenti, za Figmu i za VIZ PR. Svaki stol pokazuje gdje se pravilo primjenjuje, ili navodi zašto se ne primjenjuje.
