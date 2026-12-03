@@ -26,6 +26,8 @@ posao sistem uzima (`preloader_ref` iz .github/workflows/sistem.yml stabla na 51
 Pravila ugrađena u alat:
   - lozinka baze čita se iz compose.yaml u memoriju i ide samo u okolinu procesa; nikad se ne ispisuje
   - start traži >= 4 GB slobodnog RAM-a i slobodan port 4000
+  - pnpm je uvijek verzija koju stablo pina (packageManager, inače pnpm/action-setup u CI-ju),
+    iz corepack cachea, nikad globalni (pnpm 11 ruši WEB stablo na pnpm 10)
   - lokalni S3 (.local) mora biti prava mapa, ne spojnica; --local-iz radi pravu kopiju
   - Daniel 27. 11.: kad stog ne radi, Docker se gasi; start ga pali sam
   - docker-ugasi odbija ako radi ijedan port stoga, ako bazu koristi neki klijent ili ako
@@ -104,6 +106,69 @@ def lozinka_baze(stablo: Path) -> str:
     if m is None:
         raise SystemExit("compose.yaml: nema POSTGRES_PASSWORD u postgres-main")
     return m.group(1)
+
+
+# Corepack cache: %LOCALAPPDATA%\node\corepack (or COREPACK_HOME), layout v1/pnpm/<version>/bin/pnpm.cjs.
+PNPM_CACHE = Path(os.environ.get("COREPACK_HOME") or Path(os.environ.get("LOCALAPPDATA", "")) / "node" / "corepack") / "v1" / "pnpm"
+
+
+def pnpm_verzija(package_json: str) -> str | None:
+    """pnpm version pinned in `packageManager` ("pnpm@10.33.0", optionally "+sha512..."); None otherwise."""
+    try:
+        pm = json.loads(package_json).get("packageManager")
+    except (ValueError, AttributeError):
+        return None
+    m = re.fullmatch(r"pnpm@(\d+\.\d+\.\d+)(?:\+[\w.-]+)?", pm) if isinstance(pm, str) else None
+    return m.group(1) if m else None
+
+
+def pnpm_ci_verzije(workflows: list[str]) -> set[str]:
+    """Versions given to pnpm/action-setup in CI workflows (WEB pins pnpm only there, without packageManager)."""
+    uzorak = r"pnpm/action-setup@[^\n]*\n\s*with:\s*\{?\s*version:\s*['\"]?(\d+\.\d+\.\d+)"
+    return {m for w in workflows for m in re.findall(uzorak, w)}
+
+
+def pnpm_verzija_stabla(stablo: Path) -> tuple[str | None, str]:
+    """(version, source): packageManager first, else the single version pinned in .github/workflows."""
+    pj = stablo / "package.json"
+    v = pnpm_verzija(pj.read_text(encoding="utf-8")) if pj.is_file() else None
+    if v is not None:
+        return v, "packageManager"
+    tokovi = sorted((stablo / ".github" / "workflows").glob("*.y*ml"))
+    ci = pnpm_ci_verzije([f.read_text(encoding="utf-8") for f in tokovi])
+    if len(ci) == 1:
+        return ci.pop(), "CI"
+    if ci:
+        return None, f"{stablo.name}: CI pina više verzija pnpm-a ({', '.join(sorted(ci))})"
+    return None, f"{stablo.name}: nema packageManager pnpm@x.y.z ni verzije u pnpm/action-setup"
+
+
+def pnpm_zapreka(stablo: Path, cache: Path | None = None) -> str | None:
+    """Why the tree's pinned pnpm cannot run here, or None. Never falls back to the global pnpm:
+    pnpm 11 against a pnpm 10 tree aborts on `node_modules` purge (ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY)."""
+    v, izvor = pnpm_verzija_stabla(stablo)
+    if v is None:
+        return izvor
+    cjs = (cache or PNPM_CACHE) / v / "bin" / "pnpm.cjs"
+    if not cjs.is_file():
+        return f"pnpm {v} ({izvor} stabla {stablo.name}) nije u {cjs.parent.parent.parent}; alat ga ne preuzima"
+    return None
+
+
+def pnpm_put(stablo: Path, cache: Path | None = None) -> dict[str, str]:
+    """PATH with a `pnpm` shim for the version the tree pins (same as CI) in front,
+    so nested `pnpm` calls in package scripts get the same version. Raises SystemExit if missing."""
+    razlog = pnpm_zapreka(stablo, cache)
+    if razlog is not None:
+        raise SystemExit(f"ODBIJENO: {razlog}")
+    v, _ = pnpm_verzija_stabla(stablo)
+    cjs = (cache or PNPM_CACHE) / v / "bin" / "pnpm.cjs"
+    node = shutil.which("node") or "node"
+    shim = ALATI / f"pnpm-{v}"
+    shim.mkdir(parents=True, exist_ok=True)
+    (shim / "pnpm.cmd").write_text(f'@echo off\r\n"{node}" "{cjs}" %*\r\n', encoding="utf-8", newline="")
+    (shim / "pnpm").write_text(f'#!/bin/sh\nexec "{node}" "{cjs}" "$@"\n', encoding="utf-8", newline="")
+    return {"PATH": str(shim) + os.pathsep + os.environ.get("PATH", "")}
 
 
 def stablo_iz(ime: str) -> Path:
@@ -513,7 +578,7 @@ def start(argv: list[str]) -> int:
         print(f"kopirano {izvor} -> {local}")
     elif not local.is_dir():
         print(f"upozorenje: {local} ne postoji; radovi zapisani iz drugog stabla dat će 409 record_mismatch (--local-iz <stablo>)")
-    env = dict(os.environ)
+    env = dict(os.environ, **pnpm_put(stablo))
     from urllib.parse import quote
     kontejner = None
     if seed is not None:
@@ -668,6 +733,26 @@ def samotest() -> int:
         (t / ".local" / "s3" / "b").mkdir(parents=True)
         cilj = makni_stari_s3(t)
         assert cilj is not None and (cilj / "b").is_dir() and not (t / ".local" / "s3").exists()
+    assert pnpm_verzija('{"packageManager": "pnpm@10.33.0"}') == "10.33.0"
+    assert pnpm_verzija('{"packageManager": "pnpm@10.33.0+sha512.abc"}') == "10.33.0"
+    for los in ('{"packageManager": "yarn@4.1.0"}', '{"packageManager": "pnpm@10"}', "{}", "[]", "nije json"):
+        assert pnpm_verzija(los) is None, los
+    with tempfile.TemporaryDirectory() as tmp:
+        t, cache = Path(tmp) / "stablo", Path(tmp) / "cache"
+        t.mkdir()
+        (t / "package.json").write_text('{"packageManager": "pnpm@10.33.0"}', encoding="utf-8")
+        assert "10.33.0" in (pnpm_zapreka(t, cache) or "")
+        (cache / "10.33.0" / "bin").mkdir(parents=True)
+        (cache / "10.33.0" / "bin" / "pnpm.cjs").write_text("", encoding="utf-8")
+        assert pnpm_zapreka(t, cache) is None
+        (t / "package.json").write_text("{}", encoding="utf-8")
+        assert "packageManager" in (pnpm_zapreka(t, cache) or "")
+        wf = t / ".github" / "workflows"
+        wf.mkdir(parents=True)
+        (wf / "ci.yml").write_text("      - uses: pnpm/action-setup@73e4 # v6.1.1\n        with: { version: 10.33.0 }\n", encoding="utf-8")
+        assert pnpm_verzija_stabla(t) == ("10.33.0", "CI") and pnpm_zapreka(t, cache) is None
+        (wf / "b.yml").write_text("- uses: pnpm/action-setup@x\n  with:\n    version: 11.0.0\n", encoding="utf-8")
+        assert pnpm_verzija_stabla(t)[0] is None and "11.0.0" in (pnpm_zapreka(t, cache) or "")
     print("samotest prolazi")
     return 0
 
