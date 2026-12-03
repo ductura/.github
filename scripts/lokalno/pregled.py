@@ -11,6 +11,11 @@ Upotreba (C:\\Python314\\python.exe, PYTHONIOENCODING=utf-8):
                                  /, /aplikacija, /api/v1 i /ulaz, ispiše adresu i ostaje u prvom
                                  planu (pokreći kao pozadinski zadatak). Kad pregled.py završi,
                                  gasi sve što je pokrenuo.
+  pregled.py start --srv <stablo> --web <stablo> --pre <stablo> --bez-seeda
+                                 isto, ali SRV se diže bez --seed redovni: baza `ductura` se NE
+                                 briše i ne puni ponovno. Za rad na postojećoj bazi, npr. nakon
+                                 backup:restore (BACKUP-PROBA-LOK, 3. 12.). Baza mora već imati
+                                 migracije maina; inače SRV ne krene.
   pregled.py start --web <stablo> --za prototip
   pregled.py provjera --web <stablo> --za prototip
                                  lagani način za prototip.mjs: samo WEB (next start na 5173, bez SRV-a,
@@ -218,6 +223,11 @@ def cekaj_port(port: int, procesi: list[subprocess.Popen], sekundi: int) -> bool
     return False
 
 
+def srv_seed(argv: list[str]) -> str:
+    """Seed argument for stog.py start: none with --bez-seeda, so the existing `ductura` stays."""
+    return "" if "--bez-seeda" in argv else " --seed redovni"
+
+
 def start(argv: list[str]) -> int:
     if prag_ram(argv) == MIN_RAM_PROTOTIP_GB:
         return start_prototip(argv)
@@ -230,8 +240,9 @@ def start(argv: list[str]) -> int:
     py = sys.executable
     procesi: list[subprocess.Popen] = []
     try:
-        print("SRV (stog.py start --seed redovni) ...", flush=True)
-        procesi.append(pokreni(f'"{py}" "{OVDJE / "stog.py"}" start {srv.name} --seed redovni --web {web.name}',
+        seed = srv_seed(argv)
+        print(f"SRV (stog.py start{seed or ' bez seeda'}) ...", flush=True)
+        procesi.append(pokreni(f'"{py}" "{OVDJE / "stog.py"}" start {srv.name}{seed} --web {web.name}',
                                OVDJE, stog.IZLAZ / "pregled-srv.log", {"PYTHONIOENCODING": "utf-8"}))
         if not cekaj_port(4000, procesi, 900):
             print("SRV se nije podigao (vidi izlaz/pregled-srv.log)")
@@ -290,6 +301,9 @@ def samotest() -> int:
     assert spreman({**sve, "/": None}) == ["/"]
     assert MIN_RAM_PREGLED_GB >= stog.MIN_RAM_START_GB
     assert prag_ram(["--srv", "a"]) == MIN_RAM_PREGLED_GB
+    assert srv_seed(["--srv", "a"]) == " --seed redovni"
+    assert srv_seed(["--srv", "a", "--bez-seeda"]) == ""
+    assert prag_ram(["--srv", "a", "--bez-seeda"]) == MIN_RAM_PREGLED_GB
     assert prag_ram(["--za", "prototip"]) == MIN_RAM_PROTOTIP_GB == 5.0
     assert MIN_RAM_PROTOTIP_GB - 4 >= 0.75  # izmjereno WEB + preglednik iznad granice prototip.mjs
     assert PROTOTIP_ENV["INSTITUTION_SERVER_URL"] == "http://127.0.0.1:9"
