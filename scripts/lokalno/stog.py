@@ -334,13 +334,66 @@ def baza_za_stablo(stablo: Path, seed: str | None) -> str:
     return fiksna
 
 
+# 4. 12.: seed INT-04 visio je 180 s na zaključavanju dok je SRV već radio, pa je TimeoutExpired srušio cijeli stog.py.
+# Kratki lock_timeout i statement_timeout (ispod vanjskih 180 s) daju jasnu grešku umjesto visenja.
+PGOPTIONS = "-c lock_timeout=30s -c statement_timeout=150s"
+SEED_POKUSAJA = 3
+DIJAGNOZA_SQL = (
+    "select pid, state, wait_event_type, wait_event, now() - query_start as traje, left(query, 200) as upit"
+    " from pg_stat_activity where datname = current_database() and pid <> pg_backend_pid() order by query_start;\n"
+    "select l.pid, l.locktype, l.mode, l.relation::regclass as relacija, left(a.query, 200) as upit"
+    " from pg_locks l left join pg_stat_activity a using (pid) where not l.granted;\n"
+)
+
+
+def psql_naredba(kontejner: str, baza: str) -> list[str]:
+    return ["docker", "exec", "-i", "-e", f"PGOPTIONS={PGOPTIONS}", kontejner,
+            "psql", "-U", "ductus", "-d", baza, "-v", "ON_ERROR_STOP=1", "-q"]
+
+
 def psql(kontejner: str, baza: str, ulaz: str) -> subprocess.CompletedProcess:
     """psql preko lokalnog socketa u spremniku (seed-int04.sql to traži), kao CI-jev docker compose exec.
     Piše samo u ductus_redovni; `postgres` služi samo za DROP/CREATE te baze."""
     if baza in NEDIRATI_BAZE - {"postgres"}:
         raise SystemExit(f"ODBIJENO: alat ne piše u bazu {baza}")
-    return subprocess.run(["docker", "exec", "-i", kontejner, "psql", "-U", "ductus", "-d", baza, "-v", "ON_ERROR_STOP=1", "-q"],
-                          input=ulaz, capture_output=True, text=True, encoding="utf-8", timeout=180)
+    return subprocess.run(psql_naredba(kontejner, baza), input=ulaz, capture_output=True, text=True, encoding="utf-8", timeout=180)
+
+
+def je_cekanje_locka(stderr: str) -> bool:
+    return "lock timeout" in stderr or "lock_timeout" in stderr
+
+
+def primijeni_seed(ulaz: str, izvrsi, dijagnoza, pokusaja: int = SEED_POKUSAJA) -> str | None:
+    """Seed je jedna transakcija, pa je ponovni pokušaj nakon lock_timeouta siguran (prethodni je vraćen).
+    Vraća None kad je seed primijenjen, inače poruku. `dijagnoza(razlog)` zapisuje stanje baze prije odustajanja."""
+    for i in range(1, pokusaja + 1):
+        try:
+            r = izvrsi(ulaz)
+        except subprocess.TimeoutExpired as e:
+            dijagnoza(f"psql nije završio u {e.timeout:.0f} s")
+            return f"psql nije završio u {e.timeout:.0f} s"
+        if r.returncode == 0:
+            return None
+        greska = (r.stderr or "").strip()[:300]
+        if not je_cekanje_locka(greska) or i == pokusaja:
+            dijagnoza(greska)
+            return greska
+        print(f"seed INT-04 čekao zaključavanje (pokušaj {i}/{pokusaja}), pokušavam ponovno", flush=True)
+        time.sleep(5)
+    return "nedostižno"
+
+
+def dijagnoza_baze(kontejner: str, baza: str, log: Path, razlog: str) -> None:
+    """Stanje sesija i neodobrenih zaključavanja u log, da idući put znamo na čemu je seed čekao."""
+    try:
+        r = subprocess.run(psql_naredba(kontejner, baza)[:-1] + ["-X", "-A"], input=DIJAGNOZA_SQL,
+                           capture_output=True, text=True, encoding="utf-8", timeout=60)
+        stanje = (r.stdout + r.stderr).strip()
+    except subprocess.TimeoutExpired:
+        stanje = "dijagnoza nije završila u 60 s"
+    with open(log, "a", encoding="utf-8") as out:
+        out.write(f"\n--- seed INT-04: {razlog}\n{stanje}\n")
+    print(f"stanje baze zapisano u {log}", flush=True)
 
 
 def kontejner_s_portom(redovi: str, port: int = 54329) -> str | None:
@@ -474,7 +527,12 @@ def docker_upali() -> int:
             print("ODBIJENO: Docker se nije upalio u 4 minute")
             return 2
     if not port_otvoren(54329):
-        r = subprocess.run(["docker", "start", BAZA_KONTEJNER_IME], capture_output=True, text=True, timeout=120)
+        # 4. 12.: odmah nakon paljenja Docker Desktopa `docker start` baze trajao je dulje od 120 s.
+        try:
+            r = subprocess.run(["docker", "start", BAZA_KONTEJNER_IME], capture_output=True, text=True, timeout=300)
+        except subprocess.TimeoutExpired:
+            print("ODBIJENO: kontejner baze se nije pokrenuo u 300 s")
+            return 2
         if r.returncode != 0:
             print(f"ODBIJENO: kontejner baze se nije pokrenuo ({r.stderr.strip()[:200]})")
             return 2
@@ -607,9 +665,11 @@ def start(argv: list[str]) -> int:
                 print("SRV se nije podigao; seed INT-04 nije primijenjen, gasim pokrenuti SRV (vidi log)", flush=True)
                 ugasi_stablo(p)
                 return 1
-            r = psql(kontejner, baza, seed_int04.read_text(encoding="utf-8"))
-            if r.returncode != 0:
-                print(f"seed INT-04 PAO, gasim pokrenuti SRV: {r.stderr.strip()[:300]}", flush=True)
+            # Seed treba SRV-ove migracije, koje pokreće tek `pnpm lokalno`, pa ne može prije SRV-a.
+            greska = primijeni_seed(seed_int04.read_text(encoding="utf-8"), lambda ulaz: psql(kontejner, baza, ulaz),
+                                    lambda razlog: dijagnoza_baze(kontejner, baza, IZLAZ / "seed-int04-dijagnoza.log", razlog))
+            if greska is not None:
+                print(f"seed INT-04 PAO, gasim pokrenuti SRV: {greska}", flush=True)
                 ugasi_stablo(p)
                 return 1
             print("seed INT-04 primijenjen", flush=True)
@@ -695,6 +755,32 @@ def samotest() -> int:
             raise AssertionError(zabranjena)
         except SystemExit:
             pass
+    n = psql_naredba("k", "ductus_redovni")
+    assert n[n.index("-e") + 1] == f"PGOPTIONS={PGOPTIONS}" and n.index("-e") < n.index("k") < n.index("psql")
+    assert "lock_timeout=30s" in PGOPTIONS and "statement_timeout=150s" in PGOPTIONS
+    lock = subprocess.CompletedProcess([], 3, "", "ERROR:  canceling statement due to lock timeout")
+    for odgovori, ocekivano, pozvano, dijagnoza in (
+        ([subprocess.CompletedProcess([], 0, "", "")], None, 1, 0),
+        ([lock, subprocess.CompletedProcess([], 0, "", "")], None, 2, 0),
+        ([lock, lock, lock], "lock timeout", 3, 1),
+        ([subprocess.CompletedProcess([], 3, "", "ERROR:  syntax error")], "syntax error", 1, 1),
+        ([subprocess.TimeoutExpired(["psql"], 180)], "180 s", 1, 1),
+    ):
+        red, zapisi = list(odgovori), []
+
+        def izvrsi(_ulaz, red=red):
+            o = red.pop(0)
+            if isinstance(o, BaseException):
+                raise o
+            return o
+        stari_sleep, time.sleep = time.sleep, lambda _s: None
+        try:
+            g = primijeni_seed("BEGIN; COMMIT;", izvrsi, zapisi.append)
+        finally:
+            time.sleep = stari_sleep
+        assert (g is None) if ocekivano is None else (ocekivano in g), (g, ocekivano)
+        assert len(odgovori) - len(red) == pozvano and len(zapisi) == dijagnoza, (pozvano, dijagnoza)
+    assert "not l.granted" in DIJAGNOZA_SQL and "pg_stat_activity" in DIJAGNOZA_SQL
     assert kontejner_s_portom("ductura-server-postgres-main-1|127.0.0.1:54329->5432/tcp") == "ductura-server-postgres-main-1"
     assert kontejner_s_portom("a|0.0.0.0:54329->5432/tcp, [::]:54329->5432/tcp") == "a"
     assert kontejner_s_portom("a|0.0.0.0:32768->54329/tcp") is None
