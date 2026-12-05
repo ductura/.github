@@ -14,6 +14,8 @@ Upotreba (C:\\Python314\\python.exe, PYTHONIOENCODING=utf-8):
                                   stablima pod _lokalno iz kojih ne radi nijedan proces, s veličinom,
                                   i stabla čija je grana obrisana na originu (spojeni PR-ovi);
                                   --obrisi briše samo te izgradne mape, nikad stabla ni grane
+  graditelj.py pnpm               usporedi lokalni pnpm s verzijom iz CI-ja (CI_PNPM); kod
+                                  razlike u glavnoj verziji ispiše naredbu s npx pnpm@<CI_PNPM>
   graditelj.py samotest           provjera čistih funkcija bez mreže (pokreće je CI test)
 
 Kontrolna točka je u DUCTURA_LOKALNO/_alati/graditelj.json. Nije izvor istine: zadatak, status i
@@ -190,6 +192,32 @@ def neuredno(ime: str) -> str:
     return f"{ime}: {grana}" + (f"; {len(izmjene)} neuvedenih izmjena" if izmjene else "")
 
 
+# CI (WEB ci.yml pnpm/action-setup, SRV packageManager) koristi ovu verziju. pnpm 11 lokalno
+# ne instalira WEB ni na čistom mainu (ERR_PNPM_MISSING_TARBALL_INTEGRITY), pa se uz razliku
+# u glavnoj verziji instalira s npx pnpm@CI_PNPM. Kad CI podigne pnpm, podigni i ovo.
+CI_PNPM = "10.33.0"
+
+
+def pnpm_upozorenje(lokalna: str | None, ci: str = CI_PNPM) -> str | None:
+    """Vrati upozorenje ako se glavna verzija lokalnog pnpm-a razlikuje od CI-jeve, inače None."""
+    lok = (lokalna or "").strip().lstrip("v")
+    if not lok:
+        return f"pnpm nije nađen; instaliraj s: npx pnpm@{ci} install --frozen-lockfile"
+    if lok.split(".")[0] == ci.split(".")[0]:
+        return None
+    return (f"pnpm {lok} lokalno, CI koristi {ci}; instaliraj s: "
+            f"npx pnpm@{ci} install --frozen-lockfile")
+
+
+def lokalni_pnpm() -> str | None:
+    try:
+        r = subprocess.run("pnpm --version", shell=True, capture_output=True, text=True,
+                           encoding="utf-8", timeout=30, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return (r.stdout.strip() or None) if r.returncode == 0 else None
+
+
 # ---------- naredbe ----------
 
 def pocetak() -> int:
@@ -202,6 +230,9 @@ def pocetak() -> int:
             if t.get(k):
                 print(f"  {k}: {t[k]}")
     print(stog_kratko())
+    upoz = pnpm_upozorenje(lokalni_pnpm())
+    if upoz:
+        print("  UPOZORENJE " + upoz)
     import stog  # noqa: E402  (stog_kratko je već dodao putanju)
     for red in stog.svjezina():
         print("  " + red)
@@ -469,6 +500,11 @@ def samotest() -> int:
         nadeno = sorted(m.relative_to(k).as_posix() for m in izgradne_mape(k))
         assert nadeno == ["dist", "e2e/test-results", "packages/app/.next"], nadeno
     assert aktivna_stabla([r"node D:\Ductura\_lokalno\g-ka03\node_modules\next start", r"node D:\Ductura\_lokalno\_alati\x"], Path(r"D:\Ductura\_lokalno")) == {"g-ka03"}
+    assert pnpm_upozorenje("10.33.0") is None and pnpm_upozorenje("10.12.1") is None
+    assert pnpm_upozorenje("v10.33.0\n") is None
+    assert "npx pnpm@10.33.0" in (pnpm_upozorenje("11.9.0") or "")
+    assert "nije nađen" in (pnpm_upozorenje(None) or "") and "nije nađen" in (pnpm_upozorenje("") or "")
+    assert pnpm_upozorenje("9.15.0", "9.1.0") is None
     print("samotest prolazi")
     return 0
 
@@ -487,6 +523,11 @@ def main() -> int:
         return prati(argv)
     if naredba == "ocisti":
         return ocisti(argv)
+    if naredba == "pnpm":
+        lok = lokalni_pnpm()
+        upoz = pnpm_upozorenje(lok)
+        print(upoz or f"pnpm {lok} odgovara CI-ju ({CI_PNPM})")
+        return 1 if upoz else 0
     if naredba == "samotest":
         return samotest()
     print(__doc__)
