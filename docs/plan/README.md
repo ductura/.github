@@ -12,6 +12,7 @@
 - [Produkcijska infrastruktura ductura.org: komponente i redoslijed postavljanja (plan)](PRODUKCIJA-INFRA.md)
 - [Izgled aplikacije iz Figme, sve funkcije s localhosta (Design Studio)](IZGLED-FIGMA.md), uz [popis funkcija po ruti](IZGLED-FIGMA-INVENTAR.md)
 - [Pravila dizajna: sučelje, pokret, oblik, tekst i boja (vrijede za sve sesije)](DIZAJN-PRAVILA.md)
+- [Ikone: katalog A–Z i izbor po dijelu aplikacije](IKONE.md)
 - [Prepoznavanje pisanja programom u editoru, nakon F4 (PRIJEDLOG)](PISANJE-PROGRAMOM.md)
 
 Izmjene se pregledavaju kroz PR u ovom repozitoriju; u `main` ulaze na vlasnikov „Spoji n”.

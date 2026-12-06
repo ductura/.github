@@ -18,7 +18,7 @@ Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10).
 | staklo | rgba(36,36,34,.6), zamućenje 18 px |
 
 - Slova: Instrument Sans (sučelje), Newsreader (naslovi).
-- Ikone: Phosphor Light (MIT), ispuna, viewBox 256, boja `currentColor` (Daniel 30. 11.). Izvor: `@phosphor-icons/core` 2.1.1, mapa `assets/light`.
+- Ikone: Phosphor Light (MIT), ispuna, viewBox 256, boja `currentColor` (Daniel 30. 11.). Izvor: `@phosphor-icons/core` 2.1.1, mapa `assets/light`. Ikone glavnog dijela aplikacije biraju se iz kataloga [IKONE.md](IKONE.md) (Daniel 6. 12.); ikone trake ostaju.
 - Radijusi (Daniel 30. 11.): lijeva staklena traka ima ravan desni rub, radijus 0 svugdje gdje je traka (ne 0 20 20 0). Lebdeće ploče ostaju zaobljene: obavijesti 20 px, izlet i izbornik avatara 16 px.
 - Krivulje: ulaz `cubic-bezier(.2,.8,.2,1)`, izlaz `cubic-bezier(.4,0,1,1)`, pomak `cubic-bezier(.65,0,.35,1)`.
 - Tokeni boja prelaze u OKLCH (§3/8); heks vrijednosti gore su polazne.
@@ -77,7 +77,7 @@ Sve vrijedi uz `prefers-reduced-motion`: tada ostaju samo prozirnost i boja, a t
 Izvor: dva videa istog autora, „20 Design Terms You Should Know” i „20 Practical Design Tips” (charles.unemployed, Instagram). Izabrano je ono što pristaje Ducturi. Vrijedi kao §1 i §2 (radni stol, Figma, VIZ PR). Izostavljeno je s razlogom: „tekst puni pola gumba” i „razmak = visina malog teksta” su previše kruti, veliki CTA vrijedi samo za javnu naslovnicu, a combobox je obrazac komponente i radi se kad dođe na red.
 
 1. **Pokret kreće iz okidača.** Izbornik, izlet i skočna ploča rastu iz elementa koji ih je otvorio (`transform-origin` prema okidaču) i vraćaju se u njega. Nikad iz sredine ekrana.
-2. **Pokret se smije prekinuti.** Otvaranje, zatvaranje i miš rade prijelazima (`transition`), ne jednokratnim `@keyframes`, pa se pokret usred puta okrene bez skoka. Keyframes samo za puls potvrde i vrtnju učitavanja.
+2. **Pokret se smije prekinuti.** Otvaranje, zatvaranje i miš rade prijelazima (`transition`), ne jednokratnim `@keyframes`, pa se pokret usred puta okrene bez skoka. Keyframes samo za puls potvrde, vrtnju učitavanja i pojavu ikone u glavnom dijelu ([IKONE.md](IKONE.md), Daniel 6. 12.).
 3. **Raspored ne skače.** Kostur je iste veličine kao sadržaj koji dolazi. Gumb ne mijenja širinu kad se vrti ili kad promijeni tekst. Slike i grafikoni imaju unaprijed zadan omjer. Značka i broj ne pomiču susjede.
 4. **Optimistično samo ono što se lako vrati.** Odmah se prikazuje promjena za male povratne radnje (označi pročitano, spremi u Spremljeno, preimenuj). Ocjena, predaja, evidencija, prava i brisanje uvijek čekaju potvrdu poslužitelja i do tada pokazuju stanje učitavanja. Kad optimistična promjena padne, vraća se uz poruku na istom mjestu.
 5. **Element raste u sljedeći prikaz.** Kad kartica vodi na stranicu (kolegij, zadatak), ista kartica se proširi u zaglavlje te stranice (`view-transition-name`). Bez toga, i uz `prefers-reduced-motion`, samo pretapanje.
