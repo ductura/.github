@@ -20,7 +20,7 @@ Svaka skupina ima izvornik i 26 stilova (A–Z). Popis stilova je na stranici 61
 
 | Dio aplikacije | Skupina (ključ) | Str. | Izbor |
 | --- | --- | --- | --- |
-| Moji zadaci: kartica zadatka | Zadaci (`tasks`) | 1 | Izvornik |
+| Moji zadaci: kartica zadatka | bez ikone | – | Kalendarski list roka umjesto ikone (Daniel 6. 12.) |
 | Moji zadaci: kartica kolegija | Kolegiji (`courses`) | 1 | Izvornik |
 | Moji radovi | Moji radovi (`works`) | 1 | Izvornik |
 | Radni prostor | Radni prostor (`workspace`) | 2 | Izvornik |
