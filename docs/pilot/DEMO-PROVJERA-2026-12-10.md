@@ -7,7 +7,11 @@ Dokument ima tri dijela:
 2. popis provjera za dan pokretanja;
 3. ponovno učitavanje probnih podataka prije probne verzije u Srcu 10. 12. i prije demonstracije na FPZG-u 14. 12.
 
-Računi `demo-*` prijavljuju se preko lažnog OIDC-a. To je dopušteno samo lokalno i u CI-ju (D-09). Ako probna verzija u Srcu ne radi na lokalnom stogu, koje se identitete koristi odlučuju vlasnik i koordinator probe prije 10. 12.
+Računi `demo-*` prijavljuju se preko lažnog OIDC-a. Pravilo je da je to dopušteno samo lokalno i u CI-ju (D-09).
+
+**Odluka vlasnika (7. 12. 2026.):** za probnu verziju u Srcu 10. 12. računi `demo-*` koriste se preko lažnog OIDC-a **na stagingu**. To je iznimka od D-09 samo za taj demo i ne vrijedi za druge prilike. Zadnja provjera je 10. 12. u 09:00, a sastanak u 11:00.
+
+Ova provjera je rađena na lokalnom stogu. Popis iz dijela 2 vrijedi i za staging, a 10. 12. u 09:00 prolazi se na stagingu. Staging i podatke na njemu priprema se samo uz vlasnika. Postupak iz dijela 3 opisuje lokalni stog.
 
 ## 1. Rezultat po ulogama
 
