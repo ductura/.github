@@ -1,11 +1,17 @@
-# Provjera demo verzije za 10. 12. 2026.
+# Prva probna verzija u Srcu, 10. 12. 2026.: provjera
 
-Stanje: 7. 12. 2026. Provjera je napravljena na lokalnom stogu sa svježim `main` (WEB i SRV) i probnim podacima (`db/main/local/seed.sql`). Korišteni su samo računi `demo-*` kroz lažni OIDC, izmišljene osobe i izmišljeni tekst. Nije bilo deploya, staginga ni stvarnih podataka. **Lozinki nema**: računi se navode samo imenom uloge.
+Stanje: 7. 12. 2026. Prva probna verzija Ducture pokazuje se u četvrtak 10. 12. 2026. u Srcu. Ovo je provjera prije toga. Provjera je napravljena na lokalnom stogu sa svježim `main` (WEB i SRV) i probnim podacima (`db/main/local/seed.sql`). Korišteni su samo računi `demo-*` kroz lažni OIDC, izmišljene osobe i izmišljeni tekst. Nije bilo deploya, staginga ni stvarnih podataka. **Lozinki nema**: računi se navode samo imenom uloge.
 
 Dokument ima tri dijela:
 1. što radi, a što ne, po ulogama;
 2. popis provjera za dan pokretanja;
-3. ponovno učitavanje probnih podataka prije demonstracije na FPZG-u 14. 12.
+3. ponovno učitavanje probnih podataka prije probne verzije u Srcu 10. 12. i prije demonstracije na FPZG-u 14. 12.
+
+Računi `demo-*` prijavljuju se preko lažnog OIDC-a. Pravilo je da je to dopušteno samo lokalno i u CI-ju (D-09).
+
+**Odluka vlasnika (7. 12. 2026.):** za probnu verziju u Srcu 10. 12. računi `demo-*` koriste se preko lažnog OIDC-a **na stagingu**. To je iznimka od D-09 samo za taj demo i ne vrijedi za druge prilike. Zadnja provjera je 10. 12. u 09:00, a sastanak u 11:00.
+
+Ova provjera je rađena na lokalnom stogu. Popis iz dijela 2 vrijedi i za staging, a 10. 12. u 09:00 prolazi se na stagingu. Staging i podatke na njemu priprema se samo uz vlasnika. Postupak iz dijela 3 opisuje lokalni stog.
 
 ## 1. Rezultat po ulogama
 
@@ -47,7 +53,7 @@ Provjerena je za studenta, nastavnika i administratora:
 
 ## 2. Popis provjera za dan pokretanja
 
-Redom, prije nego što sudionici sjednu. Sve na istom stogu na kojem ide demonstracija.
+Redom, prije nego što sudionici sjednu. Sve na istom stogu na kojem ide probna verzija u Srcu, odnosno demonstracija na FPZG-u.
 
 | # | Provjera | Očekivano |
 |---|---|---|
@@ -64,9 +70,11 @@ Redom, prije nego što sudionici sjednu. Sve na istom stogu na kojem ide demonst
 
 Korak 7 mijenja podatke. Ako demonstracija treba čisti rad bez predaje, nakon provjere ponovo učitaj probne podatke (dio 3).
 
-## 3. Ponovno učitavanje probnih podataka prije 14. 12.
+## 3. Ponovno učitavanje probnih podataka (prije 10. 12. i prije 14. 12.)
 
-Cilj: demonstracija na FPZG-u kreće s istim, čistim stanjem kao ova provjera. Predaje i tekst iz proba se brišu.
+Potrebno je prije obje prilike. Ova provjera je u lokalnoj bazi ostavila jednu probnu predaju i tekst rada za `demo-student`.
+
+Cilj: probna verzija u Srcu i demonstracija na FPZG-u kreću s istim, čistim stanjem kao ova provjera. Predaje i tekst iz proba se brišu.
 
 1. Ugasi WEB i server stoga.
 2. Pokreni stog s potpunim ponovnim učitavanjem:
@@ -77,4 +85,4 @@ Cilj: demonstracija na FPZG-u kreće s istim, čistim stanjem kao ova provjera. 
 3. Samo `pnpm lokalno` u SRV-u **nije dovoljno**: `seed.sql` je idempotentan (`ON CONFLICT`) i ne briše predaje ni tekst iz proba.
 4. Pokreni WEB izravno iz `packages/app`: `next start -p 5173`, uz `INSTITUTION_SERVER_URL` na lokalni server i `OIDC_ISSUER` na lažni OIDC. `pnpm start` u WEB-u bez terminala pokušava ponovnu instalaciju i staje.
 5. Prođi popis iz dijela 2. Korak 7 izvedi na računu koji se na demonstraciji neće pokazivati čist, ili ponovo učitaj podatke.
-6. Nakon demonstracije ugasi stog i Docker: `stog.py stop <portovi>`, zatim `stog.py docker-ugasi`.
+6. Nakon probne verzije, odnosno demonstracije, ugasi stog i Docker: `stog.py stop <portovi>`, zatim `stog.py docker-ugasi`.
