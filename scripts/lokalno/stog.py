@@ -81,9 +81,16 @@ def slobodni_ram_gb() -> float:
 
 
 def port_otvoren(port: int) -> bool:
-    with socket.socket() as s:
-        s.settimeout(1.5)
-        return s.connect_ex(("127.0.0.1", port)) == 0
+    """Sluša li netko lokalno na portu, preko IPv4 ili IPv6 (next sluša na [::], edge na 127.0.0.1)."""
+    for obitelj, adresa in ((socket.AF_INET, "127.0.0.1"), (socket.AF_INET6, "::1")):
+        try:
+            with socket.socket(obitelj, socket.SOCK_STREAM) as s:
+                s.settimeout(1.5)
+                if s.connect_ex((adresa, port)) == 0:
+                    return True
+        except OSError:
+            continue
+    return False
 
 
 def http_status(port: int, path: str) -> str:
@@ -192,18 +199,49 @@ def stablo_iz_naredbe(naredba: str) -> str | None:
     return m.group(1) if m and not m.group(1).startswith("_") else None
 
 
-def slusac(port: int) -> tuple[int, str] | None:
-    """PID i naredbeni redak procesa koji sluša na portu (samo čitanje)."""
-    ps = (f"$c=Get-NetTCPConnection -LocalPort {port} -State Listen -ErrorAction SilentlyContinue|Select-Object -First 1;"
-          "if($c){$c.OwningProcess;(Get-CimInstance Win32_Process -Filter \"ProcessId=$($c.OwningProcess)\").CommandLine}")
+# Adrese na kojima sluša stog. Ostale (npr. tailscale na istom portu) nisu stog i alat ih ne dira.
+LOKALNE_ADRESE = ("127.0.0.1", "0.0.0.0", "[::1]", "[::]")
+
+
+def slusaci_iz_netstat(izlaz: str, port: int) -> list[int]:
+    """PID-ovi koji slušaju na portu na lokalnoj adresi, iz `netstat -ano` (IPv4 i IPv6), redom bez ponavljanja."""
+    pidovi: list[int] = []
+    for red in izlaz.splitlines():
+        dijelovi = red.split()
+        if len(dijelovi) != 5 or dijelovi[0].upper() != "TCP" or dijelovi[3].upper() != "LISTENING":
+            continue
+        adresa, _, p = dijelovi[1].rpartition(":")
+        if p != str(port) or adresa not in LOKALNE_ADRESE or not dijelovi[4].isdigit():
+            continue
+        pid = int(dijelovi[4])
+        if pid not in pidovi:
+            pidovi.append(pid)
+    return pidovi
+
+
+def naredba_procesa(pid: int) -> str:
+    """Naredbeni redak procesa ili prazno kad se ne može pročitati (samo čitanje)."""
+    ps = f"(Get-CimInstance Win32_Process -Filter \"ProcessId={pid}\").CommandLine"
     try:
         r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=30)
     except Exception:  # noqa: BLE001
+        return ""
+    return " ".join(r.stdout.split())
+
+
+def slusac(port: int) -> tuple[int, str] | None:
+    """PID i naredbeni redak procesa koji sluša na portu na lokalnoj adresi (samo čitanje).
+
+    netstat umjesto Get-NetTCPConnection: ovaj je pod opterećenjem istjecao (30 s) pa je stop javljao
+    „nitko ne sluša” za portove koji su slušali, a uzimao je i prvog slušatelja bez obzira na adresu."""
+    try:
+        r = subprocess.run(["netstat", "-ano"], capture_output=True, text=True, timeout=30)
+    except Exception:  # noqa: BLE001
         return None
-    redovi = r.stdout.strip().splitlines()
-    if not redovi or not redovi[0].strip().isdigit():
+    pidovi = slusaci_iz_netstat(r.stdout, port)
+    if not pidovi:
         return None
-    return int(redovi[0]), " ".join(redovi[1:])
+    return pidovi[0], naredba_procesa(pidovi[0])
 
 
 def stablo_na_portu(port: int) -> str | None:
@@ -712,7 +750,11 @@ def stop(argv: list[str]) -> int:
     for port in map(int, argv):
         s = slusac(port)
         if s is None:
-            print(f"{port}: nitko ne sluša")
+            if port_otvoren(port):
+                print(f"{port}: port je otvoren, ali se slušatelj ne može pročitati; ništa nije ugašeno")
+                kod = kod or 1
+            else:
+                print(f"{port}: nitko ne sluša")
             continue
         pid, naredba = s
         razlog = smije_gasiti(port, naredba)
@@ -741,6 +783,21 @@ def samotest() -> int:
     assert stablo_iz_naredbe(r"node D:\Ductura\_lokalno\_alati\x.mjs") is None
     assert smije_gasiti(3100, nxt) is None
     assert smije_gasiti(54329, nxt) is not None
+    ns = ("  Proto  Local Address          Foreign Address        State           PID\n"
+          "  TCP    0.0.0.0:3100           0.0.0.0:0              LISTENING       11648\n"
+          "  TCP    127.0.0.1:8000         0.0.0.0:0              LISTENING       18772\n"
+          "  TCP    127.0.0.1:8000         127.0.0.1:50123        ESTABLISHED     18772\n"
+          "  TCP    192.0.2.10:8090        0.0.0.0:0              LISTENING       16408\n"
+          "  TCP    127.0.0.1:8090         0.0.0.0:0              LISTENING       9492\n"
+          "  TCP    [::]:3100              [::]:0                 LISTENING       11648\n"
+          "  TCP    [::1]:5173             [::]:0                 LISTENING       23740\n"
+          "  TCP    127.0.0.1:40000        0.0.0.0:0              LISTENING       1\n"
+          "  UDP    0.0.0.0:4000           *:*                                    7\n")
+    assert slusaci_iz_netstat(ns, 3100) == [11648]
+    assert slusaci_iz_netstat(ns, 8000) == [18772]
+    assert slusaci_iz_netstat(ns, 8090) == [9492]
+    assert slusaci_iz_netstat(ns, 5173) == [23740]
+    assert slusaci_iz_netstat(ns, 4000) == []
     assert smije_gasiti(8000, r"node C:\Users\x\krug.mjs") is not None
     assert baza_za_seed(None) == "ductus" and baza_za_seed("redovni") == BAZA_REDOVNI
     for los in ("demo", "ductus_pr693_2511"):
