@@ -457,9 +457,33 @@ def ugasi_stablo(p: subprocess.Popen) -> None:
             pass
 
 
+def cekaj_spremnost(provjera, sekundi: float = 120, korak: float = 2, spavaj=time.sleep, sat=time.monotonic) -> bool:
+    """Ponavlja `provjera()` dok ne vrati True ili ne istekne `sekundi`; True ako je spremno."""
+    kraj = sat() + sekundi
+    while True:
+        if provjera():
+            return True
+        if sat() >= kraj:
+            return False
+        spavaj(korak)
+
+
+def postgres_spreman(kontejner: str) -> bool:
+    """pg_isready preko lokalnog socketa u spremniku; pri hladnom startu Dockera socket kasni."""
+    try:
+        r = subprocess.run(["docker", "exec", kontejner, "pg_isready", "-U", "ductus", "-d", "postgres", "-q"],
+                           capture_output=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        return False
+    return r.returncode == 0
+
+
 def pripremi_redovni(kontejner: str, baza: str) -> int:
     if baza in NEDIRATI_BAZE:
         raise SystemExit(f"ODBIJENO: alat ne stvara iznova bazu {baza}")
+    if not cekaj_spremnost(lambda: postgres_spreman(kontejner)):
+        print(f"ODBIJENO: Postgres u {kontejner} nije spreman ni nakon 120 s (pg_isready)")
+        return 1
     r = psql(kontejner, "postgres", f"DROP DATABASE IF EXISTS {baza} WITH (FORCE);\nCREATE DATABASE {baza} OWNER ductus;\n")
     if r.returncode != 0:
         print(f"ODBIJENO: stvaranje baze {baza} nije uspjelo: {r.stderr.strip()[:300]}")
@@ -865,6 +889,11 @@ def samotest() -> int:
             raise AssertionError(los)
         except SystemExit:
             pass
+    odgovori, spavanja = iter([False, False, True]), []
+    assert cekaj_spremnost(lambda: next(odgovori), sekundi=10, spavaj=spavanja.append, sat=lambda: 0)
+    assert spavanja == [2, 2]
+    sat_niz = iter([0, 1, 3, 5])
+    assert not cekaj_spremnost(lambda: False, sekundi=4, spavaj=lambda _: None, sat=lambda: next(sat_niz))
     a = gotenberg_run_args()
     assert GOTENBERG_SLIKA in a and "@sha256:" in GOTENBERG_SLIKA and len(GOTENBERG_SLIKA.split(":")[-1]) == 64
     assert a[a.index("-p") + 1] == f"127.0.0.1:{GOTENBERG_PORT}:3000" and not any("0.0.0.0" in x for x in a)
