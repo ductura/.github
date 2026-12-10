@@ -12,7 +12,7 @@ Hrvatska verzija je u odjeljcima 1 do 12. Engleska verzija je zaseban odjeljak (
 
 Ova politika vrijedi za studente i nastavnike (mentore) koji koriste uslugu Ductura za pisanje, evidenciju nastanka i predaju radova. Piše se jasnim jezikom: što prikupljamo, zašto, tko to vidi, koliko dugo čuvamo i što možete zatražiti.
 
-Prijava u Ducturu je isključivo preko sustava **AAI@EduHr**. Ductura ne traži ni ne ssprema vašu lozinku.
+Prijava u Ducturu je isključivo preko sustava **AAI@EduHr**. Ductura ne traži ni ne sprema vašu lozinku.
 
 ## 2. Tko je tko (voditelj i izvršitelj)
 
