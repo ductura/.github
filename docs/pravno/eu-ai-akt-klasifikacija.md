@@ -42,7 +42,7 @@ Izvor: `docs/ductus/PRODUCT.md`, `docs/ductus/DECISIONS.md`, `docs/ductus/contra
 | F5 | Provjera oblika rada (Lekta) | **[UPIŠI: koristi li Lekta model]** | sustav | Ne. | U aplikaciji „nedostupno” do odluke Q-11. |
 | F6 | Izjava o korištenju AI-ja (FPZG čl. 9 i 15) | Ne (obrazac koji student potvrđuje) | student | Ne. | D-40, D-41. |
 | F7 | Kontrolna točka uživo (kratko pisanje na fakultetu) | **Ne.** „Nastavnik ljudski uspoređuje, Ductus ništa ne analizira” (D-55). | nastavnik | Ne. | Isključeno do mišljenja; pitanje Priloga III. t. 3(d) je otvoreno (pitanje 16). |
-| F8 | Ocjenjivanje, rangiranje, detektor AI teksta, procjena „ljudskosti” | **Ne postoje** i zabranjeni su (PRODUCT §3, §5 pr. 2). | – | – | Zabranjeni izrazi štite sučelje (`scripts/forbidden-terms/`). |
+| F8 | Ocjenjivanje, rangiranje, detektor AI teksta, procjena „ljudskosti” | **Ne postoje** i zabranjeni su (PRODUCT §3, §5 pr. 2). | – | – | Zabranjeni izrazi štite sučelje (skener `scripts/forbidden-terms/` u repozitorijima WEB i SRV). |
 
 ## 4. Prilog III. t. 3 (obrazovanje): zašto F1 nije visokorizičan
 
@@ -60,7 +60,7 @@ Visokorizični su UI sustavi namijenjeni, među ostalim: (a) odlučivanju o upis
 
 **Zaštite koje to drže (provjeriti da postoje i prolaze):**
 - test da izlaz pomoćnika ne ulazi u ocjenu, rubriku ni nastavnički sažetak **[UPIŠI: naziv testa i putanja]**;
-- skener zabranjenih izraza u sučelju (`scripts/forbidden-terms/`);
+- skener zabranjenih izraza u sučelju (skener `scripts/forbidden-terms/` u repozitorijima WEB i SRV);
 - pravilo da oznake („za pregled”, podudaranje) ne blokiraju predaju i ne ulaze u izvoz.
 
 **Otvoreno za pravnika:** (1) vrijedi li pomoćna uloga (lektura, prijevod) kao iznimka od označavanja iz čl. 50. st. 2; (2) je li ikoja namjena blizu t. 3(b) (pitanje 25); (3) primjenjuje li se t. 3(d) na kontrolnu točku uživo bez AI-ja (pitanje 16).
