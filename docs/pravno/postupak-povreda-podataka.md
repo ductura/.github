@@ -70,7 +70,7 @@ Koraci:
 
 1. **Zaustavi.** Ograniči štetu: gašenje ili povrat po postupcima „Gašenje” i „Povrat” (`OPERATIONS.md` „Incident”, korak 6). Ostale dostupne radnje (npr. ograničenje pristupa): **[UPIŠI: dostupne radnje]**. Radi odgovorna osoba operatera. U pilotu, ako je događaj okidač STOP-a (neovlašten pristup, gubitak rada, lažan status), odlučuje osoba koja smije zaustaviti pilot (`OPERATIONS.md` „STOP”).
 2. **Sačuvaj dokaze.** Ne briši zapise ni zahvaćene podatke. Zabilježi izdanje (commit SHA) na kojem se događaj dogodio.
-3. **Utvrdi opseg** bez otvaranja sadržaja radova. Operater po pravilu ne vidi sadržaj studentskog rada (D-172). Opseg se utvrđuje iz zapisa pristupa, revizijskog traga i brojeva.
+3. **Utvrdi opseg** bez otvaranja sadržaja radova. Operater po pravilu ne vidi sadržaj studentskog rada (D-172). Opseg se utvrđuje iz zapisa pristupa, zapisa odbijenih operatorskih zahtjeva i brojeva; trag samih operatorskih radnji je planiran.
 4. **Odgovori na pitanja procjene:**
 
 | Pitanje | Odgovor |
@@ -131,7 +131,7 @@ Pravila certificiranja AAI@EduHr traže objavljenu politiku privatnosti i godiš
 ### 3.7 Oporavak i zatvaranje
 
 1. Ukloni uzrok. Ispravak ide kao novo izdanje redovnim putem pregleda (`OPERATIONS.md` „Incident”, korak 7); pojedinosti nalaza ostaju u privatnom repozitoriju operatera.
-2. Ako treba povrat podataka: postupak „Povrat” u `OPERATIONS.md`. Kopije i proba povrata su **planirano**; dok proba ne prođe, povrat iz kopije nije dokazan.
+2. Ako treba povrat podataka: postupak „Povrat” u `OPERATIONS.md`. Alat za šifriranu kopiju baze i vraćanje je izgrađen; redovito pokretanje i proba povrata na stvarnoj kopiji su **planirano**. Dok proba ne prođe, povrat iz kopije nije dokazan.
 3. Dostavi fakultetu završno izvješće: uzrok, opseg, mjere, što se mijenja da se ne ponovi. Rok: **[UPIŠI]**.
 4. Ponovno pokretanje nakon STOP-a: prema `OPERATIONS.md` „STOP” (prijedlog: traži fakultet i operatera te zapis incidenta).
 5. Upiši u evidenciju datum zatvaranja. Zapis se zatvara tek kad je fakultet potvrdio primitak završnog izvješća.
@@ -200,5 +200,5 @@ Pravila certificiranja AAI@EduHr traže objavljenu politiku privatnosti i godiš
 | Vodi li operater evidenciju i u ime fakulteta; rok čuvanja | pravnik | **[PRAVNIK]** |
 | Mjesto vođenja evidencije i zapisa incidenta | Daniel | **[UPIŠI]** |
 | Rokovi obavijesti u ugovorima s podizvršiteljima | Daniel | **[UPIŠI]** |
-| Automatska upozorenja (ne postoje; prijedlog) i kopije s probom povrata (planirano) | operater | **[UPIŠI: stanje]** |
+| Automatska upozorenja (ne postoje; prijedlog) i kopije s probom povrata (alat izgrađen; redovito pokretanje i proba planirano) | operater | **[UPIŠI: stanje]** |
 | Proba ovog postupka prije pilota (vježba s izmišljenim podacima) | operater, fakultet | **[UPIŠI: datum]** |
