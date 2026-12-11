@@ -38,6 +38,7 @@ Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10).
 - Boja stanja boji samo oznaku, stupac, luk ili liniju (najmanje 3 : 1). Tekst ostaje u boji teksta.
 - Boja nikad ne stoji sama: uz nju je uvijek riječ stanja ili ikona.
 - Zajednički prag za udjele: ispod 60 % u redu, ispod 80 % srednje, ispod 92 % visoko, inače kritično (`levelOfShare`). Mjera s vlastitim pragom navodi ga u planu svog ekrana.
+- Stanje veze ili sastavnice nije izmjerena vrijednost i ne koristi ove četiri boje. Ima vlastitu oznaku (`StatusMark`) uz riječ: „Radi” je kvačica u boji `--synced`, „Nedostupno” križić u boji `--error`, a „Nije postavljeno” i „Nije provjereno” crtica u prigušenoj boji teksta.
 - Boje serija na grafu nisu boje stanja i ne smiju im nalikovati.
 - Svijetle vrijednosti su izmjerene unaprijed; vrijede kad se odobri svijetla tema.
 
