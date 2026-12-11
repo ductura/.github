@@ -28,7 +28,34 @@ Stanje u kodu danas:
 | P3 | Natpis uloge za operatera pod imenom: „Operater”. | Danas nema natpisa. Prijedlog zadatka: OP-ULOGA-NATPIS. |
 | P4 | Lažni poslužitelj: dodati pravi operaterski račun, a „Oto Operić” ostaviti kao administratora ili ga pretvoriti u operatera. | Bez toga se operaterov pogled ne može lokalno pregledati ni snimiti. Posao SRV-a (`packages/test-fakes`). Prijedlog: OP-LAZNI-RACUN. |
 
-P1 i P2 mijenjaju prava i zato su kritični zadaci (§4); dizajnerski PR-ovi ih ne diraju. Dok se ne odluči, ekrani se dizajniraju prema pravima kakva su danas u kodu.
+P1 i P2 mijenjaju prava i zato su kritični zadaci (§4); dizajnerski PR-ovi ih ne diraju.
+
+### Odluka o ovlastima (Daniel 11. 12.: „ti to odluči”; odlučio Design Studio)
+
+Načelo: najmanje potrebne ovlasti i razdvajanje dužnosti (NIST SP 800-53 AC-5 i AC-6). Tko nadzire sustav, ne mijenja ga; tko upravlja ustanovom, odgovara za njezine postavke. Isti raspored imaju nadzorni alati (Grafana: Viewer gleda, Admin mijenja) i višekorisničke platforme (znak i popis dopuštenih adresa uređuje administrator korisnika, ne tehničko osoblje).
+
+| Područje | Operater (mrežni inženjer) | Administrator ustanove |
+|---|---|---|
+| Mjerila pilota, Stanje sustava, Topologija, Infrastruktura, Događaji sustava, Aktivne sesije | gleda (sesije bez imena osoba) | gleda |
+| Alati: dijagnostika (provjere koje ništa ne mijenjaju) | pokreće | pokreće |
+| Alati: popravak (sve što mijenja stanje) | ne | pokreće, uz potvrdu i zapis u Dnevnik radnji |
+| Postavke: mrežna sigurnost i IP pravila | samo čita | čita i sprema |
+| Postavke: vlastite (osobne) | sprema | sprema |
+| Sigurnosni ključ (vlastiti) | registrira i potvrđuje | registrira i potvrđuje |
+| Prijave problema | samo čita, bez imena prijavitelja | čita i mijenja stanje |
+| Dnevnik radnji | ne | čita |
+| Znak ustanove | ne | čita i sprema |
+| Upute | čita | čita |
+
+Odgovori na pitanja: P1: operater dobiva samo Prijave problema, i to za čitanje; Dnevnik radnji i Znak ustanove ostaju administratoru. P2: operater pokreće samo dijagnostiku, a Postavke mreže samo čita. P3: natpis „Operater”. P4: lažni poslužitelj dobiva pravi operaterski račun, „Oto Operić” postaje taj račun, a administrator ostaje zaseban.
+
+Razlika prema kodu danas (svaka je kritičan zadatak za `red.json`, provodi se na poslužitelju i u WEB-u, ne u dizajnerskom PR-u):
+
+- OP-PRAVA-POSTAVKE: operateru se oduzima spremanje mrežnih postavki i IP pravila.
+- OP-PRAVA-ALATI: operacije alata dijele se na dijagnostiku i popravak; popravak samo administratoru.
+- OP-PRAVA-PRIJAVE: operater čita Prijave problema bez imena prijavitelja; promjena stanja ostaje administratoru.
+
+Ekrani se dizajniraju prema ovoj tablici: gdje uloga samo čita, nema gumba za spremanje, nego oznaka „Samo za čitanje”.
 
 ## 2. Zajedničko za sve ekrane
 
