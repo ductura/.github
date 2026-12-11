@@ -49,7 +49,7 @@ Izvori iz kojih operater može saznati za povredu:
 | --- | --- |
 | Prijava korisnika gumbom „Prijavi problem” (zatvoren popis polja, bez sadržaja rada; D-69) | izgrađeno na poslužitelju; poziv iz sučelja **[UPIŠI: stanje]** (`docs/ops/NADZOR-PRIJEDLOG.md` §2) |
 | Zapis pristupa radu (tko je kada otvorio rad) | izgrađeno (upis) |
-| Revizijski trag radnji operatera | izgrađeno |
+| Revizijski trag radnji operatera | dijelom izgrađeno: odbijen pristup operatorskoj ruti se bilježi; trag samih radnji planirano |
 | Strukturirani zapisi poslužitelja s ID-om zahtjeva, bez teksta rada i osobnih podataka | izgrađeno |
 | Provjera zdravlja i spremnosti poslužitelja | izgrađeno |
 | Automatska upozorenja (pad, porast grešaka, neuspjeh kopije) | ne postoji; prijedlog, alat nije odabran (`docs/ops/NADZOR-PRIJEDLOG.md`) |
@@ -58,7 +58,7 @@ Izvori iz kojih operater može saznati za povredu:
 | Obavijest podizvršitelja o povredi kod njega | ovisi o ugovorima; dobavljači nisu ugovoreni **[UPIŠI: rokovi iz ugovora s podizvršiteljima]** |
 | Obavijest fakulteta, Srca ili treće osobe | **[UPIŠI: adresa za prijave]** |
 
-Izvor oznaka „izgrađeno” za zapise, ID zahtjeva, zdravlje, revizijski trag operatera i prijavu problema: `docs/ops/NADZOR-PRIJEDLOG.md` §2 (stanje koda 26. 11. 2026.); za zapis pristupa: `dpia-ulaz-za-fakultet.md` §1.4 i §2. Stanje prije upotrebe: **[UPIŠI: SHA i datum zadnje provjere]**.
+Izvor oznaka „izgrađeno” za zapise, ID zahtjeva, zdravlje i prijavu problema: `docs/ops/NADZOR-PRIJEDLOG.md` §2 (stanje koda 26. 11. 2026.); za revizijski trag operatera: kod poslužitelja na glavnoj grani 11. 12. 2026.; za zapis pristupa: `dpia-ulaz-za-fakultet.md` §1.4 i §2. Stanje prije upotrebe: **[UPIŠI: SHA i datum zadnje provjere]**.
 
 Koraci:
 
