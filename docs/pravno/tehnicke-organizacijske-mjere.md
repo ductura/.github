@@ -31,7 +31,7 @@ Putanje u stupcu Dokaz: bez prefiksa su u ovom repozitoriju (`ductura/.github`);
 | Šifriranje u mirovanju (baza, pohrana objekata) | Ovisi o dobavljaču poslužitelja i pohrane. | **[UPIŠI: provjeriti]** | **[UPIŠI: dokument dobavljača]** |
 | Token sesije spremljen kao hash | Token je 32 slučajna bajta. U bazi stoji samo njegov SHA-256. | izgrađeno | `Institution_server: server/session/session-token.ts`, `server/session/README.md` |
 | Privatni ključ potpisa ne napušta KMS | Privatni ključ ostaje u KMS-u. Aplikacija dobiva potpis, nikad ključ (D-71). Bez postavki KMS-a proces radi s potpisnikom koji sve odbija. | izgrađeno (kod); uključenost u produkciji **[UPIŠI: provjeriti]** | `Institution_server: server/external/keys/`, `docs/OPERATIONS.md` §1 |
-| Šifrirane sigurnosne kopije (`age`) | Kopije baze šifriraju se alatom `age` prije slanja izvan poslužitelja. | odluka; provedba planirano | poglavlje 5; `docs/ductus/backend/baza-i-pogon.md` §4.7 |
+| Šifrirane sigurnosne kopije (`age`) | Kopije baze šifriraju se alatom `age` prije nego što nastanu na disku. | izgrađeno (alat) | poglavlje 5 |
 | Tajne izvan repozitorija | Tajne su u varijablama okoline. Proces pri pokretanju imenuje neispravnu varijablu, nikad njezinu vrijednost. | izgrađeno | `Institution_server: docs/OPERATIONS.md` §2, `server/config/environment.ts` |
 
 ## 2. RLS i prava u bazi
@@ -80,14 +80,14 @@ Putanje u stupcu Dokaz: bez prefiksa su u ovom repozitoriju (`ductura/.github`);
 
 | Mjera | Opis | Stanje | Dokaz |
 | --- | --- | --- | --- |
-| Ručna logička kopija baza | Operater skriptom radi `pg_dump` glavne baze i baze zapisa, računa SHA-256 i odmah provjerava povrat na lokalnoj bazi usporedbom broja redaka. | izgrađeno (ručno pokretanje) | `Institution_server: scripts/prod/kopija-baze.sh` |
-| Zakazana dnevna kopija | Kopija po rasporedu, bez ručnog pokretanja. Raspoređivač se još nigdje ne pokreće. | planirano | `Institution_server: server/backup/README.md` |
+| Logička kopija svih baza | Naredba radi `pg_dump` svake baze i za svaku bilježi SHA-256 i veličinu u manifest. Pokreće je operater. | izgrađeno (alat; ručno pokretanje) | `Institution_server: docs/pogon/backup.md`, `scripts/operations/backup/` |
+| Zakazana dnevna kopija | Kopija po rasporedu, bez ručnog pokretanja. Raspoređivač postoji u kodu, a još ga ništa ne pokreće. Prvo stvarno pokretanje: **[UPIŠI: datum]**. | planirano (kod postoji, raspored ne) | `Institution_server: server/backup/README.md` |
 | Povrat na točku u vremenu (PITR) | Usluga dobavljača baze. Uključenost i dubina: **[UPIŠI: provjeriti]**. | **[UPIŠI: provjeriti]** | `docs/ductus/backend/baza-i-pogon.md` §4.7; **[UPIŠI: postavka dobavljača]** |
-| Šifriranje kopija alatom `age` | Kopija se šifrira prije nego što napusti poslužitelj. | odluka (POGON-KLJUC-ODLUKA, **[UPIŠI: datum odluke]**); provedba planirano | **[UPIŠI: poveznica na zapis odluke]** |
+| Šifriranje kopija alatom `age` | Izlaz `pg_dump` ide izravno u `age`, pa nešifrirana kopija ne nastaje na disku. Bez javnog ključa naredba odbija rad. Privatni ključ nije na poslužitelju. | izgrađeno (alat); odluka POGON-KLJUC-ODLUKA, **[UPIŠI: datum odluke]** | `Institution_server: server/backup/age-encryptor.ts`, `docs/pogon/backup.md`; **[UPIŠI: poveznica na zapis odluke]** |
 | Dva `age` ključa čuvana offline | Ključevi za dešifriranje kopija su dva i čuvaju se izvan mreže. Tko ih čuva i gdje: **[UPIŠI: čuvari ključeva, bez imena u javnoj verziji]**. | odluka (POGON-KLJUC-ODLUKA) | **[UPIŠI: poveznica na zapis odluke]** |
-| Kopija izvan poslužitelja u EU | Šifrirane kopije idu u pohranu objekata u EU. Dobavljač i lokacija: **[UPIŠI: dobavljač i regija]**. | odluka (POGON-OFFSITE-ODLUKA, **[UPIŠI: datum odluke]**); provedba planirano | **[UPIŠI: poveznica na zapis odluke]** |
-| Replika spremnika dokaza | Druga kopija pohrane objekata. | planirano | `docs/ductus/backend/baza-i-pogon.md` §4.7 |
-| Kopije se ne spremaju u repozitorij | Kopija sadrži stvarne podatke i ne ulazi u repozitorij. | odluka (pravilo u skripti) | `Institution_server: scripts/prod/kopija-baze.sh` |
+| Kopija izvan poslužitelja u EU | Šifrirane kopije i manifest šalju se u pohranu objekata i nakon slanja ponovno provjeravaju. Korak postoji u alatu; račun i spremnik još nisu postavljeni. Dobavljač i lokacija: **[UPIŠI: dobavljač i regija]**. | izgrađeno (alat); uključenost **[UPIŠI: provjeriti]**; odluka POGON-OFFSITE-ODLUKA, **[UPIŠI: datum odluke]** | `Institution_server: server/backup/s3-offsite.ts`, `docs/pogon/backup.md`; **[UPIŠI: poveznica na zapis odluke]** |
+| Rok čuvanja kopija | Alat briše skupove starije od zadanog roka (zadano 30 dana), tek kad je novi skup potpun. Izbrisani podatak zato ostaje u kopijama najviše toliko. Odlučeni rok: **[UPIŠI: rok]**. | izgrađeno (alat) | `Institution_server: docs/pogon/backup.md` |
+| Kopija pohrane objekata | Druga kopija spremnika dokaza. | planirano | `docs/ductus/backend/baza-i-pogon.md` §4.7 |
 
 Zapisi odluka POGON-OFFSITE-ODLUKA i POGON-KLJUC-ODLUKA nisu u ovom repozitoriju. Ovdje stoji samo ono što je odlučeno: dva `age` ključa čuvana offline i pohrana objekata u EU.
 
@@ -95,6 +95,7 @@ Zapisi odluka POGON-OFFSITE-ODLUKA i POGON-KLJUC-ODLUKA nisu u ovom repozitoriju
 
 | Mjera | Opis | Stanje | Dokaz |
 | --- | --- | --- | --- |
+| Vraćanje iz kopije | Naredba prije vraćanja provjerava manifest i SHA-256. Vraća samo u lokalnu bazu, osim uz izričitu potvrdu vlasnika. Test u CI-ju radi stvarnu kopiju i vraćanje i uspoređuje svaku tablicu. | izgrađeno (alat i test) | `Institution_server: scripts/operations/backup/restore.ts`, `tests/db/backup-restore.integration.test.ts` |
 | Alat za probu povrata | Skripta provjerava vraćenu bazu i spremnik: evidencija brisanja mora odgovarati potpisanoj kontrolnoj točki, a izbrisana stavka se ne smije vratiti. Radi samo na lokalnoj ili testnoj meti. | izgrađeno (alat) | `Institution_server: scripts/operations/restore-drill/README.md`, `server/deletion/restore-drill/` |
 | Potpisana kontrolna točka brisanja | Lanac hasheva nad zapisima brisanja, potpisan. Služi da povrat iz kopije ne vrati ono što je izbrisano. | izgrađeno (kod) | `Institution_server: server/deletion/README.md` |
 | Proba povrata na stvarnoj kopiji | „Kopija postoji tek kad je povrat dokazan.” Proba dosad radi samo s izmišljenim podacima. Datum prve probe: **[UPIŠI: datum]**. | prijedlog | `docs/plan/POGON-PROBA-POVRATA.md` |
@@ -134,9 +135,9 @@ Zapisi odluka POGON-OFFSITE-ODLUKA i POGON-KLJUC-ODLUKA nisu u ovom repozitoriju
 | --- | --- | --- | --- |
 | Tjedna ažuriranja ovisnosti | Dependabot tjedno otvara PR-ove za pakete i akcije. Ništa se ne spaja samo. | izgrađeno | `Institution_server: .github/dependabot.yml`; `Institution_front_web_chrome: .github/dependabot.yml` |
 | Popis sastavnica (SBOM) | CI iz zaključanih produkcijskih ovisnosti radi SBOM (CycloneDX). | izgrađeno | `Institution_server: .github/workflows/ci.yml` |
-| Traženje tajni u povijesti | Zajednički tijek pretražuje cijelu povijest repozitorija. Poziv iz repozitorija poslužitelja i weba: **[UPIŠI: provjeriti]**. | izgrađeno (alat) | `.github/workflows/secret-scan.yml` |
-| Pregled novih ovisnosti | Zajednički tijek ruši PR koji dodaje ovisnost s poznatom ranjivošću. Poziv iz repozitorija: **[UPIŠI: provjeriti]**. | izgrađeno (alat) | `.github/workflows/dependency-review.yml` |
-| Pretraga poznatih ranjivosti | Zajednički tijek provjerava sve zaključane ovisnosti. Poziv iz repozitorija: **[UPIŠI: provjeriti]**. | izgrađeno (alat) | `.github/workflows/osv-scan.yml` |
+| Traženje tajni u povijesti | Zajednički tijek pretražuje cijelu povijest repozitorija. Poziv iz repozitorija poslužitelja i weba: **[UPIŠI: provjeriti]**. | **[UPIŠI: provjeriti]** | `.github/workflows/secret-scan.yml` |
+| Pregled novih ovisnosti | Zajednički tijek ruši PR koji dodaje ovisnost s poznatom ranjivošću. Poziv iz repozitorija: **[UPIŠI: provjeriti]**. | **[UPIŠI: provjeriti]** | `.github/workflows/dependency-review.yml` |
+| Pretraga poznatih ranjivosti | Zajednički tijek provjerava sve zaključane ovisnosti. Poziv iz repozitorija: **[UPIŠI: provjeriti]**. | **[UPIŠI: provjeriti]** | `.github/workflows/osv-scan.yml` |
 | Adresa za prijavu propusta | Propust se prijavljuje e-poštom, ne javnim issueom. | izgrađeno | `Institution_front_web_chrome: SECURITY.md` |
 | Postupak s nalazima | Sigurnosni nalazi vode se u privatnom repozitoriju operatera. Trijaža u 24 sata. Popravak počinje testom koji pada. Tko je našao, ne pregledava vlastiti nalaz. | odluka (postupak) | `docs/ductus/SECURITY.md` §7 |
 | Neovisno testiranje (pen-test) | Vanjski pregled prije pilota: **[UPIŠI: izvođač i datum]**. | planirano | `docs/pravno/dpia-ulaz-za-fakultet.md` |
@@ -172,4 +173,4 @@ Zapisi odluka POGON-OFFSITE-ODLUKA i POGON-KLJUC-ODLUKA nisu u ovom repozitoriju
 
 `docs/ductus/SECURITY.md`; `docs/ductus/backend/baza-i-pogon.md` §4.7 do §4.9; `docs/ductus/DECISIONS.md` (D-09, D-30, D-71, D-91, D-92, D-93, D-172); `docs/plan/POGON-PROBA-POVRATA.md`; `docs/pravno/ugovor-o-obradi-dpa.md`; `docs/pravno/dpia-ulaz-za-fakultet.md`; zajednički tijekovi u `.github/workflows/`.
 
-Kod poslužitelja provjeren je čitanjem na stanju od 29. 11. 2026., kod web aplikacije na stanju od 11. 12. 2026. Stanja „izgrađeno” treba ponovno provjeriti na svježoj glavnoj grani prije potpisa. Mjere se mijenjaju s kodom; kod je mjerodavan, ovaj dokument ga samo sažima.
+Kod poslužitelja provjeren je čitanjem na stanju od 29. 11. 2026., kod web aplikacije na stanju od 11. 12. 2026. Putanje iz stupca Dokaz, poglavlja 5 i 6 te trag operatorskih radnji provjereni su na glavnoj grani 11. 12. 2026. Stanja „izgrađeno” treba ponovno provjeriti na svježoj glavnoj grani prije potpisa. Mjere se mijenjaju s kodom; kod je mjerodavan, ovaj dokument ga samo sažima.
