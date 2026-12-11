@@ -24,6 +24,24 @@ Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10).
 - Tokeni boja prelaze u OKLCH (§3/8); heks vrijednosti gore su polazne.
 - Tema: zasad je odobrena samo tamna tema, i tokeni gore su tamni. Svijetli tokeni (podloga #faf9f5) dodaju se ovdje kad se odobri svijetla tema; do tada se dio §3/8 o svijetloj temi odnosi samo na nju.
 
+### Boje stanja (operaterske ploče)
+
+Četiri boje govore u kojem je stanju izmjerena vrijednost (DIZ-INFRA, OP-PLOCICE-STANJA; plan `OPERATER-EKRANI.md` §2). Žive u `packages/ui` `charts` (`--tone-*`) i ne koriste se ni za što drugo.
+
+| Stanje | Riječ | Tamna tema | Kontrast prema ploči #2e2e2b | Svijetla tema | Kontrast prema ploči #faf9f6 |
+|---|---|---|---|---|---|
+| ok | U redu | #4fae7b | 4,98 | #2e7d55 | 4,77 |
+| medium | Srednje | #5a94dc | 4,35 | #3a6fb8 | 4,81 |
+| high | Visoko | #e08a3c | 5,10 | #b35f14 | 4,37 |
+| critical | Kritično | #e8604f | 4,03 | #c23a2b | 5,07 |
+
+- Boja stanja boji samo oznaku, stupac, luk ili liniju (najmanje 3 : 1). Tekst ostaje u boji teksta.
+- Boja nikad ne stoji sama: uz nju je uvijek riječ stanja ili ikona.
+- Zajednički prag za udjele: ispod 60 % u redu, ispod 80 % srednje, ispod 92 % visoko, inače kritično (`levelOfShare`). Mjera s vlastitim pragom navodi ga u planu svog ekrana.
+- Stanje veze ili sastavnice nije izmjerena vrijednost i ne koristi ove četiri boje. Ima vlastitu oznaku (`StatusMark`) uz riječ: „Radi” je kvačica u boji `--synced`, „Nedostupno” križić u boji `--error`, a „Nije postavljeno” i „Nije provjereno” crtica u prigušenoj boji teksta.
+- Boje serija na grafu nisu boje stanja i ne smiju im nalikovati.
+- Svijetle vrijednosti su izmjerene unaprijed; vrijede kad se odobri svijetla tema.
+
 ### Pristupačnost (uvijek)
 
 - Kontrast po WCAG 2.2 AA: tekst najmanje 4,5 : 1, veliki tekst, ikone i rubovi kontrola najmanje 3 : 1. CI provjerava axeom; pravilo se ne slabi.
