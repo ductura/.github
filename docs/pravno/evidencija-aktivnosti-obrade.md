@@ -37,7 +37,7 @@ Jedan primjerak po voditelju (fakultetu). Ako operater radi za više fakulteta, 
 | K-10 | Prijava problema (O-11) | Opis problema do 1000 znakova i zatvoreni tehnički kontekst, bez teksta rada. Klasa 31 | izgrađeno (API put); čitanje za podršku je zaseban korak |
 | K-11 | Prihvat pravnih tekstova (O-12) | Tko je prihvatio koju verziju uvjeta i politike i kada (D-301) | **[UPIŠI: stanje]** |
 | K-12 | Zapisi rada sustava (O-2) | Zatvoreni kodovi grešaka bez imena, identifikatora osoba i teksta rada. Upozorenja spremnika evidencije nose identifikator ustanove, paketa i hash odsječka. Središnji zapis događaja sa skraćenom IP adresom i identifikatorom zahtjeva: **[UPIŠI: potvrditi što se sprema]** | dijelom izgrađeno; opseg i rok otvoreni |
-| K-13 | Sigurnosne kopije (O-15) | Kopije baze i pohrane objekata, sve klase. Klasa 29 | planirano; rok po vrsti kopije nije odlučen (D-12) |
+| K-13 | Sigurnosne kopije (O-15) | Kopije baze i pohrane objekata, sve klase. Klasa 29 | alat za šifriranu kopiju baze izgrađen; redovito pokretanje i kopija pohrane objekata planirano; rok po vrsti kopije nije odlučen (D-12) |
 | K-14 | Evaluacija pilota (O-16) | Ankete i razgovori, odvojeno od evidencije nastanka. Klasa 8 | planirano |
 | K-15 | Uzajamna recenzija i izvozni paket (O-17, O-18) | Tuđi rad u krugu anonimne recenzije (recenzent je neutralna uloga). Paket vlastitih podataka studenta s poveznicom od 24 sata (D-173). Klasa 20 | **[UPIŠI: stanje; izvori se razlikuju, vidi §7 t. 6]** |
 | A-5 | Prijenosi u treću zemlju i zaštitne mjere (t. c) | Jedini predviđeni prijenos: AI pomoćnik, OpenAI Ireland Ltd, standardne ugovorne klauzule (SCC 2021). Vrijedi samo kad je pomoćnik uključen. Pojedinosti u §2. Ostali dobavljači: **[UPIŠI: lokacije i mehanizmi iz ugovora]** | za prave studente nema prijenosa dok je pomoćnik isključen |
@@ -71,7 +71,7 @@ Ispitanici: S student, N nastavnik ili mentor, O osoblje ustanove s ulogom u sus
 | B-11 | Podrška: prijava problema | S, N | opis problema i zatvoreni tehnički kontekst, bez teksta rada. Klasa 31 | podrška operatera | ne | **[UPIŠI]** | izgrađeno (API put) |
 | B-12 | Sigurnost i rad sustava: tehnički zapisi | S, N, O | događaji, skraćena IP adresa i identifikator zahtjeva **[UPIŠI: potvrditi što se sprema]**; bez teksta rada | operater | **[UPIŠI]** | **[UPIŠI]** (otvoreno) | dijelom izgrađeno |
 | B-13 | Prihvat uvjeta i politike | S, N, O | verzija prihvaćenog teksta i vrijeme (D-301) | operater | ne | **[UPIŠI]**; stara verzija teksta se ne briše | **[UPIŠI: stanje]** |
-| B-14 | Sigurnosne kopije | svi | sve klase; klasa 29 | dobavljač kopija **[UPIŠI]** | **[UPIŠI]** | rok po vrsti kopije **[UPIŠI]** (D-12) | planirano |
+| B-14 | Sigurnosne kopije | svi | sve klase; klasa 29 | dobavljač kopija **[UPIŠI]** | **[UPIŠI]** | rok po vrsti kopije **[UPIŠI]** (D-12) | alat za šifriranu kopiju baze izgrađen; redovito pokretanje i kopija pohrane objekata planirano |
 | B-15 | Evaluacija pilota | S, N | ankete i razgovori. Klasa 8 | tim pilota **[UPIŠI]** | **[UPIŠI]** | prijedlog „do kraja evaluacije” | planirano |
 | B-16 | Uzajamna recenzija; izvoz vlastitih podataka | S | tuđi rad u krugu recenzije; izvozni paket. Klasa 20 | recenzent (neutralna uloga), nastavnik; student | ne | izvozni paket: 24 sata (odluka D-173, D-273) | **[UPIŠI: stanje]** |
 
@@ -88,7 +88,7 @@ Dobavljači **nisu ugovoreni ni konačno odabrani** (D-08, dio o dobavljačima j
 | Hosting poslužitelja i baze: **[UPIŠI: dobavljač]** | poslužitelj, baza, kopije baze | **[UPIŠI]** (ugovor o obradi, Prilog 3, navodi EU, Frankfurt) | **[UPIŠI]** | DPA **[UPIŠI: da/ne, datum]** |
 | Hosting web aplikacije: **[UPIŠI: dobavljač, samo ako se koristi]** | web aplikacija i rub | **[UPIŠI]** | **[UPIŠI]** | DPA **[UPIŠI]** |
 | Pohrana objekata: **[UPIŠI: dobavljač]** | odsječci evidencije, jedan spremnik po domeni ustanove (D-102) | **[UPIŠI]** | **[UPIŠI]** | nije izabrano |
-| Dobavljač kopija: **[UPIŠI]** | šifrirana kopija baze i objekata | **[UPIŠI]** | **[UPIŠI]** | planirano |
+| Dobavljač kopija: **[UPIŠI]** | šifrirana kopija baze i objekata | **[UPIŠI]** | **[UPIŠI]** | alat izgrađen; račun i redovito pokretanje planirano |
 | AWS KMS | potpis potvrda; prima samo prefiksirani digest (D-92) | **[UPIŠI: regija u EU, ako se potvrdi]** | **[UPIŠI]** | planirano (D-71, D-92) |
 | OpenAI Ireland Ltd | odgovor AI pomoćnika (D-316) | EU projekt, ako ga Daniel uključi **[UPIŠI: da/ne, datum]** | **da; SCC 2021, ne DPF** | DPA od 1. 1. 2026.; za prave studente isključeno |
 | Praćenje grešaka, nadzor dostupnosti, e-pošta | **[UPIŠI: samo ako se uvede]** | **[UPIŠI]** | **[UPIŠI]** | planirano; nije odabrano |
@@ -127,7 +127,7 @@ Odlučena su samo tri roka. Sve ostalo je prijedlog ili nepoznato (D-30 je prije
 | 1, 2, 4 do 7, 9 do 11, 14, 26, 28, 31 | Račun, ime, nastava, uloge, obavijesti, zadaci, pravila, dokument, kontrolne točke, trag ovlasti, evidencija brisanja, prijave problema | **[UPIŠI]** | nepoznato | nema brisanja |
 | | Ocjena i kriteriji ocjene | **[UPIŠI]** | nepoznato | **[UPIŠI]** |
 | | Tehnički zapisi rada sustava | **[UPIŠI]** | nepoznato | **[UPIŠI]** |
-| 29 | Kopije | rok po vrsti kopije **[UPIŠI]** (D-12). PITR od 3 dana je tehnička postavka, ne rok | nepoznato | planirano |
+| 29 | Kopije | rok po vrsti kopije **[UPIŠI]** (D-12). PITR od 3 dana je tehnička postavka, ne rok | alat kopije briše skupove starije od zadanog roka (zadano 30 dana) | alat za šifriranu kopiju baze izgrađen; redovito pokretanje i kopija pohrane objekata planirano |
 | 30 | Lokalni dnevnik u pregledniku | živi do sinkronizacije; briše se pri odjavi. Rok trajanja **[UPIŠI]** (D-118, D-122) | nepoznato | izgrađeno |
 
 Izbrisani podatak može ostati u kopijama do isteka njihova roka. Brisanje u kopijama i brisanje računa nisu izgrađeni. Povlačenje studenta: predani radovi ostaju po pravilima fakulteta, ostalo se briše (D-12).
