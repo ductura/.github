@@ -1,0 +1,131 @@
+# Reusable promotion of a commit of main to the protected branch `produkcija`
+# (PROD-GRANA, Daniel 9. 12. 2026.). main is the integration branch and goes
+# to staging on every merge; production only gets a commit of main that passed
+# staging. Gates, all on the exact commit: ci-ok, the staging checks (A01–A10,
+# smoke), the migration check, then the owner's explicit approval as the
+# required reviewer of the environment `produkcija`. `produkcija` only moves
+# forward (fast-forward, never force); there are no PRs into it
+# (production-pr-guard.yml). Deploying `produkcija` stays with the owner.
+# Logic: scripts/production/promote.ts, checked out from this repository at
+# tool-sha; the caller's code is never checked out or run.
+# Caller (workflow_dispatch on main only; the run refuses any other ref):
+#   name: Promote production
+#   on:
+#     workflow_dispatch:
+#       inputs:
+#         sha: { description: Commit of main verified on staging, required: true, type: string }
+#   permissions: {}
+#   jobs:
+#     promote:
+#       permissions: { contents: write, checks: read, actions: read }
+#       uses: ductura/.github/.github/workflows/promote-production.yml@<40-char SHA> # promote-v1
+#       with:
+#         tool-sha: <the same 40-char SHA>
+#         sha: ${{ inputs.sha }}
+#         staging-checks: |
+#           <check run of A01–A10 on staging>
+#           <check run of the staging deploy and smoke>
+#         migration-check: <check run of the migration check, or none>
+#       secrets:
+#         promote-token: ${{ secrets.PROMOTE_TOKEN }}  # only if the branch ruleset blocks GITHUB_TOKEN
+# Owner settings (once per repository): environment `produkcija` with the
+# owner as required reviewer and deployment branch main; a ruleset on
+# `produkcija` that blocks deletion, force pushes and updates except this
+# promotion. Without required reviewers both jobs fail.
+name: promote-production
+on:
+  workflow_call:
+    inputs:
+      tool-sha:
+        description: The full SHA of this repository the caller pins in `uses:`
+        type: string
+        required: true
+      sha:
+        description: The full SHA of the commit of main to promote
+        type: string
+        required: true
+      staging-checks:
+        description: Check runs that must be green on the commit on staging (A01–A10, smoke), one per line
+        type: string
+        required: true
+      migration-check:
+        description: Check run of the migration check, or `none` for a repository without migrations
+        type: string
+        required: true
+    secrets:
+      promote-token:
+        description: Token allowed to update `produkcija` when its ruleset blocks GITHUB_TOKEN
+        required: false
+permissions: {}
+# One promotion per repository at a time; a queued one is never cancelled.
+concurrency:
+  group: promote-production-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  # Read only and before any approval is asked: a commit that fails a gate
+  # never reaches the owner.
+  verify:
+    name: Verify gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      checks: read
+      actions: read
+    steps:
+      - name: tool-sha is a full SHA
+        shell: bash
+        env:
+          TOOL_SHA: ${{ inputs.tool-sha }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$TOOL_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::tool-sha must be a full 40-character commit SHA"
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ductura/.github
+          ref: ${{ inputs.tool-sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Commit is on main and every gate is green
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROMOTE_MODE: verify
+          PROMOTE_SHA: ${{ inputs.sha }}
+          PROMOTE_STAGING_CHECKS: ${{ inputs.staging-checks }}
+          PROMOTE_MIGRATION_CHECK: ${{ inputs.migration-check }}
+        run: node scripts/production/promote.ts
+
+  # Waits for the owner's approval (required reviewer of the environment),
+  # reads every gate again and only then moves produkcija forward.
+  promote:
+    name: Promote to produkcija
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: produkcija
+    permissions:
+      contents: write
+      checks: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ductura/.github
+          ref: ${{ inputs.tool-sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Gates again, then fast-forward produkcija
+        env:
+          GITHUB_TOKEN: ${{ secrets.promote-token || github.token }}
+          PROMOTE_MODE: promote
+          PROMOTE_SHA: ${{ inputs.sha }}
+          PROMOTE_STAGING_CHECKS: ${{ inputs.staging-checks }}
+          PROMOTE_MIGRATION_CHECK: ${{ inputs.migration-check }}
+        run: node scripts/production/promote.ts
