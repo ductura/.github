@@ -491,9 +491,11 @@ Provjera: vitest server/source-lookup + server/http/citation-check; contracts:br
 
 Zašto: adapteri.test.ts:61-73 glumi sirovi Crossref, pa prolazi unatoč četirima razlikama. Test mora pasti dok se razlike ne poprave (V02a).
 
+**Isti PR kao V02a.** V01c i V02a idu u jedan PR, jer se svaki PR spaja samo uz zeleni `ci-ok` na točnom headu, a sam test bez popravka adaptera bio bi crven. U PR-u se prvo commita test i u opisu se pokaže da pada na baznoj reviziji, a zatim se dodaje popravak adaptera, s kojim je head zelen. V01c se ne spaja zasebno.
+
 Prihvat iz v1 (V01): vidi V01a.
 
-Dopuna prihvata u v2: Lažna ruta vraća oblik iz SRV ugovora (vektori iz server/contracts/vectors). Četiri slučaja: 200+not-found ne postaje found; retraction ne nestaje; zatvoren upit ne daje 422→unchecked; candidate se čita. Test pada na trenutnom kodu (dokaz u PR-u) i ostaje u repou.
+Dopuna prihvata u v2: Lažna ruta vraća oblik iz SRV ugovora (vektori iz server/contracts/vectors). Četiri slučaja: 200+not-found ne postaje found; retraction ne nestaje; zatvoren upit ne daje 422→unchecked; candidate se čita. Test pada na baznoj reviziji (dokaz u opisu PR-a) i prolazi na headu istog PR-a uz V02a, a zatim ostaje u repou.
 
 Provjera: vitest packages/lekta/ductura/adapteri.test.ts
 
@@ -505,7 +507,7 @@ Provjera: vitest packages/lekta/ductura/adapteri.test.ts
 | Vlasnik | Graditelj |
 | Risk | standard |
 | Od / naj / do | 2 / 2 / 3 |
-| Ovisi o | V01b, V01c |
+| Ovisi o | V01b (V01c ide u isti PR) |
 | Linear trag | DAN-406, DAN-1590 |
 | PR | da |
 | Iz v1 | V02 |
@@ -516,7 +518,7 @@ Prihvat iz v1 (V02): Isti scenariji prolaze na lokalnom sučelju i API-ju. Evide
 
 Kontrolni primjer ili granica iz v1 (V02): Nema izravnog poziva Crossrefu iz Ducturina preglednika. Nepoznat oblik odgovora se odbija. Bez promjene sigurnosnih ograničenja.
 
-Dopuna prihvata u v2: V01c zelen; nepoznat oblik odgovora se odbija; nema izravnog poziva Crossrefu iz preglednika; PRILAGODBE.patch nepromijenjen.
+Dopuna prihvata u v2: test iz V01c u istom PR-u pada na baznoj reviziji, a zelen je na headu; nepoznat oblik odgovora se odbija; nema izravnog poziva Crossrefu iz preglednika; PRILAGODBE.patch nepromijenjen.
 
 Provjera: vitest packages/lekta/ductura; pin.test.ts (418 datoteka)
 
@@ -1409,7 +1411,7 @@ Val je razina u grafu ovisnosti. Stavke istog vala mogu početi istodobno, ako i
 - Jedan vlasnik po datoteci i grani. Stavke istog vlasnika u istom valu idu jedna za drugom, ne istodobno.
 - Lokalno vrijede granice RAM-a (najmanje 2 GB slobodno na laptopu). Teški posao ide paralelno samo uz dovoljno slobodnog RAM-a. Pisci u oblaku: najviše 10 istodobno.
 - Poznati sukobi datoteka, koji se rade serijski bez obzira na val:
-  - V01c i V02a mijenjaju adapter (`packages/lekta/ductura/adapteri*`);
+  - V01c i V02a mijenjaju adapter (`packages/lekta/ductura/adapteri*`) i idu u jedan PR;
   - V01b, V02b i V04b mijenjaju SRV `server/http/citation-check.ts` i `server/source-lookup/citation-check.ts`.
 - Kritična stavka (N05) ulazi u vlak tek uz ODOBRENO na točnom headu. X01 mora biti gotov, a nalazi riješeni, prije V07.
 - Dok jedna stavka čeka CI ili pregled, vlasnik radi sljedeću neovisnu stavku iz istog ili idućeg vala.
