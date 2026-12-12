@@ -19,3 +19,4 @@ Izmjene se pregledavaju kroz PR u ovom repozitoriju; u `main` ulaze na vlasnikov
 
 Kopije plana u drugim repozitorijima i kod orkestratora samo su snimke; uređuje se samo ovdje (PLAN.md, odjeljak 10).
 - [Analitika za ustanovu i nastavnika: što postoji, što smije i prijedlog zadataka (PRIJEDLOG)](ANALITIKA-USTANOVA-ISTR.md)
+- [Provjera podudarnosti s izvorima: analiza tri dokumenta, provjera tvrdnji i prijedlog uz D-260 (PRIJEDLOG)](PROVJERA-PODUDARNOSTI-ISTR.md)
