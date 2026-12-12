@@ -269,6 +269,7 @@ Preporuke je napisala sesija LAB-SIGURNOST. **Daniel ih je potvrdio sve 12. 12. 
 - **Kako.**
   - Samo kao drugi stupanj nad doslovnim kandidatima, nikad kao samostalni detektor.
   - Prvi slučaj je prijevod, jer ga doslovni sloj po definiciji ne može uhvatiti, a Turnitin ga nudi.
+  - Za prijevod doslovni kandidati ne postoje, jer prevedeni odlomak i engleski izvor nemaju zajedničkih riječi, pa ih otisci i BM25 (§3.2) ne mogu dohvatiti. Zato prijevod dobiva vlastiti, međujezični prvi stupanj. U prvoj verziji to je usporedba vektorima nad cijelom zadanom literaturom (izvor (a)), koja je dovoljno mala da se cijela usporedi. Međujezični dohvat nad Hrčkom, Dabrom i webom (npr. strojni prijevod upita ili višejezični rijetki indeks) ne obećava se. On traži zasebno mjerenje i novu odluku.
   - Prikaz je „moguća sličnost po značenju”, uz izvorni odlomak usporedno.
   - Model radi lokalno i ne trenira se na radovima.
   - AI akt to ne čini visokorizičnim (Service Desk), ali se upisuje u DPIA.
