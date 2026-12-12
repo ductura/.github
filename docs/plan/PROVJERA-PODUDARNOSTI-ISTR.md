@@ -4,7 +4,7 @@ Zadatak: izravni Danielov nalog sesiji LAB-SIGURNOST, 12. 12. 2026. („zapiši 
 
 Ulaz su tri Danielova dokumenta od 12. 12. 2026.: istraživačka analiza „Kako konkurirati Turnitinu u Hrvatskoj” (PDF, 12 str.), tablica „Pohrana i hardver” i tablica „Hrvatski pilot model”. Dokumenti nisu u repou. Ovdje je sažetak, provjera i prijedlog.
 
-Ovo je prijedlog. Zadatke u `red.json` upisuje orkestrator, i to tek nakon Danielovih odluka iz §6.
+Analiza je prijedlog, a odluke iz §6.1 Daniel je potvrdio 12. 12. 2026. Zadatke u `red.json` upisuje orkestrator.
 
 ## 0. Okvir: D-260 je već odlučen
 
@@ -238,7 +238,7 @@ Proizvodno je to dodatak Ducture (D-260 t. 1), ali se tehnički gradi kao odvoje
 
 ### 6.1 Preporuka za svaku odluku (istraživanje 12. 12. 2026.)
 
-Preporuke su sesije LAB-SIGURNOST, a odluka je Danielova. Pravna mjesta nisu pravni savjet i idu u pravno mišljenje (D-55).
+Preporuke je napisala sesija LAB-SIGURNOST. **Daniel ih je potvrdio sve 12. 12. 2026.** (u istoj sesiji: „Potvrđujem se.”, odgovor na „potvrđujem sve”). O-1 do O-6 su time ODLUČENO, a u `docs/ductus/DECISIONS.md` ih upisuje orkestrator, kao dopunu D-260. Pravna mjesta nisu pravni savjet i idu u pravno mišljenje (D-55). Iz O-1 slijedi zadatak provjere citata, koji orkestrator upisuje u `red.json`.
 
 **O-1: provjera citata odmah, kao zasebna funkcija pisanja, izvan D-260.**
 - **Zašto nije D-260.** D-260 blokira postotak, vanjske izvore i usporedbu tipa Turnitin. Provjera citata nema ništa od toga.
