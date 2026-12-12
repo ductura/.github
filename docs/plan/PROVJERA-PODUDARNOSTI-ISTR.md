@@ -236,6 +236,98 @@ Proizvodno je to dodatak Ducture (D-260 t. 1), ali se tehnički gradi kao odvoje
 | O-5 | Pozicioniranje uz Srčevu nacionalnu licenciju: prvo privatna učilišta i hrvatski citati, ili čekati kraj licencije? | D-260 t. 6 (b) pretpostavlja da ustanove plaćaju Turnitin, a javne ga ne plaćaju. |
 | O-6 | Prva faza od 7.000 €: kad i uz koje dvije ustanove? | Poslovna odluka. |
 
+### 6.1 Preporuka za svaku odluku (istraživanje 12. 12. 2026.)
+
+Preporuke su sesije LAB-SIGURNOST, a odluka je Danielova. Pravna mjesta nisu pravni savjet i idu u pravno mišljenje (D-55).
+
+**O-1: provjera citata odmah, kao zasebna funkcija pisanja, izvan D-260.**
+- **Zašto nije D-260.** D-260 blokira postotak, vanjske izvore i usporedbu tipa Turnitin. Provjera citata nema ništa od toga.
+- **Što je već odlučeno.**
+  - D-25: citiranje i bibliografija iz zajedničkog paketa s Lektom.
+  - D-32: student dobiva sve funkcije pisanja, uključujući citiranje i bibliografiju.
+  - D-48: postojanje DOI-ja i URL-a, „bez suda o studentu”.
+  - `docs/PRODUCT.md` §10 kao funkciju navodi „usklađivanje citata i bibliografije”.
+- **Što već postoji u kodu.**
+  - SRV: `server/domain/citation/` i `bibliography-import/`, ugovor `citation-check-v1`.
+  - WEB: `packages/lekta/src/citations/` (`author-year.ts`, `parse-reference.ts`, `faculty-styles.ts`), profil `fpzg.json` i `host/editor/bibliography/`.
+- **Uvjeti.**
+  - Deterministička pravila iz profila fakulteta (pravila 12 i 13).
+  - Bez postotka (pravilo 2).
+  - Isti prikaz za studenta i nastavnika (pravilo 5).
+  - Bez riječi iz Rječnika.
+  - Nikakav tekst ne ide vanjskom servisu.
+- **Prvi korak.** Orkestrator upisuje zadatak u `red.json`. Prije gradnje treba provjeriti što od „navod bez unosa / unos bez navoda / stranica uz doslovni citat” `author-year.ts` već radi.
+
+**O-2: semantički sloj ne sada; kasnije samo kao drugi stupanj i najprije za prijevod.**
+- **Zašto ne sada.**
+  - Nema objavljenih mjera točnosti BGE-M3 na hrvatskom.
+  - MIRACL od slavenskih jezika ima samo ruski.
+  - Češki rad COSTRA (arXiv 1912.01673, 2506.20203) pokazuje da rečenični vektori nasjedaju na površinsku sličnost.
+  - Sličnost po značenju ne kaže zašto su tekstovi slični. Ista tema i uobičajene fraze izgledaju kao preuzimanje, pa bi nalaz postao prešutna presuda (pravilo 1).
+  - Čestina prijevoda s engleskog kao stvarnog problema u Hrvatskoj nije dokazana. Jači pokretač je pisanje uz ChatGPT, a njega ovaj alat ne hvata.
+- **Kad da.** Kad u Lab istraživanju postoji označen hrvatski testni skup s mjerenom preciznošću. Skup treba imati ispravno parafrazirano i citirano, uobičajene fraze struke i parove hrvatski–engleski. Polazište je korpus parafraza iz doktorata T. Vrbaneca (Sveučilište u Rijeci).
+- **Kako.**
+  - Samo kao drugi stupanj nad doslovnim kandidatima, nikad kao samostalni detektor.
+  - Prvi slučaj je prijevod, jer ga doslovni sloj po definiciji ne može uhvatiti, a Turnitin ga nudi.
+  - Prikaz je „moguća sličnost po značenju”, uz izvorni odlomak usporedno.
+  - Model radi lokalno i ne trenira se na radovima.
+  - AI akt to ne čini visokorizičnim (Service Desk), ali se upisuje u DPIA.
+
+**O-3: pohrana po vrsti izvora.**
+
+| Izvor | Što se čuva | Koliko | Osnova |
+|---|---|---|---|
+| (a) Zadana literatura | Samo otisci s tajnim ključem (HMAC), metapodaci i pokazivač na nastavnikov primjerak. Odlomak za prikaz se čita iz nastavnikova primjerka u trenutku prikaza. | dok traje kolegij | ZAPSP čl. 188 (rudarenje), uz poštivanje pridržaja; D-260 t. 5 (a) |
+| (b) Hrčak, Dabar | Otisci za sve; cijeli tekst samo gdje je licencija CC (BY, BY-NC ili slična). Bez licencije ili kad je nejasna, samo otisci. Prikaz je kratki odlomak, poveznica na zapis i navod „HRČAK”. | do ponovnog dohvata | politika Hrčka (obavijest prije dohvata), licencija rada, čl. 188 |
+| (c) Radovi u Ducturi | Šifrirani cijeli tekst i otisci, samo unutar iste ustanove (ne dijeli se među ustanovama). Završni i diplomski radovi u Dabru su već javni i vode se kao (b). | rok po D-30, određuje fakultet | fakultet je voditelj obrade (čl. 6 (1) (e) GDPR-a, javni zadatak), Ductura izvršitelj (čl. 28); D-260 t. 5 (c) |
+| (d) Web | Otisci i kratki odlomak, koji se briše nakon provjere. Poštuje se robots.txt i strojno čitljiv pridržaj rudarenja. | samo dok traje provjera | čl. 188; i dalje čeka ugovor o obradi (D-260 t. 5 (d)) |
+
+- **Zašto otisci s ključem.** Obični hash kratkih n-grama riječi može se obrnuti pogađanjem iz rječnika, pa sam hash nije zaštita. Otisak s tajnim ključem jest.
+- **Što pravnik treba reći.** Dva otvorena pitanja: je li otisak „umnožavanje” i je li provjera podudarnosti „rudarenje teksta”. Tumačenja nema ni u praksi ni u literaturi.
+- **Tablica pohrane.** Prema ovom modelu tablica od 1,57 TB se smanjuje, jer se PDF-ovi i cijeli tekstovi bez licencije ne čuvaju.
+
+**O-4: da, poseban servis i repo, ali tek od koraka 4.**
+- **Koraci 1 do 3.**
+  - Provjera citata ide u postojeći WEB/SRV.
+  - Mjerenje doslovnog sloja ide u Lab istraživanje.
+  - Za to novi repo ne treba.
+- **Od pune gradnje.**
+  - Vlastiti repo, pogon i CI.
+  - SRV prema njemu ima ugovor: šalje tekst predanog rada, prima nalaze (odlomak, izvor, je li citiran).
+  - Podaci ostaju u EU, a načela prava i RLS-a ista su kao u SRV-u.
+- **Zašto.**
+  - Indeksi od stotina GB i periodični dohvat korpusa ne smiju ulaziti u WEB/SRV vlak ni usporiti CI.
+  - Sastav i ritam izdanja su drugačiji.
+  - Proizvodno ostaje dodatak Ducture (D-260 t. 1).
+
+**O-5: ne natjecati se s besplatnim Turnitinom; dopuna za javne ustanove i puna provjera za privatna učilišta.**
+- **Stanje.**
+  - Javne ustanove imaju Turnitin besplatno, a plaća ga Ministarstvo.
+  - Privatna učilišta nemaju nacionalnu licenciju. To je oko 10 % studenata: AZVO 2024./2025. daje zbroj privatnih redaka od oko 14.900 od 154.601, što je izračun sesije i treba ga potvrditi tablicom DZS-a. Primjeri su Algebra 2.312, Libertas 2.143, VERN' 1.460, ZŠEM 663 i Effectus 308.
+- **Prijedlog.**
+  - **Svima, u sklopu Ducture:** provjera citata, hrvatski izvori i kontekst citata uz povijest pisanja, kao dopuna Turnitinu, a ne zamjena.
+  - **Puna provjera podudarnosti:** prvo privatnim učilištima.
+  - **Kasnije:** regija sa sličnim jezicima. Srbija ima samo tanku licenciju iThenticate po bodovima, uz zastoje u nabavi.
+  - **Javnim ustanovama:** tek s izmjerenim rezultatima, kad se licencija obnavlja (kupuje se po godinama).
+- **Što to mijenja.** Mijenja se tekst pozicioniranja iz D-260 t. 6 (b) („da ne moraju plaćati Turnitin”). To traži Danielovu dopunu odluke.
+- **Cijene.** Javnih cijena nema. Orijentir iz drugih zemalja je ~2–6 € po studentu godišnje, i to je neprovjereno za Hrvatsku.
+
+**O-6: prvu fazu ne plaćati sada od 7.000 €; napraviti je gotovo bez troška, a platiti samo pravno mišljenje.**
+- **Što ne košta.**
+  - Obavijest Hrčku.
+  - Čitanje Pravilnika sustava Dabar i popis repozitorija s dozvolom.
+  - Testni skup od 600 slučajeva s izmišljenim tekstovima i javnim izvorima u Lab istraživanju.
+  - Mjerenje doslovnog sloja na otvorenom softveru (OpenSearch ili Tantivy).
+  - To je rad sesija, ne vanjski trošak.
+- **Što se plaća.** Pravno mišljenje o autorskom pravu (O-3 i D-55, potrebno ionako).
+- **Dvije ustanove.**
+  - FPZG kao akademski partner: već je pilot (D-29) i ima pravilo citiranja koje Ductura već modelira.
+  - Jedno privatno učilište s mnogo završnih radova kao prvi kupac. Algebra i Libertas su najveći. Prvo ih treba pitati što danas koriste.
+- **Novac.**
+  - Prvo provjeriti inovacijske vaučere za MSP (eufondovi.gov.hr).
+  - Proof of Concept HAMAG-BICRO-a (26.500–70.000 €) je prespor za dvotjedni korak, ali je primjeren za punu gradnju.
+  - Prije bilo kakvog troška pitati Srce (antiplagijati@srce.hr) o planu licencije nakon 2025./2026.
+
 ## 7. Izvori
 
 - Srce, Izvješće o radu 2025. (srce.unizg.hr, Izvještaji o radu).
