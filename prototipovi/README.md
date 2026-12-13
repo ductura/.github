@@ -1,6 +1,26 @@
 # Prototipovi Ducture
 
-Ovo su prototipovi ciljne slike Ducture koje je vlasnik odobrio 19. 11. 2026. Služe piscima kao predložak za izgradnju sučelja. Nisu proizvodni kod.
+## Editor: paketi koji vrijede (vlasnik, 13. 12. 2026.)
+
+Ova dva paketa su izvor izgleda i funkcija za editor. Uvijek su dostupna za pogled:
+
+- `editor-student/`: studentski editor („Ductura_Student”). Otvara se kroz `editor-student/dist/index.html`.
+  - Studentski editor mora izgledati i raditi isto kao ovaj paket: okvir, paneli i svaka kartica, ploča, skočni prozor i dijalog koji se otvori.
+  - Isto vrijedi za mentorski prikaz u istom paketu, koji je pogled nastavnika dok student piše.
+- `editor-nastavnik-v21/`: nastavnički editor („Ductura_Editor_V2_1”), za pregled rada nakon predaje. Otvara se kroz `editor-nastavnik-v21/dist/index.html`.
+
+Iznimke od „isto kao paket”:
+- Na papiru nema ukrasa iz paketa (valovi i ptice).
+- Papir ostaje naš: list kao u Wordu, u fontu i formatu fakulteta.
+- Ikone i logo „D” ostaju naši.
+- Motor teksta, spremanje i izvoz u Word ostaju naši. Ono što paket radi u pregledniku (localStorage) kod nas radi poslužitelj.
+- Pravila o sučelju (bez obojene lijeve trake, bez „·”) i dalje vrijede.
+
+Iz paketa su izostavljeni `jszip.js` (dvojna licenca s GPL dijelom; zato izvoz u Word u ovom primjerku ne radi), `test.log` i izvorni PDF nastavničkog paketa. Fontovi su pod OFL licencom (`dist/fonts/OFL-*.txt`), a ikone pod ISC licencom (`dist/vendor/lucide-LICENSE.txt`). Podaci u paketima su izmišljeni.
+
+## Stari prototipovi (arhiva)
+
+Prototipove ispod vlasnik je odobrio 19. 11. 2026. Od 13. 12. 2026. ostaju samo radi evidencije ekrana i funkcija. Pravilo da sučelje mora biti isto kao oni više ne vrijedi. Za editor vrijede paketi iznad. Nisu proizvodni kod.
 
 ## Sadržaj
 
