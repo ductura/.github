@@ -70,3 +70,16 @@ test('ocisti hides tokens and collapses lines', () => {
   assert.equal(ocisti('a\nb ghp_abcdefgh1234'), 'a b …');
   assert.equal(ocisti('x?token=abc&y=1'), 'x?token=…&y=1');
 });
+
+test('JSON-formatted credentials in an error are redacted end to end', async () => {
+  const k = lazni({
+    okidac: async () => ({
+      create: async () => { throw new Error('{"token":"sensitive-credential","api_key": \'abc-123\'} password=hunter2'); },
+      run: async () => ({}),
+    }),
+  });
+  const out = await pokreni(['W1'], k);
+  assert.match(out, /^GREŠKA W1 create: /);
+  assert.doesNotMatch(out, /sensitive-credential|abc-123|hunter2/);
+  assert.equal(ocisti('x?token=abc&y=1'), 'x?token=…&y=1');
+});

@@ -26,7 +26,7 @@ export function ocisti(tekst) {
   return String(tekst ?? '')
     .replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+/gi, '$1 …')
     .replace(/\b(sk|ghp|gho|ghs|github_pat|xox[a-z])[-_][A-Za-z0-9_-]{8,}/g, '…')
-    .replace(/\b((?:token|key|secret)=)[^&\s"']+/gi, '$1…')
+    .replace(/(["']?\b[\w-]*(?:token|key|secret|password|passwd|authorization|credential)s?["']?\s*[:=]\s*)("[^"]*"|'[^']*'|[^&\s,;}"']+)/gi, '$1…')
     .replace(/\s+/g, ' ')
     .trim();
 }
