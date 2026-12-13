@@ -1,6 +1,6 @@
 # Ductura · studentski editor
 
-[Privatni prototip](https://ductura-pisanje-7ae.danielrisavi77.chatgpt.site) · 13. prosinca 2026. · c974002c8eead089b9091c15bf010519beec7e0f
+13. prosinca 2026. · c974002c8eead089b9091c15bf010519beec7e0f
 
 Student i mentor rade nad istim oglednim tekstom u jednoj kartici. Promjena uloge služi demonstraciji. Prikaz mentora u ovom primjeru nije povezan sa zasebnim ranijim prototipom ni s korisničkim računom u Ducturi.
 

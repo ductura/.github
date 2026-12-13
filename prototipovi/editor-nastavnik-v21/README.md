@@ -10,7 +10,7 @@ Raspakiraj cijelu mapu pa otvori `dist/index.html` u novijem pregledniku. Svi fo
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
-Otvori [lokalni pregled](http://127.0.0.1:8080/). [Privatni prototip za vlasnika](https://ductura-mentorski-pregled-7ae.danielrisavi77.chatgpt.site) radi na istoj adresi kao prvo izdanje. Za pregled izvornog koda dovoljna je raspakirana mapa.
+Otvori [lokalni pregled](http://127.0.0.1:8080/). Za pregled izvornog koda dovoljna je raspakirana mapa.
 
 ## Mobilni pregled u izdanju 2.1
 
