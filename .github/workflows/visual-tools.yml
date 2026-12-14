@@ -32,8 +32,9 @@ jobs:
         working-directory: tools/visual
         run: |
           npm ci
-          export DUCTURA_CHROMIUM="$(command -v google-chrome)"
+          DUCTURA_CHROMIUM="$(command -v google-chrome)"
           test -x "$DUCTURA_CHROMIUM"
+          export DUCTURA_CHROMIUM
           npm run check
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
