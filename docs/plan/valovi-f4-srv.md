@@ -79,6 +79,32 @@ Zadaci su međusobno neovisni. Datoteke ugovora po zadatku se ne preklapaju, osi
 | 19 | Provjera i zatvaranje B | F4-OPE-R06 (`institution.admin-actions.get` postoji; uvoz popisa u dnevniku čeka OPE-03), F4-PM1-R04-SRV (`student.working-criteria.get` postoji; ostaje WEB izvadak), 1.10 (`work.milestones.delete` postoji) | — | ne | — |
 | 20 | REGRESIJA-BAZE-SRV | nema; provjera vrha grane, izvještaj na #2058 | — | ne | — |
 
+### Stanje vala 1 (27. 11. popodne)
+
+Ova tablica ima prednost pred retcima gore kad se razlikuju.
+
+| # | Zadatak | Stanje |
+|---|---|---|
+| 1 | SRV-ZADATAK-422-PARSE | Gotovo bez koda: zatvorio ga je SRV#717 (INT-32). Pitanje za WEB (`documentKind: "text"` uz `workKind: "spreadsheet"`) ide u plan WEB valova. |
+| 5 | F4-STU-R08-SRV | SRV#947: `courseName` i `mentorName` (niz za prikaz; više nastavnika spojeno s ", "). `differsFromFacultyRules` **ovisi o P01b** (vezanje zadatka na verziju pravila). Nova SECURITY DEFINER funkcija se ne radi bez ODOBRENO. |
+| 6 | F4-V13-R05 | Zatvoreno bez promjene: `live.document.get` se ne mijenja (orkestrator, c.7219251307). |
+| 7 | F4-EDI-R12-SRV | Gotovo bez koda: `student.work-sources.get` već vraća nastavnikove izvore s `requirement`. |
+| 8 | F4-NAS-R14-SRV | Gotovo bez koda: `teacher.assignment-overview.get` već daje po studentu `submitted`, `requestedMinute` i `afterDeadline`. |
+| 12 | 1.2 | Zatvoreno bez promjene ugovora, odluka (c). `contracts:breaking` dodavanje statusa i izmjenu `summary` smatra prijelomnim; WEB 403 čita kao opći forbidden. |
+| 13 | 1.5 | SRV#948. |
+| 15 | F4-V18-22-R05 | Nije val 1: treba pohrana provenance-share (val 2, migracija) i ožičenje (val 3). **Odgođeno nakon pilota**, zajedno sa shemom v4. |
+| 16 | F4-PM2-R18 | Rastavljeno po preporuci A (vlasnik, 27. 11.): (1) ugovor `ductus-import-manifest-v2` (SRV#946, samo dokument); (2) migracija `file_format` s `odt` (val 2); (3) čitač ODT-a; (4) tragovi u PDF čitaču. Koraci 2–4 kreću tek kad se spoji korak 1. |
+| 9 | F4-1.1-3-SRV | SRV#952: `public.verification-code.post`, migracija preimenovana u `20261220600000`, API 1.185.0. Spojeno u vlaku #965. |
+| 10 | F4-1.1-4-6-SRV | Spojeno u vlaku #961 (SRV#957): QR `/provjera#k={kod}` i kod ispod QR-a. Potvrda bez koda zadržava stari QR. Nastavak SRV#964: kod i u skupnom ZIP-u, prijenosnom zapisu i paketu za izvoz. Izvoz podataka u workeru čeka DB funkciju (val 2). |
+| — | SRV-MIGRACIJE-BROJEVI | Spojeno u vlaku #958 (SRV#953, #956): provjera redoslijeda u `migrations-ledger --base`, `pnpm db:new` i `pnpm db:renumber`. Vlak na sudar ispisuje LEDGER-SUDAR. |
+| 18 | Provjera i zatvaranje A | Provjera na bazi `72a77d5` našla je dvije rupe. NAS-R01, student-removal i student-return su zatvoreni. Rupe su nove stavke 18a i 18b. |
+| 18a | F4-OPE-R03-SRV rukovatelj | `institution.enrollments.post` je samo ugovor (`CONTRACT_ONLY`, `inventory.ts`). Rukovatelj ide kao zaseban PR, Risk critical (prava i baza). Spojeno u vlaku #962 (SRV#951), uz ODOBRENO. |
+| 18b | F4-STU-R02 `isPractice` | Polje je u ugovoru i bazi, ali ga `student.assignments.get` namjerno izostavlja, jer ga klijenti 2.9.1 odbijaju (VLAK-WEB934-ISPRACTICE, #873). **Blokirano** dok WEB ne prijeđe na novi ugovor; ne pokreće se. |
+| 19 | Provjera i zatvaranje B | Zatvoreno: `admin-actions.get`, `working-criteria.get` i `milestones.delete` imaju ugovor, rukovatelja i test. Uvoz popisa čeka OPE-03, a za PM1-R04 ostaje WEB izvadak. |
+| 20 | REGRESIJA-BAZE-SRV | Zatvoreno: baza `72a77d5` je zelena, API 1.183.0. |
+
+Verzije: zbog paralelnih PR-ova vrijedi pravilo da onaj koji prvi bude spreman dobiva sljedeći minor, a drugi spaja bazu i ide na idući minor (npr. #947 i #948: 1.183.0 i 1.184.0). Brojevi u §3 su zato samo okvirni.
+
 Retci 18 i 19 završavaju kao GOTOVO bez koda s dokazom (put do rute i testa) ili, ako nešto nedostaje, kao novi redak u valu 2.
 
 ## 5. Val 2 (9 zadataka, migracije)
@@ -99,7 +125,26 @@ Svi zadaci u ovom valu traže **ODOBRENO**, jer sadrže migraciju, `server/datab
 
 Unutar skupnog PR-a zadaci 1 i 5 dolaze prvi, jer na njima ostali grade. Ako skupni PR prijeđe oko 400 redaka, dijeli se u dva PR-a: (1, 2, 3, 4) i (5, 6, 7, 8, 9). Nakon toga vlasnik vala podiže `API_VERSION` na 1.183.0.
 
+### Stanje vala 2 (28. 11.)
+
+Provjereno prema kodu u `migracija/kopija-ductus-backend` (baza `08f054c`). Ova tablica ima prednost pred retcima gore.
+
+| # | Zadatak | Stanje |
+|---|---|---|
+| 1 | F4-V13-R01 + F4-V14-R01 | Spojeno: SRV#944 (slajdovi od revizije 0) i SRV#942 (tablice). |
+| 2 | 1.3 `heldAt` | Spojeno: SRV#972 (vlak #981). |
+| 3 | 1.4 `declineReason` | Spojeno: SRV#973 (vlak #982). |
+| 4 | 1.6 `noticeChangedSinceSeen` | Spojeno: SRV#975 (vlak #981), uz `afterDeadline`. |
+| 5 | 1.8 grupe uz zadatak | Spojeno: SRV#971 (tablica `assignment_group`) i SRV#977 (ruta, vlak #991). |
+| 6 | F4-PRE-R02-SRV2 dio A | Spojeno: SRV#934 (vlak #945). |
+| 7 | F4-PRE-R02-SRV2 dio B | Spojeno: SRV#983 (vlak #991). Provjera obveznih razgovora (`transferred`) je iza prekidača `declaration.mandatory_attachment_setting`, isključenog po zadanom. |
+| 8 | F4-EDI-R05-SRV | Spojeno u tri koraka: B1 SRV#988 (zapis razrješenja), B2 SRV#1000 (replay vraća `resolutions`, ugovor 1.193.0), B3 SRV#1002 (commit prima `resolution`, ugovor 1.194.0); test sukoba SRV#986. Nastavak: baza odbija M jednak očekivanoj reviziji (nova migracija, PR otvoren 28. 11.). |
+| 9 | 1.9 grupe pri stvaranju kolegija | Spojeno: SRV#979 (vlak #982). |
+| — | F4-PM2-R18 koraci 2–4 | Spojeno: SRV#967 (`odt` u provjeri formata), SRV#978 (čitač ODT-a), SRV#980 (tragovi u PDF čitaču). |
+
 ## 6. Val 3 (ovisi o valu 2 ili o odluci)
+
+Stanje 28. 11.: F4-V13-R04-SRV je spojen (SRV#987, e2e za slajdove i tablice; nastavak SRV#1004 `documentKind` i `workKind` u `student.assignments.get`). Ostali retci čekaju odluku ili vanjsku radnju iz stupca „Ovisi” i ne pokreću se bez Danielove riječi.
 
 | Zadatak | Što | Ovisi |
 |---|---|---|
