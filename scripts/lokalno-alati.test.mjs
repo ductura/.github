@@ -21,14 +21,12 @@ test('log never writes link tokens', async () => {
 });
 
 test('the route map is the current one and lives in tok-lib.mjs only (D-318, DAN-1574)', async () => {
-  const { APP, APLIKACIJA, BASE, PRIJAVA, ULAZ, uAplikaciji } = await import('./lokalno/tok-lib.mjs');
-  assert.equal(APP, '/aplikacija');
-  assert.equal(APLIKACIJA, BASE + '/aplikacija');
-  assert.equal(PRIJAVA, '/aplikacija/prijava');
-  assert.equal(ULAZ, '/ulaz');
-  assert.ok(uAplikaciji(new URL(BASE + '/aplikacija/')));
-  assert.ok(!uAplikaciji(new URL(BASE + '/aplikacijax/')));
-  assert.ok(!uAplikaciji(new URL(BASE + '/app/web/')));
+  const { APP_HOME, APP_LOGIN, APP_PATH, APP_URL, BASE, ENTRY_PATH } = await import('./lokalno/tok-lib.mjs');
+  assert.equal(APP_PATH, '/aplikacija');
+  assert.equal(APP_URL, BASE + '/aplikacija');
+  assert.equal(APP_HOME, '/aplikacija/');
+  assert.equal(APP_LOGIN, '/aplikacija/prijava');
+  assert.equal(ENTRY_PATH, '/ulaz');
   // The old base must not come back anywhere in scripts/lokalno.
   const files = readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name);
   assert.ok(files.includes('koraci.mjs'));
@@ -64,4 +62,13 @@ for (const tool of ['graditelj.py', 'ci.py', 'stog.py', 'cuvar.py']) test(`${too
   if (r.error?.code === 'ENOENT') return t.skip(`${python} not found`);
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /samotest prolazi/);
+});
+
+test('prototip.mjs pure functions pass their self-test', () => {
+  const r = spawnSync(process.execPath, [join(dir, 'prototip.mjs'), 'samotest'], {
+    env: { ...process.env, DUCTURA_LOKALNO: lokalno },
+    encoding: 'utf8',
+  });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /samotest u redu/);
 });
