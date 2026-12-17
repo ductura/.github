@@ -3,7 +3,7 @@
 Upotreba (C:\\Python314\\python.exe, PYTHONIOENCODING=utf-8):
   graditelj.py pocetak            jedan sažet pregled nakon pokretanja ili kompresije konteksta:
                                   kontrolna točka, RAM i stog, CI mojih PR-ova, nove poruke za
-                                  graditelja na Ductus #2055, neuređena radna stabla
+                                  graditelja na Ductus kanalu (koord.mjs), neuređena radna stabla
   graditelj.py zapis [polje=vrijednost ...] [+pr=web#638] [-pr=web#638] [+stablo=g-pocetna] [-stablo=...]
                                   ažurira kontrolnu točku (polja: zadatak, korak, sljedece, blokada)
   graditelj.py ci <repo#broj>     zašto PR pada: neuspjele provjere i prvi redovi greške iz loga
@@ -14,10 +14,12 @@ Upotreba (C:\\Python314\\python.exe, PYTHONIOENCODING=utf-8):
                                   stablima pod _lokalno iz kojih ne radi nijedan proces, s veličinom,
                                   i stabla čija je grana obrisana na originu (spojeni PR-ovi);
                                   --obrisi briše samo te izgradne mape, nikad stabla ni grane
+  graditelj.py pnpm               usporedi lokalni pnpm s verzijom iz CI-ja (CI_PNPM); kod
+                                  razlike u glavnoj verziji ispiše naredbu s npx pnpm@<CI_PNPM>
   graditelj.py samotest           provjera čistih funkcija bez mreže (pokreće je CI test)
 
 Kontrolna točka je u DUCTURA_LOKALNO/_alati/graditelj.json. Nije izvor istine: zadatak, status i
-nositelja vode Linear i #2055; `pocetak` ih uspoređuje s točkom i javlja razliku.
+nositelja vode Linear i kanal na Ductusu; `pocetak` ih uspoređuje s točkom i javlja razliku.
 Alat samo čita GitHub; ništa ne objavljuje, ne spaja i ne gasi. Jedino `ocisti --obrisi` briše
 izgradne mape koje se ponovno izgrade.
 """
@@ -40,17 +42,39 @@ REPOI = {
     "gh": "ductura/.github",
     "ductus": "danielrisavi77-create/Ductus",
 }
-KOORDINACIJA = ("ductus", 2058)  # orkestrator 25. 11.: #2055 je arhiva
+# Kanal za pisanje čita se iz `_raspored/koord.mjs` (jedini izvor, D:\Ductura\CLAUDE.md §3):
+# tvrdi broj je zaostao na punom #2058 i `pocetak` nije vidio naloge na #2059 (28. 11.).
+KOORD_MJS = Path(os.environ.get("DUCTURA_KOORD_MJS", r"D:\Ductura\_raspored\koord.mjs"))
+KOORD_ZADANO = 2059
 POLJA = ("zadatak", "korak", "sljedece", "blokada")
 LOSE = {"failure", "timed_out", "cancelled", "action_required", "startup_failure"}
 
 
 # ---------- čiste funkcije (samotest) ----------
 
+def koord_iz(tekst: str | None) -> int:
+    """Broj kanala iz `export const KOORD = N;` u koord.mjs; bez datoteke zadani broj."""
+    m = re.search(r"^export\s+const\s+KOORD\s*=\s*(\d+)\s*;", tekst or "", re.M)
+    return int(m.group(1)) if m else KOORD_ZADANO
+
+
+def procitano_kljuc(broj: int) -> str:
+    """Kontrolna točka čitanja po kanalu: pri promjeni kanala novi kreće ispočetka (zadnja 24 h)."""
+    return f"procitano_{broj}"
+
+
+def koordinacija() -> tuple[str, int]:
+    try:
+        tekst = KOORD_MJS.read_text(encoding="utf-8")
+    except OSError:
+        tekst = None
+    return ("ductus", koord_iz(tekst))
+
+
 def pr_ref(s: str) -> tuple[str, int]:
     m = re.fullmatch(r"(web|srv|gh|ductus)#(\d+)", s.strip())
     if not m:
-        raise ValueError(f"neispravan PR '{s}'; oblik: web#638, srv#697, gh#83, ductus#2055")
+        raise ValueError(f"neispravan PR '{s}'; oblik: web#638, srv#697, gh#83, ductus#2059")
     return m.group(1), int(m.group(2))
 
 
@@ -84,7 +108,7 @@ def sazmi_provjere(runs: list[dict]) -> tuple[str, list[str]]:
 
 
 def za_graditelja(tijelo: str) -> bool:
-    """Poruka na #2055 koja se tiče graditelja, a nije moja vlastita predaja."""
+    """Poruka na kanalu koja se tiče graditelja, a nije moja vlastita predaja."""
     prvi = tijelo.lstrip().split("\n", 1)[0][:200]
     if re.match(r"\**\s*GRADITELJ\b", prvi) or re.search(r"·\s*GRADITELJ\s*\**\s*$", prvi):
         return False
@@ -129,7 +153,7 @@ def stanje_pr(ref: str) -> tuple[str, list[str], str]:
 
 
 def nove_poruke(od: str | None) -> list[dict]:
-    kratko, broj = KOORDINACIJA
+    kratko, broj = koordinacija()
     od = od or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 86400))  # prvi put: zadnja 24 h
     return [c for c in gh(f"repos/{REPOI[kratko]}/issues/{broj}/comments?since={od}&per_page=100") if c["created_at"] > od]
 
@@ -168,6 +192,32 @@ def neuredno(ime: str) -> str:
     return f"{ime}: {grana}" + (f"; {len(izmjene)} neuvedenih izmjena" if izmjene else "")
 
 
+# CI (WEB ci.yml pnpm/action-setup, SRV packageManager) koristi ovu verziju. pnpm 11 lokalno
+# ne instalira WEB ni na čistom mainu (ERR_PNPM_MISSING_TARBALL_INTEGRITY), pa se uz razliku
+# u glavnoj verziji instalira s npx pnpm@CI_PNPM. Kad CI podigne pnpm, podigni i ovo.
+CI_PNPM = "10.33.0"
+
+
+def pnpm_upozorenje(lokalna: str | None, ci: str = CI_PNPM) -> str | None:
+    """Vrati upozorenje ako se glavna verzija lokalnog pnpm-a razlikuje od CI-jeve, inače None."""
+    lok = (lokalna or "").strip().lstrip("v")
+    if not lok:
+        return f"pnpm nije nađen; instaliraj s: npx pnpm@{ci} install --frozen-lockfile"
+    if lok.split(".")[0] == ci.split(".")[0]:
+        return None
+    return (f"pnpm {lok} lokalno, CI koristi {ci}; instaliraj s: "
+            f"npx pnpm@{ci} install --frozen-lockfile")
+
+
+def lokalni_pnpm() -> str | None:
+    try:
+        r = subprocess.run("pnpm --version", shell=True, capture_output=True, text=True,
+                           encoding="utf-8", timeout=30, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return (r.stdout.strip() or None) if r.returncode == 0 else None
+
+
 # ---------- naredbe ----------
 
 def pocetak() -> int:
@@ -180,6 +230,9 @@ def pocetak() -> int:
             if t.get(k):
                 print(f"  {k}: {t[k]}")
     print(stog_kratko())
+    upoz = pnpm_upozorenje(lokalni_pnpm())
+    if upoz:
+        print("  UPOZORENJE " + upoz)
     import stog  # noqa: E402  (stog_kratko je već dodao putanju)
     for red in stog.svjezina():
         print("  " + red)
@@ -192,16 +245,17 @@ def pocetak() -> int:
     for ime in t.get("stabla", []):
         print("  " + neuredno(ime))
     try:
-        poruke = [c for c in nove_poruke(t.get("procitano_2055")) if za_graditelja(c["body"])]
+        kljuc, pocelo = procitano_kljuc(koordinacija()[1]), sada()  # vrijeme prije dohvata: ništa ne pada u procjep
+        poruke = [c for c in nove_poruke(t.get(kljuc)) if za_graditelja(c["body"])]
         for c in poruke[-5:]:
             prvi = c["body"].strip().splitlines()[0][:160]
-            print(f"  #2055 {c['created_at']} {c['html_url'].rsplit('-', 1)[-1]}: {prvi}")
+            print(f"  #{koordinacija()[1]} {c['created_at']} {c['html_url'].rsplit('-', 1)[-1]}: {prvi}")
         if not poruke:
-            print("  #2055: ništa novo za graditelja")
-        t["procitano_2055"] = sada()
+            print(f"  #{koordinacija()[1]}: ništa novo za graditelja")
+        t[kljuc] = pocelo
         spremi(t)
     except Exception as e:
-        print(f"  #2055 NEPROVJERENO ({e})")
+        print(f"  #{koordinacija()[1]} NEPROVJERENO ({e})")
     return 0
 
 
@@ -246,10 +300,11 @@ def prati(argv: list[str]) -> int:
             for red in razlike(prije, sad):
                 print(red, flush=True)
         try:
-            for c in nove_poruke(t.get("procitano_2055")):
+            kljuc, pocelo = procitano_kljuc(koordinacija()[1]), sada()
+            for c in nove_poruke(t.get(kljuc)):
                 if za_graditelja(c["body"]):
-                    print(f"#2055 nova poruka {c['html_url']}: {c['body'].strip().splitlines()[0][:140]}", flush=True)
-            t["procitano_2055"] = sada()
+                    print(f"#{koordinacija()[1]} nova poruka {c['html_url']}: {c['body'].strip().splitlines()[0][:140]}", flush=True)
+            t[kljuc] = pocelo
             spremi(t)
         except Exception:
             pass
@@ -391,6 +446,9 @@ def samotest() -> int:
     assert stablo_pod(r"node D:\buildsX\g-z\a.js", k) is None
     assert aktivna_stabla([r"x D:\Ductura\_lokalno\g-a\b", "y"], Path(r"D:\Ductura\_lokalno")) == {"g-a"}
     assert pr_ref("web#638") == ("web", 638)
+    assert koord_iz("// KOORD_STARI\nexport const KOORD = 2061; // pun\nexport const KOORD_STARI = [2059];") == 2061
+    assert procitano_kljuc(2059) == "procitano_2059" != procitano_kljuc(2061)
+    assert koord_iz(None) == KOORD_ZADANO and koord_iz("const KOORD = 7;") == KOORD_ZADANO
     for los in ("x#1", "web638", "web#"):
         try:
             pr_ref(los)
@@ -442,6 +500,11 @@ def samotest() -> int:
         nadeno = sorted(m.relative_to(k).as_posix() for m in izgradne_mape(k))
         assert nadeno == ["dist", "e2e/test-results", "packages/app/.next"], nadeno
     assert aktivna_stabla([r"node D:\Ductura\_lokalno\g-ka03\node_modules\next start", r"node D:\Ductura\_lokalno\_alati\x"], Path(r"D:\Ductura\_lokalno")) == {"g-ka03"}
+    assert pnpm_upozorenje("10.33.0") is None and pnpm_upozorenje("10.12.1") is None
+    assert pnpm_upozorenje("v10.33.0\n") is None
+    assert "npx pnpm@10.33.0" in (pnpm_upozorenje("11.9.0") or "")
+    assert "nije nađen" in (pnpm_upozorenje(None) or "") and "nije nađen" in (pnpm_upozorenje("") or "")
+    assert pnpm_upozorenje("9.15.0", "9.1.0") is None
     print("samotest prolazi")
     return 0
 
@@ -460,6 +523,11 @@ def main() -> int:
         return prati(argv)
     if naredba == "ocisti":
         return ocisti(argv)
+    if naredba == "pnpm":
+        lok = lokalni_pnpm()
+        upoz = pnpm_upozorenje(lok)
+        print(upoz or f"pnpm {lok} odgovara CI-ju ({CI_PNPM})")
+        return 1 if upoz else 0
     if naredba == "samotest":
         return samotest()
     print(__doc__)

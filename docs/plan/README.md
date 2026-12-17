@@ -7,7 +7,19 @@
 - [Arhiva](PLAN-ARHIVA.md)
 - [Zadaci iz istraživanja repoa (ISTR-1 do ISTR-6)](ISTRAZIVANJE-2511.md)
 - [Nacrt stavke plana za ISTR-2: žig vremena RFC 3161 (PRIJEDLOG)](ISTR-2-TSA.md)
+- [Ideje za poboljšanje editora (samo popis; gradnja tek nakon F4)](EDITOR-IDEJE.md)
+- [Studentski editor: plan popravaka i poboljšanja (ED-STUD-*)](EDITOR-STUDENT-PLAN.md)
+- [Pogon prije pilota: proba povrata baze i rollbacka (PRIJEDLOG)](POGON-PROBA-POVRATA.md)
+- [Produkcijska infrastruktura ductura.org: komponente i redoslijed postavljanja (plan)](PRODUKCIJA-INFRA.md)
+- [Izgled aplikacije iz Figme, sve funkcije s localhosta (Design Studio)](IZGLED-FIGMA.md), uz [popis funkcija po ruti](IZGLED-FIGMA-INVENTAR.md)
+- [Pravila dizajna: sučelje, pokret, oblik, tekst i boja (vrijede za sve sesije)](DIZAJN-PRAVILA.md)
+- [Ikone: katalog A–Z i izbor po dijelu aplikacije](IKONE.md)
+- [Prepoznavanje pisanja programom u editoru, nakon F4 (PRIJEDLOG)](PISANJE-PROGRAMOM.md)
+- [Korisnikov AI agent preko MCP-a, samo čitanje, nakon F4 (PRIJEDLOG)](AGENT-MCP.md)
 
 Izmjene se pregledavaju kroz PR u ovom repozitoriju; u `main` ulaze na vlasnikov „Spoji n”.
 
 Kopije plana u drugim repozitorijima i kod orkestratora samo su snimke; uređuje se samo ovdje (PLAN.md, odjeljak 10).
+- [Analitika za ustanovu i nastavnika: što postoji, što smije i prijedlog zadataka (PRIJEDLOG)](ANALITIKA-USTANOVA-ISTR.md)
+- [Provjera podudarnosti s izvorima: analiza tri dokumenta, provjera tvrdnji i prijedlog uz D-260 (PRIJEDLOG)](PROVJERA-PODUDARNOSTI-ISTR.md)
+- [Verita, Numeris i Replikata: plan v2, tablica i stranica za orkestratora (PRIJEDLOG)](verita-numeris-replikata/README.md)
