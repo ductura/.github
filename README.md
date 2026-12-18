@@ -1,6 +1,8 @@
 # .github
 Shared CI workflows, tool presets and templates for Ductura
 
+[Vizualni alati i početna provjera](tools/visual/README.md)
+
 ## Reusable workflows
 
 Pozivaj ih s punim SHA-om ovog repoa (`@<40 znakova> # <oznaka>`), nikad s granom ili oznakom. Svaki repo i dalje pokreće svoje provjere nad svojim kodom; ovdje su samo predlošci.
