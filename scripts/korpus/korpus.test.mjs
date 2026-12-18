@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { foldHr, splitSentences, wordsOf } from "./split.mjs";
 import { acceptedLicence, decodeXml, isStudentJournal, looksCroatian, parseRecords, resumptionToken } from "./oai.mjs";
 import { LABELS, weakLabel } from "./rules.mjs";
+import { reconcile } from "./uskladi.mjs";
 import { cohenKappa, drawSample, f1For, releaseCheck, sentencesOfInvented, sentencesOfWork, trainingSentences } from "./corpus.mjs";
 
 const texts = (block) => splitSentences(block).map((s) => s.text);
@@ -224,4 +225,33 @@ test("a model learns from every sentence but those of the sample", () => {
   assert.equal(train.length, 30);
   const held = new Set(sample.map((s) => s.id));
   assert.ok(train.every((s) => !held.has(s.id)));
+});
+
+test("the reconciled test set keeps agreed labels and takes the third agent's verdict only where the two differ", () => {
+  const sample = [{ id: "a" }, { id: "b" }, { id: "c" }];
+  const first = [
+    { id: "a", oznaka: "teza" },
+    { id: "b", oznaka: "metoda" },
+    { id: "c", oznaka: "ostalo" },
+  ];
+  const second = [
+    { id: "c", oznaka: "zakljucak" },
+    { id: "a", oznaka: "teza" },
+    { id: "b", oznaka: "rezultat" },
+  ];
+  const verdicts = [
+    { id: "b", oznaka: "rezultat" },
+    { id: "c", oznaka: "ostalo" },
+  ];
+  assert.deepEqual(reconcile(sample, first, second, verdicts), [
+    { id: "a", oznaka: "teza", izvor: "slozni", slijepo: true },
+    { id: "b", oznaka: "rezultat", izvor: "presuda", slijepo: true },
+    { id: "c", oznaka: "ostalo", izvor: "presuda", slijepo: true },
+  ]);
+  // Never partly guessed: a missing verdict, a verdict for an agreed sentence,
+  // a sentence labelled once or a verdict given twice all throw.
+  assert.throws(() => reconcile(sample, first, second, verdicts.slice(1)), /no verdict/);
+  assert.throws(() => reconcile(sample, first, second, [...verdicts, { id: "a", oznaka: "teza" }]), /agreed sentence/);
+  assert.throws(() => reconcile(sample, first.slice(1), second, verdicts), /not labelled twice/);
+  assert.throws(() => reconcile(sample, first, second, [...verdicts, verdicts[0]]), /twice/);
 });
