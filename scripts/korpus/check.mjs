@@ -1,8 +1,12 @@
-// The human check of the sample (plan §6.5): shows each sentence of
+// The check of the sample (plan §6.5): shows each sentence of
 // docs/korpus/uzorak-500.jsonl with the sentences around it and the proposed
-// label, and records the person's label in docs/korpus/provjera-500.jsonl.
-// The test set itself is labelled blind by an independent agent (owner
-// decision of 18. 12. 2026.); this tool is for a person who checks the sample.
+// label, and records the label in docs/korpus/provjera-500.jsonl.
+//
+// Decision of 18. 12. 2026. (Daniel, verbatim: „Da, agent ne ja, doslovno
+// agent je pametniji od mene.”): the test set is labelled by an independent,
+// blind agent, not by a person. The agent writes the same rows this tool
+// writes, with tko "agent (Daniel 18. 12.)" and slijepo true; this tool reads
+// them as done and only asks about sentences that are still missing.
 //
 //   node scripts/korpus/check.mjs --tko "Lab" [--prikazi-prijedlog]
 //

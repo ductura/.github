@@ -1,10 +1,12 @@
 // Checks of the committed corpus files (RAZ-1-KORPUS): every harvested work
 // has an accepted licence and an attribution link, no student journal, every
 // label is known, the sentences and the sample are what build.mjs makes from
-// the sources, and the test set (once it exists) is well formed.
+// the sources, and the check file (the blind agent's test set) is well formed.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { isStudentJournal, looksCroatian } from "./oai.mjs";
 import { LABELS } from "./rules.mjs";
 import { drawSample, sentencesOfInvented, sentencesOfWork } from "./corpus.mjs";
@@ -78,12 +80,24 @@ test("the agent's pre-check covers the sample, says it is an agent's, and is not
     assert.match(p.tko, /^agent/);
     assert.equal(p.slijepo, true);
   }
-  if (existsSync(new URL("provjera-500.jsonl", dir))) {
-    // The test set is a new, independent labelling: not a copy of the
-    // pre-check, against which the settings of RAZ-3 were chosen.
-    const test = lines("provjera-500.jsonl");
-    for (const c of test) assert.doesNotMatch(c.tko, /predprovjera/i, c.id);
-    const preById = new Map(pre.map((p) => [p.id, p.oznaka]));
-    assert.ok(test.some((c) => preById.get(c.id) !== c.oznaka), "provjera-500.jsonl copies the pre-check");
+  // The test set is a new, independent labelling: not a copy of the
+  // pre-check, against which the settings of RAZ-3 were chosen.
+  const check = lines("provjera-500.jsonl");
+  for (const c of check) assert.doesNotMatch(c.tko, /predprovjera/i, c.id);
+  const preById = new Map(pre.map((p) => [p.id, p.oznaka]));
+  assert.ok(check.some((c) => preById.get(c.id) !== c.oznaka), "provjera-500.jsonl copies the pre-check");
+});
+
+// Decision of 18. 12. 2026. (Daniel: „Da, agent ne ja, doslovno agent je
+// pametniji od mene.”): the test set is labelled by an independent blind agent.
+test("the test set is the blind agent's labelling of the whole sample, and the report says so", () => {
+  const check = lines("provjera-500.jsonl");
+  assert.deepEqual(check.map((c) => c.id), sample.map((s) => s.id));
+  for (const c of check) {
+    assert.equal(c.tko, "agent (Daniel 18. 12.)", c.id);
+    assert.equal(c.slijepo, true, c.id);
   }
+  const report = spawnSync(process.execPath, [fileURLToPath(new URL("agreement.mjs", import.meta.url))], { encoding: "utf8" });
+  assert.match(report.stdout, /označio: agent \(Daniel 18\. 12\.\)/);
+  assert.match(report.stdout, /prag mjeri slaganje s agentom, ne s čovjekom/);
 });
