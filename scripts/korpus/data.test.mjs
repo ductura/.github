@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { isStudentJournal, looksCroatian } from "./oai.mjs";
 import { LABELS } from "./rules.mjs";
 import { drawSample, sentencesOfInvented, sentencesOfWork } from "./corpus.mjs";
+import { reconciledFromFiles } from "./uskladi.mjs";
 
 const dir = new URL("../../docs/korpus/", import.meta.url);
 const lines = (name) =>
@@ -100,4 +101,47 @@ test("the test set is the blind agent's labelling of the whole sample, and the r
   const report = spawnSync(process.execPath, [fileURLToPath(new URL("agreement.mjs", import.meta.url))], { encoding: "utf8" });
   assert.match(report.stdout, /označio: agent \(Daniel 18\. 12\.\)/);
   assert.match(report.stdout, /prag mjeri slaganje s agentom, ne s čovjekom/);
+});
+
+// RAZ-ISPITNI-USKLADEN (orchestrator, 18. 12. 2026., option B): the test set is
+// the label provjera-500 and a second blind agent agree on, or a third blind
+// agent's verdict where they differ. The pre-check never votes.
+test("the second agent labelled the whole sample blind and is not a copy of another labelling", () => {
+  const second = lines("drugi-500.jsonl");
+  assert.deepEqual(second.map((l) => l.id), sample.map((s) => s.id));
+  for (const l of second) {
+    assert.ok(LABELS.includes(l.oznaka), l.id);
+    assert.match(l.tko, /^agent \(drugi/, l.id);
+    assert.equal(l.slijepo, true, l.id);
+  }
+  for (const other of ["provjera-500.jsonl", "predprovjera-agent-500.jsonl"]) {
+    const by = new Map(lines(other).map((l) => [l.id, l.oznaka]));
+    assert.ok(second.some((l) => by.get(l.id) !== l.oznaka), `drugi-500.jsonl copies ${other}`);
+  }
+});
+
+test("the third agent judged exactly the disputed sentences, blind, with known labels", () => {
+  const second = new Map(lines("drugi-500.jsonl").map((p) => [p.id, p.oznaka]));
+  const check = new Map(lines("provjera-500.jsonl").map((c) => [c.id, c.oznaka]));
+  const disputed = sample.filter((s) => second.get(s.id) !== check.get(s.id)).map((s) => s.id);
+  const verdicts = lines("presuda-500.jsonl");
+  assert.deepEqual(verdicts.map((v) => v.id), disputed);
+  for (const v of verdicts) {
+    assert.ok(LABELS.includes(v.oznaka), v.id);
+    assert.match(v.tko, /^agent \(treći/, v.id);
+    assert.equal(v.slijepo, true, v.id);
+  }
+});
+
+test("the reconciled test set is exactly what uskladi.mjs makes, and the report says so", () => {
+  const test = lines("ispitni-500.jsonl");
+  assert.deepEqual(test, reconciledFromFiles());
+  assert.deepEqual(test.map((t) => t.id), sample.map((s) => s.id));
+  const report = spawnSync(process.execPath, [fileURLToPath(new URL("agreement.mjs", import.meta.url))], { encoding: "utf8" });
+  assert.match(report.stdout, /ispitni skup je usklađen \(ispitni-500\.jsonl\)/);
+  assert.match(report.stdout, /slaganje dvaju slijepih agenata: kappa 0\.4/);
+  for (const pair of ["provjera-500 – drugi-500", "drugi-500 – predprovjera-agent-500", "provjera-500 – predprovjera-agent-500", "ispitni-500 – provjera-500", "ispitni-500 – drugi-500"])
+    assert.match(report.stdout, new RegExp(`${pair}: kappa \\d\\.\\d{3}`));
+  assert.match(report.stdout, /presude trećeg agenta: \d+ uz provjera-500, \d+ uz drugi-500, \d+ uz nijednog/);
+  assert.match(report.stdout, /ne strop: provjera-500 odstupa/);
 });
