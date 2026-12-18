@@ -1,6 +1,6 @@
 # Razumijevanje rada bez slanja AI-ju: uloge rečenica i pitanja za obranu
 
-Status: **PRIJEDLOG** (vlasnikov zahtjev 18. 12. 2026. Studentskoj sesiji). Na ovome se ne gradi dok vlasnik ne odluči o otvorenim pitanjima u §6.
+Status: **ODLUČENO** (vlasnikov zahtjev 18. 12. 2026. Studentskoj sesiji; odluke iz §6 vlasnik je istog dana prepustio Studentskoj: „pogledaj sva ta pitanja, vidi šta je najbolje, najlogičnije”). Pravno mišljenje iz §6.6 ostaje otvoreno i ne blokira RAZ-1 do RAZ-4.
 
 ## 1. Što vlasnik traži
 
@@ -92,10 +92,15 @@ Mjesta iz D-53 (lijepljenje nepoznatog izvora, uvoz, AI prijenos, izmjena nakon 
 
 Do pilota je realno stići do RAZ-2. Model traži označeni korpus, a to je ljudski posao od nekoliko dana.
 
-## 6. Otvorena pitanja za vlasnika
+## 6. Odluke (18. 12. 2026., vlasnik prepustio Studentskoj)
 
-1. **Korpus za učenje:** samo javni radovi otvorenog pristupa (Hrčak CC BY) i izmišljeni primjeri? Učenje na studentskim radovima, čak i uz privolu, kosi se s C-38.
-2. **Tko vidi prijedloge:** samo mentor, kao prijedlog koji prihvaća (prijedlog), ili i student u pripremi za obranu (A-04, isti izlaz po pravilu 5)?
-3. **Proces kao ulaz:** slažete li se da proces samo bira mjesta (D-53), a model ga nikad ne čita? Ako model treba čitati proces, to je promjena pravila 13 i traži pravno mišljenje.
-4. **Postojeći AI predlagač (PROC-RAZGOVOR-SRV):** ostaje uz novi kao druga mogućnost ili ga novi zamjenjuje?
-5. **Tko označava korpus:** Lab, vanjski suradnici ili vlasnik?
+1. **Korpus za učenje:** uči se samo na javnim radovima otvorenog pristupa s licencom koja to dopušta (Hrčak, CC BY i CC BY-SA, uz zapis izvora i licence za svaki rad) i na izmišljenim primjerima. Ne uči se ni na jednom studentskom radu, ni uz privolu (C-38). Probni radovi uz privolu služe samo za mjerenje u RAZ-7, nikad za učenje.
+2. **Tko vidi:** prijedloge iz generatora vide mentor i student. Student ih vidi u pripremi za obranu (A-04), istom funkcijom (pravilo 5). Pitanja koja mentor prihvati, izmijeni ili napiše sam ostaju njegova privatna bilješka, kao danas (SRV-PREDANO-2). Razlog: prijedlozi nastaju samo iz teksta koji student već ima, pa ih nema smisla skrivati. Otvorenost uklanja dojam zamke, a mentorov izbor ostaje njegov.
+3. **Proces:** samo bira mjesto pitanja (D-53). Model proces ne čita, a pitanje uz takvo mjesto govori samo o sadržaju. Pravilo 13 se ne mijenja.
+4. **Postojeći AI predlagač (PROC-RAZGOVOR-SRV):** ostaje kao dodatna mogućnost, uključena samo kad ustanova uključi AI. Novi generator je zadan jer ništa ne šalje van i ne košta po radu.
+5. **Označavanje korpusa:** slabi nadzor.
+   - Pravila sa signalnim izrazima daju prve oznake.
+   - Studentska sesija predoznačava javni korpus; to su tekstovi javnih autora pod CC licencom, ne studentski radovi.
+   - Čovjek (Lab ili vlasnik) provjerava slučajni uzorak od 500 rečenica.
+   - Model se pušta tek kad je slaganje na uzorku (Cohenova kappa) barem 0,7 i F1 po glavnim oznakama barem 0,75.
+6. **Pravna kvalifikacija:** izlaz je prijedlog pitanja i nikad ne ulazi u ocjenu, rubriku ni sažetak (kao D-256). Zato se smatra izvan Priloga III točke 3. Prije RAZ-6 (prikaz u sučelju) treba dopuniti DPIA i zatražiti pravno mišljenje (uz D-55). Do tada se gradi samo poslužiteljski dio, bez prikaza.
