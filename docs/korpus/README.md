@@ -10,8 +10,8 @@ Javni korpus za učenje modela uloga rečenica iz [plana](../plan/RAZUMIJEVANJE-
 | [`izmisljeno.json`](izmisljeno.json) | Izmišljeni ulomci s oznakama koje su dane pri pisanju; služe za oznake koje su u sažecima rijetke |
 | [`recenice.jsonl`](recenice.jsonl) | Sve rečenice s rasponom u kodnim točkama, slabom oznakom i pravilom koje ju je dalo |
 | [`uzorak-500.jsonl`](uzorak-500.jsonl) | Stalni slučajni uzorak od 500 rečenica s Hrčka, s rečenicom prije i poslije, za ljudsku provjeru |
-| `provjera-500.jsonl` | Oznake koje je čovjek slijepo dao uzorku: ispitni skup modela iz RAZ-3. Nastaje alatom za provjeru i ne postoji dok označavanje ne počne |
-| [`predprovjera-agent-500.jsonl`](predprovjera-agent-500.jsonl) | Slijepe oznake istog uzorka koje je dao agent; samo procjena za ugađanje pravila, ne zamjenjuje ljudsku provjeru |
+| `provjera-500.jsonl` | Ispitni skup modela iz RAZ-3: oznake koje je uzorku slijepo dao neovisni agent (odluka 18. 12. 2026.). Ne postoji dok označavanje ne završi |
+| [`predprovjera-agent-500.jsonl`](predprovjera-agent-500.jsonl) | Slijepe oznake istog uzorka koje je dao prvi agent. Samo procjena: prema njoj su odabrane postavke učenja RAZ-3, pa nikad ne postaje ispitni skup |
 | [`casopisi.json`](casopisi.json) | Časopisi s Hrčka koji objavljuju hrvatske sažetke pod CC BY ili CC0, iz jednokratnog pregleda |
 | [`OZNAKE.md`](OZNAKE.md) | Upute za oznake i za provjeru uzorka |
 
@@ -41,9 +41,9 @@ Rečenice se dijele istim pravilima kao `server/text-analysis` u Institution_ser
 ## Slabe oznake i provjera
 
 1. Pravila sa signalnim izrazima (`scripts/korpus/rules.mjs`) daju prvu oznaku svakoj rečenici s Hrčka. Rečenica bez signala dobiva `tvrdnja_bez_izvora`, a kraća od četiri riječi `ostalo`. Pravilo koje je dalo oznaku zapisano je uz nju.
-2. Čovjek (Lab ili vlasnik) slijepo označava uzorak: `node scripts/korpus/check.mjs --tko "Lab"`, prema [OZNAKE.md](OZNAKE.md). Te oznake su ispitni skup: na njima se ne uči niti se prema njima ugađaju pravila.
+2. Neovisni agent slijepo označava uzorak prema [OZNAKE.md](OZNAKE.md) i piše `provjera-500.jsonl` (odluka 18. 12. 2026.). Ne vidi pravila, prijedloge, predprovjeru ni model. Te oznake su ispitni skup: na njima se ne uči niti se prema njima ugađaju pravila ili postavke učenja. `check.mjs` ostaje za čovjeka koji želi provjeriti dio uzorka.
 3. Model iz RAZ-3 uči na slabim oznakama i izmišljenim primjerima (sve u `recenice.jsonl` osim rečenica iz uzorka), a zatim za svaku rečenicu uzorka zapiše svoju oznaku u datoteku redaka `{"id", "oznaka"}`.
-4. `node scripts/korpus/agreement.mjs --oznake <datoteka>` usporedi te oznake s ljudskima. Model se pušta tek kad je cijeli uzorak označen, kappa barem 0,7 i F1 glavnih oznaka barem 0,75 (plan §6.5, odluka 18. 12. 2026.). Bez `--oznake` alat mjeri pravila, kao polaznu točku.
+4. `node scripts/korpus/agreement.mjs --oznake <datoteka>` usporedi te oznake s ispitnim skupom. Model se pušta tek kad je cijeli uzorak označen, kappa barem 0,7 i F1 glavnih oznaka barem 0,75 (plan §6.5, odluka 18. 12. 2026.). Bez `--oznake` alat mjeri pravila, kao polaznu točku.
 
 ## Stanje
 
@@ -63,5 +63,5 @@ Izdanje 18. 12. 2026. (RAZ-1-KORPUS):
 Što iz toga slijedi (odluka vlasnika 18. 12. 2026.):
 
 1. Pravila se ne ugađaju do praga. Prag iz §6.5 mjeri model iz RAZ-3, a ljudske oznake uzorka su njegov ispitni skup.
-2. Ljudsko označavanje uzorka je obvezno i još nije napravljeno; RAZ-3 bez njega nema čime izmjeriti model. Prema uzorku se ništa ne ugađa, ni pravila ni model.
+2. Ispitni skup još ne postoji; RAZ-3 bez njega nema čime izmjeriti model. Odlukom od 18. 12. 2026. (kasnije istog dana) označava ga neovisni slijepi agent, ne čovjek. Prema uzorku se ništa ne ugađa, ni pravila ni model.
 3. Dijeljenje lomi rečenicu iza godine u zagradi („(1851.”) i iza kratice autora vrste („C. K. Schneider).”). Ista pravila ima `server/text-analysis`, pa se popravak radi u oba repozitorija zajedno.

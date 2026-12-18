@@ -1,7 +1,8 @@
 // The human check of the sample (plan §6.5): shows each sentence of
 // docs/korpus/uzorak-500.jsonl with the sentences around it and the proposed
 // label, and records the person's label in docs/korpus/provjera-500.jsonl.
-// Only a person runs this; an agent never fills the check file.
+// The test set itself is labelled blind by an independent agent (owner
+// decision of 18. 12. 2026.); this tool is for a person who checks the sample.
 //
 //   node scripts/korpus/check.mjs --tko "Lab" [--prikazi-prijedlog]
 //
