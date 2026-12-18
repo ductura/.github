@@ -18,7 +18,8 @@
 //
 // compares the rules with the agent's earlier pre-check instead
 // (predprovjera-agent-500.jsonl). That is an estimate for tuning the rules
-// only: it always exits with 1, because the pre-check never releases RAZ-3.
+// only: it always exits with 1, because the settings of RAZ-3 were chosen
+// against it, so it can never release a model.
 import { readFileSync, existsSync } from "node:fs";
 import { releaseCheck } from "./corpus.mjs";
 

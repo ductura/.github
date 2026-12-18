@@ -61,7 +61,7 @@ test("the sample is the fixed draw of 500 harvested sentences", () => {
   assert.ok(sample.every((s) => s.id.startsWith("hrcak-")));
 });
 
-test("the check file names who labelled and uses known labels", () => {
+test("the test set, once it exists, names who labelled it, blind, with known labels", () => {
   if (!existsSync(new URL("provjera-500.jsonl", dir))) return;
   const inSample = new Set(sample.map((s) => s.id));
   for (const c of lines("provjera-500.jsonl")) {
@@ -80,12 +80,12 @@ test("the agent's pre-check covers the sample, says it is an agent's, and is not
     assert.match(p.tko, /^agent/);
     assert.equal(p.slijepo, true);
   }
-  // The test set is a labelling of its own, not the pre-check copied over.
+  // The test set is a new, independent labelling: not a copy of the
+  // pre-check, against which the settings of RAZ-3 were chosen.
   const check = lines("provjera-500.jsonl");
-  assert.notDeepEqual(
-    check.map((c) => c.oznaka),
-    pre.map((p) => p.oznaka),
-  );
+  for (const c of check) assert.doesNotMatch(c.tko, /predprovjera/i, c.id);
+  const preById = new Map(pre.map((p) => [p.id, p.oznaka]));
+  assert.ok(check.some((c) => preById.get(c.id) !== c.oznaka), "provjera-500.jsonl copies the pre-check");
 });
 
 // Decision of 18. 12. 2026. (Daniel: „Da, agent ne ja, doslovno agent je
