@@ -25,7 +25,7 @@ U repozitorijima nema ML ni NLP biblioteke ni označavanja uloga rečenica.
 1. **Strojno učenje je AI u smislu AI Acta.** Članak 3. točka 1. kao AI sustav ubraja i modele naučene iz podataka. „Bez umjetne inteligencije, nego ML-om” pravno nije razlika: tehnički jest (nema vanjskog pružatelja, nema generiranja, isti ulaz daje isti izlaz), ali obveze ostaju.
 2. **PRODUCT §5 pravilo 13: „Nema AI analize procesa pisanja”** (AI Act, Prilog III). Model ne smije čitati proces (vrijeme, lijepljenje, prijenose) kao ulaz. Podaci o procesu smiju ući samo kao deterministički popis mjesta, kako to već radi D-53.
 3. **Pravila 1–3 i rječnik:** nikad tko je napisao, nikad postotak, vjerojatnost, sumnja ni procjena. Pitanje nikad ne glasi „jeste li ovo sami napisali”.
-4. **C-38 / D-260: modeli se nikad ne uče na studentskim radovima.** Za učenje vrijede samo javni tekstovi s dopuštenom licencom (npr. Hrčak, CC BY) i izmišljeni primjeri.
+4. **C-38 / D-260: modeli se ne uče na studentskim radovima.** Do pilota vrijede samo javni tekstovi s dopuštenom licencom (npr. Hrčak, CC BY) i izmišljeni primjeri. Iznimka je RAZ-8 (§6.1), uz pravnu osnovu i izmjenu tih odluka.
 5. **D-256:** izlaz ne ulazi u ocjenu, rubriku ni nastavnikov sažetak. Inače bi to bio Prilog III točka 3 (visok rizik), uz pravno mišljenje i DPIA (D-55, D-151).
 6. **Pravilo 5:** ako student smije vidjeti pripremu za obranu (A-04), vidi isto što i mentor, iz iste funkcije.
 
@@ -89,12 +89,16 @@ Mjesta iz D-53 (lijepljenje nepoznatog izvora, uvoz, AI prijenos, izmjena nakon 
 | RAZ-5-PITANJA-SRV | SRV | Predlošci i ključni izrazi, ruta prijedloga, spajanje s mjestima iz D-53, prihvaćanje u postojeću tablicu | RAZ-4 |
 | RAZ-6-PITANJA-WEB | WEB | Prijedlozi u nastavnikovom pregledu predanog rada; izgled radi Design Studio | RAZ-5 |
 | RAZ-7-MJERENJE | Lab | Mjerenje na probnim radovima uz privolu (bez učenja na njima), procjena korisnosti s mentorima | RAZ-6 |
+| RAZ-8-UCENJE-PILOT | SRV, Lab | Učenje na stvarnim radovima pilota; drži se do pravne osnove i Danielova „da”, uz izmjenu C-38 i D-260 | RAZ-7, pravna osnova |
 
 Do pilota je realno stići do RAZ-2. Model traži označeni korpus, a to je ljudski posao od nekoliko dana.
 
 ## 6. Odluke (18. 12. 2026., vlasnik prepustio Studentskoj)
 
-1. **Korpus za učenje:** uči se samo na javnim radovima otvorenog pristupa s licencom koja to dopušta (Hrčak, CC BY i CC BY-SA, uz zapis izvora i licence za svaki rad) i na izmišljenim primjerima. Ne uči se ni na jednom studentskom radu, ni uz privolu (C-38). Probni radovi uz privolu služe samo za mjerenje u RAZ-7, nikad za učenje.
+1. **Korpus za učenje:**
+   - Do pilota se uči samo na javnim radovima otvorenog pristupa s licencom koja to dopušta (Hrčak, CC BY i CC BY-SA, uz zapis izvora i licence za svaki rad) i na izmišljenim primjerima.
+   - Rangiranje pitanja uči iz toga što nastavnik prihvaća i odbacuje, bez čuvanja teksta rada. Algoritam čita rad samo u trenutku kad predlaže pitanja.
+   - Daniel 18. 12. 2026. (Ductus#2074 c.7846530473): kad pilot krene, model uči i na stvarnim radovima. To je **RAZ-8**, a drži se dok ne postoji pravna osnova i Danielovo „da”. Pravnu osnovu čine ugovor s ustanovom, obavijest studentima, DPIA i pravno mišljenje. RAZ-8 mijenja C-38 i D-260 („radovi se nikad ne koriste za učenje modela”), pa ide s izmjenom tih odluka.
 2. **Tko vidi:** prijedloge iz generatora vide mentor i student. Student ih vidi u pripremi za obranu (A-04), istom funkcijom (pravilo 5). Pitanja koja mentor prihvati, izmijeni ili napiše sam ostaju njegova privatna bilješka, kao danas (SRV-PREDANO-2). Razlog: prijedlozi nastaju samo iz teksta koji student već ima, pa ih nema smisla skrivati. Otvorenost uklanja dojam zamke, a mentorov izbor ostaje njegov.
 3. **Proces:** samo bira mjesto pitanja (D-53). Model proces ne čita, a pitanje uz takvo mjesto govori samo o sadržaju. Pravilo 13 se ne mijenja.
 4. **Postojeći AI predlagač (PROC-RAZGOVOR-SRV):** ostaje kao dodatna mogućnost, uključena samo kad ustanova uključi AI. Novi generator je zadan jer ništa ne šalje van i ne košta po radu.
