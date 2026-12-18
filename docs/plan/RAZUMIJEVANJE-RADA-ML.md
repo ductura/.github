@@ -1,0 +1,101 @@
+# Razumijevanje rada bez slanja AI-ju: uloge rečenica i pitanja za obranu
+
+Status: **PRIJEDLOG** (vlasnikov zahtjev 18. 12. 2026. Studentskoj sesiji). Na ovome se ne gradi dok vlasnik ne odluči o otvorenim pitanjima u §6.
+
+## 1. Što vlasnik traži
+
+Ductura treba sama prepoznati što radi svaka rečenica rada (teza, definicija, metoda, rezultat, tvrdnja s izvorom, zaključak). Iz toga i iz načina na koji je rad nastao treba za bilo koji rad, napisan u Ducturi ili učitan, predložiti pitanja za obranu. Rad se pritom ne šalje vanjskom AI modelu. Model se nauči jednom, a zatim radi na našem poslužitelju: brzo, isto za isti ulaz i bez troška po radu.
+
+## 2. Što već postoji (stanje 18. 12. 2026.)
+
+| Što | Gdje | Napomena |
+| --- | --- | --- |
+| Pitanja koja mentor piše ručno, uz odlomak ili za cijeli rad | SRV `collaboration.teacher_defence_question` (SRV-PREDANO-2) | Vidi ih samo autor pitanja; nema broja ni ocjene |
+| Obrana uživo (pitanje, odgovor, raspon teksta kao dokaz) | SRV `collaboration.work_defence_event` (STUDIO-15-SRV) | |
+| Prijedlozi pitanja iz vanjskog AI modela | SRV `server/domain/assistant/interview-questions.ts` (PROC-RAZGOVOR-SRV) | Model dobiva samo tekst, nikad podatke o procesu; parser izbacuje pitanja o autorstvu, AI-ju i ocjeni |
+| Priprema razgovora: deterministički popis mjesta (lijepljenja, uvoz, AI prijenosi, izmjene nakon prihvaćene revizije) | D-53, SRV `server/http/work-interview/` | Bez AI analize (pravilo 13); student vidi isti popis |
+| Podrijetlo teksta po rasponu znakova | `evidence.origin_segment` (typed, assistant_inserted, assistant_match, imported_file, pasted_known, pasted_unknown) | |
+| Blokovi teksta iz dokumenta v1–v4 | SRV `server/domain/document/text-blocks.ts` | Rečenice se na poslužitelju danas ne dijele |
+| Hrvatski pravopis i gramatika, navodi, n-grami prema izvorima | WEB `packages/lekta` | Pravila i regexi, bez ML-a |
+
+U repozitorijima nema ML ni NLP biblioteke ni označavanja uloga rečenica.
+
+## 3. Granice koje se ne mijenjaju bez nove odluke
+
+1. **Strojno učenje je AI u smislu AI Acta.** Članak 3. točka 1. kao AI sustav ubraja i modele naučene iz podataka. „Bez umjetne inteligencije, nego ML-om” pravno nije razlika: tehnički jest (nema vanjskog pružatelja, nema generiranja, isti ulaz daje isti izlaz), ali obveze ostaju.
+2. **PRODUCT §5 pravilo 13: „Nema AI analize procesa pisanja”** (AI Act, Prilog III). Model ne smije čitati proces (vrijeme, lijepljenje, prijenose) kao ulaz. Podaci o procesu smiju ući samo kao deterministički popis mjesta, kako to već radi D-53.
+3. **Pravila 1–3 i rječnik:** nikad tko je napisao, nikad postotak, vjerojatnost, sumnja ni procjena. Pitanje nikad ne glasi „jeste li ovo sami napisali”.
+4. **C-38 / D-260: modeli se nikad ne uče na studentskim radovima.** Za učenje vrijede samo javni tekstovi s dopuštenom licencom (npr. Hrčak, CC BY) i izmišljeni primjeri.
+5. **D-256:** izlaz ne ulazi u ocjenu, rubriku ni nastavnikov sažetak. Inače bi to bio Prilog III točka 3 (visok rizik), uz pravno mišljenje i DPIA (D-55, D-151).
+6. **Pravilo 5:** ako student smije vidjeti pripremu za obranu (A-04), vidi isto što i mentor, iz iste funkcije.
+
+## 4. Predložena arhitektura
+
+Tri odvojena koraka; samo prvi je naučeni model.
+
+### 4.1. Uloge rečenica (naučeni model, samo tekst)
+
+- **Rečenice:** dijeljenje na poslužitelju (`Intl.Segmenter("hr")` plus pravila za kratice, navode i brojeve), s rasponom znakova u bloku. Isti format kao `origin_segment`, da se mjesta mogu poklopiti.
+- **Oznake (prijedlog, 8):**
+  - `teza` (cilj, istraživačko pitanje)
+  - `definicija`
+  - `metoda`
+  - `rezultat` (podatak, nalaz)
+  - `tvrdnja_s_izvorom` (rečenica s navodom)
+  - `tvrdnja_bez_izvora`
+  - `ogranicenje`
+  - `zakljucak`
+  - `ostalo`
+- **Značajke:**
+  - leme ili korijeni (hrvatski stemmer na pravilima, bez vanjske usluge);
+  - znakovni n-grami;
+  - signalne riječi („cilj ovog rada”, „definira se”, „pokazalo se”, „u zaključku”, „anketom”);
+  - navod u rečenici (čvor citata u dokumentu v4);
+  - brojevi i jedinice;
+  - položaj (poglavlje, prvi ili zadnji odlomak, naslov iznad);
+  - oznake susjednih rečenica.
+- **Model:** linearni CRF ili logistička regresija s oznakom prethodne rečenice. Mali je (nekoliko MB), objašnjiv (zna se koja je riječ odlučila) i radi u Node.js bez GPU-a. Težine su verzionirana datoteka u repou, a za isti ulaz daje isti izlaz.
+- **Učenje:** izvan aplikacije, skriptom, na javnom korpusu. Oznake daje čovjek na uzorku od oko 3.000–5.000 rečenica, uz dvostruko označavanje dijela radi mjere slaganja. Metrike (F1 po oznaci) i verzija modela upisuju se uz svaku izlaznu oznaku.
+
+### 4.2. Pitanja za obranu (predlošci, bez modela)
+
+Svaka uloga ima nekoliko predložaka. Ključne izraze daje izdvajanje (TF-IDF ili TextRank nad lemama rada, prema referentnom korpusu). Primjeri:
+
+| Uloga | Predložak |
+| --- | --- |
+| teza | „Kako biste u dvije rečenice objasnili cilj rada: {izraz}?” |
+| metoda | „Zašto ste za {izraz} odabrali ovu metodu, a ne neku drugu?” |
+| rezultat | „Što bi značilo da je rezultat o {izraz} drukčiji?” |
+| tvrdnja_s_izvorom | „Što tvrdi {autor} i slažete li se?” |
+| tvrdnja_bez_izvora | „Na čemu temeljite tvrdnju o {izraz}?” |
+| ogranicenje | „Kako bi se ograničenje {izraz} moglo ukloniti?” |
+| zakljucak | „Koji dio rada najviše podupire zaključak o {izraz}?” |
+
+Svako pitanje nosi sidro (raspon teksta), oznaku i predložak iz kojeg je nastalo. Mentor ga prihvaća, mijenja ili odbacuje. Prihvaćeno pitanje sprema se u postojeću `teacher_defence_question`, pa novu tablicu za pitanja ne treba.
+
+### 4.3. Proces (deterministički, postojeći D-53)
+
+Mjesta iz D-53 (lijepljenje nepoznatog izvora, uvoz, AI prijenos, izmjena nakon prihvaćene revizije) dobivaju neutralno pitanje o sadržaju tog mjesta. Ako je na tom mjestu prepoznata `metoda`, pitanje je ono iz §4.2 za metodu. Proces bira samo **gdje** se pita, nikad **što** se o studentu zaključuje. Model proces ne vidi, pa pravilo 13 ostaje netaknuto.
+
+## 5. Faze
+
+| ID | Repo | Opis | Ovisi o |
+| --- | --- | --- | --- |
+| RAZ-0-ODLUKA | Ductus docs | Vlasnikova odluka o §6, upis D-xxx; pravno mišljenje o Prilogu III ako izlaz vidi mentor | — |
+| RAZ-1-KORPUS | .github / alati | Popis javnih izvora s licencom, alat za označavanje, upute za oznake, 3–5 tisuća označenih rečenica (bez studentskih radova) | RAZ-0 |
+| RAZ-2-RECENICE-SRV | SRV | Dijeljenje na rečenice s rasponima, hrvatski stemmer, testovi na izmišljenim tekstovima | RAZ-0 |
+| RAZ-3-MODEL | SRV (skripte) | Učenje CRF-a ili logističke regresije, izvještaj F1, verzionirane težine, test da isti ulaz daje isti izlaz | RAZ-1, RAZ-2 |
+| RAZ-4-ULOGE-SRV | SRV | Ruta `work.sentence-roles.get` (samo uz odnos mentor–rad, C-23), ugovor, bez upisa u dokaze | RAZ-3 |
+| RAZ-5-PITANJA-SRV | SRV | Predlošci i ključni izrazi, ruta prijedloga, spajanje s mjestima iz D-53, prihvaćanje u postojeću tablicu | RAZ-4 |
+| RAZ-6-PITANJA-WEB | WEB | Prijedlozi u nastavnikovom pregledu predanog rada; izgled radi Design Studio | RAZ-5 |
+| RAZ-7-MJERENJE | Lab | Mjerenje na probnim radovima uz privolu (bez učenja na njima), procjena korisnosti s mentorima | RAZ-6 |
+
+Do pilota je realno stići do RAZ-2. Model traži označeni korpus, a to je ljudski posao od nekoliko dana.
+
+## 6. Otvorena pitanja za vlasnika
+
+1. **Korpus za učenje:** samo javni radovi otvorenog pristupa (Hrčak CC BY) i izmišljeni primjeri? Učenje na studentskim radovima, čak i uz privolu, kosi se s C-38.
+2. **Tko vidi prijedloge:** samo mentor, kao prijedlog koji prihvaća (prijedlog), ili i student u pripremi za obranu (A-04, isti izlaz po pravilu 5)?
+3. **Proces kao ulaz:** slažete li se da proces samo bira mjesta (D-53), a model ga nikad ne čita? Ako model treba čitati proces, to je promjena pravila 13 i traži pravno mišljenje.
+4. **Postojeći AI predlagač (PROC-RAZGOVOR-SRV):** ostaje uz novi kao druga mogućnost ili ga novi zamjenjuje?
+5. **Tko označava korpus:** Lab, vanjski suradnici ili vlasnik?
