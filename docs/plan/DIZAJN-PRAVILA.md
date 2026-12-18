@@ -140,3 +140,22 @@ Izvor: Figma „Ductura · pregled stanja”, stranica Odluke („Deset pitanja 
 6. **Jedna glavna radnja i „Više” (9A).** Kartica ima jednu glavnu radnju. Ostale radnje su u izborniku „Više”. Opasne radnje dolaze zadnje i odvojene su crtom (§3/10).
 7. **Polja (10A).** Polje je visoko 44 px i zauzima punu širinu stupca. Natpis stoji iznad polja (§3/7).
 
+Odluke 1, 3 i 6 mijenja §5/3 (Daniel 17. 12.): sadržaj više nije u karticama.
+
+## 5. Odluke 17. 12. (Daniel)
+
+1. **Svaki gumb se lagano miče.** Vrijedi za sve gumbe u aplikaciji, osim u editoru.
+   - Na prijelaz mišem gumb se podigne za 1 px (samo na uređajima s mišem).
+   - Na pritisak se skupi na 0,97 i vrati se (§2/5).
+   - Uz `prefers-reduced-motion` nema pomaka, ostaje samo promjena boje.
+   - Onemogućen gumb se ne miče.
+2. **Izbornik u stranici gura sadržaj prema dolje.** Izbornik ili ploča koju otvara gumb u stranici (poredak, filtar, prijedlozi pretraživanja, kalendar u polju datuma, obavijesti) otvara se u toku stranice, ispod svojeg gumba, i pomiče ono što slijedi. Nikad ne prekriva tekst.
+   - Otvaranje 210 ms, zatvaranje 140 ms (§2/2, §2/3), rastom visine i prozirnošću; zatvoren izbornik je `inert`.
+   - Preko sadržaja ostaju samo: izbornik desnog klika, traka alata nad odabranim objektom, dijalozi, ladice, vodič, izbornici u uskim zaglavljima i bočnim trakama (traka, avatar, povećalo pretraživanja u zaglavlju) te skočne ploče editora.
+3. **Bez kartica.** Sadržaj se više ne slaže u kartice. Mijenja §4/1, §4/3 i §4/6.
+   - Popis je niz redaka prema §4/4: ime, ispod pojedinosti, desno stanje i radnja, između redaka crta od 1 px.
+   - Sekcija ostaje staklena ploča (§4/5). Unutar nje nema kartica jedna do druge ni kartice u kartici.
+   - Tablica na uskom ekranu (do 640 px) postaje niz redaka iste građe, ne kartice.
+   - Redak ima jednu glavnu radnju; ostale su u izborniku „Više” (opasne zadnje, odvojene crtom).
+4. **Otvoren redak ne posivi (Daniel 18. 12.).** Siva podloga na prijelaz mišem označava samo zatvoren redak. Kad se redak otvori u detalj, detalj stoji u istom retku bez sive podloge i bez okvira; od susjeda ga dijeli samo crta od 1 px.
+
