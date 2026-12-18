@@ -34,6 +34,8 @@ type State = {
   forward: string;
   refreshTip?: string | null;
   // Overrides of the job (null: 404) and of its workflow run, by check run id.
+  branchPolicies: unknown;
+  refuseUpdate?: boolean;
   jobs?: Record<number, unknown>;
   totals?: Record<string, number>;
   runs?: Record<number, unknown>;
@@ -45,7 +47,12 @@ const WRITE_TOKEN = "Bearer fixture-promote-token-not-a-secret";
 const greenState = (): State => ({
   onMain: "ahead",
   checks: { "ci-ok": [green("ci-ok", 10)], "A01–A10": [green("A01–A10", 20)], "smoke": [green("smoke", 30)], migrations: [green("migrations", 40)] },
-  environment: { name: "produkcija", protection_rules: [{ type: "required_reviewers", reviewers: [{ type: "User", reviewer: { login: "owner-x" } }] }] },
+  environment: {
+    name: "produkcija",
+    protection_rules: [{ type: "required_reviewers", reviewers: [{ type: "User", reviewer: { login: "owner-x" } }] }],
+    deployment_branch_policy: { protected_branches: false, custom_branch_policies: true },
+  },
+  branchPolicies: { total_count: 1, branch_policies: [{ id: 1, name: "main", type: "branch" }] },
   tip: older,
   forward: "ahead",
 });
@@ -97,6 +104,9 @@ function fake(state: State) {
     if (method === "GET" && path === `${base}/environments/produkcija`) {
       return state.environment === null ? new Response('{"message":"Not Found"}', { status: 404 }) : Response.json(state.environment);
     }
+    if (method === "GET" && path === `${base}/environments/produkcija/deployment-branch-policies?per_page=100`) {
+      return Response.json(state.branchPolicies);
+    }
     if (method === "GET" && path === `${base}/git/ref/heads/produkcija`) {
       tipReads += 1;
       const tip = tipReads > 1 && "refreshTip" in state ? state.refreshTip : state.tip;
@@ -105,6 +115,7 @@ function fake(state: State) {
         : Response.json({ ref: "refs/heads/produkcija", object: { sha: tip, type: "commit" } });
     }
     if (method === "PATCH" && path === `${base}/git/refs/heads/produkcija`) {
+      if (state.refuseUpdate) return Response.json({ message: "Update is not a fast forward" }, { status: 422 });
       state.tip = (body as { sha: string }).sha;
       return Response.json({ ref: "refs/heads/produkcija", object: { sha: state.tip } });
     }
@@ -169,6 +180,11 @@ const refused: [string, (s: State) => void, RegExp][] = [
   ["environment missing", (s) => { s.environment = null; }, /Environment produkcija does not exist/],
   ["environment without reviewers", (s) => { s.environment = { protection_rules: [{ type: "wait_timer", wait_timer: 5 }] }; }, /has no required reviewers/],
   ["environment with an empty reviewer list", (s) => { s.environment = { protection_rules: [{ type: "required_reviewers", reviewers: [] }] }; }, /has no required reviewers/],
+  ["environment open to every branch", (s) => { (s.environment as Record<string, unknown>).deployment_branch_policy = null; }, /allows every branch/],
+  ["environment open to protected branches", (s) => { (s.environment as Record<string, unknown>).deployment_branch_policy = { protected_branches: true, custom_branch_policies: false }; }, /only selected branches/],
+  ["environment also deploys from another branch", (s) => { s.branchPolicies = { total_count: 2, branch_policies: [{ name: "main", type: "branch" }, { name: "feature/*", type: "branch" }] }; }, /must be exactly main/],
+  ["environment deploys from a tag named main", (s) => { s.branchPolicies = { total_count: 1, branch_policies: [{ name: "main", type: "tag" }] }; }, /must be exactly main/],
+  ["environment without a deployment branch", (s) => { s.branchPolicies = { total_count: 0, branch_policies: [] }; }, /no branch/],
   ["check run posted through the API (no workflow job)", (s) => { s.jobs = { 10: null }; }, /ci-ok: not a job of a workflow run on main/],
   ["check of a job of another commit", (s) => { s.jobs = { 20: { id: 20, run_id: 1020, head_sha: other } }; }, /A01–A10: not a job of a workflow run on main/],
   ["check of a workflow run on a branch", (s) => { s.runs = { 30: { event: "push", head_branch: "feature", head_sha: sha } }; }, /smoke: not a job of a workflow run on main/],
@@ -216,6 +232,7 @@ const unreadable: [string, (s: State) => void, RegExp][] = [
   ["check run with an unreadable id", (s) => { s.checks.smoke = [green("smoke", "30" as unknown as number)]; }, /Check runs of smoke: unreadable id/],
   ["job without a run id", (s) => { s.jobs = { 10: { id: 10, head_sha: sha } }; }, /Job 10: unreadable answer/],
   ["job of another id", (s) => { s.jobs = { 10: { id: 11, run_id: 1010, head_sha: sha } }; }, /Job 10: unreadable answer/],
+  ["branch policies cut short", (s) => { s.branchPolicies = { total_count: 2, branch_policies: [{ name: "main", type: "branch" }] }; }, /unreadable branch policies/],
   ["workflow run without an event", (s) => { s.runs = { 10: { head_branch: "main", head_sha: sha } }; }, /Workflow run 1010: unreadable answer/],
 ];
 for (const [name, change, message] of unreadable) {
@@ -243,6 +260,14 @@ test("promote without PROMOTE_TOKEN is refused before any request; verify needs 
   const { fetchImpl, writes } = fake(greenState());
   assert.equal((await run(baseEnv({ PROMOTE_MODE: "verify", PROMOTE_TOKEN: undefined }), fetchImpl)).promoted, false);
   assert.deepEqual(writes(), []);
+});
+
+test("promote: GitHub refusing the update (not a fast-forward) fails and leaves produkcija", async () => {
+  const state = { ...greenState(), refuseUpdate: true };
+  const { fetchImpl, writes } = fake(state);
+  await assert.rejects(run(baseEnv(), fetchImpl), /422/);
+  assert.deepEqual(writes().map((w) => w.body), [{ sha, force: false }]);
+  assert.equal(state.tip, older);
 });
 
 test("a tip that is not the commit after the update fails", async () => {

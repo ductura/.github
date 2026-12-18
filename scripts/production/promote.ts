@@ -186,6 +186,22 @@ async function assertEnvironment(api: Api, repository: string): Promise<void> {
   if (reviewers.length === 0) {
     throw new GateError(`Environment ${ENVIRONMENT} has no required reviewers; the owner's approval would be skipped.`);
   }
+  // Its secrets (the write token) are released only to runs from these
+  // branches: exactly main, never every branch or every protected branch.
+  const policy = record(reply.body).deployment_branch_policy;
+  if (policy === null || policy === undefined) {
+    throw new GateError(`Environment ${ENVIRONMENT} allows every branch; its only deployment branch must be ${SOURCE_BRANCH}.`);
+  }
+  if (record(policy).custom_branch_policies !== true || record(policy).protected_branches !== false) {
+    throw new GateError(`Environment ${ENVIRONMENT} must allow only selected branches (exactly ${SOURCE_BRANCH}).`);
+  }
+  const branches = await ok(api, `/repos/${repository}/environments/${ENVIRONMENT}/deployment-branch-policies?per_page=100`);
+  const list = record(branches).branch_policies;
+  if (!Array.isArray(list) || record(branches).total_count !== list.length) throw new Error(`Environment ${ENVIRONMENT}: unreadable branch policies.`);
+  const names = list.map(record).map((p) => `${String(p.type ?? "branch")}:${String(p.name)}`);
+  if (names.length !== 1 || names[0] !== `branch:${SOURCE_BRANCH}`) {
+    throw new GateError(`Environment ${ENVIRONMENT} deploys from ${names.join(", ") || "no branch"}; it must be exactly ${SOURCE_BRANCH}.`);
+  }
 }
 
 /** The current tip of produkcija, or null before the first promotion. */
