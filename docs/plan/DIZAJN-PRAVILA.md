@@ -140,7 +140,7 @@ Izvor: Figma „Ductura · pregled stanja”, stranica Odluke („Deset pitanja 
 6. **Jedna glavna radnja i „Više” (9A).** Kartica ima jednu glavnu radnju. Ostale radnje su u izborniku „Više”. Opasne radnje dolaze zadnje i odvojene su crtom (§3/10).
 7. **Polja (10A).** Polje je visoko 44 px i zauzima punu širinu stupca. Natpis stoji iznad polja (§3/7).
 
-Odluke 1, 3 i 6 mijenja §5/3 (Daniel 17. 12.): sadržaj više nije u karticama.
+Odluke 1, 3 i 6 mijenja §5/3 (Daniel 17. 12.): sadržaj više nije u karticama. Odluku 5 mijenja §5/3 (Daniel 18. 12.): sekcija nema okvir.
 
 ## 5. Odluke 17. 12. (Daniel)
 
@@ -154,7 +154,8 @@ Odluke 1, 3 i 6 mijenja §5/3 (Daniel 17. 12.): sadržaj više nije u karticama.
    - Preko sadržaja ostaju samo: izbornik desnog klika, traka alata nad odabranim objektom, dijalozi, ladice, vodič, izbornici u uskim zaglavljima i bočnim trakama (traka, avatar, povećalo pretraživanja u zaglavlju) te skočne ploče editora.
 3. **Bez kartica.** Sadržaj se više ne slaže u kartice. Mijenja §4/1, §4/3 i §4/6.
    - Popis je niz redaka prema §4/4: ime, ispod pojedinosti, desno stanje i radnja, između redaka crta od 1 px.
-   - Sekcija ostaje staklena ploča (§4/5). Unutar nje nema kartica jedna do druge ni kartice u kartici.
+   - Sekcija nema okvir (Daniel 18. 12., mijenja §4/5): to je naslov i redci ispod njega, a sekciju od sljedeće dijeli crta od 1 px. Nema stakla, ruba, zaobljenja ni sjene. Staklenu ploču zadržava samo izgled „Staklo” iz postavki prikaza. Unutar sekcije nema kartica jedna do druge ni kartice u kartici.
+   - Iznimke koje zadržavaju svoju površinu: dijalozi, ladice, skočne ploče, editor i brojke na operaterskim pločama (mjerni podaci, ne sadržaj).
    - Tablica na uskom ekranu (do 640 px) postaje niz redaka iste građe, ne kartice.
    - Redak ima jednu glavnu radnju; ostale su u izborniku „Više” (opasne zadnje, odvojene crtom).
 4. **Otvoren redak ne posivi (Daniel 18. 12.).** Siva podloga na prijelaz mišem označava samo zatvoren redak. Kad se redak otvori u detalj, detalj stoji u istom retku bez sive podloge i bez okvira; od susjeda ga dijeli samo crta od 1 px.
