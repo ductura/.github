@@ -1,0 +1,37 @@
+# Reusable guard of the protected branch `produkcija` (PROD-GRANA, Daniel
+# 9. 12. 2026.): no pull request goes into it. The branch only moves to a
+# commit of main through promote-production.yml, so every PR whose base is
+# `produkcija` gets a red check with the way to promote instead. It reads no
+# code and needs no token.
+# Caller:
+#   on:
+#     pull_request:
+#       branches: [produkcija]
+#   permissions: {}
+#   jobs:
+#     guard:
+#       uses: ductura/.github/.github/workflows/production-pr-guard.yml@<40-char SHA> # promote-v1
+name: production-pr-guard
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  guard:
+    name: No pull requests into produkcija
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Refuse the pull request
+        shell: bash
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          # production-pr-guard:begin
+          set -euo pipefail
+          if [ "$BASE_REF" = produkcija ]; then
+            echo "::error::produkcija takes no pull requests; merge into main, verify on staging, then run Promote production"
+            exit 1
+          fi
+          echo "base is ${BASE_REF:-none}, not produkcija; nothing to guard"
+          # production-pr-guard:end
