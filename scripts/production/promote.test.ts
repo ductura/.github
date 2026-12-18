@@ -32,16 +32,24 @@ type State = {
   environment: unknown;
   tip: string | null;
   forward: string;
+  branchPolicies: unknown;
   refreshTip?: string | null;
+  refuseUpdate?: boolean;
 };
 
 const greenState = (): State => ({
   onMain: "ahead",
   checks: { "ci-ok": [green("ci-ok")], "A01–A10": [green("A01–A10")], "smoke": [green("smoke")], migrations: [green("migrations")] },
-  environment: { name: "produkcija", protection_rules: [{ type: "required_reviewers", reviewers: [{ type: "User", reviewer: { login: "owner-x" } }] }] },
+  environment: {
+    name: "produkcija",
+    protection_rules: [{ type: "required_reviewers", reviewers: [{ type: "User", reviewer: { login: "owner-x" } }] }],
+    deployment_branch_policy: { protected_branches: false, custom_branch_policies: true },
+  },
   tip: older,
   forward: "ahead",
+  branchPolicies: { total_count: 1, branch_policies: [{ id: 1, name: "main", type: "branch" }] },
 });
+const WRITE_TOKEN = "fixture-write-token-not-a-secret";
 
 const baseEnv = (extra: Record<string, string | undefined> = {}) => ({
   GITHUB_TOKEN: "fixture-token-not-a-secret",
@@ -55,7 +63,7 @@ const baseEnv = (extra: Record<string, string | undefined> = {}) => ({
   ...extra,
 });
 
-function fake(state: State) {
+function fake(state: State, writeToken = "fixture-token-not-a-secret") {
   const calls: { method: string; path: string; body: unknown }[] = [];
   let tipReads = 0;
   const fetchImpl = async (url: string, init: RequestInit = {}) => {
@@ -63,17 +71,23 @@ function fake(state: State) {
     const path = url.replace(API, "");
     const body = init.body ? (JSON.parse(String(init.body)) as unknown) : null;
     calls.push({ method, path, body });
-    assert.equal((init.headers as Record<string, string>).authorization, "Bearer fixture-token-not-a-secret");
+    // Reads always go with GITHUB_TOKEN; the ref update with the write token when one is set.
+    const token = method === "GET" ? "fixture-token-not-a-secret" : writeToken;
+    assert.equal((init.headers as Record<string, string>).authorization, `Bearer ${token}`, `${method} ${path}`);
     const base = `/repos/${repo}`;
     if (method === "GET" && path === `${base}/compare/${sha}...main?per_page=1`) return Response.json({ status: state.onMain });
     if (method === "GET" && path === `${base}/compare/${older}...${sha}?per_page=1`) return Response.json({ status: state.forward });
     const check = new RegExp(`^${base}/commits/${sha}/check-runs\\?check_name=([^&]+)&filter=latest&per_page=100$`).exec(path);
     if (method === "GET" && check) {
       const runs = state.checks[decodeURIComponent(check[1] ?? "")] ?? [];
-      return Response.json({ total_count: runs.length, check_runs: runs });
+      const extra = "pages" in state ? 1 : 0;
+      return Response.json({ total_count: runs.length + extra, check_runs: runs });
     }
     if (method === "GET" && path === `${base}/environments/produkcija`) {
       return state.environment === null ? new Response('{"message":"Not Found"}', { status: 404 }) : Response.json(state.environment);
+    }
+    if (method === "GET" && path === `${base}/environments/produkcija/deployment-branch-policies?per_page=100`) {
+      return Response.json(state.branchPolicies);
     }
     if (method === "GET" && path === `${base}/git/ref/heads/produkcija`) {
       tipReads += 1;
@@ -83,6 +97,7 @@ function fake(state: State) {
         : Response.json({ ref: "refs/heads/produkcija", object: { sha: tip, type: "commit" } });
     }
     if (method === "PATCH" && path === `${base}/git/refs/heads/produkcija`) {
+      if (state.refuseUpdate) return Response.json({ message: "Update is not a fast forward" }, { status: 422 });
       state.tip = (body as { sha: string }).sha;
       return Response.json({ ref: "refs/heads/produkcija", object: { sha: state.tip } });
     }
@@ -147,6 +162,11 @@ const refused: [string, (s: State) => void, RegExp][] = [
   ["environment missing", (s) => { s.environment = null; }, /Environment produkcija does not exist/],
   ["environment without reviewers", (s) => { s.environment = { protection_rules: [{ type: "wait_timer", wait_timer: 5 }] }; }, /has no required reviewers/],
   ["environment with an empty reviewer list", (s) => { s.environment = { protection_rules: [{ type: "required_reviewers", reviewers: [] }] }; }, /has no required reviewers/],
+  ["environment open to every branch", (s) => { (s.environment as Record<string, unknown>).deployment_branch_policy = null; }, /allows every branch/],
+  ["environment open to protected branches", (s) => { (s.environment as Record<string, unknown>).deployment_branch_policy = { protected_branches: true, custom_branch_policies: false }; }, /only selected branches/],
+  ["environment also deploys from another branch", (s) => { s.branchPolicies = { total_count: 2, branch_policies: [{ name: "main", type: "branch" }, { name: "feature/*", type: "branch" }] }; }, /must be exactly main/],
+  ["environment deploys from a tag named main", (s) => { s.branchPolicies = { total_count: 1, branch_policies: [{ name: "main", type: "tag" }] }; }, /must be exactly main/],
+  ["environment without a deployment branch", (s) => { s.branchPolicies = { total_count: 0, branch_policies: [] }; }, /no branch/],
   ["produkcija ahead of the commit (rollback)", (s) => { s.forward = "behind"; }, /is not an ancestor/],
   ["produkcija diverged", (s) => { s.forward = "diverged"; }, /is not an ancestor/],
 ];
@@ -170,6 +190,9 @@ test("unreadable answers fail closed without a write", async () => {
   const cases: [string, (s: State) => void][] = [
     ["environment without protection rules", (s) => { s.environment = { name: "produkcija" }; }],
     ["compare without status", (s) => { s.onMain = undefined as unknown as string; }],
+    ["more than one page of check runs", (s) => { Object.assign(s, { pages: true }); }],
+    ["check run without an id", (s) => { s.checks.smoke = [green("smoke", 10, { id: "x" as unknown as number })]; }],
+    ["branch policies cut short", (s) => { s.branchPolicies = { total_count: 2, branch_policies: [{ name: "main", type: "branch" }] }; }],
   ];
   for (const [name, change] of cases) {
     const state = greenState();
@@ -237,6 +260,19 @@ test("promote-production.yml is only reusable and asks no permission at file lev
   assert.deepEqual(promoteYml.permissions, {});
 });
 
+test("the caller passes no secret: the write token is only the produkcija environment's own", () => {
+  const call = promoteYml.on.workflow_call as Record<string, unknown>;
+  assert.equal(call.secrets, undefined);
+  const text = read("promote-production.yml");
+  // One use of a secret in the whole file, in the job of the environment.
+  assert.deepEqual(text.match(/secrets\./g), ["secrets."]);
+  const { verify, promote } = promoteYml.jobs;
+  assert.ok(!JSON.stringify(verify).includes("secrets."));
+  const runner = promote?.steps.at(-1)?.env;
+  assert.equal(runner?.GITHUB_TOKEN, "${{ github.token }}");
+  assert.equal(runner?.PROMOTE_WRITE_TOKEN, "${{ secrets.PROMOTE_TOKEN || github.token }}");
+});
+
 test("verify reads only; promote waits for the produkcija environment after verify", () => {
   const { verify, promote } = promoteYml.jobs;
   assert.ok(verify && promote);
@@ -262,10 +298,22 @@ test("both jobs run the runner from this repository at tool-sha, never the calle
   }
 });
 
-test("the runner honours the required reviewer and fast-forward rules it documents", () => {
-  const source = readFileSync(new URL("./promote.ts", import.meta.url), "utf8");
-  assert.match(source, /force: false/);
-  assert.doesNotMatch(source, /force: true/);
+test("promote: GitHub refusing the update (not a fast-forward) fails and leaves produkcija", async () => {
+  const state = { ...greenState(), refuseUpdate: true };
+  const { fetchImpl, writes } = fake(state);
+  await assert.rejects(run(baseEnv(), fetchImpl), /422/);
+  assert.deepEqual(writes().map((w) => w.body), [{ sha, force: false }]);
+  assert.equal(state.tip, older);
+});
+
+test("promote: only the ref update uses PROMOTE_WRITE_TOKEN; every read uses GITHUB_TOKEN", async () => {
+  const state = greenState();
+  const { fetchImpl, writes } = fake(state, WRITE_TOKEN);
+  assert.equal((await run(baseEnv({ PROMOTE_WRITE_TOKEN: WRITE_TOKEN }), fetchImpl)).promoted, true);
+  assert.equal(writes().length, 1);
+  const created = fake({ ...greenState(), tip: null }, WRITE_TOKEN);
+  assert.equal((await run(baseEnv({ PROMOTE_WRITE_TOKEN: WRITE_TOKEN }), created.fetchImpl)).promoted, true);
+  assert.equal(created.writes()[0]?.method, "POST");
 });
 
 const guard = parse(read("production-pr-guard.yml")) as { on: Record<string, unknown>; jobs: Record<string, Job> };

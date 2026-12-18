@@ -26,12 +26,15 @@
 #           <check run of A01–A10 on staging>
 #           <check run of the staging deploy and smoke>
 #         migration-check: <check run of the migration check, or none>
-#       secrets:
-#         promote-token: ${{ secrets.PROMOTE_TOKEN }}  # only if the branch ruleset blocks GITHUB_TOKEN
+#   (no `secrets:` and never `secrets: inherit`: the write token is not the caller's)
 # Owner settings (once per repository): environment `produkcija` with the
-# owner as required reviewer and deployment branch main; a ruleset on
-# `produkcija` that blocks deletion, force pushes and updates except this
-# promotion. Without required reviewers both jobs fail.
+# owner as required reviewer and `main` as its only deployment branch; a
+# ruleset on `produkcija` that blocks deletion, force pushes and updates
+# except by the promotion's token. If GITHUB_TOKEN may not update the branch,
+# the token that may is the secret PROMOTE_TOKEN of the environment
+# `produkcija` only, never a repository or organisation secret: then only an
+# approved job of this environment, run from main, ever receives it. Without
+# required reviewers or with another deployment branch both jobs fail.
 name: promote-production
 on:
   workflow_call:
@@ -52,12 +55,10 @@ on:
         description: Check run of the migration check, or `none` for a repository without migrations
         type: string
         required: true
-    secrets:
-      promote-token:
-        description: Token allowed to update `produkcija` when its ruleset blocks GITHUB_TOKEN
-        required: false
 permissions: {}
-# One promotion per repository at a time; a queued one is never cancelled.
+# One promotion per repository at a time, never cancelled while it runs. GitHub
+# keeps at most one run waiting in the group: a newer run replaces an older
+# one that still waits (start it again if that was the one you wanted).
 concurrency:
   group: promote-production-${{ github.repository }}
   cancel-in-progress: false
@@ -123,7 +124,10 @@ jobs:
           node-version-file: .nvmrc
       - name: Gates again, then fast-forward produkcija
         env:
-          GITHUB_TOKEN: ${{ secrets.promote-token || github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          # Only the environment's own secret (released after the approval);
+          # without it the update goes with GITHUB_TOKEN.
+          PROMOTE_WRITE_TOKEN: ${{ secrets.PROMOTE_TOKEN || github.token }}
           PROMOTE_MODE: promote
           PROMOTE_SHA: ${{ inputs.sha }}
           PROMOTE_STAGING_CHECKS: ${{ inputs.staging-checks }}

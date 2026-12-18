@@ -9,9 +9,11 @@
 // Gates: the run comes from main; the commit is on main; the latest GitHub
 // Actions check run of `ci-ok`, of every staging check (A01–A10, smoke) and of
 // the migration check is a success on the commit; `produkcija` is the commit
-// or its ancestor; the environment `produkcija` has required reviewers.
+// or its ancestor; the environment `produkcija` has required reviewers and
+// `main` as its only deployment branch, so its secrets reach no other run.
 // Every unreadable answer fails closed. REST only.
-// Environment: GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_REF, PROMOTE_MODE,
+// Environment: GITHUB_TOKEN (reads), PROMOTE_WRITE_TOKEN (the ref update in
+// promote mode only; defaults to GITHUB_TOKEN), GITHUB_REPOSITORY, GITHUB_REF, PROMOTE_MODE,
 // PROMOTE_SHA, PROMOTE_STAGING_CHECKS, PROMOTE_MIGRATION_CHECK, optional
 // GITHUB_API_URL and GITHUB_STEP_SUMMARY.
 import { appendFileSync } from "node:fs";
@@ -71,14 +73,14 @@ export function readInputs(env: Env): Inputs {
 
 type Reply = { status: number; body: unknown };
 
-function client(fetchImpl: Fetch, env: Env) {
+function client(fetchImpl: Fetch, env: Env, token = env.GITHUB_TOKEN) {
   const base = (env.GITHUB_API_URL ?? "https://api.github.com").replace(/\/+$/, "");
   return async (path: string, init: RequestInit = {}): Promise<Reply> => {
     const response = await fetchImpl(`${base}${path}`, {
       ...init,
       headers: {
         accept: "application/vnd.github+json",
-        authorization: `Bearer ${env.GITHUB_TOKEN ?? ""}`,
+        authorization: `Bearer ${token ?? ""}`,
         "x-github-api-version": "2022-11-28",
         ...(init.body ? { "content-type": "application/json" } : {}),
       },
@@ -159,6 +161,22 @@ async function assertEnvironment(api: Api, repository: string): Promise<void> {
   if (reviewers.length === 0) {
     throw new GateError(`Environment ${ENVIRONMENT} has no required reviewers; the owner's approval would be skipped.`);
   }
+  // Its secrets (the write token) are released only to runs from these
+  // branches: exactly main, never every branch or every protected branch.
+  const policy = record(reply.body).deployment_branch_policy;
+  if (policy === null || policy === undefined) {
+    throw new GateError(`Environment ${ENVIRONMENT} allows every branch; its only deployment branch must be ${SOURCE_BRANCH}.`);
+  }
+  if (record(policy).custom_branch_policies !== true || record(policy).protected_branches !== false) {
+    throw new GateError(`Environment ${ENVIRONMENT} must allow only selected branches (exactly ${SOURCE_BRANCH}).`);
+  }
+  const branches = await ok(api, `/repos/${repository}/environments/${ENVIRONMENT}/deployment-branch-policies?per_page=100`);
+  const list = record(branches).branch_policies;
+  if (!Array.isArray(list) || record(branches).total_count !== list.length) throw new Error(`Environment ${ENVIRONMENT}: unreadable branch policies.`);
+  const names = list.map(record).map((p) => `${String(p.type ?? "branch")}:${String(p.name)}`);
+  if (names.length !== 1 || names[0] !== `branch:${SOURCE_BRANCH}`) {
+    throw new GateError(`Environment ${ENVIRONMENT} deploys from ${names.join(", ") || "no branch"}; it must be exactly ${SOURCE_BRANCH}.`);
+  }
 }
 
 /** The current tip of produkcija, or null before the first promotion. */
@@ -190,6 +208,7 @@ export async function run(env: Env, fetchImpl: Fetch = fetch): Promise<Outcome> 
   const inputs = readInputs(env);
   const { repository, sha, checks } = inputs;
   const api = client(fetchImpl, env);
+  const write = client(fetchImpl, env, env.PROMOTE_WRITE_TOKEN || env.GITHUB_TOKEN);
   await assertOnMain(api, repository, sha);
   await assertChecks(api, repository, sha, checks);
   await assertEnvironment(api, repository);
@@ -206,14 +225,14 @@ export async function run(env: Env, fetchImpl: Fetch = fetch): Promise<Outcome> 
     return { promoted: false, from: tip, to: sha, checks };
   }
   if (tip === null) {
-    await ok(api, `/repos/${repository}/git/refs`, {
+    await ok(write, `/repos/${repository}/git/refs`, {
       method: "POST",
       body: JSON.stringify({ ref: `refs/heads/${TARGET_BRANCH}`, sha }),
     });
   } else {
     // force: false makes GitHub refuse anything but a fast-forward, even if the
     // branch moved after the check above.
-    await ok(api, `/repos/${repository}/git/refs/heads/${TARGET_BRANCH}`, {
+    await ok(write, `/repos/${repository}/git/refs/heads/${TARGET_BRANCH}`, {
       method: "PATCH",
       body: JSON.stringify({ sha, force: false }),
     });
