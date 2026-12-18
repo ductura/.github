@@ -84,7 +84,7 @@ Mjesta iz D-53 (lijepljenje nepoznatog izvora, uvoz, AI prijenos, izmjena nakon 
 | RAZ-0-ODLUKA | Ductus docs | Vlasnikova odluka o §6, upis D-xxx; pravno mišljenje o Prilogu III ako izlaz vidi mentor | — |
 | RAZ-1-KORPUS | .github / alati | Popis javnih izvora s licencom, alat za označavanje, upute za oznake, 3–5 tisuća označenih rečenica (bez studentskih radova) | RAZ-0 |
 | RAZ-2-RECENICE-SRV | SRV | Dijeljenje na rečenice s rasponima, hrvatski stemmer, testovi na izmišljenim tekstovima | RAZ-0 |
-| RAZ-3-MODEL | SRV (skripte) | Učenje CRF-a ili logističke regresije na slabim oznakama, izvještaj kappa i F1 na ljudski označenom uzorku (§6.5), verzionirane težine, test da isti ulaz daje isti izlaz | RAZ-1, RAZ-2, ljudske oznake uzorka |
+| RAZ-3-MODEL | SRV (skripte) | Učenje CRF-a ili logističke regresije na slabim oznakama, izvještaj kappa i F1 na uzorku koji je slijepo označio agent (§6.5), verzionirane težine, test da isti ulaz daje isti izlaz | RAZ-1, RAZ-2, oznake uzorka (RAZ-2-OZNAKE-AGENT) |
 | RAZ-4-ULOGE-SRV | SRV | Ruta `work.sentence-roles.get` (samo uz odnos mentor–rad, C-23), ugovor, bez upisa u dokaze | RAZ-3 |
 | RAZ-5-PITANJA-SRV | SRV | Predlošci i ključni izrazi, ruta prijedloga, spajanje s mjestima iz D-53, prihvaćanje u postojeću tablicu | RAZ-4 |
 | RAZ-6-PITANJA-WEB | WEB | Prijedlozi u nastavnikovom pregledu predanog rada; izgled radi Design Studio | RAZ-5 |
@@ -105,7 +105,7 @@ Do pilota je realno stići do RAZ-2. Model traži označeni korpus, a to je ljud
 5. **Označavanje korpusa:** slabi nadzor.
    - Pravila sa signalnim izrazima daju prve oznake.
    - Studentska sesija predoznačava javni korpus; to su tekstovi javnih autora pod CC licencom, ne studentski radovi.
-   - Čovjek (Lab ili vlasnik) slijepo označava stalni slučajni uzorak od 500 rečenica (`docs/korpus/uzorak-500.jsonl`). Te oznake su ispitni skup modela: na njima se model ne uči niti se prema njima ugađaju pravila.
-   - Model se pušta tek kad je na tom ispitnom skupu slaganje modela s čovjekom (Cohenova kappa) barem 0,7, a F1 po glavnim oznakama (teza, metoda, rezultat, zaključak) barem 0,75.
-   - Daniel 18. 12. 2026.: prag mjeri model, ne pravila. Slijepa procjena agenta dala je pravilima kappa 0,33 (`docs/korpus/README.md`, „Stanje”), pa se pravila ne ugađaju do praga. Model iz RAZ-3 uči na slabim oznakama i izmišljenim primjerima, a ljudske oznake uzorka služe samo za mjerenje.
+   - Neovisni slijepi agent označava stalni slučajni uzorak od 500 rečenica (`docs/korpus/uzorak-500.jsonl`). Tako je odlučio Daniel 18. 12. 2026. (doslovno): „Da, agent ne ja, doslovno agent je pametniji od mene.” Agent ne vidi prijedlog pravila ni raniju predprovjeru, a oznake upisuje u `docs/korpus/provjera-500.jsonl` s `"tko": "agent (Daniel 18. 12.)"` i `"slijepo": true`. Te oznake su ispitni skup modela: na njima se model ne uči niti se prema njima ugađaju pravila.
+   - Model se pušta tek kad je na tom ispitnom skupu slaganje modela s agentom (Cohenova kappa) barem 0,7, a F1 po glavnim oznakama (teza, metoda, rezultat, zaključak) barem 0,75. Prag mjeri slaganje s agentom, ne s čovjekom, i izvještaj (`scripts/korpus/agreement.mjs`) to navodi.
+   - Daniel 18. 12. 2026.: prag mjeri model, ne pravila. Slijepa procjena agenta dala je pravilima kappa 0,33 (`docs/korpus/README.md`, „Stanje”), pa se pravila ne ugađaju do praga. Model iz RAZ-3 uči na slabim oznakama i izmišljenim primjerima, a oznake uzorka služe samo za mjerenje.
 6. **Pravna kvalifikacija:** izlaz je prijedlog pitanja i nikad ne ulazi u ocjenu, rubriku ni sažetak (kao D-256). Zato se smatra izvan Priloga III točke 3. Prije RAZ-6 (prikaz u sučelju) treba dopuniti DPIA i zatražiti pravno mišljenje (uz D-55). Do tada se gradi samo poslužiteljski dio, bez prikaza.
