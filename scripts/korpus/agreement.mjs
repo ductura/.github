@@ -1,10 +1,13 @@
-// Agreement between the weak labels and the human check (plan §6.5).
+// Agreement with the human labels of the sample (plan §6.5).
 //
-//   node scripts/korpus/agreement.mjs
+//   node scripts/korpus/agreement.mjs --oznake <file>
 //
-// Exit code 0 only when the whole sample is checked by a person, kappa is at
-// least 0.7 and F1 on each main label at least 0.75; then RAZ-3 may train on
-// the weak labels. Otherwise it prints what is missing and exits with 1.
+// compares a model's labels (RAZ-3; lines {"id", "oznaka"}, one per sample
+// sentence) with the person's. Exit code 0 only when the whole sample is
+// labelled by a person and has a model label, kappa is at least 0.7 and F1 on
+// each main label at least 0.75: then the model may be released (decision of
+// 18. 12. 2026.: the threshold measures the model, the human labels are its
+// test set). Without --oznake it measures the rules, as a baseline.
 //
 //   node scripts/korpus/agreement.mjs --predprovjera
 //
@@ -20,7 +23,20 @@ const read = (name) =>
     ? readFileSync(new URL(name, dir), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l))
     : [];
 
-const sample = read("uzorak-500.jsonl");
+const i = process.argv.indexOf("--oznake");
+const own = i > 0 ? process.argv[i + 1] : null;
+const predicted = own
+  ? new Map(
+      readFileSync(own, "utf8")
+        .split("\n")
+        .filter(Boolean)
+        .map((l) => JSON.parse(l))
+        .map((p) => [p.id, p.oznaka]),
+    )
+  : null;
+// A sample sentence without a model label counts as missed ("ostalo" never
+// stands in for it): the comparison runs on what the model said.
+const sample = read("uzorak-500.jsonl").map((s) => (predicted ? { ...s, prijedlog: predicted.get(s.id) ?? null } : s));
 const precheck = process.argv.includes("--predprovjera");
 const checked = read(precheck ? "predprovjera-agent-500.jsonl" : "provjera-500.jsonl");
 const r = releaseCheck(sample, checked);
@@ -28,7 +44,8 @@ const blind = checked.length > 0 && checked.every((c) => c.slijepo === true);
 const passes = r.passes && !precheck;
 const fmt = (x) => x.toFixed(3);
 process.stdout.write(
-  `provjereno ${r.checked}/${r.of} (${blind ? "slijepo" : "uz prikazan prijedlog ili bez provjere"})\n` +
+  `${own ? `model: ${own}` : "pravila (polazna točka)"}\n` +
+    `provjereno ${r.checked}/${r.of} (${blind ? "slijepo" : "uz prikazan prijedlog ili bez provjere"})\n` +
     `kappa ${fmt(r.kappa)} (prag 0,7)\n` +
     r.perLabel.map((p) => `${p.label}: F1 ${fmt(p.f1)}, P ${fmt(p.precision)}, R ${fmt(p.recall)}, n ${p.support}`).join("\n") +
     `\n${precheck ? "PROCJENA AGENTA, ne otključava RAZ-3" : passes ? "PROLAZI" : "NE PROLAZI"}\n`,

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { foldHr, splitSentences, wordsOf } from "./split.mjs";
 import { acceptedLicence, decodeXml, isStudentJournal, looksCroatian, parseRecords, resumptionToken } from "./oai.mjs";
 import { LABELS, weakLabel } from "./rules.mjs";
-import { cohenKappa, drawSample, f1For, releaseCheck, sentencesOfInvented, sentencesOfWork } from "./corpus.mjs";
+import { cohenKappa, drawSample, f1For, releaseCheck, sentencesOfInvented, sentencesOfWork, trainingSentences } from "./corpus.mjs";
 
 const texts = (block) => splitSentences(block).map((s) => s.text);
 
@@ -214,4 +214,14 @@ test("the release check needs the whole sample checked, kappa 0.7 and F1 0.75 on
   assert.equal(r.passes, false);
   assert.equal(r.perLabel.find((p) => p.label === "metoda").f1, 0);
   assert.equal(releaseCheck(sample, []).passes, false);
+  const unlabelled = sample.map((s, k) => (k === 3 ? { ...s, prijedlog: null } : s));
+  assert.equal(releaseCheck(unlabelled, agree).passes, false);
+});
+
+test("a model learns from every sentence but those of the sample", () => {
+  const sample = drawSample(pool, 10, 7);
+  const train = trainingSentences(pool, sample);
+  assert.equal(train.length, 30);
+  const held = new Set(sample.map((s) => s.id));
+  assert.ok(train.every((s) => !held.has(s.id)));
 });

@@ -1,6 +1,6 @@
 # Upute za oznake uloga rečenica
 
-Upute za korpus RAZ-1 i za ručnu provjeru uzorka ([plan](../plan/RAZUMIJEVANJE-RADA-ML.md), §4.1 i §6.5). Svaka rečenica dobiva točno jednu oznaku: onu koja najbolje opisuje što ta rečenica radi u tekstu. Ne ocjenjuje se je li rečenica istinita, dobro napisana ni tko ju je napisao.
+Upute za korpus RAZ-1 i za ljudsko označavanje uzorka ([plan](../plan/RAZUMIJEVANJE-RADA-ML.md), §4.1 i §6.5). Svaka rečenica dobiva točno jednu oznaku: onu koja najbolje opisuje što ta rečenica radi u tekstu. Ne ocjenjuje se je li rečenica istinita, dobro napisana ni tko ju je napisao.
 
 ## Oznake
 
@@ -32,4 +32,4 @@ Tipka je broj u alatu za provjeru (`scripts/korpus/check.mjs`).
 
 - Provjerava čovjek (Lab ili vlasnik), ne agent (plan §6.5). Agent može pripremiti uzorak i alat, ali ne smije popuniti `provjera-500.jsonl`.
 - Zadano je slijepo: alat ne pokazuje prijedlog pravila, pa kappa mjeri stvarno slaganje. Uz `--prikazi-prijedlog` provjera je brža, ali se naginje prijedlogu; izvještaj kaže koji je način korišten.
-- Prag za učenje (RAZ-3): kappa između pravila i čovjeka barem 0,7, a F1 za `teza`, `metoda`, `rezultat` i `zakljucak` barem 0,75 (`node scripts/korpus/agreement.mjs`).
+- Oznake uzorka su ispitni skup modela iz RAZ-3 (odluka 18. 12. 2026.). Model se pušta kad je njegovo slaganje s čovjekom barem kappa 0,7, a F1 za `teza`, `metoda`, `rezultat` i `zakljucak` barem 0,75 (`node scripts/korpus/agreement.mjs --oznake <datoteka>`).

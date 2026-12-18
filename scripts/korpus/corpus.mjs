@@ -78,6 +78,15 @@ export function drawSample(sentences, size, seed) {
     }));
 }
 
+/**
+ * The sentences a model may learn from: all but those of the sample, whose
+ * human labels are the test set (plan §6.5, decision of 18. 12. 2026.).
+ */
+export function trainingSentences(sentences, sample) {
+  const held = new Set(sample.map((s) => s.id));
+  return sentences.filter((s) => !held.has(s.id));
+}
+
 /** Cohen's kappa of two label lists of the same length. */
 export function cohenKappa(a, b) {
   if (a.length !== b.length || a.length === 0) throw new Error("kappa needs two lists of the same, non-zero length");
@@ -114,19 +123,19 @@ export function f1For(label, gold, predicted) {
 }
 
 /**
- * The release check of plan §6.5 over a checked sample: kappa between the
- * proposal and the person's label at least 0.7, and F1 of the proposal at
- * least 0.75 on each main label. Below either, the weak labels may not train
- * a model that is released.
+ * The release check of plan §6.5 over the human-labelled sample: kappa
+ * between `prijedlog` (the model's label, or the rules' as a baseline) and
+ * the person's label at least 0.7, and F1 at least 0.75 on each main label.
+ * Every sample sentence needs both a person's label and a `prijedlog`.
  */
 export function releaseCheck(sample, checked) {
   const human = new Map(checked.map((c) => [c.id, c.oznaka]));
   const pairs = sample.filter((s) => human.has(s.id));
+  const complete = pairs.length === sample.length && sample.every((s) => s.prijedlog);
   const gold = pairs.map((s) => human.get(s.id));
   const proposed = pairs.map((s) => s.prijedlog);
   const kappa = pairs.length ? cohenKappa(gold, proposed) : 0;
   const perLabel = MAIN_LABELS.map((l) => f1For(l, gold, proposed));
-  const complete = pairs.length === sample.length;
   return {
     checked: pairs.length,
     of: sample.length,

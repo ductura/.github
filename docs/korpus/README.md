@@ -10,7 +10,7 @@ Javni korpus za učenje modela uloga rečenica iz [plana](../plan/RAZUMIJEVANJE-
 | [`izmisljeno.json`](izmisljeno.json) | Izmišljeni ulomci s oznakama koje su dane pri pisanju; služe za oznake koje su u sažecima rijetke |
 | [`recenice.jsonl`](recenice.jsonl) | Sve rečenice s rasponom u kodnim točkama, slabom oznakom i pravilom koje ju je dalo |
 | [`uzorak-500.jsonl`](uzorak-500.jsonl) | Stalni slučajni uzorak od 500 rečenica s Hrčka, s rečenicom prije i poslije, za ljudsku provjeru |
-| `provjera-500.jsonl` | Oznake koje je čovjek dao uzorku; nastaje alatom za provjeru i ne postoji dok provjera ne počne |
+| `provjera-500.jsonl` | Oznake koje je čovjek slijepo dao uzorku: ispitni skup modela iz RAZ-3. Nastaje alatom za provjeru i ne postoji dok označavanje ne počne |
 | [`predprovjera-agent-500.jsonl`](predprovjera-agent-500.jsonl) | Slijepe oznake istog uzorka koje je dao agent; samo procjena za ugađanje pravila, ne zamjenjuje ljudsku provjeru |
 | [`casopisi.json`](casopisi.json) | Časopisi s Hrčka koji objavljuju hrvatske sažetke pod CC BY ili CC0, iz jednokratnog pregleda |
 | [`OZNAKE.md`](OZNAKE.md) | Upute za oznake i za provjeru uzorka |
@@ -41,8 +41,9 @@ Rečenice se dijele istim pravilima kao `server/text-analysis` u Institution_ser
 ## Slabe oznake i provjera
 
 1. Pravila sa signalnim izrazima (`scripts/korpus/rules.mjs`) daju prvu oznaku svakoj rečenici s Hrčka. Rečenica bez signala dobiva `tvrdnja_bez_izvora`, a kraća od četiri riječi `ostalo`. Pravilo koje je dalo oznaku zapisano je uz nju.
-2. Čovjek (Lab ili vlasnik) provjerava uzorak: `node scripts/korpus/check.mjs --tko "Lab"`. Zadano slijepo, prema [OZNAKE.md](OZNAKE.md).
-3. `node scripts/korpus/agreement.mjs` računa kappa i F1. RAZ-3 smije učiti na slabim oznakama tek kad je cijeli uzorak provjeren, kappa barem 0,7 i F1 glavnih oznaka barem 0,75 (plan §6.5).
+2. Čovjek (Lab ili vlasnik) slijepo označava uzorak: `node scripts/korpus/check.mjs --tko "Lab"`, prema [OZNAKE.md](OZNAKE.md). Te oznake su ispitni skup: na njima se ne uči niti se prema njima ugađaju pravila.
+3. Model iz RAZ-3 uči na slabim oznakama i izmišljenim primjerima (sve u `recenice.jsonl` osim rečenica iz uzorka), a zatim za svaku rečenicu uzorka zapiše svoju oznaku u datoteku redaka `{"id", "oznaka"}`.
+4. `node scripts/korpus/agreement.mjs --oznake <datoteka>` usporedi te oznake s ljudskima. Model se pušta tek kad je cijeli uzorak označen, kappa barem 0,7 i F1 glavnih oznaka barem 0,75 (plan §6.5, odluka 18. 12. 2026.). Bez `--oznake` alat mjeri pravila, kao polaznu točku.
 
 ## Stanje
 
@@ -59,8 +60,8 @@ Izdanje 18. 12. 2026. (RAZ-1-KORPUS):
 
 **Procjena agenta (nije ljudska provjera).** Agent je slijepo označio uzorak, ne vidjevši pravila ni prijedloge. Slaganje pravila s njim: kappa 0,33; F1 `teza` 0,48, `metoda` 0,50, `rezultat` 0,40, `zakljucak` 0,29. Pravila su prilično precizna (P 0,55–0,73), ali propuštaju većinu rečenica (R 0,20–0,45): njih 181 od 500 ostaje na zadanoj `tvrdnja_bez_izvora`, a agent ih vidi kao rezultat, tezu, metodu ili zaključak. Prag iz §6.5 (kappa 0,7, F1 0,75) s ovim pravilima nije dostižan.
 
-Što iz toga slijedi:
+Što iz toga slijedi (odluka vlasnika 18. 12. 2026.):
 
-1. Pravila se ne smiju ugađati prema ovom uzorku, jer bi ljudska provjera istog uzorka tada mjerila prilagodbu, a ne pravila. Ugađanje ide na zasebnom razvojnom skupu rečenica izvan uzorka.
-2. Ljudska provjera uzorka ostaje obvezna i nije napravljena. Ima smisla kad pravila na razvojnom skupu dođu blizu praga, ili kao izravno označavanje: čovjekove oznake uzorka tada su ispitni skup za model iz RAZ-3, umjesto mjere za pravila.
+1. Pravila se ne ugađaju do praga. Prag iz §6.5 mjeri model iz RAZ-3, a ljudske oznake uzorka su njegov ispitni skup.
+2. Ljudsko označavanje uzorka je obvezno i još nije napravljeno; RAZ-3 bez njega nema čime izmjeriti model. Prema uzorku se ništa ne ugađa, ni pravila ni model.
 3. Dijeljenje lomi rečenicu iza godine u zagradi („(1851.”) i iza kratice autora vrste („C. K. Schneider).”). Ista pravila ima `server/text-analysis`, pa se popravak radi u oba repozitorija zajedno.
