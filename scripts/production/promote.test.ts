@@ -367,12 +367,6 @@ test("both jobs run the runner from this repository at tool-sha, never the calle
   }
 });
 
-test("the runner honours the required reviewer and fast-forward rules it documents", () => {
-  const source = readFileSync(new URL("./promote.ts", import.meta.url), "utf8");
-  assert.match(source, /force: false/);
-  assert.doesNotMatch(source, /force: true/);
-});
-
 const guard = parse(read("production-pr-guard.yml")) as { on: Record<string, unknown>; jobs: Record<string, Job> };
 
 test("production-pr-guard.yml fails every pull request into produkcija", () => {

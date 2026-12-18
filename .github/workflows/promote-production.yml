@@ -40,7 +40,8 @@
 #   GITHUB_TOKEN update `produkcija` is NOT a supported setup: any job with
 #   contents: write on any branch could move it. The jobs here never write
 #   with GITHUB_TOKEN (contents: read).
-# Without required reviewers both jobs fail; without PROMOTE_TOKEN `promote` fails.
+# Without required reviewers, or with any deployment branch but exactly main,
+# both jobs fail; without PROMOTE_TOKEN `promote` fails.
 name: promote-production
 on:
   workflow_call:

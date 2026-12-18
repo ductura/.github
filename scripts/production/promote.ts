@@ -11,7 +11,8 @@
 // the migration check is a success on the commit and is the job of a workflow
 // run on main (not a check run any workflow could post through the API);
 // `produkcija` is the commit or its ancestor; the environment `produkcija` has
-// required reviewers. Every unreadable answer fails closed. REST only.
+// required reviewers and exactly main as its only deployment branch. Every
+// unreadable answer fails closed. REST only.
 // Tokens: GITHUB_TOKEN (the job's own, read only) reads; only the write to
 // `produkcija` uses PROMOTE_TOKEN, the secret of the environment `produkcija`
 // that the ruleset of `produkcija` lets update it (sigurnosni-nalazi#113).
