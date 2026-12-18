@@ -3,8 +3,9 @@
 // RAZ-ISPITNI-USKLADEN (orchestrator, 18. 12. 2026.): once
 // ispitni-500.jsonl exists (uskladi.mjs), it is the test set: the label two
 // blind agents agree on, or a third blind agent's verdict where they differ.
-// The report then also gives how far the two agents agree with each other,
-// as an upper bound for any model.
+// The voters are provjera-500.jsonl and a second blind agent of another model
+// (drugi-500.jsonl); the pre-check does not vote. The report then also gives
+// how far the two voters agree with each other, as an upper bound.
 //
 // Decision of 18. 12. 2026. (Daniel, verbatim: „Da, agent ne ja, doslovno
 // agent je pametniji od mene.”): the test set (provjera-500.jsonl) is labelled
@@ -54,14 +55,41 @@ const reconciled = !precheck && existsSync(new URL("ispitni-500.jsonl", dir));
 const checked = read(precheck ? "predprovjera-agent-500.jsonl" : reconciled ? "ispitni-500.jsonl" : "provjera-500.jsonl");
 // Who labelled the test set: for the reconciled one, the agents behind it.
 const sources = reconciled
-  ? [...read("provjera-500.jsonl"), ...read("predprovjera-agent-500.jsonl"), ...read("presuda-500.jsonl")]
+  ? [...read("provjera-500.jsonl"), ...read("drugi-500.jsonl"), ...read("presuda-500.jsonl")]
   : checked;
 const agentsKappa = (() => {
   if (precheck) return null;
-  const a = new Map(read("predprovjera-agent-500.jsonl").map((l) => [l.id, l.oznaka]));
+  const a = new Map(read(reconciled ? "drugi-500.jsonl" : "predprovjera-agent-500.jsonl").map((l) => [l.id, l.oznaka]));
   const b = read("provjera-500.jsonl").filter((l) => a.has(l.id));
   return b.length ? cohenKappa(b.map((l) => a.get(l.id)), b.map((l) => l.oznaka)) : null;
 })();
+// For the reconciled set the report gives every pair of agents and the set
+// against each voter (orchestrator, 18. 12. 2026.). The voters were fixed
+// before any result: they are never chosen afterwards by how they score.
+const pairKappa = (x, y) => {
+  const a = new Map(read(x).map((l) => [l.id, l.oznaka]));
+  const b = read(y).filter((l) => a.has(l.id));
+  return b.length ? cohenKappa(b.map((l) => a.get(l.id)), b.map((l) => l.oznaka)) : null;
+};
+const pairs = reconciled
+  ? [
+      ["provjera-500", "drugi-500"],
+      ["drugi-500", "predprovjera-agent-500"],
+      ["provjera-500", "predprovjera-agent-500"],
+      ["ispitni-500", "provjera-500"],
+      ["ispitni-500", "drugi-500"],
+    ].map(([x, y]) => `${x} – ${y}: kappa ${pairKappa(`${x}.jsonl`, `${y}.jsonl`).toFixed(3)}`)
+  : [];
+const sided = reconciled
+  ? (() => {
+      const first = new Map(read("provjera-500.jsonl").map((l) => [l.id, l.oznaka]));
+      const second = new Map(read("drugi-500.jsonl").map((l) => [l.id, l.oznaka]));
+      const v = read("presuda-500.jsonl");
+      const withFirst = v.filter((l) => l.oznaka === first.get(l.id)).length;
+      const withSecond = v.filter((l) => l.oznaka === second.get(l.id)).length;
+      return `presude trećeg agenta: ${withFirst} uz provjera-500, ${withSecond} uz drugi-500, ${v.length - withFirst - withSecond} uz nijednog\n`;
+    })()
+  : "";
 const r = releaseCheck(sample, checked);
 const blind = checked.length > 0 && [...checked, ...sources].every((c) => c.slijepo === true);
 const labellers = [...new Set(sources.map((c) => c.tko))];
@@ -76,7 +104,11 @@ process.stdout.write(
     `označio: ${labellers.join(", ") || "nitko"}\n` +
     (byAgent && !precheck ? "ispitni skup označio je neovisni slijepi agent (odluka 18. 12. 2026.): prag mjeri slaganje s agentom, ne s čovjekom\n" : "") +
     (reconciled ? `ispitni skup je usklađen (ispitni-500.jsonl): ${checked.length - verdicts} složnih oznaka dvaju agenata, ${verdicts} presuda trećeg slijepog agenta\n` : "") +
-    (agentsKappa === null ? "" : `slaganje dvaju slijepih agenata: kappa ${fmt(agentsKappa)} (gornja granica za model mjeren prema jednom od njih)\n`) +
+    (agentsKappa === null
+      ? ""
+      : `slaganje dvaju slijepih agenata: kappa ${fmt(agentsKappa)} (${reconciled ? "procjena gornje granice za model, ne strop: provjera-500 odstupa od dvaju neovisnih agenata" : "gornja granica za model"})\n`) +
+    (pairs.length ? `${pairs.join("\n")}\n` : "") +
+    sided +
     `kappa ${fmt(r.kappa)} (prag 0,7)\n` +
     r.perLabel.map((p) => `${p.label}: F1 ${fmt(p.f1)}, P ${fmt(p.precision)}, R ${fmt(p.recall)}, n ${p.support}`).join("\n") +
     `\n${precheck ? "PROCJENA AGENTA, ne otključava RAZ-3" : passes ? "PROLAZI" : "NE PROLAZI"}\n`,

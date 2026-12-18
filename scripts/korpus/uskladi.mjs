@@ -1,21 +1,22 @@
 // RAZ-ISPITNI-USKLADEN: the reconciled test set of the sample (plan §6.5).
 //
-// Two independent blind agents labelled the whole sample: the pre-check
-// (predprovjera-agent-500.jsonl) and the test set of 18. 12.
-// (provjera-500.jsonl). They agree with kappa 0.46, so a model measured
-// against one of them alone can hardly reach the threshold of 0.7. Approved
-// by the orchestrator on 18. 12. 2026. (Ductus#2074): where the two agree,
+// The two voters are the test set of 18. 12. (provjera-500.jsonl) and a
+// second blind agent of another model (drugi-500.jsonl). Where they agree,
 // their label stands; where they differ, a third blind agent decides
-// (presuda-500.jsonl). The third agent saw only the disputed sentences with
-// the sentences around them and OZNAKE.md, never the other labels, the rules
-// or a model.
+// (presuda-500.jsonl). Each agent saw only the sentences with the sentences
+// around them and OZNAKE.md, never another label, the rules or a model.
+// Orchestrator, 18. 12. 2026. (Ductus#2074), option B.
+//
+// The pre-check (predprovjera-agent-500.jsonl) does not vote: the settings of
+// RAZ-3 were chosen against it. A first attempt with it as a voter gave a set
+// almost equal to it (the third agent sided with it in 203 of 218 verdicts,
+// kappa 0.96 with it), so it stays a raw file only.
 //
 //   node scripts/korpus/uskladi.mjs
 //
 // writes docs/korpus/ispitni-500.jsonl, the test set a model is released
 // against. The two raw labellings stay as they are, so this can always be
-// redone. The pre-check is only one of the two votes here: no model is
-// measured or tuned against it.
+// redone.
 import { readFileSync, writeFileSync } from "node:fs";
 
 /**
@@ -52,8 +53,8 @@ export const lines = (name) =>
 export function reconciledFromFiles() {
   return reconcile(
     lines("uzorak-500.jsonl"),
-    lines("predprovjera-agent-500.jsonl"),
     lines("provjera-500.jsonl"),
+    lines("drugi-500.jsonl"),
     lines("presuda-500.jsonl"),
   );
 }
