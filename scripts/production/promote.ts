@@ -8,12 +8,16 @@
 //            fast-forward of `produkcija` to the commit, never a force.
 // Gates: the run comes from main; the commit is on main; the latest GitHub
 // Actions check run of `ci-ok`, of every staging check (A01–A10, smoke) and of
-// the migration check is a success on the commit; `produkcija` is the commit
-// or its ancestor; the environment `produkcija` has required reviewers.
-// Every unreadable answer fails closed. REST only.
-// Environment: GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_REF, PROMOTE_MODE,
-// PROMOTE_SHA, PROMOTE_STAGING_CHECKS, PROMOTE_MIGRATION_CHECK, optional
-// GITHUB_API_URL and GITHUB_STEP_SUMMARY.
+// the migration check is a success on the commit and is the job of a workflow
+// run on main (not a check run any workflow could post through the API);
+// `produkcija` is the commit or its ancestor; the environment `produkcija` has
+// required reviewers. Every unreadable answer fails closed. REST only.
+// Tokens: GITHUB_TOKEN (the job's own, read only) reads; only the write to
+// `produkcija` uses PROMOTE_TOKEN, the secret of the environment `produkcija`
+// that the ruleset of `produkcija` lets update it (sigurnosni-nalazi#113).
+// Environment: GITHUB_TOKEN, PROMOTE_TOKEN (promote mode), GITHUB_REPOSITORY,
+// GITHUB_REF, PROMOTE_MODE, PROMOTE_SHA, PROMOTE_STAGING_CHECKS,
+// PROMOTE_MIGRATION_CHECK, optional GITHUB_API_URL and GITHUB_STEP_SUMMARY.
 import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -46,6 +50,9 @@ export function readInputs(env: Env): Inputs {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository)) throw new GateError("GITHUB_REPOSITORY is missing or invalid.");
   const mode = env.PROMOTE_MODE;
   if (mode !== "verify" && mode !== "promote") throw new GateError("PROMOTE_MODE must be verify or promote.");
+  if (mode === "promote" && !env.PROMOTE_TOKEN) {
+    throw new GateError("PROMOTE_TOKEN is empty: it must be a secret of the environment produkcija, passed by name.");
+  }
   // The caller's workflow file and inputs must come from main, not from a branch
   // where the list of gates could be shortened.
   if (env.GITHUB_REF !== `refs/heads/${SOURCE_BRANCH}`) {
@@ -71,14 +78,14 @@ export function readInputs(env: Env): Inputs {
 
 type Reply = { status: number; body: unknown };
 
-function client(fetchImpl: Fetch, env: Env) {
+function client(fetchImpl: Fetch, env: Env, token: string | undefined) {
   const base = (env.GITHUB_API_URL ?? "https://api.github.com").replace(/\/+$/, "");
   return async (path: string, init: RequestInit = {}): Promise<Reply> => {
     const response = await fetchImpl(`${base}${path}`, {
       ...init,
       headers: {
         accept: "application/vnd.github+json",
-        authorization: `Bearer ${env.GITHUB_TOKEN ?? ""}`,
+        authorization: `Bearer ${token ?? ""}`,
         "x-github-api-version": "2022-11-28",
         ...(init.body ? { "content-type": "application/json" } : {}),
       },
@@ -123,7 +130,26 @@ async function assertOnMain(api: Api, repository: string, sha: string): Promise<
   }
 }
 
-/** The latest GitHub Actions check run of each name must be a completed success. */
+/**
+ * A check run of a workflow job has the id of that job. A check run that a
+ * workflow posted through the API has no job, and a job of a run on another
+ * branch or of a pull request does not count: the gate must come from main.
+ */
+async function fromMainWorkflow(api: Api, repository: string, sha: string, id: number): Promise<boolean> {
+  const jobReply = await api(`/repos/${repository}/actions/jobs/${id}`);
+  if (jobReply.status === 404) return false;
+  if (jobReply.status !== 200) throw new Error(`Job ${id}: ${jobReply.status}`);
+  const job = record(jobReply.body);
+  if (job.id !== id || typeof job.run_id !== "number" || typeof job.head_sha !== "string") throw new Error(`Job ${id}: unreadable answer.`);
+  if (job.head_sha !== sha) return false;
+  const run = record(await ok(api, `/repos/${repository}/actions/runs/${job.run_id}`));
+  if (typeof run.event !== "string" || typeof run.head_branch !== "string" || typeof run.head_sha !== "string") {
+    throw new Error(`Workflow run ${job.run_id}: unreadable answer.`);
+  }
+  return run.head_branch === SOURCE_BRANCH && run.head_sha === sha && !run.event.startsWith("pull_request");
+}
+
+/** The latest GitHub Actions check run of each name must be a completed success of a workflow job on main. */
 async function assertChecks(api: Api, repository: string, sha: string, checks: string[]): Promise<void> {
   const failed: string[] = [];
   for (const name of checks) {
@@ -141,6 +167,7 @@ async function assertChecks(api: Api, repository: string, sha: string, checks: s
     if (!latest) failed.push(`${name}: missing`);
     else if (latest.status !== "completed") failed.push(`${name}: ${String(latest.status)}`);
     else if (latest.conclusion !== "success") failed.push(`${name}: ${String(latest.conclusion)}`);
+    else if (!(await fromMainWorkflow(api, repository, sha, latest.id as number))) failed.push(`${name}: not a job of a workflow run on ${SOURCE_BRANCH}`);
   }
   if (failed.length) throw new GateError(`Gates not green on ${sha}: ${failed.join("; ")}.`);
 }
@@ -189,7 +216,9 @@ function summary(env: Env, lines: string[]): void {
 export async function run(env: Env, fetchImpl: Fetch = fetch): Promise<Outcome> {
   const inputs = readInputs(env);
   const { repository, sha, checks } = inputs;
-  const api = client(fetchImpl, env);
+  const api = client(fetchImpl, env, env.GITHUB_TOKEN);
+  // Only the write uses the environment's token; reads never need it.
+  const write = client(fetchImpl, env, env.PROMOTE_TOKEN);
   await assertOnMain(api, repository, sha);
   await assertChecks(api, repository, sha, checks);
   await assertEnvironment(api, repository);
@@ -206,14 +235,14 @@ export async function run(env: Env, fetchImpl: Fetch = fetch): Promise<Outcome> 
     return { promoted: false, from: tip, to: sha, checks };
   }
   if (tip === null) {
-    await ok(api, `/repos/${repository}/git/refs`, {
+    await ok(write, `/repos/${repository}/git/refs`, {
       method: "POST",
       body: JSON.stringify({ ref: `refs/heads/${TARGET_BRANCH}`, sha }),
     });
   } else {
     // force: false makes GitHub refuse anything but a fast-forward, even if the
     // branch moved after the check above.
-    await ok(api, `/repos/${repository}/git/refs/heads/${TARGET_BRANCH}`, {
+    await ok(write, `/repos/${repository}/git/refs/heads/${TARGET_BRANCH}`, {
       method: "PATCH",
       body: JSON.stringify({ sha, force: false }),
     });

@@ -33,11 +33,18 @@ type State = {
   tip: string | null;
   forward: string;
   refreshTip?: string | null;
+  // Overrides of the job (null: 404) and of its workflow run, by check run id.
+  jobs?: Record<number, unknown>;
+  totals?: Record<string, number>;
+  runs?: Record<number, unknown>;
 };
+
+const READ_TOKEN = "Bearer fixture-token-not-a-secret";
+const WRITE_TOKEN = "Bearer fixture-promote-token-not-a-secret";
 
 const greenState = (): State => ({
   onMain: "ahead",
-  checks: { "ci-ok": [green("ci-ok")], "A01–A10": [green("A01–A10")], "smoke": [green("smoke")], migrations: [green("migrations")] },
+  checks: { "ci-ok": [green("ci-ok", 10)], "A01–A10": [green("A01–A10", 20)], "smoke": [green("smoke", 30)], migrations: [green("migrations", 40)] },
   environment: { name: "produkcija", protection_rules: [{ type: "required_reviewers", reviewers: [{ type: "User", reviewer: { login: "owner-x" } }] }] },
   tip: older,
   forward: "ahead",
@@ -45,6 +52,7 @@ const greenState = (): State => ({
 
 const baseEnv = (extra: Record<string, string | undefined> = {}) => ({
   GITHUB_TOKEN: "fixture-token-not-a-secret",
+  PROMOTE_TOKEN: "fixture-promote-token-not-a-secret",
   GITHUB_REPOSITORY: repo,
   GITHUB_REF: "refs/heads/main",
   GITHUB_API_URL: API,
@@ -63,14 +71,28 @@ function fake(state: State) {
     const path = url.replace(API, "");
     const body = init.body ? (JSON.parse(String(init.body)) as unknown) : null;
     calls.push({ method, path, body });
-    assert.equal((init.headers as Record<string, string>).authorization, "Bearer fixture-token-not-a-secret");
+    // Reads use the job's token; only the write to produkcija uses PROMOTE_TOKEN.
+    assert.equal((init.headers as Record<string, string>).authorization, method === "GET" ? READ_TOKEN : WRITE_TOKEN);
     const base = `/repos/${repo}`;
+    const job = new RegExp(`^${base}/actions/jobs/(\\d+)$`).exec(path);
+    if (method === "GET" && job) {
+      const id = Number(job[1]);
+      const own = state.jobs?.[id];
+      if (own === null) return new Response('{"message":"Not Found"}', { status: 404 });
+      return Response.json(own ?? { id, run_id: id + 1000, head_sha: sha, status: "completed", conclusion: "success" });
+    }
+    const wfRun = new RegExp(`^${base}/actions/runs/(\\d+)$`).exec(path);
+    if (method === "GET" && wfRun) {
+      const id = Number(wfRun[1]) - 1000;
+      return Response.json(state.runs?.[id] ?? { id: id + 1000, event: "push", head_branch: "main", head_sha: sha });
+    }
     if (method === "GET" && path === `${base}/compare/${sha}...main?per_page=1`) return Response.json({ status: state.onMain });
     if (method === "GET" && path === `${base}/compare/${older}...${sha}?per_page=1`) return Response.json({ status: state.forward });
     const check = new RegExp(`^${base}/commits/${sha}/check-runs\\?check_name=([^&]+)&filter=latest&per_page=100$`).exec(path);
     if (method === "GET" && check) {
-      const runs = state.checks[decodeURIComponent(check[1] ?? "")] ?? [];
-      return Response.json({ total_count: runs.length, check_runs: runs });
+      const name = decodeURIComponent(check[1] ?? "");
+      const runs = state.checks[name] ?? [];
+      return Response.json({ total_count: state.totals?.[name] ?? runs.length, check_runs: runs });
     }
     if (method === "GET" && path === `${base}/environments/produkcija`) {
       return state.environment === null ? new Response('{"message":"Not Found"}', { status: 404 }) : Response.json(state.environment);
@@ -147,6 +169,11 @@ const refused: [string, (s: State) => void, RegExp][] = [
   ["environment missing", (s) => { s.environment = null; }, /Environment produkcija does not exist/],
   ["environment without reviewers", (s) => { s.environment = { protection_rules: [{ type: "wait_timer", wait_timer: 5 }] }; }, /has no required reviewers/],
   ["environment with an empty reviewer list", (s) => { s.environment = { protection_rules: [{ type: "required_reviewers", reviewers: [] }] }; }, /has no required reviewers/],
+  ["check run posted through the API (no workflow job)", (s) => { s.jobs = { 10: null }; }, /ci-ok: not a job of a workflow run on main/],
+  ["check of a job of another commit", (s) => { s.jobs = { 20: { id: 20, run_id: 1020, head_sha: other } }; }, /A01–A10: not a job of a workflow run on main/],
+  ["check of a workflow run on a branch", (s) => { s.runs = { 30: { event: "push", head_branch: "feature", head_sha: sha } }; }, /smoke: not a job of a workflow run on main/],
+  ["check of a pull request run", (s) => { s.runs = { 10: { event: "pull_request_target", head_branch: "main", head_sha: sha } }; }, /ci-ok: not a job of a workflow run on main/],
+  ["check of a run on main of another commit", (s) => { s.runs = { 40: { event: "push", head_branch: "main", head_sha: other } }; }, /migrations: not a job of a workflow run on main/],
   ["produkcija ahead of the commit (rollback)", (s) => { s.forward = "behind"; }, /is not an ancestor/],
   ["produkcija diverged", (s) => { s.forward = "diverged"; }, /is not an ancestor/],
 ];
@@ -182,6 +209,40 @@ test("unreadable answers fail closed without a write", async () => {
   await assert.rejects(run(baseEnv(), broken), /unreadable answer/);
   const down = async () => new Response("boom", { status: 502 });
   await assert.rejects(run(baseEnv(), down), /502/);
+});
+
+const unreadable: [string, (s: State) => void, RegExp][] = [
+  ["check runs over more than one page", (s) => { s.totals = { smoke: 101 }; }, /Check runs of smoke: more than one page/],
+  ["check run with an unreadable id", (s) => { s.checks.smoke = [green("smoke", "30" as unknown as number)]; }, /Check runs of smoke: unreadable id/],
+  ["job without a run id", (s) => { s.jobs = { 10: { id: 10, head_sha: sha } }; }, /Job 10: unreadable answer/],
+  ["job of another id", (s) => { s.jobs = { 10: { id: 11, run_id: 1010, head_sha: sha } }; }, /Job 10: unreadable answer/],
+  ["workflow run without an event", (s) => { s.runs = { 10: { head_branch: "main", head_sha: sha } }; }, /Workflow run 1010: unreadable answer/],
+];
+for (const [name, change, message] of unreadable) {
+  for (const mode of ["verify", "promote"]) {
+    test(`${mode} fails closed without a write: ${name}`, async () => {
+      const state = greenState();
+      change(state);
+      const { fetchImpl, writes } = fake(state);
+      await assert.rejects(run(baseEnv({ PROMOTE_MODE: mode }), fetchImpl), (error: Error) => {
+        assert.ok(!(error instanceof GateError), error.message);
+        assert.match(error.message, message);
+        return true;
+      });
+      assert.deepEqual(writes(), []);
+    });
+  }
+}
+
+test("promote without PROMOTE_TOKEN is refused before any request; verify needs none", async () => {
+  for (const value of [undefined, ""]) {
+    const { fetchImpl, calls } = fake(greenState());
+    await assert.rejects(run(baseEnv({ PROMOTE_TOKEN: value }), fetchImpl), /PROMOTE_TOKEN is empty/);
+    assert.equal(calls.length, 0);
+  }
+  const { fetchImpl, writes } = fake(greenState());
+  assert.equal((await run(baseEnv({ PROMOTE_MODE: "verify", PROMOTE_TOKEN: undefined }), fetchImpl)).promoted, false);
+  assert.deepEqual(writes(), []);
 });
 
 test("a tip that is not the commit after the update fails", async () => {
@@ -244,8 +305,27 @@ test("verify reads only; promote waits for the produkcija environment after veri
   assert.deepEqual(verify.permissions, { contents: "read", checks: "read", actions: "read" });
   assert.equal(promote.needs, "verify");
   assert.equal(promote.environment, "produkcija");
-  assert.deepEqual(promote.permissions, { contents: "write", checks: "read", actions: "read" });
+  // Neither job can write with GITHUB_TOKEN (sigurnosni-nalazi#113).
+  assert.deepEqual(promote.permissions, { contents: "read", checks: "read", actions: "read" });
   assert.deepEqual(Object.keys(promoteYml.jobs), ["verify", "promote"]);
+});
+
+test("only promote gets PROMOTE_TOKEN, an environment secret passed by name, with no fallback", () => {
+  const call = promoteYml.on.workflow_call as { secrets: Record<string, { required: boolean }> };
+  assert.deepEqual(Object.keys(call.secrets), ["PROMOTE_TOKEN"]);
+  assert.equal(call.secrets.PROMOTE_TOKEN?.required, true);
+  const { verify, promote } = promoteYml.jobs;
+  const verifyEnv = verify?.steps.at(-1)?.env ?? {};
+  const promoteEnv = promote?.steps.at(-1)?.env ?? {};
+  assert.equal(verifyEnv.GITHUB_TOKEN, "${{ github.token }}");
+  assert.equal(verifyEnv.PROMOTE_TOKEN, undefined);
+  assert.equal(promoteEnv.GITHUB_TOKEN, "${{ github.token }}");
+  assert.equal(promoteEnv.PROMOTE_TOKEN, "${{ secrets.PROMOTE_TOKEN }}");
+  const text = read("promote-production.yml");
+  assert.doesNotMatch(text, /secrets\.[\w-]+\s*\|\|/);
+  assert.doesNotMatch(text, /secrets: inherit/);
+  assert.match(text, /^#\s+PROMOTE_TOKEN: \$\{\{ secrets\.PROMOTE_TOKEN \}\}/m);
+  assert.match(text, /repository or organisation secret is NOT a/);
 });
 
 test("both jobs run the runner from this repository at tool-sha, never the caller's code", () => {

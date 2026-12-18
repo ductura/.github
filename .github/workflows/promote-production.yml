@@ -17,7 +17,7 @@
 #   permissions: {}
 #   jobs:
 #     promote:
-#       permissions: { contents: write, checks: read, actions: read }
+#       permissions: { contents: read, checks: read, actions: read }
 #       uses: ductura/.github/.github/workflows/promote-production.yml@<40-char SHA> # promote-v1
 #       with:
 #         tool-sha: <the same 40-char SHA>
@@ -27,11 +27,20 @@
 #           <check run of the staging deploy and smoke>
 #         migration-check: <check run of the migration check, or none>
 #       secrets:
-#         promote-token: ${{ secrets.PROMOTE_TOKEN }}  # only if the branch ruleset blocks GITHUB_TOKEN
-# Owner settings (once per repository): environment `produkcija` with the
-# owner as required reviewer and deployment branch main; a ruleset on
-# `produkcija` that blocks deletion, force pushes and updates except this
-# promotion. Without required reviewers both jobs fail.
+#         PROMOTE_TOKEN: ${{ secrets.PROMOTE_TOKEN }}  # by name; the value is the environment's
+# Owner settings (once per repository, by the owner; sigurnosni-nalazi#113):
+# - environment `produkcija`: the owner as required reviewer, deployment
+#   branch main only, and the secret PROMOTE_TOKEN (a token of an account or
+#   GitHub App used for nothing else). The job `promote` sets the environment,
+#   so it receives the environment's value, which wins over any secret of the
+#   same name. PROMOTE_TOKEN as a repository or organisation secret is NOT a
+#   supported setup: every workflow on every branch could read it.
+# - a ruleset on `produkcija`: block deletion and force pushes, restrict
+#   updates, bypass only for the owner of PROMOTE_TOKEN. A ruleset that lets
+#   GITHUB_TOKEN update `produkcija` is NOT a supported setup: any job with
+#   contents: write on any branch could move it. The jobs here never write
+#   with GITHUB_TOKEN (contents: read).
+# Without required reviewers both jobs fail; without PROMOTE_TOKEN `promote` fails.
 name: promote-production
 on:
   workflow_call:
@@ -53,11 +62,13 @@ on:
         type: string
         required: true
     secrets:
-      promote-token:
-        description: Token allowed to update `produkcija` when its ruleset blocks GITHUB_TOKEN
-        required: false
+      PROMOTE_TOKEN:
+        description: Passed by name; its value is the secret of the environment `produkcija` (the only token the ruleset of `produkcija` lets update it)
+        required: true
 permissions: {}
-# One promotion per repository at a time; a queued one is never cancelled.
+# One promotion per repository at a time. A running promotion is never
+# cancelled; GitHub keeps at most one run waiting in the group, so a newer
+# promotion replaces an older one that has not started yet.
 concurrency:
   group: promote-production-${{ github.repository }}
   cancel-in-progress: false
@@ -109,7 +120,7 @@ jobs:
     timeout-minutes: 10
     environment: produkcija
     permissions:
-      contents: write
+      contents: read
       checks: read
       actions: read
     steps:
@@ -123,7 +134,8 @@ jobs:
           node-version-file: .nvmrc
       - name: Gates again, then fast-forward produkcija
         env:
-          GITHUB_TOKEN: ${{ secrets.promote-token || github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PROMOTE_TOKEN: ${{ secrets.PROMOTE_TOKEN }}
           PROMOTE_MODE: promote
           PROMOTE_SHA: ${{ inputs.sha }}
           PROMOTE_STAGING_CHECKS: ${{ inputs.staging-checks }}
