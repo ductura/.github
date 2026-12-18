@@ -1,7 +1,7 @@
 // Checks of the committed corpus files (RAZ-1-KORPUS): every harvested work
 // has an accepted licence and an attribution link, no student journal, every
 // label is known, the sentences and the sample are what build.mjs makes from
-// the sources, and a check file (when a person has started one) is well formed.
+// the sources, and the test set (once it exists) is well formed.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
@@ -59,7 +59,7 @@ test("the sample is the fixed draw of 500 harvested sentences", () => {
   assert.ok(sample.every((s) => s.id.startsWith("hrcak-")));
 });
 
-test("a check file, once a person starts it, names who checked and uses known labels", () => {
+test("the test set, once it exists, names who labelled it, blind, with known labels", () => {
   if (!existsSync(new URL("provjera-500.jsonl", dir))) return;
   const inSample = new Set(sample.map((s) => s.id));
   for (const c of lines("provjera-500.jsonl")) {
@@ -70,7 +70,7 @@ test("a check file, once a person starts it, names who checked and uses known la
   }
 });
 
-test("the agent's pre-check covers the sample, says it is an agent's, and is never the human check file", () => {
+test("the agent's pre-check covers the sample, says it is an agent's, and is not the test set", () => {
   const pre = lines("predprovjera-agent-500.jsonl");
   assert.deepEqual(pre.map((p) => p.id), sample.map((s) => s.id));
   for (const p of pre) {
@@ -79,6 +79,11 @@ test("the agent's pre-check covers the sample, says it is an agent's, and is nev
     assert.equal(p.slijepo, true);
   }
   if (existsSync(new URL("provjera-500.jsonl", dir))) {
-    for (const c of lines("provjera-500.jsonl")) assert.doesNotMatch(c.tko, /agent/i, c.id);
+    // The test set is a new, independent labelling: not a copy of the
+    // pre-check, against which the settings of RAZ-3 were chosen.
+    const test = lines("provjera-500.jsonl");
+    for (const c of test) assert.doesNotMatch(c.tko, /predprovjera/i, c.id);
+    const preById = new Map(pre.map((p) => [p.id, p.oznaka]));
+    assert.ok(test.some((c) => preById.get(c.id) !== c.oznaka), "provjera-500.jsonl copies the pre-check");
   }
 });

@@ -3,8 +3,9 @@
 //   node scripts/korpus/agreement.mjs --oznake <file>
 //
 // compares a model's labels (RAZ-3; lines {"id", "oznaka"}, one per sample
-// sentence) with the person's. Exit code 0 only when the whole sample is
-// labelled by a person and has a model label, kappa is at least 0.7 and F1 on
+// sentence) with the test set provjera-500.jsonl (labelled blind by an
+// independent agent, owner decision of 18. 12. 2026.). Exit code 0 only when
+// the whole sample is labelled and has a model label, kappa is at least 0.7 and F1 on
 // each main label at least 0.75: then the model may be released (decision of
 // 18. 12. 2026.: the threshold measures the model, the human labels are its
 // test set). Without --oznake it measures the rules, as a baseline.
@@ -13,7 +14,8 @@
 //
 // compares the rules with the agent's blind pre-check instead
 // (predprovjera-agent-500.jsonl). That is an estimate for tuning the rules
-// only: it always exits with 1, because an agent's labels never release RAZ-3.
+// only: it always exits with 1, because the settings of RAZ-3 were chosen
+// against it, so it can never release a model.
 import { readFileSync, existsSync } from "node:fs";
 import { releaseCheck } from "./corpus.mjs";
 
