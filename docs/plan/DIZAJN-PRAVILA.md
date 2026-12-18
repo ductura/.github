@@ -157,4 +157,5 @@ Odluke 1, 3 i 6 mijenja §5/3 (Daniel 17. 12.): sadržaj više nije u karticama.
    - Sekcija ostaje staklena ploča (§4/5). Unutar nje nema kartica jedna do druge ni kartice u kartici.
    - Tablica na uskom ekranu (do 640 px) postaje niz redaka iste građe, ne kartice.
    - Redak ima jednu glavnu radnju; ostale su u izborniku „Više” (opasne zadnje, odvojene crtom).
+4. **Otvoren redak ne posivi (Daniel 18. 12.).** Siva podloga na prijelaz mišem označava samo zatvoren redak. Kad se redak otvori u detalj, detalj stoji u istom retku bez sive podloge i bez okvira; od susjeda ga dijeli samo crta od 1 px.
 
