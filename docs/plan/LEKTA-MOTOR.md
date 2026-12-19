@@ -1,0 +1,136 @@
+# Brief: Lekta kao motor, Ductura kao kuća
+
+19. 12. 2026. · Daniel Rišavi
+
+Izvornik: [Claude Doc](https://claude.ai/artifact/LocUUUVBmBXd4cCP6jFpTW) · pregled na ploči: [Lekta i Ductura: jedan motor](https://claude.ai/artifact/NXkiwL5jRcavGCXEmBWraq)
+
+## Svrha i izmjereno stanje
+
+Cilj: Lekta postaje jedini izvor logike provjere radova, a Ductura je ugrađuje bez prepisivanja. Svaka provjera, pravilo i popravak pišu se jednom, u Lekti.
+
+Stanje 19. 12. 2026. (izmjereno u repoima):
+
+| Što | Stanje |
+| --- | --- |
+| Lekta repo | v2.2.2, 2282 commita, zadnji commit 13. 12.; 116 migracija, 27 Edge funkcija |
+| lekta.hr | živa, besplatna beta, .docx bez računa, pravne stranice postoje, cjenik bez cijena |
+| Lekta `docs/` | zastarjeli (NASTAVAK iz kolovoza, OTVORENI_NALAZI iz rujna) |
+| Supabase staging | pauziran od 16. 11. |
+| `packages/lekta` u Institution_front_web_chrome | 218 Lektinih datoteka, pin `272ea0f` (9. 12.), 57 commita iza Lekte, `PRILAGODBE.patch` 621 redak |
+| Stvarna upotreba paketa u aplikaciji | 3 mjesta: pravopis (`@ductura/lekta/spell`) i 3 funkcije analize samo kao referenca u `identity.test.ts` |
+| Vlastita jezgra u editoru | `packages/app/src/host/editor/lekta-core` (naslovi, obvezni dijelovi, opseg, sadržaj, elementi, dosljednost) i `format-check` |
+| Paketi pravila na Institution_serveru | 485 JSON paketa iz `scripts/lekta-izvadak.ts`, zadnji 11. 12. |
+| Paralelne implementacije | naslovnica, izjava, otisci (hashevi) u Ducturi; Lekta ima `title-pages`, `declarations`, `fingerprint` |
+| Dvije liste zahtjeva fakulteta | Lekta `faculty-request` i Ductura `lekta-faculty-requests` |
+
+Nije provjereno: privatni repo `ductura/Ductura-plagijat` (moguće preklapanje s Lektinim `source-check` i `integrity-check`).
+
+## Pravila za orkestratora i sesije
+
+1. Lekta je uzvodno: logika provjere mijenja se samo u Lekta repou, po Lektinim pravilima (`lekta-protokol`, CLAUDE.md, gateovi). Ductus orkestrator ne dodjeljuje Lekta pisce (D-224); L-zadatke vodi Lekta sesija uz Linear tiket povezan s D-zadatkom.
+2. Ductura je nizvodno: ne piše vlastitu verziju provjere koja postoji u Lekti. Ako Lekti nešto fali, otvara se L-zadatak, ne zaobilazni kod.
+3. Privatnost ostaje: Lektina analiza i dalje radi lokalno u pregledniku, a mrežni pozivi idu kroz injektiran adapter (Crossref, korpus, analitika).
+4. Jednakost se dokazuje testom: isti ulaz daje isti nalaz u Lekti i Ducturi (`jednakost.test.ts`, `identity.test.ts` ostaju dok se ne zamijene zajedničkim testom).
+5. Isporuka kroz GitHub PR-ove (dizajn u `docs/design/ductura`, kod s `Task: DAN-xxx`); odluke iz chata zapisuje orkestrator na #2012.
+6. Nijedan zadatak ne mijenja bodovanje profila ni sadržaj pravila; to su odluke vlasnika.
+
+## Zadaci u Lekta repou (L1 do L4)
+
+### L1. Zajednička jezgra `packages/core`
+
+- **Cilj:** provjere rade nad modelom dokumenta neovisnim o Wordu. Lekta: .docx → model → provjere. Ductura: editor → model → iste provjere.
+- **Polazište:** `CoreDoc`, `CoreRules`, `CoreFinding` iz Ducturina `lekta-core/types.ts` prenijeti u Lektu kao javni ugovor.
+- **Prvi opseg:** `heading-structure`, `required-sections-structure`, `field-integrity` (TOC), opseg, elementi, dosljednost: točno ono što je Ductura prepisala.
+- **Gotovo kad:** Lektini postojeći testovi i golden snimke prolaze bez promjene nalaza; paket se gradi bez Supabasea, workera i DOM-a.
+
+### L2. Mrežni pozivi kao ulaz u API
+
+- **Cilj:** `verify-existence`, `bibliography-enrichment`, `tool-analytics`, `spellcheck-runner`, `config/deployment` primaju funkciju dohvata ili pogon izvana umjesto zakrpe.
+- **Uz to:** prenijeti u Lektu ispravke iz Codex pregleda koji su sad samo u Ducturinoj zakrpi (`ductura/codex-nalazi.test.ts`, vlak #1973, #1980, #1981, #1985, #1988) i dopune rječnika `hr-dopune`.
+- **Gotovo kad:** `PRILAGODBE.patch` u Ducturi pada na nulu ili samo na `config/deployment` zamjenu.
+
+### L3. Paket pravila s verzijom
+
+- **Cilj:** Lekta CI generira i objavljuje paket pravila po profilu (po uzoru na `katedra-pack`), s verzijom i SHA-256 izvora, umjesto da ga Institution_server vadi iz Lektina repoa.
+- **Uključiti:** status pravila (verified/unverified), citatni stil, predloške naslovnice i izjave.
+- **Gotovo kad:** isti JSON kao danas u `server/domain/lekta/paketi/` (485 datoteka), plus test zanošenja u Lekti.
+
+### L4. Oznake izdanja i čist `docs/`
+
+- Semver tag na svaki zeleni main koji mijenja jezgru ili pakete pravila.
+- Generirani `docs/STANJE.md` (broj profila, provjera, fixera, zadnji gate); zastarjele primopredaje u `docs/arhiva/`.
+
+## Zadaci u Ductura repoima (D1 do D5)
+
+### D1. Automatski sinkron pina (Institution_front_web_chrome)
+
+- GitHub Action na svaki novi Lektin tag (ili tjedno) pokreće `node scripts/lekta-sinkron.mjs --sha <tag> --primijeni` i otvara PR.
+- PR prolazi `pin.test.ts`, `uvozi.test.ts`, `jednakost.test.ts` i čuvar `no-direct-api` (iznimke vezane na SHA-256 ponovno potvrđuje pregled).
+- Može odmah, prije L1: odmah smanjuje zaostatak od 57 commita.
+
+### D2. Editor na Lektinu jezgru (nakon L1)
+
+- `lekta-core/from-editor.ts` ostaje kao jedini Ducturin dio: pretvara dokument editora u `CoreDoc`.
+- Ostatak `lekta-core/*` i preklapanja u `format-check` brišu se; provjere se uvoze iz `@lekta/core`.
+- `identity.test.ts` zamjenjuje zajednički test jednakosti.
+
+### D3. Paketi pravila iz Lektina izdanja (nakon L3, Institution_server)
+
+- `scripts/lekta-izvadak.ts` mijenja se u preuzimanje objavljenog paketa po verziji; `catalog.ts` i `LEKTA_CATALOG_SKIPPED` ostaju.
+
+### D4. Uzeti gotovo umjesto gradnje
+
+| Ductura potreba | Lektin modul |
+| --- | --- |
+| Naslovnica po fakultetu | `src/title-pages` |
+| Izjava o izvornosti | `src/declarations` |
+| Provjera citata i literature, citatni stilovi | `src/citations`, `data/tools/citation-specs/verified` |
+| Uvoz rada vjeran izvorniku | `src/docx/parser`, `src/repair` |
+| Probna predaja (`submission-rehearsal`) | `src/preflight`, `src/submission` |
+| Otisci uvezenog rada | `src/fingerprint` |
+| Mentorovi komentari kao zadaci | `src/mentor/comment-tasks` |
+| Provjera izvora (Zapis nastanka rada) | `source-check`, `integrity-check` |
+
+Za svaki redak: prvo popis razlika između Ducturine i Lektine verzije, pa odluka što se prenosi u Lektu, a tek onda zamjena.
+
+### D5. Jedna lista zahtjeva fakulteta
+
+- Ducturin `lekta-faculty-requests` i Lektin `faculty-request` pišu u isti izvor (ili jedan zrcali drugi), da se pokrivenost profila planira s jednog popisa.
+
+## Povezivanje proizvoda (P1 do P4)
+
+Podjela: Lekta je besplatni ulaz za studente (B2C, bez računa), a Ductura proizvod za ustanove (AAI, mentori, Zapis nastanka rada).
+
+- **P1. Lekta → Ductura:** nakon provjere .docx-a ponuda "Nastavi pisati u Ducturi" (uvoz rada s istim nalazima). Na fakultetima bez Ducture to je poziv za zahtjev ustanove (D5).
+- **P2. Ductura → Lekta:** Probna predaja u editoru daje isti izvještaj kao Lekta; nalaz ima isti ID i isto objašnjenje u oba proizvoda (Lektin `src/integration/finding-identity.ts`).
+- **P3. Katedra veze:** `katedra-handoff`, `katedra-capture`, `katedra-result-cta` i Edge funkcija `katedra-agent-worker` preusmjeravaju se na Ducturu ili gase. U Ducturinoj zakrpi Katedra je već isključena.
+- **P4. Poruka prema fakultetima:** "Provjeru oblika u Ducturi pokreće Lekta", uz broj profila i to da svako pravilo ima izvor i stranicu pravilnika.
+
+## Lekta kao zasebna stranica (S1 do S5)
+
+- **S1. Naplata:** odluka o cijenama (plan od srpnja: jednokratno 5,99 do 29,99 EUR, automatski popravak kao plaćeni dio). Ako beta ostaje besplatna, maknuti prazan cjenik.
+- **S2. Staging:** vratiti staging (lokalni Supabase ili branch) prije prve stvarne naplate i provjere `webhook-mor`.
+- **S3. Pokrivenost na naslovnici:** broj fakulteta i profila te tvrdnja da svako pravilo ima izvor i stranicu pravilnika (brojke iz generiranog `docs/STANJE.md`).
+- **S4. Mjerenje toka:** učitavanje → rezultat → popravak → plaćanje, kroz postojeći `analytics-event`, uz privolu.
+- **S5. Tek nakon S4:** PDF i Google Docs kao ulaz, provjera izvora kao plaćena opcija.
+
+## Redoslijed i odluke za vlasnika
+
+Redoslijed (svaki korak čeka samo one navedene u zagradi):
+
+1. D1 sinkron pina i L4 čišćenje docs/ (odmah, paralelno)
+2. L2 adapteri i povratak ispravaka u Lektu
+3. L1 zajednička jezgra (nakon L2)
+4. L3 paket pravila s verzijom (paralelno s L1)
+5. D2 editor na jezgru (nakon L1) i D3 paketi iz izdanja (nakon L3)
+6. D4 redak po redak, D5, P1 do P4
+7. S1 do S5 teku neovisno, u Lekta sesiji
+
+Odluke koje čekaju Daniela:
+
+- [ ] Lekta ostaje zaseban brand ili ide "Lekta by Ductura"?
+- [ ] Cijene Lekte i ostaje li beta besplatna (S1)
+- [ ] Licenca Lektina koda u Ducturi (M4 u PLAN-MIGRACIJE; važno za d.o.o. i ulagače)
+- [ ] Gašenje ili preusmjeravanje Katedra veza u Lekti (P3)
+- [ ] Ulazi li `Ductura-plagijat` u Lektin `source-check` ili ostaje zaseban
+- [ ] Licenca hr-dict rječnika (danas isključen iz sinkrona)
