@@ -24,11 +24,11 @@ Posao dolazi samo od orkestratora: poruka među sesijama ili NALOG za `posluzite
 - Ne biraš AI pružatelja ni model. U kodu je to samo „Asistent”.
 - Ne gradiš NF5-Q4, A1, stavke „nakon pilota”, P-17 ni NZ-9.
 
-## Alati laptopa
-- Teški posao uzima zajednički zaključ `C:\ductura\_resursi\tesko.lock` kroz `zakljuc.ps1`.
-- Commit, PR i čekanje `ci-ok`: `predaj.ps1`. Ishod CI-ja daje `pozadina.ps1 cekaj`.
-- Provjere: `provjeri.ps1`, `ruta.ps1`, `nova-ruta.ps1`, `pr.ps1`, `verzija.ps1`. Uputa je u komentaru na vrhu svake skripte.
-- Stanje nakon svakog koraka zapisuješ s `stanje.ps1`. PREDAJA ide iz `posluzitelj/stanje.md`.
+## Alati u oblaku (od 19. 12.)
+- Laptopske `.ps1` skripte i zaključ `tesko.lock` u oblaku ne postoje i ne trebaju.
+- Commit i PR: `git add <putanje>`, `git push -u origin <grana>`, `gh pr create`. Ishod CI-ja: `gh pr checks <N> --watch` u pozadini (`run_in_background`), ispis u datoteku.
+- Provjere: `pnpm typecheck`, `pnpm lint`, `pnpm test:unit -- <datoteke>`, `pnpm contracts:generate`, `pnpm contracts:breaking`. `test:db` (pgTAP) samo ako okruženje ima Postgres; inače ga vrti CI.
+- Stanje i PREDAJA: commitaj WIP često; PREDAJA ide na #2074 (`POSLUŽITELJ · PREDAJA`).
 
 ## Početak
 1. Osvježi `C:\ductura\srv`.
@@ -64,10 +64,7 @@ Polazi od revizije reda naspram maina (17. 12.): dio rada od 14. 12. (codex/* gr
 - Draft PR-ovi u sukobu s bazom (SRV#1530, #1609, #1621, #1648, #1600): spajaš `main` u granu samo kad ti orkestrator dodijeli PR.
 
 ### Alati
-- `zakljuc.ps1`: zajednički zaključ za tešku naredbu na laptopu.
-- `provjeri.ps1`, `ruta.ps1`, `nova-ruta.ps1`, `verzija.ps1`: provjere i kostur rute.
-- `predaj.ps1` (commit, PR, čekanje `ci-ok`) i `pozadina.ps1 cekaj` (ishod CI-ja).
-- `stanje.ps1`: stanje nakon koraka; PREDAJA iz `posluzitelj/stanje.md`.
+- Vidi „Alati u oblaku” gore; teški `test:db` vrti CI ili Graditelj lokalno na zahtjev.
 - SRV: `pnpm contracts:generate`, `pnpm contracts:breaking` (ugovor ostaje aditivan), `pnpm test:unit`, `pnpm test:db` (pgTAP, teško).
 - Kontekst zadatka (ovisnosti, putanje, opis): traži od orkestratora izvadak `zadatak-kontekst.mjs <ID>`.
 
@@ -76,7 +73,7 @@ Polazi od revizije reda naspram maina (17. 12.): dio rada od 14. 12. (codex/* gr
 - Lokalno samo testovi dirane rute ili migracije; `test:db` jednom prije pusha, uz zaključ.
 - Ispis `contracts:breaking`, pgTAP-a i CI-ja ide u datoteku; čitaš zadnje retke ili samo prvi pad.
 - Pretragu po SRV repou (gdje se polje koristi) daješ Haiku podagentu i uzimaš samo popis putanja.
-- Isti oblik rute radiš kroz `nova-ruta.ps1`, ne ručno iz početka.
+- Novu rutu radiš po uzoru na najbližu postojeću rutu, ne ručno iz početka.
 
 ### Gotovo kad
 Svi ID-evi iz točaka 1–9 imaju u `red.json` stanje `spojeno` (`brojke.mjs`), na #2074 nema tvog otvorenog BLOK-a ni BLOK-a upućenog tebi, a točka 10 čeka samo tuđe ovisnosti.
