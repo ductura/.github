@@ -96,8 +96,10 @@ Svaki WEB zadatak ima par -IZGLED (DS) sa snimkama na 1440, 1250, 1050 i 400 px.
 
 ---
 
-## 5. Pitanja za Daniela (na početku R0)
+## 5. Odluke (Daniel 19. 12.)
 
-1. Vrijedi li samoskrivajuća traka kao zadana postavka za sve, ili je zadano prikvačena, a skrivanje izbor korisnika?
-2. Koliko najviše dijelova zaslona: 4, ili samo 2 na manjim zaslonima (1050 px)?
-3. Smije li student imati dva različita svoja rada otvorena za pisanje istodobno, ili samo jedan uz ostale za čitanje?
+1. **Bočna traka je zadano prikvačena.** Samoskrivanje korisnik bira sam.
+2. **Najviše 4 dijela zaslona na velikim zaslonima, a 2 na manjima** (do 1250 px). Na 400 px nema podjele.
+3. **Student smije imati više svojih radova otvorenih za pisanje istodobno**, svaki u svojoj kartici ili dijelu zaslona, kao kartice u Chromeu.
+   - Granica iz §2 i dalje vrijedi: **isti** rad piše samo jedna ploča, a ostale ga samo čitaju.
+   - U ispitu je raspored zaključan.
