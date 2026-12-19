@@ -7,7 +7,7 @@ Mjesto: `docs/plan/STUDIO-V12-CONNECT.md` u `ductura/.github`. Kôd po paketima 
 
 - V12 obuhvaća svih šest nadogradnji i razvija se paralelno.
 - Razvoj je lokalan. Sve postojeće funkcije Studija 11 ostaju i ne smiju nazadovati.
-- Polazište: `Ductura-Studio-v11.html`, radna skica `ductura-radne-skice.totalcoyote65.chatgpt.site`, dokument „Plan V7–V12”.
+- Polazište: `Ductura-Studio-v11.html`, radna skica `ductura-radne-skice.totalcoyote65.chatgpt.site`, dokument „Plan V7-V12”.
 - Staging glavne aplikacije nije dio V12. Paljenje staginga i poveznica za Srce posebna su vlasnička radnja (vidi točku 9).
 
 ## 2. Pravila za sve pakete
@@ -243,7 +243,7 @@ Jedan zapis za Studio, vanjske programe, uvoz u editor i reprodukciju.
 - Svih sedam PR-ova spojeno redoslijedom iz točke 6.
 - Regresija V11 prolazi nakon svakog spajanja.
 - Izvještaj provjere razdvaja „provjereno u pregledniku”, „provjereno programskim testom” i „provjereno na fizičkom uređaju”.
-- Ažuriran dokument „Plan V7–V12” s odjeljkom V12 koji opisuje stvarno stanje.
+- Ažuriran dokument „Plan V7-V12” s odjeljkom V12 koji opisuje stvarno stanje.
 - Samostalni HTML Studija 12 izgrađen iz istih izvora.
 
 ## 9. Vlasnička radnja izvan V12
