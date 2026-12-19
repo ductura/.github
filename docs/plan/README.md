@@ -16,6 +16,7 @@
 - [Ikone: katalog A–Z i izbor po dijelu aplikacije](IKONE.md)
 - [Prepoznavanje pisanja programom u editoru, nakon F4 (PRIJEDLOG)](PISANJE-PROGRAMOM.md)
 - [Korisnikov AI agent preko MCP-a, samo čitanje, nakon F4 (PRIJEDLOG)](AGENT-MCP.md)
+- [Ductura Studio V12 · Connect: šest paralelnih nadogradnji, zajednički temelj i redoslijed spajanja (ZADATAK)](STUDIO-V12-CONNECT.md)
 
 Izmjene se pregledavaju kroz PR u ovom repozitoriju; u `main` ulaze na vlasnikov „Spoji n”.
 
