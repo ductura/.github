@@ -32,7 +32,7 @@ Dok PR ne ispravi repo `CLAUDE.md`, za sljedeće vrijedi ova datoteka:
 | Pisci u oblaku | oblak | WEB ili SRV | jedan zadatak iz `red.json`; polje `linija` kaže kojoj sesiji zadatak pripada | nalog iz `mk-pisac.mjs` |
 
 **Raspored od 17. 12. (Daniel 17. 12. „Može sve da”, zamjenjuje 13. 12.):** 8 sesija. Šest lokalnih (Orkestrator, Graditelj, Poslužitelj, Lab-editor, Lab i Design Studio) zadržavaju imena i potpise na #2074, a mijenja im se samo opseg iz tablice. Studentsku i Nastavničku sesiju u oblaku otvara Daniel. Dok ih nema, njihove zadatke rade pisci u oblaku. Administratorska i Operaterska sesija dolaze nakon pilota; do tada njihov posao rade pisci, a staging i deploy idu samo uz Daniela (§6). **Poslužitelj u oblaku (Daniel 19. 12. „Može da želim.”):** Poslužitelj radi kao trajna sesija u oblaku, ne više na laptopu. Otvara je Daniel; potpis na #2074 ostaje POSLUŽITELJ. Lokalna sesija Poslužitelja se više ne otvara, da ostane jedan vlasnik migracija i ugovora. Teške provjere sa stogom i dalje vrti Graditelj lokalno. Tri zaštite od sukoba:
-1. Migracije i ugovore mijenja samo Poslužitelj. Ostali mu šalju BLOK s točnim poljem.
+1. Migracije i ugovore mijenja samo Poslužitelj, i uz njega **jedan pisac u oblaku za migracije** (Daniel 19. 12. „Pa može … zašto ne?”). Taj pisac dobiva samo zadatke koje mu dodijeli orkestrator (javlja ih Poslužitelju), uvijek najviše jedan živ. Ostali šalju BLOK s točnim poljem.
 2. `packages/ui` mijenja samo Design Studio. Ostali ga koriste, ne kopiraju.
 3. U `main` spaja samo orkestrator, uz iznimke iz §4.
 
