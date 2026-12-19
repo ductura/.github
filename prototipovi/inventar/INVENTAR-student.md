@@ -229,7 +229,9 @@ Varijante: `puno`, `neprocitano`, `ucitavanje`, `greska`, `nijeotvoren`, `potvrd
      - reprodukcija;
      - usporedba dviju poslanih verzija, nikad za ocjenu;
      - povijest verzija i sažetak procesa;
-     - radne bilješke mentora: student ih ne vidi u aplikaciji, ali ih može zatražiti pravom na pristup; objave ocjena zasad nema.
+     - privatne radne bilješke mentora: student ih ne vidi u aplikaciji, ali ih može zatražiti pravom na pristup; nacrt izvješća u Ducturi se zasad ne vodi;
+     - rubrika, ako je nastavnik postavi: student vidi kriterije i opise razina; odabrane razine za svoj rad i obrazloženje vidi tek nakon nastavnikove objave, a privatne bilješke uz kriterije ne objavljuju se;
+     - za predani rad koji se ocjenjuje nastavnik može objaviti radnu ocjenu: student vidi posljednju objavljenu radnu ocjenu, nova neobjavljena izmjena ne mijenja taj prikaz; radna ocjena nije konačna, a službena ocjena vodi se u ISVU-u.
 6. Napomena „Ductura ne procjenjuje autorstvo ni korištenje AI-ja.”
 7. Meta o čuvanju: zapis se čuva do roka čuvanja fakulteta, a napomene se samo dodaju.
 
@@ -250,8 +252,8 @@ Varijante: `puno`, `neprocitano`, `ucitavanje`, `greska`, `nijeotvoren`, `potvrd
 - **`greska`:** „Zadatak trenutačno nije moguće učitati. Pokušajte ponovno.” i gumb za ponovni pokušaj.
 - **`nijeotvoren`:** „Zadatak se otvara 10. 11. 2026., 8:00. Obavijest potvrđujete kad se zadatak otvori.”
 - **`promijenjeno`:**
-  - oznaka „Nova verzija uputa (v2), još nije potvrđena”;
-  - upozorenje „Nastavnik je u međuvremenu objavio novu verziju zadatka. Ponovno učitajte stranicu i pročitajte je.”;
+  - oznaka „Obavijest nije potvrđena. Prikazana verzija zadatka: v2.”;
+  - upozorenje „Obavijest se u međuvremenu promijenila. Ponovno učitajte stranicu i pročitajte je.”;
   - gumb „Ponovno učitaj”.
 - **`bezprava`:** `.err` „Ovaj račun ne može potvrditi obavijest za ovaj zadatak.” i poveznica natrag.
 
