@@ -60,7 +60,16 @@ Nije provjereno: privatni repo `ductura/Ductura-plagijat` (moguće preklapanje s
 - Semver tag na svaki zeleni main koji mijenja jezgru ili pakete pravila.
 - Generirani `docs/STANJE.md` (broj profila, provjera, fixera, zadnji gate); zastarjele primopredaje u `docs/arhiva/`.
 
-## Zadaci u Ductura repoima (D1 do D5)
+## Zadaci u Ductura repoima (D0 do D5)
+
+### D0. Lektina puna provjera nad izvezenim .docx-om (najviši prioritet)
+
+- **Cilj:** sve Lektine provjere (71) u Ducturi gotovo bez novog koda. Editor već izvozi .docx (`src/components/editor/print-export/docx-download`); taj .docx se u pregledniku, bez slanja na poslužitelj, provlači kroz `analyze-docx` iz `packages/lekta` s profilom iz rada (`student.assignment-format-rules.get`).
+- **Novi kod samo za:** izvoz u memoriju umjesto preuzimanja; povezivanje nalaza s odlomkom u editoru (redni broj odlomka ili tekst odlomka iz izvoza); prikaz nalaza u desnom panelu (Provjera, Probna predaja).
+- **Kada se pokreće:** na klik ("Provjeri rad", Probna predaja), ne na svaki pritisak tipke. Provjere uživo i dalje čekaju L1.
+- **Gotovo kad:** isti testni rad daje iste nalaze u Lekti (učitan .docx) i u Ducturi (izvezen .docx); svaki nalaz koji ima odlomak vodi na njega u editoru; nalazi bez odlomka (margine, stilovi, polja) prikazuju se kao nalazi cijelog rada.
+- **Ne ulazi:** Lektin popravak (repair) nad radom u editoru; editor ostaje izvor istine.
+- **Posljedica:** D2 i dio D4 postaju manje hitni, jer provjera na klik već dolazi iz Lekte.
 
 ### D1. Automatski sinkron pina (Institution_front_web_chrome)
 
@@ -118,7 +127,7 @@ Podjela: Lekta je besplatni ulaz za studente (B2C, bez računa), a Ductura proiz
 
 Redoslijed (svaki korak čeka samo one navedene u zagradi):
 
-1. D1 sinkron pina i L4 čišćenje docs/ (odmah, paralelno)
+1. D0 puna Lektina provjera nad izvezenim .docx-om, D1 sinkron pina i L4 čišćenje docs/ (odmah, paralelno; D0 prvi)
 2. L2 adapteri i povratak ispravaka u Lektu
 3. L1 zajednička jezgra (nakon L2)
 4. L3 paket pravila s verzijom (paralelno s L1)
