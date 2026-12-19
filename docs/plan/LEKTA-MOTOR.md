@@ -106,6 +106,30 @@ Za svaki redak: prvo popis razlika između Ducturine i Lektine verzije, pa odluk
 
 - Ducturin `lekta-faculty-requests` i Lektin `faculty-request` pišu u isti izvor (ili jedan zrcali drugi), da se pokrivenost profila planira s jednog popisa.
 
+## Editor bolji od Worda i aplikacija (D6 do D12, A1 do A3)
+
+Cilj: editor koji za hrvatski akademski rad radi ono što Word i LibreOffice ne rade, uz Lektin kod i podatke gdje već postoje. Poredano po vrijednosti; svaki zadatak počinje popisom što Lekta već ima, a novi kod piše se samo za ono čega nema.
+
+Već stiže s D0 (na klik, bez novog koda za provjere): hrvatska gramatika (`audits/grammar-hr`), dosljednost brojeva (`audits/numeric-consistency`), poveznice i DOI (`link-check`). Uživo tek nakon L1.
+
+| Red | Zadatak | Što student dobije | Iz Lekte |
+| --- | --- | --- | --- |
+| 1 | D7 Citat iz jednog unosa | DOI, ISBN ili poveznica na Hrčak ili CROSBI daje gotov zapis u stilu fakulteta | `src/citations` (domaći korpus, `bibliography-enrichment`), `citation-specs/verified` |
+| 2 | D10 Predaja jednim klikom | naslovnica i izjava po fakultetu, D0 provjera, PDF spreman za repozitorij i .docx | `title-pages`, `declarations`, `pdf/pdf-preflight`, `preflight` |
+| 3 | D8 Uvoz koji se sam namjesti | fakultet, studij i vrsta rada prepoznaju se iz .docx-a; "Popravi sve" za uvezeni rad | `corpus/detect-profile`, `corpus/detect-unit`, `programs`, `repair` (16 vrsta) |
+| 4 | D6 Hrvatska tipografija uživo | navodnici „ ”, crtice, tvrdi razmak (str. 12, čl. 5, 10 %), rastavljanje riječi na hrvatskom | `repair/croatian-typography-fixer`, `tools/typo-lint` |
+| 5 | D9 Stranice kako će se ispisati | pregled po stranicama po pravilima fakulteta, broj stranica po normi, kartice od 1800 znakova | `preview/render-facsimile`, `scoring/lines-per-page`, `tools/counter` |
+| 6 | D11 Pravni radovi | "NN 123/23" postaje ispravan navod i fusnota po pravilima pravnih fakulteta | `citations/legal-citation`, `repair/legal-footnote-repair-fixer` |
+| 7 | D12 Obrana | kartice s pitanjima i ključnim brojkama iz rada, spojeno s postojećim dijelom za obranu | brojke iz `numeric-consistency`; ostalo Ductura |
+
+Aplikacija:
+
+- **A1. Fakultet potvrđuje svoja pravila** u administraciji Ducture; potvrda ide u Lektin registar provjera (`src/verification`), pa pravilo iz preporuke postaje potvrđeno pravilo.
+- **A2. Jedan sustav rokova:** Lektini podsjetnici (`send-reminders`, `submission/deadline-registry`) i Ducturini ispitni rokovi (`rokovi:skupi`) spajaju se u jedan izvor.
+- **A3. Anonimna statistika za fakultet:** najčešći nalazi po studiju i godini (`corpus/defect-catalog`), samo zbirno; prije toga DPIA (`docs/plan/DPIA-OBRADE.md`).
+
+Otvoreno: izravna predaja u repozitorij Dabar uz D10 (treba provjeriti postoji li sučelje za predaju i tko ga odobrava).
+
 ## Povezivanje proizvoda (P1 do P4)
 
 Podjela: Lekta je besplatni ulaz za studente (B2C, bez računa), a Ductura proizvod za ustanove (AAI, mentori, Zapis nastanka rada).
@@ -132,7 +156,7 @@ Redoslijed (svaki korak čeka samo one navedene u zagradi):
 3. L1 zajednička jezgra (nakon L2)
 4. L3 paket pravila s verzijom (paralelno s L1)
 5. D2 editor na jezgru (nakon L1) i D3 paketi iz izdanja (nakon L3)
-6. D4 redak po redak, D5, P1 do P4
+6. D4 redak po redak, D5, P1 do P4, zatim D7, D10, D8, D6, D9, D11, D12 tim redom; A1 do A3 kad postoji administracija ustanove
 7. S1 do S5 teku neovisno, u Lekta sesiji
 
 Odluke koje čekaju Daniela:
