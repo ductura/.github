@@ -7,7 +7,7 @@ Daniel je 19. 12. zatražio detaljno istraživanje u dva smjera: kako poboljšat
 | A: miš, odabir, tipkovnica | `A-interakcija.md` | 17 | 6 | 9 | 2 |
 | B: poboljšanje postojećih funkcija | `B-postojece-funkcije.md` | 114 | 47 | 42 | 25 |
 | C: nove funkcije | `C-nove-funkcije.md` | 28 | 5 | 14 | 9 |
-| D: tijek pisanja, mobitel, pristupačnost | `D-tijek-pristupacnost.md` | 24 | 10 | 10 | 4 |
+| D: tijek pisanja, mobitel, pristupačnost | `D-tijek-pristupacnost.md` | 27 | 11 | 11 | 5 |
 | E: kružni izbornik (Design Studio) | `E-kruzni-izbornik.md` | 1 | | | |
 
 ## Najveći dobici
