@@ -12,6 +12,15 @@ Mjesto: `docs/plan/STUDIO-V12-CONNECT.md` u `ductura/.github`. Kôd po paketima 
 - Polazište: `Ductura-Studio-v11.html`, radna skica `ductura-radne-skice.totalcoyote65.chatgpt.site`, dokument „Plan V7-V12”.
 - Staging glavne aplikacije nije dio V12 (vidi točku 10).
 
+### 1.1 Odluke od 19. 12. 2026. (druga runda)
+
+- **Studio mogu koristiti svi**, i fakulteti i studenti bez Ducture. Prvotno je zamišljen kao dio Ducture.
+- **Obični izvozi ostaju** (Word, slika, 3D model, MIDI, CSV, IPYNB…). **Samo u Ducturu ide paket s otiscima i poviješću nastanka**, koji Ductura provjerava. Vrijednost Ducture nije u tome da je jedino mjesto izvoza, nego da je jedino mjesto gdje izvoz nešto dokazuje.
+- **Usklađivanje između studentovih uređaja nikad ne ide preko poslužitelja**: samo šifrirana datoteka, QR kod i izravna veza na istoj mreži (bez STUN i TURN poslužitelja). Ništa se ne plaća.
+- **Uvoz u Ducturu ima dva puta**: ručno datotekom `.ductura` i gumb „Pošalji u Ducturu” s prijavom preko AAI-ja (paket 3b). Oba šalju samo na izričit klik.
+- **Za sada samo PWA.** App Store i Google Play dolaze kad krenu piloti.
+- **Praćenje rada u drugim programima** ide kroz dodatke unutar tih programa i lokalni MCP za AI alate (paketi 7 i 8). Nikad kroz praćenje tipkovnice ili zaslona.
+
 ## 2. Arhitektura
 
 ### 2.1 Dvije aplikacije i jedan most
@@ -182,6 +191,19 @@ history/           neobavezno: događaji samo za odabrane blokove
 
 **Prihvat:** uvoz teksta, skice, rukopisa, 3D snimke i IPYNB koda; oštećen ili izmijenjen paket odbija se uz jasnu poruku; ponovni uvoz istog paketa ne stvara duplikat; poništavanje uvoza; mentor u pogledu provjere vidi oznaku izvora, a povijest samo ako je poslana.
 
+**Stanje:** strana Studija (izvoz, `paket12.js`, sheme, `docs/PAKET.md`) napravljena je u `ductura/studio` PR #1. Strana Ducture (uvoz u `Aplication_front`) je otvorena.
+
+#### Paket 3b · Gumb „Pošalji u Ducturu”
+
+**Cilj:** isti paket kao u paketu 3, poslan izravno u studentov rad, bez spremanja datoteke.
+
+- U dijalogu izvoza uz „Spremi paket” stoji „Pošalji u Ducturu”. Prvi put student se prijavljuje preko AAI-ja u Ducturi (OAuth s PKCE, preusmjeravanje u preglednik); Studio pamti samo kratkotrajni token, nikad lozinku.
+- Student bira rad i poglavlje u koje ide sadržaj. Ductura prima paket istom provjerom kao pri ručnom uvozu.
+- Studio ne šalje ništa drugo i nikad u pozadini. Bez prijave Studio radi kao i dosad.
+- **Izvan opsega:** Ductura ne može iz Studija ništa tražiti ni dohvatiti.
+
+**Prihvat:** poslani i ručno uvezeni paket daju isti rezultat; odjava briše token; bez mreže gumb jasno kaže da treba spremiti datoteku.
+
 ### B · Studio kod studenta
 
 #### Paket 4 · Objedinjena reprodukcija
@@ -240,6 +262,35 @@ Dodatak za Windows i macOS koji prati samo izričito odabrane datoteke i šalje 
 - **Izvan opsega:** unutarnje naredbe programa, izvorni dodaci unutar svakog programa.
 
 **Prihvat:** svaki podržani format daje događaj sa sličicom ili jasnom oznakom da je nema; nepodržana datoteka odbija se uz poruku, bez rušenja.
+
+#### Paket 7 · Dodaci unutar programa
+
+**Cilj:** kad student radi u programu koji mu treba za rad, Studio bilježi što je u tom programu napravljeno, ne samo spremljene verzije. Prati se samo program i dokument koje je student sam povezao, nikad tipkovnica ni zaslon.
+
+| Program | Kako | Što se može bilježiti | Napomena |
+| --- | --- | --- | --- |
+| Word, Excel, PowerPoint | Jedan Office dodatak (Office.js) za sva tri programa, radi na Windowsima, Macu, webu i iPadu | Excel: promjene ćelija po listu. Word: dodani, izmijenjeni i obrisani odlomci. PowerPoint: promjena odabira i snimka prezentacije u razmacima | PowerPoint nema događaj za svaku izmjenu, pa se bilježe snimke |
+| Canva | Canva aplikacija (Apps SDK, Design Editing API) | Elementi i tekst na stranici, snimke na zahtjev ili u razmacima | Čita samo trenutnu stranicu; za provjeru koliko često smije čitati |
+| Google Dokumenti, Tablice, Prezentacije | Dodatak za Google Workspace | Snimke sadržaja i povijest verzija dokumenta | Za provjeru |
+| Blender, AutoCAD | Dodatak u programu (Python, AutoLISP ili .NET) | Naredbe i promjene objekata | Kasnije, nakon pilota |
+
+- Dodatak šalje zapise samo Studiju na istom uređaju (lokalni Connect na računalu; na iPadu i webu datoteka zapisa koju student uveze). Nikad poslužitelju.
+- Svaki zapis u shemi v12 dobiva `source.kind` programa i `granularity = action` ili `save`.
+- Student u dodatku vidi što se bilježi i može pauzirati.
+
+**Prihvat:** Office dodatak u Excelu bilježi izmjenu ćelije s adresom i vremenom, u Wordu dodani odlomak; zapisi se pojavljuju u reprodukciji Studija na zasebnoj traci; pauza zaustavlja bilježenje.
+
+#### Paket 8 · Connect MCP za AI alate
+
+**Cilj:** AI alati koje student koristi (Claude, ChatGPT, Cursor i slični) mogu upisivati što su napravili u povijest rada u Studiju, lokalno.
+
+- Connect za računalo pokreće lokalni MCP poslužitelj, dostupan samo na tom računalu.
+- Alati: `zabiljezi_korak` (opis, sadržaj ili otisak prijedloga, program, dokument), `popis_projekata` (samo nazivi), bez čitanja sadržaja rada osim ako student to izričito uključi.
+- Zapisi su označeni **„prijavio alat”**, odvojeno od onoga što je Studio sam zabilježio, jer ih alat prijavljuje sam.
+- Student odobrava svaki alat koji se spaja i može ga isključiti.
+- Zapisi idu u Ducturu samo kao dio povijesti koju student izveze.
+
+**Prihvat:** Claude Desktop spojen na lokalni MCP upiše korak koji se vidi u reprodukciji na traci „AI alati” s oznakom „prijavio alat”; neodobren alat ne može upisivati.
 
 ## 6. Skice
 
@@ -334,10 +385,14 @@ Dodatak za Windows i macOS koji prati samo izričito odabrane datoteke i šalje 
 | 5 | 1 · Word | Connect | 0 | Prvi vanjski izvor |
 | 6 | 2 · Ostali programi | Connect | 0, 1 | Isti dodatak, novi moduli |
 | 7 | 4 · Objedinjena reprodukcija | Studio | 1, 2, 3 | Treba sve izvore |
+| 8 | 3b · Pošalji u Ducturu | Most | 3 | Isti paket, drugi put prijenosa |
+| 9 | 7 · Dodaci u programima | Connect | 0, 1 | Prvo Office, zatim Canva i Google |
+| 10 | 8 · Connect MCP | Connect | 0, 1 | Lokalni poslužitelj u istom dodatku |
 
 ## 8. Što V12 ne obećava
 
-- Praćenje poteza unutar vanjskih programa.
+- Praćenje poteza u programima koji nemaju dodatak (za njih samo spremljene verzije).
+- Praćenje tipkovnice ili zaslona, nikad.
 - Provjeru identiteta autora, mentora ili primatelja.
 - Automatsko dvosmjerno spajanje izmjena između uređaja.
 - Automatsko slanje bilo čega iz Studija u Ducturu.
