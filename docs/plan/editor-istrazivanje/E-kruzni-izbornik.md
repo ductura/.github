@@ -22,7 +22,7 @@ Izvor: `packages/app/public/studio60/studio/writing.js` (redci 84, 117, 251–26
 
 | Pitanje | Prijedlog | Zašto |
 |---|---|---|
-| Otvaranje mišem | Držanje lijeve tipke 0,5 s na mjestu bez povlačenja | Desni klik ostaje kontekstni izbornik (TextMenu.tsx). Dvostruki desni klik se teško otkriva i sudara s preglednikom. |
+| Otvaranje mišem | Shift i desni klik (odluka Daniela 19. 12.) | Desni klik bez Shifta ostaje kontekstni izbornik (TextMenu.tsx). Firefox na Shift i desni klik uvijek otvara svoj izbornik, a stranica ga ne može presresti. Zato krug ide na `pointerdown` desne tipke uz Shift, a ne na događaj `contextmenu`. Ako Firefox ipak prikaže svoj izbornik, ostaju Mod+. i stavka u desnom kliku „Kružni alati”. Ponašanje treba provjeriti u Chromeu, Edgeu, Firefoxu i Safariju. |
 | Otvaranje dodirom | Dugi pritisak 0,5 s | Isto kao u Design Studiju. Na mobitelu zamjenjuje desni klik. |
 | Otvaranje tipkovnicom | Prečac Mod+. (točka) i stavka u paleti naredbi | Na Windowsu Alt+Space otvara izbornik prozora, a Mod+K je paleta. Prečac još treba provjeriti protiv popisa iz faze A. |
 | Gdje se pojavljuje | Oko kursora, unutar zaslona; na mobitelu iznad tipkovnice (visualViewport) | Kao u Design Studiju. |
@@ -33,10 +33,10 @@ Izvor: `packages/app/public/studio60/studio/writing.js` (redci 84, 117, 251–26
 | Izgled | Prema Design Studiju (Staklo), tamni i svijetli | Vizual radi samo lokalno. Daniel ga vidi prije PR-a. |
 | Evidencija | Krug samo poziva postojeće naredbe i ne mijenja evidenciju. Ako radnja umeće tekst, ide kroz isti put kao gumb na traci. | Nije kritično, osim ako se doda „Zalijepi”. |
 
-## Otvoreno za Daniela
+## Odluka Daniela (19. 12.)
 
-1. Otvaranje mišem: držanje lijeve tipke (preporuka) ili desni klik s tipkom Shift?
-2. Zadano uključeno i na računalu ili samo na dodirnim uređajima?
+1. Mišem se kružni izbornik otvara **desnim klikom uz Shift**. Desni klik bez Shifta ostaje kontekstni izbornik. Držanje lijeve tipke ne otvara krug.
+2. Kružni izbornik je **zadano uključen na računalu, tabletu i mobitelu**. Na dodirnim uređajima otvara se dugim pritiskom, a tipkovnicom prečacem Mod+.. U postavkama se može isključiti.
 
 ## Redoslijed
 
