@@ -67,9 +67,26 @@ Za veličinu lista i mobitel Daniel dobiva dvije ili tri varijante lokalno i bir
 | ED-STUD-OTVORI-ZADNJE | Rad se otvara na naslovnoj stranici. | Rad se otvara na mjestu gdje je student zadnje pisao. Položaj se pamti samo lokalno. |
 | ED-STUD-VODIC-FOKUS | Vodič „Prvi koraci” prekriva vrh lista. Nakon „Preskoči vodič” fokus ne ide u tekst. | Vodič ne prekriva tekst rada. Nakon zatvaranja fokus je u tekstu. Usklađeno s ED-DIZ-OBILAZAK. |
 
+### Korak 6: naredbe u editoru (Daniel 19. 12.)
+
+Izvor: dva pregleda koda 19. 12. 2026. (čitanje, bez pokretanja u pregledniku). Temelji su dobri: prečaci imaju jednu definiciju (`P/shortcuts/shortcut-definitions.ts`), paleta (Ctrl+K) traži bez dijakritika i pamti nedavne, desni klik i Shift+F10 postoje. Problem je što se ista naredba na različitim mjestima drukčije zove i radi, a dio je pokvaren ili skriven. P = `packages/app/src/host/editor`, C = `src/components/editor`.
+
+| Zadatak | Što ne valja | Gotovo je kad |
+|---|---|---|
+| NAR-1 Pokvareno | "Podcrtano" i "Numerirani popis" sivi u paleti iako postoje (`palette.ts` nema akcije za `underline`, `numberedList`); `/runda` nema radnju (`C/triggers/items.ts`); gumb za kontekst ne pokreće radnje za navod, tablicu i sliku (`cursorPlaceOf` u `P/toolbar/StudentToolbar.tsx`); Ctrl+Shift+B za blok-citat (`editor-core/src/editor/quote.ts`) nije na popisu prečaca, a u Chromeu ga zauzima traka oznaka. | Sve četiri stavke rade ili su uklonjene; test za svaku. |
+| NAR-2 Paleta pokazuje prečac i razlog | Prečaci u paleti su ručno upisani nizovi i vide se samo u `title` (`C/commands/AllTools.tsx`); razlog nedostupnosti je u skrivenom tekstu. | Prečac uz naredbu čita se iz `shortcut-definitions.ts` i vidljiv je; razlog nedostupnosti je vidljiv; nedavne naredbe na vrhu. |
+| NAR-3 Sinonimi i hrvatska pretraga | Nema sinonima; kosa naredba filtrira po prefiksu bez uklanjanja dijakritika. | Polje `aliases` (fusnota/bilješka, literatura/izvori/bibliografija, sadržaj/kazalo, tablica/tabela); dj nalazi đ; ista pretraga u paleti i kosoj naredbi. |
+| NAR-4 Jedan naziv za jednu naredbu | Komentar ima pet naziva; Odloži, "Spremi isječak" i "Označi mjesto" su ista radnja; "Za provjeru" i "Mjesto za dopunu" su ista naredba; "U blok-citat" i "U fusnotu" imaju po dvije izvedbe s različitim porukama (Uredi naspram desnog klika i palete). | Jedan naziv i jedna izvedba po naredbi na svim mjestima; test usklađenosti naziva. |
+| NAR-5 Desni klik prema mjestu | Na tablici samo grafikon; slika, navod, fusnota i naslov nemaju svoj izbornik (`P/toolbar/context-menu-model.ts`). | Tablica: retci, stupci, zaglavlje, opis. Slika: opis, širina, zamijeni. Navod: izvor, stranica, uredi. Fusnota: idi na tekst. Naslov: razina, premjesti poglavlje. Radi i s Shift+F10 i tipkom Menu. |
+| NAR-6 Prečaci na hrvatskoj tipkovnici | Ctrl+Alt+0 do 3, Ctrl+Alt+M i H te Ctrl+\ na Windowsu se sudaraju s AltGr (zaključak iz rasporeda, nije testirano). | Prečaci se vežu uz fizičku tipku (`e.code`), postoje zamjene bez interpunkcije (npr. Ctrl+Shift+O za strukturu); provjereno na stvarnoj hrvatskoj tipkovnici na Windowsu i macOS-u. |
+| NAR-7 Kosa naredba za sve umetke | 17 stavki, nedostaju jednadžba, naslov 1 do 3, prijelom stranice. | Sve umetke s trake i iz Umetni moguće je dodati kosom naredbom, s istom pretragom kao paleta. |
+| NAR-8 Jedan registar naredbi | Traka, paleta, kosa naredba, desni klik i mjehurić imaju odvojene popise. | Jedan registar (id, naziv, sinonimi, prečac, faza, mjesta, uvjet dostupnosti) puni sve površine; test čuva usklađenost; uvodi se skupinu po skupinu. |
+| NAR-9 Stalna traka od 12 i faze rada | Previše kontrola na traci (vidi Polazište). | Stalno: Poništi i Ponovi, stil odlomka, podebljano, kurziv, popis, navod, fusnota, Umetni, komentar, provjera, paleta, izbornik faze. Faza (plan, pisanje, citiranje, provjera, predaja) mijenja samo 3 do 4 gumba zdesna. Ostalo u paleti, kosoj naredbi i desnom kliku. Daniel vidi lokalno prije spajanja. Usklađeno s ED-STUD zadacima iz Koraka 4. |
+| NAR-10 Sitnice koje se osjete | Nema poticaja na prečace; strukturne naredbe nemaju brzo poništavanje; mjehurić se javlja već od prvog znaka. | Nakon trećeg klika mišem jednom se predloži prečac (može se isključiti); premještanje poglavlja i brisanje tablice nude Poništi; mjehurić tek od nekoliko znakova; ciljevi najmanje 24 px; provjera čitačem ekrana NVDA. |
+
 ## Redoslijed
 
-1, zatim 2, 3, 4 i 5. Unutar koraka redom kako su zadaci navedeni. Daniel može redoslijed promijeniti u bilo kojem trenutku; promjena se upisuje ovdje.
+1, zatim 2, 3, 4 i 5. Korak 6: NAR-1 do NAR-4 odmah (brze pobjede, mogu paralelno s koracima 2 do 5), zatim NAR-5 do NAR-7, a NAR-8 i NAR-9 zajedno s Korakom 4. Unutar koraka redom kako su zadaci navedeni. Daniel može redoslijed promijeniti u bilo kojem trenutku; promjena se upisuje ovdje.
 
 ## Stanje
 
