@@ -128,6 +128,12 @@ Aplikacija:
 - **A2. Jedan sustav rokova:** Lektini podsjetnici (`send-reminders`, `submission/deadline-registry`) i Ducturini ispitni rokovi (`rokovi:skupi`) spajaju se u jedan izvor.
 - **A3. Anonimna statistika za fakultet:** najčešći nalazi po studiju i godini (`corpus/defect-catalog`), samo zbirno; prije toga DPIA (`docs/plan/DPIA-OBRADE.md`).
 
+Dodatno, po vrijednosti odmah iza D7:
+
+- **A4. Izmišljeni izvori:** `citations/verify-existence` (već u paketu, kroz Ductura API) označava citat koji ne postoji u Crossrefu; vidi ga student prije predaje i mentor u pogledu s provjerama.
+- **A5. Lektini nalazi u mentorskom pogledu:** nalazi iz D0 ulaze u mentorov pogled s provjerama (rad lijevo, provjere desno), da mentor čita sadržaj, a ne lovi margine i citate.
+- **A6. Lekta kao plaćeni popravak za studente izvan Ducture:** prihod i podaci o tome koji fakulteti najviše trebaju Ducturu, kao popis prvih kandidata za ugovor.
+
 Otvoreno: izravna predaja u repozitorij Dabar uz D10 (treba provjeriti postoji li sučelje za predaju i tko ga odobrava).
 
 ## Povezivanje proizvoda (P1 do P4)
