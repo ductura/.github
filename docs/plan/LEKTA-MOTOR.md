@@ -142,7 +142,7 @@ Podjela: Lekta je besplatni ulaz za studente (B2C, bez računa), a Ductura proiz
 
 - **P1. Lekta → Ductura:** nakon provjere .docx-a ponuda "Nastavi pisati u Ducturi" (uvoz rada s istim nalazima). Na fakultetima bez Ducture to je poziv za zahtjev ustanove (D5).
 - **P2. Ductura → Lekta:** Probna predaja u editoru daje isti izvještaj kao Lekta; nalaz ima isti ID i isto objašnjenje u oba proizvoda (Lektin `src/integration/finding-identity.ts`).
-- **P3. Katedra veze:** `katedra-handoff`, `katedra-capture`, `katedra-result-cta` i Edge funkcija `katedra-agent-worker` preusmjeravaju se na Ducturu ili gase. U Ducturinoj zakrpi Katedra je već isključena.
+- **P3. Katedra veze:** `katedra-handoff`, `katedra-capture`, `katedra-result-cta` i Edge funkcija `katedra-agent-worker` ostaju (odluka 19. 12.): Katedra je paralelan proizvod, a u Ducturinoj zakrpi i dalje je isključena.
 - **P4. Poruka prema fakultetima:** "Provjeru oblika u Ducturi pokreće Lekta", uz broj profila i to da svako pravilo ima izvor i stranicu pravilnika.
 
 ## Lekta kao zasebna stranica (S1 do S5)
@@ -165,11 +165,11 @@ Redoslijed (svaki korak čeka samo one navedene u zagradi):
 6. D4 redak po redak, D5, P1 do P4, zatim D7, D10, D8, D6, D9, D11, D12 tim redom; A1 do A3 kad postoji administracija ustanove
 7. S1 do S5 teku neovisno, u Lekta sesiji
 
-Odluke koje čekaju Daniela:
+Odluke (Daniel, 19. 12. 2026.):
 
-- [ ] Lekta ostaje zaseban brand ili ide "Lekta by Ductura"?
-- [ ] Cijene Lekte i ostaje li beta besplatna (S1)
-- [ ] Licenca Lektina koda u Ducturi (M4 u PLAN-MIGRACIJE; važno za d.o.o. i ulagače)
-- [ ] Gašenje ili preusmjeravanje Katedra veza u Lekti (P3)
-- [ ] Ulazi li `Ductura-plagijat` u Lektin `source-check` ili ostaje zaseban
-- [ ] Licenca hr-dict rječnika (danas isključen iz sinkrona)
+- [x] Licenca: Lekta se unosi u Ducturin d.o.o. kao imovina (jedan vlasnik koda)
+- [x] Brand: Lekta ostaje zaseban brand za studente, u Ducturi uz potpis "provjeru pokreće Lekta"
+- [x] Cijene Lekte: provjera besplatna, popravak i paket za predaju plaćeni jednokratno (5,99 do 29,99 EUR)
+- [x] Katedra veze u Lekti ostaju; Katedra je paralelan proizvod (P3 se ne radi)
+- [x] Ductura-plagijat: prvo usporedba s Lektinim `source-check` i `integrity-check`, zatim bolji dio ide u Lektu
+- [x] hr-dict: zadatak provjere licence; dotad Ductura koristi svoju JS provjeru
