@@ -136,6 +136,66 @@ Dodatno, po vrijednosti odmah iza D7:
 
 Otvoreno: izravna predaja u repozitorij Dabar uz D10 (treba provjeriti postoji li sučelje za predaju i tko ga odobrava).
 
+## Samostalni editor: online i desktop za studente (E1 do E8, N1 do N10)
+
+Cilj: isti editor kao proizvod koji student koristi sam, online bez fakulteta ili kao lokalnu desktop aplikaciju, a da prodaja ustanovama ostane jaka. Izvor: tri neovisna pregleda koda editora i planova 19. 12. 2026. (iz čitanja koda, bez pokretanja testova).
+
+Stanje: editor je zreo kao dio platforme (spremanje prvo na uređaj u IndexedDB, rad bez mreže, dugi radovi, fusnote, sadržaj, formule, tablice i sheet, čitač PDF-a, bilježnica izvora, BibTeX/RIS, pravopis, čitanje naglas, mentorski komentari, povijest verzija). Za samostalni proizvod nedostaje:
+
+| Rupa | Dokaz u kodu |
+| --- | --- |
+| Izvoz .docx i PDF ide preko poslužitelja | `src/client/work-export.ts`, `packages/app/src/host/editor/export/pdf.ts`; lokalno samo .txt, LaTeX i ispis |
+| Nema rada bez prijave (osim demoa) | `src/components/editor/LocalDocument.tsx` vezan uz prijavu, odjavu i `session-marks`; odjava briše dnevnik bez izvoza |
+| Nema statičkog builda | `packages/app/next.config.ts`, samo `next start` |
+| Desktop repoi samo učitavaju ductura.org | `Desktop_windows`, `Desktop_macos` (bez lokalnih datoteka, ažuriranja i potpisa) |
+| Plan studentskog editora nije krenuo | `EDITOR-STUDENT-PLAN.md`, 11 zadataka ED-STUD bez traga u kodu; nema visokog kontrasta |
+
+### Arhitektura: jedan editor, tri ljuske
+
+Ljuske: Ustanova (današnja aplikacija), Online za studente (posebna domena, vlastiti CSP i kolačići), Desktop (Tauri s istim statički izvezenim kodom). Editor sve vanjsko dobiva kroz priključke, a čuvar `no-direct-api` ostaje:
+
+| Priključak | Ustanova | Samostalno i desktop |
+| --- | --- | --- |
+| Spremanje | lokalni dnevnik i evidencija na poslužitelju | lokalni dnevnik i datoteka na disku |
+| Pravila | `student.assignment-format-rules.get` | Lektin paket pravila iz datoteke (L3) |
+| Provjere | Lekta (D0) | Lekta (D0), bez mreže |
+| Izvori | Ductura API | Crossref i Hrčak izravno, uz privolu |
+| AI | ustanova (`student.assistant-request.post`) | vlastiti ključ, poziv izravno pružatelju |
+| Prijava | AAI | nijedna (lokalni profil) |
+
+Samo ustanovi ostaju: AAI, mentor i mentorski dnevnik, Zapis nastanka rada i evidencija, predaja s potvrdom, potvrđena pravila ustanove, statistika i nastavnički pogled. Student sam dobiva: pisanje, Lektine provjere, vlastiti AI, uvoz i izvoz .docx. Prijelaz na ustanovu ide uvozom rada (`work.imports.*` već postoji).
+
+### Zadaci (E1 do E8), redom
+
+1. **E1 Lokalni izvoz .docx i PDF** u pregledniku, bez poslužitelja (Lektin `src/docx` i `title-pages` za naslovnicu po fakultetu). Rupa broj 1. Lab-editor.
+2. **E2 = D0** Lektina puna provjera nad izvezenim .docx-om. Lab-editor.
+3. **E3 Plan studentskog editora** (ED-STUD iz `EDITOR-STUDENT-PLAN.md`: list na 1440 do 1050 px, prelom na mobitelu, manje kontrola, zadnje mjesto pisanja) uz visoki kontrast i imenovane kontrole. Lab-editor (izgled), uz Design Studio gdje dira `packages/ui`.
+4. **E4 Priključci** (tablica gore): `format-rules-port.ts`, `assistant-chat.ts`, `evidence-session-deps.ts` na priključke; za ustanovu se ništa ne mijenja. Lab-editor, uz Poslužitelja za ugovore.
+5. **E5 Rad bez prijave:** lokalna sesija u `LocalDocument.tsx` odvojena od prijave, odjave i `logout-hold`; spremanje kao datoteka `.ductura` (rad, izvori, bilješke, povijest) i `.docx` na disk. Lab-editor.
+6. **E6 Statički build** samostalnog editora (vlastiti ulaz, bez AAI) i **E7 probni Tauri paket** za Windows (lokalni rječnik, ažuriranje, potpis, pristup datotekama). Graditelj.
+7. **E8 Kanal pravila:** potpisani manifest paketa pravila (L3) za samostalne i desktop korisnike; statusi `verified` i `unverified` vidljivi studentu.
+
+### Novi prijedlozi (N1 do N10), po vrijednosti
+
+| Red | Prijedlog | Što student dobije | Gradi na | Trud |
+| --- | --- | --- | --- | --- |
+| 1 | N1 Statistika bez SPSS-a | frekvencije, t-test, hi-kvadrat iz tablice, zapis "t(28)=2,14; p=0,04" | `editor-core/src/sheet/formula/evaluate.ts`, `table/table-chart.ts` | srednji |
+| 2 | N2 Narativni navod s padežom | "prema Horvatu (2020)", pohrana u nominativu | Lekta `citations/surname-stems.ts`, `author-year.ts` | srednji |
+| 3 | N3 Pregled navoda na lebdenje | kartica izvora, bilješka i izrezak PDF-a | `marks/cite-source.ts`, `sources/proofs/crop.ts` | mali |
+| 4 | N4 Traži izvor za ovu tvrdnju | pretraga Hrčka, CROSBI-ja, Crossrefa iz rečenice | `assistant-chat/search-links.ts`, `praznine/`, Lekta `corpus-verify.ts` | srednji do velik |
+| 5 | N5 Brojka iz tablice u tekstu | polje vezano uz ćeliju, Lekta pazi na dosljednost | `table/`, Lekta `numeric-consistency.ts` | srednji |
+| 6 | N6 Pretraga svih mojih izvora | jedna pretraga kroz PDF-ove i bilješke rada | `pdf-reader/reader-model.ts`, `source-notebook/` | srednji |
+| 7 | N7 Matrica literature | izvor × tema, kostur pregleda literature | `source-notebook/`, `sheet/SheetGrid.tsx` | srednji |
+| 8 | N8 Okvir rada | pitanje, hipoteze, metoda; provjera presude hipoteza | `left/RailThesis.tsx`, Lekta `methodology` | srednji |
+| 9 | N9 Slajdovi za obranu iz rada | nacrt prezentacije iz strukture rada | `editor-core/src/slides/` (model postoji, sučelje nema) | velik |
+| 10 | N10 Prijedlozi izmjena za mentora | mentor predlaže, student prihvaća ili odbija | `comments/`, `work-history/compare-current.ts` | velik, kritično (evidencija) |
+
+Uz to mali zadatak: uvoz CSV-a iz anketa i SPSS-a s čišćenjem (decimalni zarez, prazne ćelije), `sheet-import/`.
+
+Brze pobjede uz E1 do E3: N3 i N2.
+
+Otvoreno za vlasnika: što je u samostalnom editoru besplatno, a što plaćeno; DPIA za samostalni proizvod (postojeći `DPIA-OBRADE.md` pokriva samo ustanovu); pružatelj AI-ja i privola za Crossref i Hrčak.
+
 ## Povezivanje proizvoda (P1 do P4)
 
 Podjela: Lekta je besplatni ulaz za studente (B2C, bez računa), a Ductura proizvod za ustanove (AAI, mentori, Zapis nastanka rada).
@@ -172,4 +232,4 @@ Odluke (Daniel, 19. 12. 2026.):
 - [x] Cijene Lekte: provjera besplatna, popravak i paket za predaju plaćeni jednokratno (5,99 do 29,99 EUR)
 - [x] Katedra veze u Lekti ostaju; Katedra je paralelan proizvod (P3 se ne radi)
 - [x] Ductura-plagijat: prvo usporedba s Lektinim `source-check` i `integrity-check`, zatim bolji dio ide u Lektu
-- [x] hr-dict: zadatak provjere licence; dotad Ductura koristi svoju JS provjeru
+- [x] hr-dict: licenca je već utvrđena (LGPL/SISSL, Daniel 18. 12.); rječnik ostaje u `packages/lekta` kao zasebna, nepromijenjena datoteka uz atribuciju, a dopune idu u zasebnu datoteku
