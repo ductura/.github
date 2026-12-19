@@ -1,0 +1,1691 @@
+[
+  {
+    "id": "ED-POB-01",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/selection-bubble/bubble-model.ts",
+      "packages/app/src/host/editor/toolbar/context-button.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Izbornik nad odabirom ovisi o vrsti odabira (poveznica, naslov, citat, slika, formula, tablica; bubble i nad atomom) (pokriva A-5, A-6; val 6)."
+  },
+  {
+    "id": "ED-POB-02",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/footnote/",
+      "packages/app/src/host/editor/selection-bubble/",
+      "packages/app/src/host/editor/hover-preview/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-OGL-25"
+    ],
+    "kriticno": false,
+    "opis": "Pregled bez klika: hover i fokus kartica za navod, fusnotu, poveznicu, referencu; dvoklik na navod i fusnotu; dugi pritisak na dodiru; test hr riječi (pokriva A-1, A-8, A-16; val 6)."
+  },
+  {
+    "id": "ED-POB-03",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/selection-bubble/selection-unit.ts",
+      "packages/editor-core/src/editor/arrow-collapse.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-OGL-23"
+    ],
+    "kriticno": false,
+    "opis": "Odabir: Ctrl/Cmd+klik rečenica, Mod+Shift+strelice šire odabir, Esc odabire blok, Shift+strelica preko atoma (pokriva A-2, A-3, A-4, A-12; val 6)."
+  },
+  {
+    "id": "ED-POB-04",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/triggers/items.ts",
+      "packages/app/src/host/editor/commands/shortcut-definitions.ts",
+      "packages/app/src/host/editor/commands/palette.ts",
+      "packages/app/src/host/editor/left/ChapterPanel.tsx"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Prečaci i paleta: pretraga po sadržanom tekstu i sinonimima, Mod+Shift+V u popisu, prozor popisa prečaca s pretragom, skok na poglavlje i oznaka trenutnog poglavlja (pokriva A-10, A-11, D-14, D-27; val 6)."
+  },
+  {
+    "id": "ED-POB-05",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/find-replace/use-find-replace.ts",
+      "packages/app/src/host/editor/find/FindRow.tsx"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Traži i zamijeni bez razlike u dijakriticima i u fusnotama (pokriva A-15; val 6)."
+  },
+  {
+    "id": "ED-POB-06",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/LocalDocument.tsx",
+      "packages/app/src/host/editor/lekta/",
+      "packages/app/src/host/editor/triggers/TriggerPopover.tsx"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Trajna živa regija: najave promjena, stanja spremanja (samo pogreška, sukob, oporavak) i broja Lekta nalaza po zastoju (pokriva A-17, D-2, D-20; val 6)."
+  },
+  {
+    "id": "ED-POB-07",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/shell/prototype-look.css",
+      "packages/app/src/host/editor/ogl-alati/typewriter.ts",
+      "e2e/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-06"
+    ],
+    "kriticno": false,
+    "opis": "Pristupačnost editora: ručni prolaz NVDA i VoiceOver upisan u axe, test fokusa u prozorima, globalno smanjeno kretanje, visoki kontrast (pokriva D-13, D-19, D-21, D-22; val 6)."
+  },
+  {
+    "id": "ED-POB-08",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/shell/prototype-look.css",
+      "packages/app/src/host/editor/selection-bubble/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-02"
+    ],
+    "kriticno": false,
+    "opis": "Mobitel: `visualViewport` i traka iznad tipkovnice, provjera svih prozora na 400 px, e2e veličine dodirnih ciljeva (pokriva D-16, D-17, D-18; val 6)."
+  },
+  {
+    "id": "ED-POB-09",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/sync/states.ts",
+      "packages/app/src/host/editor/left/messages.hr.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Stalna oznaka stanja spremanja i rečenica „Na uređaju, još nije na poslužitelju”, upozorenje pri odjavi, traženje trajne pohrane (pokriva D-1, D-3; val 6)."
+  },
+  {
+    "id": "ED-POB-10",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/toolbar/bookmarks.ts",
+      "packages/app/src/host/editor/LocalDocument.tsx"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "„Nastavi gdje si stao”: položaj kursora po radu na uređaju (pokriva D-15; val 6)."
+  },
+  {
+    "id": "ED-POB-11",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/editor/source.ts",
+      "packages/app/src/host/editor/paste-source/",
+      "packages/app/src/host/editor/paste-what/",
+      "packages/editor-core/src/editor/storable-input.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": true,
+    "opis": "Lijepljenje: ponuda „Spoji retke PDF-a”, „Zalijepi kao običan tekst” (Mod+Shift+V), dojava „stilovi uklonjeni” (pokriva A-13; val 7)."
+  },
+  {
+    "id": "ED-POB-12",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/selection-bubble/TextMenu.tsx",
+      "packages/app/src/host/editor/toolbar/context-menu-model.ts",
+      "packages/app/src/host/editor/right/consult-request.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-STU-08",
+      "ED-POB-11"
+    ],
+    "kriticno": true,
+    "opis": "Desni klik: blok „Lekta” na nalazu, „Zalijepi kao običan tekst”, „Poveži izvor”, „Pitaj nastavnika” (pokriva A-7; val 7)."
+  },
+  {
+    "id": "ED-POB-13",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/left/ChapterPanel.tsx",
+      "packages/editor-core/src/editor/source.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": true,
+    "opis": "Povlačenje poglavlja u strukturi, zatim ručka bloka i Mod+Alt+strelice; drop ostaje događaj izvora (pokriva A-9; val 7)."
+  },
+  {
+    "id": "ED-POB-14",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/LocalDocument.tsx",
+      "packages/app/src/host/editor/paste-what/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-11"
+    ],
+    "kriticno": true,
+    "opis": "Poništi s imenom radnje; jedan korak poništava lijepljenje i ponudu, zapis ostaje (pokriva A-14; val 7)."
+  },
+  {
+    "id": "ED-POB-15",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/sync/conflict.ts",
+      "packages/app/src/host/editor/SheetPage.tsx",
+      "packages/editor-core/src/journal/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-15-SRV"
+    ],
+    "kriticno": true,
+    "opis": "Sukob dviju kartica i uređaja za tekstni rad (zaključavanje i kanal), prozor usporedbe dviju verzija (pokriva D-4; val 7)."
+  },
+  {
+    "id": "ED-POB-15-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": true,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-15 (ako treba ugovor), mora biti spojen prije WEB dijela (pokriva D-4; val 7)."
+  },
+  {
+    "id": "ED-POB-16",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/sync/states.ts",
+      "packages/app/src/host/editor/import/CloudVersions"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-15"
+    ],
+    "kriticno": true,
+    "opis": "Oporavak nakon pada: usporedba i „Zadrži oboje kao dvije inačice” (pokriva D-5; val 7)."
+  },
+  {
+    "id": "ED-POB-17",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/DraftPanelHost.tsx",
+      "packages/editor-core/src/journal/local-document-saver.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": true,
+    "opis": "Spremanje pri `pagehide` i `visibilitychange` za glavni tekstni rad, test (pokriva D-6; val 7)."
+  },
+  {
+    "id": "ED-POB-18",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "e2e/",
+      "packages/app/src/host/editor/lekta/",
+      "packages/app/src/host/editor/right/UputeGroup.tsx"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Stalni benchmark tipkanja na 100, 200 i 300 stranica; Lekta samo nad promijenjenim odlomcima, prekid pri tipkanju (pokriva D-7, D-9; val 7)."
+  },
+  {
+    "id": "ED-POB-19",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/paged/",
+      "packages/app/src/host/editor/shell/prototype-look.css"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-18"
+    ],
+    "kriticno": false,
+    "opis": "`content-visibility` za stranice izvan vidljivog dijela (samo ako benchmark pokaže potrebu) (pokriva D-8; val 7)."
+  },
+  {
+    "id": "ED-POB-20",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/lekta/src/",
+      "packages/app/src/host/editor/lekta/lekta-check.ts",
+      "packages/app/src/host/editor/spelling/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-18"
+    ],
+    "kriticno": false,
+    "opis": "Pravila Lekta paketa nad modelom dokumenta (JSON, ne docx), pokretanje po bloku s odgodom (pokriva B-Lekta-1, B-Lekta-3; val 8)."
+  },
+  {
+    "id": "ED-POB-21",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/lekta/",
+      "packages/app/src/host/editor/format-check/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-20",
+      "ED-POB-06"
+    ],
+    "kriticno": false,
+    "opis": "Nalazi uz mjesto u tekstu: podcrtavanje, kartica s „Popravi”, razine, isključivanje pravila po radu (pokriva B-Lekta-2, B-Lekta-4; val 8)."
+  },
+  {
+    "id": "ED-POB-22",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/spelling/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-20",
+      "ED-POB-22-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Pravopisni rječnik rada (riječi koje student označi kao dobre) (pokriva B-Lekta-7; val 8)."
+  },
+  {
+    "id": "ED-POB-22-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-22, mora biti spojen prije WEB dijela (pokriva B-Lekta-7; val 8)."
+  },
+  {
+    "id": "ED-POB-23",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/skeleton/",
+      "packages/lekta/src/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-20"
+    ],
+    "kriticno": false,
+    "opis": "Provjere sažetka: broj riječi po pravilu fakulteta, 3 do 5 ključnih riječi, podudarnost hr i en, ključne riječi kao popis (pokriva B-Sazetak-2, B-Sazetak-3; val 8)."
+  },
+  {
+    "id": "ED-POB-24",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/chapter-length/",
+      "packages/app/src/host/editor/writing-pace/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-24-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Ciljevi po poglavlju uz predviđanje rokom („još 340 riječi dnevno”) (pokriva B-Brojanje-3; val 8)."
+  },
+  {
+    "id": "ED-POB-24-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-24, mora biti spojen prije WEB dijela (pokriva B-Brojanje-3; val 8)."
+  },
+  {
+    "id": "ED-POB-25",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/export/preparation.ts",
+      "packages/app/src/host/editor/comments/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-20",
+      "ED-STU predaja"
+    ],
+    "kriticno": true,
+    "opis": "Zaslon „spremno za predaju” prije izvoza: nalazi Lekte, nerazriješeni komentari, pokvarene reference, prazne slike (pokriva B-Izvoz-6; val 8)."
+  },
+  {
+    "id": "ED-NOV-01",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/lekta/src/",
+      "packages/app/src/host/editor/image/",
+      "packages/app/src/host/editor/table/",
+      "packages/app/src/host/editor/formula/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-OGL-21",
+      "ED-POB-20"
+    ],
+    "kriticno": false,
+    "opis": "Provjera pristupačnosti dokumenta s „Popravi”: alt tekst slika, redoslijed naslova, zaglavlja tablica, jezik, MathML (pokriva C-1, B-Tablice-5, B-Naslovi-5, B-Formule-8; val 8)."
+  },
+  {
+    "id": "ED-NOV-02",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/lekta/src/title-pages/",
+      "packages/lekta/src/tools/title-page.ts",
+      "packages/app/src/host/editor/export/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 1",
+      "ED-POB-23",
+      "ED-NOV-02-SRV"
+    ],
+    "kriticno": true,
+    "opis": "Metapodaci za repozitorij (pokriva C-2, B-Sazetak-4; val 8)."
+  },
+  {
+    "id": "ED-NOV-02-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": true,
+    "opis": "Ugovor i poslužiteljski dio za ED-NOV-02, mora biti spojen prije WEB dijela (pokriva C-2, B-Sazetak-4; val 8)."
+  },
+  {
+    "id": "ED-NOV-03",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/document/document/word-count.ts",
+      "packages/app/src/host/editor/ogl-alati/word-count.ts",
+      "packages/app/src/host/editor/chapter-length/assignment-rules.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Pravilo brojanja riječi po profilu, znakovi s razmacima i bez, kartica, autorski arak, brojanje odabranog, izjava o broju riječi (pokriva C-3, B-Brojanje-1, B-Brojanje-2, B-Brojanje-4; val 8)."
+  },
+  {
+    "id": "ED-NOV-04",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/assistant-chat/personal-data.ts",
+      "packages/lekta/src/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-21"
+    ],
+    "kriticno": false,
+    "opis": "Provjera osobnih podataka u dokumentu (imena, OIB, datumi, adrese), nalaz s „Idi na mjesto”, bez automatske izmjene (pokriva C-4; val 8)."
+  },
+  {
+    "id": "ED-NOV-05",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/lekta/src/fingerprint/",
+      "packages/app/src/host/editor/export/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-NOV-05-SRV"
+    ],
+    "kriticno": true,
+    "opis": "Upozorenje na ponovnu uporabu vlastitog ranije predanog rada, student odlučuje (pokriva C-5; val 8)."
+  },
+  {
+    "id": "ED-NOV-05-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": true,
+    "opis": "Ugovor i poslužiteljski dio za ED-NOV-05, mora biti spojen prije WEB dijela (pokriva C-5; val 8)."
+  },
+  {
+    "id": "ED-POB-26",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/bibliography/student/",
+      "toSource",
+      "packages/editor-core/src/document/citation/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 2",
+      "ED-POB-26-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Izvor s manjkom polja ulazi s oznakom „nepotpuno”; polja doi, isbn, edition, translator, series, pages, accessed za sve vrste (pokriva B-Izvori-1, B-Izvori-2; val 9)."
+  },
+  {
+    "id": "ED-POB-26-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": true,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-26 (ugovor, migracija), mora biti spojen prije WEB dijela (pokriva B-Izvori-1, B-Izvori-2; val 9)."
+  },
+  {
+    "id": "ED-POB-27",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/bibliography/student/import-refs.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Pravi BibTeX tokenizer (ugniježđene zagrade, `@string`, LaTeX naglasci, `and others`, čestice prezimena) (pokriva B-Izvori-3; val 9)."
+  },
+  {
+    "id": "ED-POB-28",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/bibliography/student/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-26",
+      "ED-POB-27"
+    ],
+    "kriticno": false,
+    "opis": "Izvještaj uvoza po zapisu s popravkom u prozoru; spajanje duplikata po DOI-ju i normaliziranom naslovu (pokriva B-Izvori-4, B-Izvori-7; val 9)."
+  },
+  {
+    "id": "ED-POB-29",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/document/citation/",
+      "packages/app/src/host/editor/citation-styles/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-26"
+    ],
+    "kriticno": false,
+    "opis": "Navod s više izvora, prefiksom, sufiksom i „bez autora”; vrste lokatora (str., pogl., čl., st., t.) (pokriva B-Izvori-8, B-Izvori-9; val 9)."
+  },
+  {
+    "id": "ED-POB-30",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/citation-styles/catalog.ts",
+      "config/citation-styles/*.json"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 1"
+    ],
+    "kriticno": false,
+    "opis": "Potvrda stilova s fakultetom (uklanjanje „derived”, testovi na primjerima priručnika), prikaz popisa (ponovljeni autor, sortiranje) (pokriva B-Izvori-10, B-Izvori-14; val 9)."
+  },
+  {
+    "id": "ED-POB-31",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/citation-styles/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Motor za oblikovanje navoda bez copyleft koda (pokriva B-Izvori-11; val 9)."
+  },
+  {
+    "id": "ED-POB-32",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/bibliography/student/export-refs.ts",
+      "packages/app/src/host/editor/stem/latex*.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 4"
+    ],
+    "kriticno": false,
+    "opis": "Izvoz popisa izvora (.bib, RIS, CSL JSON) i u ZIP LaTeX paketa; `babel` prema jeziku rada i oznaci `lang` (pokriva B-Izvori-12, B-Izvoz-5; val 9)."
+  },
+  {
+    "id": "ED-POB-33",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/stem/latex*.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-32",
+      "ED-POB-31"
+    ],
+    "kriticno": false,
+    "opis": "LaTeX (pokriva B-Izvoz-4; val 9)."
+  },
+  {
+    "id": "ED-POB-34",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/import/",
+      "packages/app/src/host/editor/bibliography/student/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 1",
+      "ED-POB-26",
+      "ED-POB-34-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Uvoz .docx: čitanje Zotero i Mendeley polja (CSL JSON podaci) u izvore i atome navoda (pokriva B-Uvoz-1; val 9)."
+  },
+  {
+    "id": "ED-POB-34-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-34, mora biti spojen prije WEB dijela (pokriva B-Uvoz-1; val 9)."
+  },
+  {
+    "id": "ED-POB-35",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/import/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-34",
+      "ED-POB-35-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Uvoz: oblikovanje (indeks, eksponent, poveznica, podcrtano, razine popisa), slike i OMML formule (pokriva B-Uvoz-2, B-Uvoz-3; val 9)."
+  },
+  {
+    "id": "ED-POB-35-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-35, mora biti spojen prije WEB dijela (pokriva B-Uvoz-2, B-Uvoz-3; val 9)."
+  },
+  {
+    "id": "ED-POB-36",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/import/",
+      "packages/app/src/host/editor/comments/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-35",
+      "ED-POB-36-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Uvoz: komentari iz Worda, veća granica (10 MB) uz skeniranje, izvještaj uvoza po vrsti i mjestu (pokriva B-Uvoz-4, B-Uvoz-5, B-Uvoz-6; val 9)."
+  },
+  {
+    "id": "ED-POB-36-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-36, mora biti spojen prije WEB dijela (pokriva B-Uvoz-4, B-Uvoz-5, B-Uvoz-6; val 9)."
+  },
+  {
+    "id": "ED-POB-37",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/paste-source/",
+      "packages/editor-core/src/editor/source.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-11"
+    ],
+    "kriticno": true,
+    "opis": "Lijepljenje iz Docsa, Worda i weba s očuvanjem navoda i bilješki (pokriva B-Uvoz-7; val 9)."
+  },
+  {
+    "id": "ED-POB-38",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/footnote/",
+      "packages/editor-core/src/document/document/schema.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-29",
+      "ED-POB-38-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Fusnote: oblikovan tekst (kurziv, indeks, poveznica) i navod iz popisa izvora u bilješci (pokriva B-Fusnote-1, B-Fusnote-2; val 10)."
+  },
+  {
+    "id": "ED-POB-38-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-38 (Word bilješke), mora biti spojen prije WEB dijela (pokriva B-Fusnote-1, B-Fusnote-2; val 10)."
+  },
+  {
+    "id": "ED-POB-39",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/footnote/",
+      "packages/app/src/host/editor/bibliography/student/footnote-list.ts",
+      "packages/app/src/host/editor/stem/latex.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-38"
+    ],
+    "kriticno": false,
+    "opis": "Fusnote: poveznica na bilješku iz teksta, bočna ploča svih bilješki, LaTeX `\\footnotemark` u tablici (pokriva B-Fusnote-5, B-Fusnote-6, B-Fusnote-7; val 10)."
+  },
+  {
+    "id": "ED-POB-40",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/editor/cross-references.ts",
+      "packages/app/src/host/editor/footnote/footnote-model.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 3"
+    ],
+    "kriticno": false,
+    "opis": "Reference: oblik navoda („Slika 3”, „sl. 3”, „(3)”, „na str. 12”), vidljiv popis pokvarenih referenci s popravkom, jedan izvor istine za ciljeve (pokriva B-Unakrsne-2, B-Unakrsne-3, B-Unakrsne-5; val 10)."
+  },
+  {
+    "id": "ED-POB-41",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/editor/cross-references.ts",
+      "packages/app/src/host/editor/stem/latex.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 3",
+      "ED-POB-40"
+    ],
+    "kriticno": false,
+    "opis": "Reference: ciljevi dokaz, sažetak i prilozi; LaTeX `cleveref` (pokriva B-Unakrsne-6, B-Unakrsne-7; val 10)."
+  },
+  {
+    "id": "ED-POB-42",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/table/table-ops.ts",
+      "packages/app/src/host/editor/table/table-edit.ts",
+      "packages/app/src/host/editor/stem/latex.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 5",
+      "ED-POB-42-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Tablica: poravnanje po stupcu (i po decimalnoj točki); LaTeX tablica sa spajanjima, poravnanjem, zaglavljem i `longtable` (pokriva B-Tablice-1, B-Tablice-9; val 10)."
+  },
+  {
+    "id": "ED-POB-42-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-42 (Word), mora biti spojen prije WEB dijela (pokriva B-Tablice-1, B-Tablice-9; val 10)."
+  },
+  {
+    "id": "ED-POB-43",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/toc/",
+      "packages/app/src/host/editor/table/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-42"
+    ],
+    "kriticno": false,
+    "opis": "Popis slika i tablica s kratkim naslovom; poruka i prijedlog pri granici od 3000 ćelija i 1000 znakova (pokriva B-Tablice-8, B-Tablice-10; val 10)."
+  },
+  {
+    "id": "ED-POB-44",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/formula/render.ts",
+      "packages/app/src/host/editor/formula/FormulaDialog.tsx"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Formule: poruka KaTeX greške s mjestom, kopiranje kao LaTeX, MathML i slika, makroi rada (pokriva B-Formule-1, B-Formule-4, B-Formule-5; val 10)."
+  },
+  {
+    "id": "ED-POB-45",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/formula/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-44"
+    ],
+    "kriticno": false,
+    "opis": "Vizualni unos formula (MathLive, MIT, provjeriti verziju) uz TeX prikaz (pokriva B-Formule-2; val 10)."
+  },
+  {
+    "id": "ED-POB-46",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/code-block/",
+      "packages/app/src/host/editor/stem/latex.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 3"
+    ],
+    "kriticno": false,
+    "opis": "Kod: isticanje redaka, crno-bijela tema za ispis, prelom dugog retka, LaTeX `listings` s UTF-8 i `minted` (pokriva B-Kod-3, B-Kod-4, B-Kod-5, B-Kod-6; val 10)."
+  },
+  {
+    "id": "ED-POB-47",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/document/document/schema.ts",
+      "box",
+      "packages/app/src/host/editor/stem/latex.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 3",
+      "ED-POB-47-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Teoremi: naslov kutije i znak kraja dokaza, izbor zajedničkog brojača ili po vrsti, referenca s imenom u zagradi (pokriva B-Teoremi-1, B-Teoremi-2, B-Teoremi-5; val 10)."
+  },
+  {
+    "id": "ED-POB-47-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-47 (Word), mora biti spojen prije WEB dijela (pokriva B-Teoremi-1, B-Teoremi-2, B-Teoremi-5; val 10)."
+  },
+  {
+    "id": "ED-POB-48",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/toc/",
+      "packages/editor-core/src/editor/outline"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 3",
+      "ED-OGL-24",
+      "ED-POB-48-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Poglavlja bez broja (sažetak, zahvale, literatura, prilozi); sadržaj s brojevima stranica u pregledu i izvozu (pokriva B-Naslovi-1, B-Naslovi-3; val 10)."
+  },
+  {
+    "id": "ED-POB-48-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-48 (TOC polje), mora biti spojen prije WEB dijela (pokriva B-Naslovi-1, B-Naslovi-3; val 10)."
+  },
+  {
+    "id": "ED-POB-49",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/left/ChapterPanel.tsx",
+      "packages/app/src/host/editor/chapter-length/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-48"
+    ],
+    "kriticno": false,
+    "opis": "Status poglavlja (nacrt, za pregled, gotovo); prikaz 4. razine ili upozorenje; popis definicija i teorema u ploči strukture (pokriva B-Naslovi-2, B-Naslovi-4, B-Teoremi-4; val 10)."
+  },
+  {
+    "id": "ED-POB-50",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/abbreviations/abbreviations.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-50-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Kratice: spremanje naziva u dokument umjesto `localStorage`, upozorenje za upotrebu prije definicije i za nekorištene (pokriva B-Kratice-1, B-Kratice-2; val 10)."
+  },
+  {
+    "id": "ED-POB-50-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-50 (ako metapodaci rada), mora biti spojen prije WEB dijela (pokriva B-Kratice-1, B-Kratice-2; val 10)."
+  },
+  {
+    "id": "ED-POB-51",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/abbreviations/",
+      "packages/app/src/host/editor/export/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 1",
+      "ED-POB-50",
+      "ED-POB-51-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Kratice: stranica „Popis kratica” u PDF-u, Wordu i LaTeXu; prepoznavanje bez zagrade i množinski oblici (pokriva B-Kratice-3, B-Kratice-5; val 10)."
+  },
+  {
+    "id": "ED-POB-51-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-51 (Word), mora biti spojen prije WEB dijela (pokriva B-Kratice-3, B-Kratice-5; val 10)."
+  },
+  {
+    "id": "ED-POB-52",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/page-format/",
+      "packages/app/src/host/editor/export/",
+      "packages/app/src/host/editor/stem/latex.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 4",
+      "ED-POB-52-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Profil fakulteta (margine, font, razmak, naslovnica, brojevi stranica) jednako u PDF-u, Wordu i LaTeXu (pokriva B-Izvoz-2; val 11)."
+  },
+  {
+    "id": "ED-POB-52-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-52, mora biti spojen prije WEB dijela (pokriva B-Izvoz-2; val 11)."
+  },
+  {
+    "id": "ED-POB-53",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/paged/",
+      "packages/app/src/host/editor/export/",
+      "e2e/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-52",
+      "ED-POB-53-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Automatski test „jednako na ekranu i u PDF-u” s tolerancijom; izvoz samo jednog poglavlja ili odabranog dijela (pokriva B-Izvoz-3, B-Izvoz-9; val 11)."
+  },
+  {
+    "id": "ED-POB-53-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-53, mora biti spojen prije WEB dijela (pokriva B-Izvoz-3, B-Izvoz-9; val 11)."
+  },
+  {
+    "id": "ED-POB-54",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/work-history/",
+      "packages/app/src/host/editor/import/CloudVersions"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-OGL-20",
+      "ED-OGL-26",
+      "ED-POB-54-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Usporedba dviju proizvoljnih verzija; imenovane verzije s bilješkom (pokriva B-Povijest-1, B-Povijest-2; val 11)."
+  },
+  {
+    "id": "ED-POB-54-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-54, mora biti spojen prije WEB dijela (pokriva B-Povijest-1, B-Povijest-2; val 11)."
+  },
+  {
+    "id": "ED-POB-55",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/work-history/compare-current.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-54"
+    ],
+    "kriticno": false,
+    "opis": "Usporedba atoma (navod, formula, slika, tablica) i prepoznavanje premještenog odlomka (pokriva B-Povijest-3, B-Povijest-4; val 11)."
+  },
+  {
+    "id": "ED-POB-56",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/comments/",
+      "packages/app/src/host/editor/mentor/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-57",
+      "ED-POB-56-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Rad s mentorom: rok i podsjetnik uz komentar „obavezno”, privatna bilješka mentora, promjene po autoru i danu (pokriva B-Povijest-5, B-Komentari-5, B-Komentari-6; val 11)."
+  },
+  {
+    "id": "ED-POB-56-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-56, mora biti spojen prije WEB dijela (pokriva B-Povijest-5, B-Komentari-5, B-Komentari-6; val 11)."
+  },
+  {
+    "id": "ED-POB-57",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/comments/model.ts",
+      "packages/app/src/host/editor/comments/CommentsPanel.tsx"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-OGL-22"
+    ],
+    "kriticno": false,
+    "opis": "Komentar na blok (slika, tablica, formula, kutija) i na bilješku; filtri „riješeno”, „traži odgovor”, po poglavlju, spremljeni prikazi (pokriva B-Komentari-1, B-Komentari-4; val 11)."
+  },
+  {
+    "id": "ED-POB-58",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/comments/",
+      "packages/app/src/host/editor/export/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-57",
+      "ED-POB-58-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Izvoz komentara u Word i ispis s margina (pokriva B-Komentari-3; val 11)."
+  },
+  {
+    "id": "ED-POB-58-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-58, mora biti spojen prije WEB dijela (pokriva B-Komentari-3; val 11)."
+  },
+  {
+    "id": "ED-NOV-06",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/skeleton/",
+      "packages/editor-core/src/document/document/schema.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-STU-15",
+      "ED-NOV-06-SRV"
+    ],
+    "kriticno": true,
+    "opis": "Rad kao skup članaka: poglavlje po članku, status objave, udio studenta, dozvola izdavača, izjava o doprinosu (CRediT) (pokriva C-6; val 12)."
+  },
+  {
+    "id": "ED-NOV-06-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": true,
+    "opis": "Ugovor i poslužiteljski dio za ED-NOV-06, mora biti spojen prije WEB dijela (pokriva C-6; val 12)."
+  },
+  {
+    "id": "ED-NOV-07",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/skeleton/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-NOV-02",
+      "ED-NOV-07-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Vremenska crta slučaja i izjava o pristanku (CARE); strukturirani sažetak sa zaglavljima (pokriva C-7, C-10; val 12)."
+  },
+  {
+    "id": "ED-NOV-07-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-NOV-07 (Word), mora biti spojen prije WEB dijela (pokriva C-7, C-10; val 12)."
+  },
+  {
+    "id": "ED-NOV-08",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/table/",
+      "packages/app/src/host/editor/skeleton/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-42",
+      "ED-NOV-08-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Tablica mjerenja s mjernom nesigurnošću i značajnim znamenkama; etički blok i vremenski plan prijedloga (pokriva C-9, C-11; val 12)."
+  },
+  {
+    "id": "ED-NOV-08-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-NOV-08 (Word), mora biti spojen prije WEB dijela (pokriva C-9, C-11; val 12)."
+  },
+  {
+    "id": "ED-NOV-09",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/lekta/src/tools/typo-lint.ts",
+      "packages/lekta/src/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-20"
+    ],
+    "kriticno": false,
+    "opis": "Nova pravila Lekte: statističko izvješćivanje, oprezan jezik (jake tvrdnje bez izvora), jedinice i brojevi; samo nalazi (pokriva C-8, C-14, C-22; val 12)."
+  },
+  {
+    "id": "ED-NOV-10",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/pdf-reader/reader-model.ts",
+      "packages/app/src/host/editor/source-notebook/notebook.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-STU-05",
+      "ED-NOV-10-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Trajne oznake u PDF-u izvora (isticanje i bilješka vezani uz mjesto) s prijenosom u bilježnicu izvora (pokriva C-12; val 12)."
+  },
+  {
+    "id": "ED-NOV-10-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-NOV-10, mora biti spojen prije WEB dijela (pokriva C-12; val 12)."
+  },
+  {
+    "id": "ED-NOV-11",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/stem/quote-check.ts",
+      "packages/app/src/host/editor/assistant-match-notice/segment-check.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-20"
+    ],
+    "kriticno": false,
+    "opis": "Lokalna provjera parafraze prema priloženom izvoru: oznaka kad je rečenica preblizu, bez prepisivanja (pokriva C-13; val 12)."
+  },
+  {
+    "id": "ED-NOV-12",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/phrases/phrases.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 4"
+    ],
+    "kriticno": false,
+    "opis": "Fraze po disciplini i jeziku (en, de) i statičan podsjetnik na jezične zamke (pokriva C-15, C-26; val 12)."
+  },
+  {
+    "id": "ED-NOV-13",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/abbreviations/",
+      "packages/app/src/host/editor/draft-panel/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-STU-07",
+      "ED-POB-50"
+    ],
+    "kriticno": false,
+    "opis": "Osobni dvojezični pojmovnik rada (hr i en) povezan s kraticama, uz provjeru dosljednosti (pokriva C-16, B-Kratice-4; val 12)."
+  },
+  {
+    "id": "ED-NOV-14",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/assist/work-notes.ts",
+      "packages/app/src/host/editor/source-notebook/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-STU-05",
+      "ED-NOV-14-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Povezane bilješke: veze među bilješkama, odlomcima i izvorima, povratne veze; bilješke ne ulaze u predaju (pokriva C-17; val 12)."
+  },
+  {
+    "id": "ED-NOV-14-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-NOV-14, mora biti spojen prije WEB dijela (pokriva C-17; val 12)."
+  },
+  {
+    "id": "ED-NOV-15",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/bibliography/student/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-26",
+      "ED-NOV-15-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Arhivska poveznica i automatski datum pristupa mrežnog izvora (pokriva C-18; val 12)."
+  },
+  {
+    "id": "ED-NOV-15-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-NOV-15, mora biti spojen prije WEB dijela (pokriva C-18; val 12)."
+  },
+  {
+    "id": "ED-NOV-16",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/bibliography/student/",
+      "packages/lekta/src/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 2"
+    ],
+    "kriticno": false,
+    "opis": "Skup dopuštenih vrsta izvora po uputama fakulteta (prvo provjeriti nije li pokriveno ED-FAK val 2) (pokriva C-19; val 12)."
+  },
+  {
+    "id": "ED-POB-59",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/ogl-alati/typewriter.ts",
+      "packages/app/src/host/editor/toolbar/view-menu.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-07"
+    ],
+    "kriticno": false,
+    "opis": "Tijek pisanja: položaj pisaće mašine (sredina, 42 %, donja trećina), fokus na rečenicu ili odlomak, tihi isključivi podsjetnik na pauzu (pokriva D-10, D-11, D-26; val 13)."
+  },
+  {
+    "id": "ED-POB-60",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/host/shared/reading-prefs/model.ts",
+      "packages/app/src/host/editor/read-aloud/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-07"
+    ],
+    "kriticno": false,
+    "opis": "Zum teksta s pamćenjem po uređaju, opis postavke razmaka (disleksija), glas hr i tipke pauze u čitanju naglas (pokriva D-12, D-23, D-24; val 13)."
+  },
+  {
+    "id": "ED-POB-61",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/import/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-35"
+    ],
+    "kriticno": false,
+    "opis": "ipynb: slike izlaza i tablice rezultata uz izbor (pokriva B-Uvoz-8; val 13)."
+  },
+  {
+    "id": "ED-NOV-17",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/slides"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 4",
+      "ED-NOV-17-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Plakat i prezentacijski list (A1, A0, QR poveznica na rad) (pokriva C-20; val 13)."
+  },
+  {
+    "id": "ED-NOV-17-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-NOV-17 (Word), mora biti spojen prije WEB dijela (pokriva C-20; val 13)."
+  },
+  {
+    "id": "ED-NOV-18",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/image/image-view.ts",
+      "packages/lekta/src/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-NOV-01"
+    ],
+    "kriticno": false,
+    "opis": "Provjera slika i grafikona za daltoniste i crno-bijeli ispis; kredit i licenca za svaku sliku (pokriva C-21, C-28; val 13)."
+  },
+  {
+    "id": "ED-NOV-19",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/skeleton/",
+      "packages/editor-core/src/document/document/schema.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-FAK val 5",
+      "ED-NOV-19-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Blok-citat po stilu (granica duljine); recenzija knjige s zaglavnim blokom (pokriva C-23, C-27; val 13)."
+  },
+  {
+    "id": "ED-NOV-19-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-NOV-19 (Word), mora biti spojen prije WEB dijela (pokriva C-23, C-27; val 13)."
+  },
+  {
+    "id": "ED-NOV-20",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/left/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-49"
+    ],
+    "kriticno": false,
+    "opis": "Pregled poglavlja kao redovi sa sažetkom uz premještanje (bez kartica), mapa rada (pokriva C-24, B-Naslovi-6; val 13)."
+  },
+  {
+    "id": "ED-NOV-21",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/export/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-NOV-02",
+      "ED-NOV-21-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Naziv izvezene datoteke po konvenciji repozitorija (pokriva C-25; val 13)."
+  },
+  {
+    "id": "ED-NOV-21-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "packages/contracts",
+      "supabase/migrations"
+    ],
+    "deps": [],
+    "kriticno": false,
+    "opis": "Ugovor i poslužiteljski dio za ED-NOV-21, mora biti spojen prije WEB dijela (pokriva C-25; val 13)."
+  }
+]
