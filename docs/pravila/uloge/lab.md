@@ -12,8 +12,8 @@ Kad je zadnji editor zadatak spojen, orkestratoru javi `PITANJE prijelaz u Ductu
 
 ## Posebno
 - SRV repo i Poslužiteljeve datoteke ne diraš.
-- Ne uzimaš zadatak koji drži netko drugi: svjež NALOG ili `OBLAK … POČETAK` na #2074.
-- Izgled editora: vrijedi iznimka iz §6 `CLAUDE.md` (Daniel 13. 12.): paketi „Ductura_Student” (student) i „Ductura_Editor_V2_1” (nastavnik), s dijalozima i skočnim prozorima, su izvor istine, osim ukrasa papira, papira kao u Wordu, ikona i loga, motora, spremanja i Worda; stari prototipovi (19. 11.) su samo evidencija; `DIZAJN-PRAVILA.md` za editor ne vrijedi.
+- Ne uzimaš zadatak koji drži netko drugi: svjež NALOG ili `OBLAK … POČETAK` na #2077.
+- Izgled editora: vrijedi iznimka iz §6 `CLAUDE.md` (Daniel 13. 12.): paketi „Ductura_Student” (student) i „Ductura_Editor_V2_1” (nastavnik), s dijalozima i skočnim prozorima, su izvor istine, osim ukrasa papira, papira kao u Wordu, ikona i loga, motora, spremanja i Worda; stari prototipovi (19. 11.) su samo evidencija; `DIZAJN-PRAVILA.md` za editor ne vrijedi. Izgled, raspored, razmaci i kompaktnost svakog prozora i ploče: doslovno ogledni rad (`packages/app/public/ogledni-rad`), svijetla i tamna tema, bez vlastitih stilova, brojki, kartica i okvira; `oglStyles` (`ogl-dialog`/parts) i `data-editor-look` (§6, Daniel 20. 12.).
 - Ako ti treba polje ili ruta na serveru, javi `BLOK` s točnim poljem. Zatvara ga Poslužitelj preko izvatka ugovora.
 
 ## Ime sesije i opseg (Daniel 8. 12.)

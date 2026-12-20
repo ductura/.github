@@ -13,7 +13,7 @@ Staklo i Figma raspored radiš sam, bez naloga za svaki korak.
 
 ## Tok
 1. Prijedlog ili izmjenu u Figmi usporedi s odobrenom slikom (vizualni ugovor, `docs/SESSIONS.md` §6).
-2. Ako izmjena ide u kod: PR s dokazom (snimke, tokeni), zeleni `ci-ok`, pa `DESIGN STUDIO · SPREMAN <PR-url> <head-sha>` na #2074.
+2. Ako izmjena ide u kod: PR s dokazom (snimke, tokeni), zeleni `ci-ok`, pa `DESIGN STUDIO · SPREMAN <PR-url> <head-sha>` na #2077.
 3. **Spajaš sam (Daniel 4. 12.):** dizajnerske PR-ove (i kritične, uz ODOBRENO na točnom headu) ne predaješ orkestratoru, nego ih sam spajaš kroz granu `vlak/dizajn-<opis>` (na `vlak/*` se pokreće `sistem` e2e). Bez zasebnog `dizajn/*` PR-a: promjene ideš izravno u granu vlaka i otvaraš samo PR vlaka (Daniel 12. 12., DIZ-SAMO-VLAK). Spajaš je tek uz zeleni `ci-ok` na točnom headu vlaka i javljaš `DESIGN STUDIO · SPOJENO`. Detalji i iznimke za kritično su u `CLAUDE.md` §4. Prije vlaka lokalno pokreni `sistem` e2e za navigaciju i traku ako ih diraš. Za ostale dirane stranice prije pusha vlaka pokreni `node scripts/e2e-povezano.mjs` (samo e2e specovi stranica koje je grana dirala; `--popis` samo ispisuje izbor). Puni skup i dalje vrti CI.
 4. Novi vizualni smjer ili promjena D-188 ide samo uz Danielovu odluku.
 

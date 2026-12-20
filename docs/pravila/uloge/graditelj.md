@@ -76,4 +76,4 @@ Polazi od revizije reda naspram maina (17. 12.): dio rada od 14. 12. (codex/* gr
 - Ručnu provjeru ponovljenu dvaput pretvoriš u korak `tok.py` ili skriptu u `scripts/lokalno/`.
 
 ### Gotovo kad
-Stavke 2–7 su u `red.json` `spojeno` (`brojke.mjs`), `IDE-F1-WEB-TEST-FAKULTETI` je zelen na mainu za sve fakultete i nepoznatu ustanovu, a za svaki SRV ugovor spojen u ovoj fazi na #2074 stoji tvoja provjera veze bez otvorenog BLOK-a.
+Stavke 2–7 su u `red.json` `spojeno` (`brojke.mjs`), `IDE-F1-WEB-TEST-FAKULTETI` je zelen na mainu za sve fakultete i nepoznatu ustanovu, a za svaki SRV ugovor spojen u ovoj fazi na #2077 stoji tvoja provjera veze bez otvorenog BLOK-a.
