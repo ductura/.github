@@ -1,6 +1,6 @@
 # Arhitektura po ulogama: pregled i plan (bez editora)
 
-**Datum presjeka:** 20. 12. 2026. · **Status:** PRIJEDLOG; prije gradnje treba odluke vlasnika O1–O8.
+**Datum presjeka:** 20. 12. 2026. · **Status:** odluke O1–O8 prihvaćene (Daniel 20. 12. 2026.: „Prihvaćam sve”, uz nalog „sve faze redom”). Gradnja ide po fazama, jedan PR po zadatku.
 **Opseg:** student, nastavnik i mentor, admin ustanove, mrežni inženjer, operater, admin aplikacije i reprodukcija. Editor je izvan opsega.
 **Repozitoriji:** Institution_server (SRV), Institution_front_web_chrome (WEB), Aplication_server i Aplication_front (APS, APF), Preloader, Lab. Pregled je samo čitao kod: SRV `bab681d8`, WEB `e641ab6`.
 
@@ -43,9 +43,11 @@ Ovaj plan ne dira te datoteke. Tri nalaza iz njihova područja predaju se njima:
 | `work.review.post` označava najnoviju, a ne viđenu reviziju | SRV `contracts/routes/comments.ts:378` | Arhitektura editora 2.0 |
 | Obrana se vodi kroz tekst komentara, a `work.defence.*` se ne koristi | WEB `host/defence.ts`, `teacher/n06/StudioDefence.tsx` | zajednička odluka |
 
-## 3. Odluke vlasnika (Owner queue)
+## 3. Odluke vlasnika
 
-| # | Pitanje | Preporuka | Blokira |
+Daniel je 20. 12. 2026. prihvatio sve preporuke iz ove tablice („Prihvaćam sve”). Stupac „Preporuka” je time odluka. O2 mijenja raniju odluku OP-PRAVA-POSTAVKE (Ductus#2064 c.7605638760).
+
+| # | Pitanje | Odluka | Provodi |
 |---|---|---|---|
 | O1 | Jedan model identiteta za operatera, admina aplikacije i mrežnog inženjera. Danas postoje tri: Aplication_server s vlastitim računima, `identity.app_admin` kroz AAI i plan PLT-*. | Jedan model: AAI uz FIDO2 u SRV. APS služi samo za podizanje instance. Operater je zaseban račun (D-172/D-305). | ARH-B1, B2, B5, Val 4 |
 | O2 | Tko piše globalnu razinu postavki `network_security`? Dokument OP-PRAVA-POSTAVKE se razlikuje od PRODUCT §3. | Globalno samo admin aplikacije ili operater. Za admina ustanove uvesti razinu po ustanovi. | ARH-S5 |
@@ -167,4 +169,4 @@ Ovo nije nalog za gradnju. Orkestrator najprije upisuje stavke u EKRANI-ZADACI i
 
 ## 6. Sljedeći korak
 
-Daniel odlučuje O1–O8. Orkestrator mapira faze 1 i 2 na `red.json` i javlja na #2077. Faza 1, osim ARH-S1, S5 i S7, može krenuti odmah jer ne dira datoteke editor sesije.
+Odluke su donesene. Ova sesija gradi faze redom i javlja svaki PR na #2077. Orkestrator mapira ID-eve `ARH-*` na `red.json`.
