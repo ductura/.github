@@ -7,6 +7,7 @@ Preseljeno iz Ductusa 19. 11. 2026. (Ductus `0cdb0f1`). Ductus je arhiva; ovdje 
 | [PRODUCT.md](PRODUCT.md) | `docs/PRODUCT.md` | doslovno |
 | [FEATURES.md](FEATURES.md) | `docs/FEATURES.md` | doslovno |
 | [../dizajn/DESIGN-SYSTEM.md](../dizajn/DESIGN-SYSTEM.md) | `docs/design/DESIGN-SYSTEM.md` | doslovno; vizualni smjer „papir i grafit” (D-188) |
+| [STO-EVIDENCIJA-DOKAZUJE.md](STO-EVIDENCIJA-DOKAZUJE.md) | nema (novo, DOK-MODEL-POVJERENJA) | model povjerenja: što evidencija dokazuje, a što ne |
 | `USTAV.md` | nema | čeka Daniela |
 | `VIZIJA.md` | nema | čeka Daniela |
 
