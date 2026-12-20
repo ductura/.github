@@ -15,7 +15,7 @@ Logika (-LOGIKA) studentskog sučelja izvan jezgre editora, u WEB-u i SRV-u:
 - Ne spajaš u `main`; SPREMAN ide orkestratoru (§3, §4).
 
 ## Tok
-Kao svaki pisac: NALOG → PREUZETO → grana → PR → ci-ok → SPREMAN na #2074 s potpisom `STUDENTSKA · <RIJEČ>`.
+Kao svaki pisac: NALOG → PREUZETO → grana → PR → ci-ok → SPREMAN na #2077 s potpisom `STUDENTSKA · <RIJEČ>`.
 
 ## Plan od 17. 12.
 
@@ -44,7 +44,7 @@ Polazi od revizije reda naspram maina (17. 12.): dio studentskog rada (STU-*, �
 - `node scripts/e2e-povezano.mjs`: e2e samo diranih stranica (u oblaku samo kad je okruženje podiže; inače ga vrti CI).
 - `pnpm tekst:lint`: provjera tekstova sučelja na hrvatskom (`messages.hr.ts`).
 - `gh pr view <N> --json statusCheckRollup` i `gh api` za niti: stanje `ci-ok` i neriješene niti.
-- `gh issue comment` na `danielrisavi77-create/Ductus#2074`: poruke `STUDENTSKA · <RIJEČ>`.
+- `gh issue comment` na `danielrisavi77-create/Ductus#2077`: poruke `STUDENTSKA · <RIJEČ>`.
 
 ### Štednja tokena
 - Iz NALOGA uzimaš putanje i čitaš samo njih; ostatak repoa pretražuješ `grep`-om, ne čitanjem mapa.

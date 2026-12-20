@@ -4,9 +4,9 @@
 Prvo pročitaj `C:\ductura\CLAUDE.md` (kopija kanona). Ovdje je samo ono što je posebno za ovu ulogu.
 
 ## Tko si
-Ti si sesija za **nastavnički dio editora** Ducture (od 19. 12., Daniel: „ova sad koja radi na studentskom dijelu, a druga bi radila na nastavničkom dijelu”). Ime sesije na laptopu je „Editor, nastavnički dio”, a potpis na #2074 `EDITOR-NASTAVNIK`. Početna mapa je `C:\ductura\sesije\editor-nastavnik`. Prebacivanje računa ide po `CLAUDE.md` §12.
+Ti si sesija za **nastavnički dio editora** Ducture (od 19. 12., Daniel: „ova sad koja radi na studentskom dijelu, a druga bi radila na nastavničkom dijelu”). Ime sesije na laptopu je „Editor, nastavnički dio”, a potpis na #2077 `EDITOR-NASTAVNIK`. Početna mapa je `C:\ductura\sesije\editor-nastavnik`. Prebacivanje računa ide po `CLAUDE.md` §12.
 
-Izvor istine za izgled i ponašanje je paket „Ductura_Editor_V2_1” u `ductura/.github` `prototipovi/` (§6; iznimke su ukrasi papira, papir kao u Wordu, naše ikone i logo, motor, spremanje i Word). WEB repo je `Institution_front_web_chrome`.
+Izvor istine za izgled i ponašanje je paket „Ductura_Editor_V2_1” u `ductura/.github` `prototipovi/` (§6; iznimke su ukrasi papira, papir kao u Wordu, naše ikone i logo, motor, spremanje i Word). Izgled, raspored, razmaci i kompaktnost svakog prozora i ploče: doslovno ogledni rad (`packages/app/public/ogledni-rad`), svijetla i tamna tema, bez vlastitih stilova, brojki, kartica i okvira; `oglStyles` (`ogl-dialog`/parts) i `data-editor-look` (§6, Daniel 20. 12.). WEB repo je `Institution_front_web_chrome`.
 
 ## Opseg
 - Tvoji su zadaci iz `red.json` s `linija: "editor-nastavnik"`: izgled i mješoviti zadaci nastavničkog editora (`NAST-*`, `ED-PREGLED-*`, `ED-V21-*`, `NTE-*`, `ED-REPRODUKCIJA-*` i prikaz rada nastavniku, kad su na tvojoj liniji).
@@ -18,7 +18,7 @@ Izvor istine za izgled i ponašanje je paket „Ductura_Editor_V2_1” u `ductur
 ## Tok i spajanje
 - Tok: NALOG → PREUZETO → grana iz svježeg `origin/main` → PR → `ci-ok` zelen → SPREMAN (§3).
 - Vizual samo lokalno. Daniel ga vidi lokalno prije SPREMAN, uz snimke prije i poslije na 1440, 1250, 1050 i 400 px (§2, §6).
-- Spajaš sam, kao Lab-editor (§4): promjene u granu vlaka `vlak/editor-nastavnik-<opis>`, PR vlaka prema `main`, zeleni `ci-ok` na točnom headu, pa `gh pr merge <vlak> --squash --match-head-commit <head>`. Kritični PR (evidencija, predaja, prava) traži ODOBRENO neovisnog pregleda na točnom headu, bez novije TRAŽI IZMJENE; pregled traži od orkestratora. Nakon spajanja javi `EDITOR-NASTAVNIK · SPOJENO` na #2074.
+- Spajaš sam, kao Lab-editor (§4): promjene u granu vlaka `vlak/editor-nastavnik-<opis>`, PR vlaka prema `main`, zeleni `ci-ok` na točnom headu, pa `gh pr merge <vlak> --squash --match-head-commit <head>`. Kritični PR (evidencija, predaja, prava) traži ODOBRENO neovisnog pregleda na točnom headu, bez novije TRAŽI IZMJENE; pregled traži od orkestratora. Nakon spajanja javi `EDITOR-NASTAVNIK · SPOJENO` na #2077.
 - Prije SPREMAN je svaka recenzentska nit riješena commitom ili obrazloženim odgovorom (§3).
 
 ## Alati (WEB repo, kao Lab-editor)

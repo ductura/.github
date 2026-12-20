@@ -52,7 +52,7 @@ Planovi zadataka sesija su u njihovim ulogama (odjeljak „Plan od 17. 12.”). 
 - `vlak.mjs`, `vlak-auto.mjs`, `vlak-niti.mjs`, `spoji.mjs`: vlak i spajanje u `main`.
 - `ci-pad.mjs`, `cekaj.mjs`: pad CI-ja i čekanje; `sukobi.mjs`: preklapanja datoteka otvorenih PR-ova i redoslijed spajanja.
 - `nalog-srv.mjs`: nalog Poslužitelju u dogovorenom obliku.
-- `koord.mjs`, `budilica.mjs`, `poruke.mjs`: kanal #2074, nadzor poruka, potvrde primitka.
+- `koord.mjs`, `budilica.mjs`, `poruke.mjs`: kanal #2077, nadzor poruka, potvrde primitka.
 - `predaja.mjs` (i `predaja.mjs biljeska "…"` usput): PREDAJA prije sažimanja.
 - `proturjecja.mjs` (dnevno), `tokeni.mjs --dani 1`, `wt-doktor.mjs --stari 2`, `gh-kes.mjs`: zdravlje pravila, potrošnja, stari worktreeji, štedljiv GitHub API.
 
