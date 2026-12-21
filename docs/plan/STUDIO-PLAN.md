@@ -45,7 +45,7 @@ Cilj: jednom skeniraj QR kod i rad je na drugom uređaju. Sve bez poslužitelja,
 - **Šalju se samo promjene.** Danas se svaki put šalje cijeli rad.
 - **Jasno stanje na svakom radu:** „Isto na oba uređaja”, „Noviji na mobitelu” ili „Postoje dvije verzije”.
 - **Dvije verzije se nikad ne brišu.** Student ih usporedi i odabere što ostaje.
-- **Kopija u studentov oblak.** Šifrirana datoteka u iCloudu, Google Driveu ili OneDriveu, za uređaje koji nisu na istoj mreži (čeka odluku).
+- **Kopija u studentov oblak.** Šifrirana datoteka u iCloudu, Google Driveu ili OneDriveu, za uređaje koji nisu na istoj mreži. Samo na studentov klik (odluka 21. 12. 2026.).
 
 **Granica:** bez poslužitelja nema potpuno automatskog usklađivanja u pozadini. Oba uređaja moraju biti otvorena i na istoj mreži. Neke fakultetske mreže blokiraju vezu među uređajima, pa ondje ostaje šifrirana datoteka.
 
@@ -68,6 +68,7 @@ Sljedeća faza počinje tek kad je prethodna potvrđena. Razdvajanje koda ide us
 - [ ] Uparivanje QR kodom u samoj aplikaciji.
 - [ ] Stanje usklađenosti na svakom radu i slanje samo promjena.
 - [ ] Usporedba dviju verzija i odabir.
+- [ ] Spremanje šifrirane kopije u studentov iCloud, Google Drive ili OneDrive, na klik, i otvaranje te kopije na drugom uređaju.
 - [ ] Jednostavniji ekran „Moji uređaji”: tri jasna gumba umjesto odlomaka teksta.
 
 **Gotovo kad:** netko tko Studio vidi prvi put prebaci rad s mobitela na računalo za manje od minute, bez uputa.
@@ -114,5 +115,6 @@ Za početak se preporučuju **zvuk uz rukopis** i **kartice iz bilješki**: kori
 - [x] **Redoslijed:** faza 1 prije novih funkcija (odobreno 21. 12. 2026.).
 - [ ] **Uređaji za probu:** tko može posuditi iPad s olovkom i Android tablet na jedan dan?
 - [ ] **Adresa:** gdje se objavljuje Studio? Dovoljno je mjesto za obične datoteke.
-- [ ] **Kopija u osobni oblak:** smije li Studio ponuditi spremanje šifrirane datoteke u studentov iCloud ili Drive? Preporuka: da, samo na klik.
+- [x] **Kopija u osobni oblak:** da, šifrirana datoteka u studentov iCloud, Drive ili OneDrive, samo na klik (21. 12. 2026.). Ductura pritom nema ni poslužitelj ni trošak.
+- [x] **Vlastiti poslužitelj za usklađivanje:** ne sada. Vlasnik ga može ponovno razmotriti kad tvrtka naraste (21. 12. 2026.). Uvjet: korisnik ne smije moći neograničeno stvarati trošak Ducturi, pa bi prije gradnje trebalo odrediti ograničenje po korisniku i ukupni mjesečni limit.
 - [ ] **Ductura Connect:** gdje je kôd dodatka za računalo? Ako ga nema, QR u aplikaciji može ga zamijeniti za prijenos među uređajima.
