@@ -1,7 +1,7 @@
 # Ductura Studio: ocjena i plan
 
 - Datum: 21. 12. 2026.
-- Status: vlasnik je 21. 12. 2026. odobrio početak faze 1 („Može, nastavi sa svime”). Faze 2 do 5 i ideje su prijedlog.
+- Status: vlasnik je 21. 12. 2026. odobrio početak faze 1 („Može, nastavi sa svime”), a istog dana i usporednu gradnju studija po fakultetima (niže). Ostatak faza 2 do 5 i ideje su prijedlog.
 - Kôd: `ductura/studio`. Zadatak i odluke o paketima: [STUDIO-V12-CONNECT.md](STUDIO-V12-CONNECT.md). U sukobu vrijede odluke ondje.
 
 Temelj je dobar i sadržaj je bogat, ali Studio još nije spreman za korisnike. Automatski testovi ne pokrivaju Safari, na mobitelu ima grešaka, a povezivanje uređaja je prenaporno. Zato prvo ide pouzdanost na svim uređajima, zatim jednostavno povezivanje, a tek onda nove funkcije.
@@ -55,10 +55,10 @@ Sljedeća faza počinje tek kad je prethodna potvrđena. Razdvajanje koda ide us
 
 ### Faza 1: radi svugdje (u tijeku)
 
-- [ ] Popraviti šest grešaka iz ovog dokumenta.
-- [ ] Dodati Safari (WebKit) i Firefox u automatske testove.
-- [ ] Dodati test koji na svim širinama traži odrezane i preklopljene gumbe.
-- [ ] Objaviti Studio na adresi `studio.ductura.org`, da se može instalirati na mobitel, tablet i računalo (besplatna poddomena; čeka uključivanje GitHub Pagesa i DNS zapis kod vlasnika).
+- [x] Popraviti šest grešaka iz ovog dokumenta (studio #154).
+- [ ] Dodati Safari (WebKit) i Firefox u automatske testove (studio #149, u tijeku).
+- [x] Dodati test koji na svim širinama traži odrezane i preklopljene gumbe (studio #154).
+- [x] Objaviti Studio na adresi `studio.ductura.org`, da se može instalirati na mobitel, tablet i računalo (prva objava 21. 12. 2026.).
 - [ ] Proći popis ručnih provjera na iPhoneu, iPadu s olovkom i Android tabletu. Uređaje nabavlja vlasnik kad se dođe do tog koraka; dotad se ne tvrdi da je na njima provjereno.
 
 **Gotovo kad:** svih 12 studija radi u tri preglednika, Studio se može otvoriti i instalirati s `studio.ductura.org`, a na stvarnim uređajima nema otvorene greške koja sprječava rad.
@@ -75,7 +75,7 @@ Sljedeća faza počinje tek kad je prethodna potvrđena. Razdvajanje koda ide us
 
 ### Faza 3: svakodnevna bilježnica
 
-- [ ] PDF kao podloga po kojoj se piše.
+- [ ] PDF kao podloga po kojoj se piše (u tijeku).
 - [ ] Odabir rukopisa zaokruživanjem, pa pomicanje, bojanje i promjena veličine.
 - [ ] Ravnanje nacrtanih oblika.
 - [ ] Svijetla tema.
@@ -91,6 +91,27 @@ Funkcije iz popisa ideja, jedna po jedna. Svaka prvo ide na probu kod nekoliko s
 - [ ] Cijeli put od Studija do Ducture na stvarnom radu. Uvoz odabranih blokova već je spojen u glavnoj aplikaciji i na serveru.
 - [ ] Izjava o privatnosti s pravnom provjerom i izjava o pristupačnosti.
 - [ ] App Store i Google Play, engleski jezik.
+
+## Studiji po fakultetima
+
+Cilj vlasnika (21. 12. 2026.): student svakog fakulteta može u Studiju riješiti zadatke svojih kolegija. Studio ne obećava zamjenu za cijeli AutoCAD, SPSS ili MATLAB, nego ono što kolegij traži, bez instalacije i s vidljivim postupkom.
+
+Istraživanje s izvorima i popisom onoga što nije potvrđeno:
+
+- [Tehnički i prirodoslovni fakulteti](STUDIO-FAKULTETI-TEHNIKA.md)
+- [Društveni, humanistički, biomedicinski i umjetnički fakulteti](STUDIO-FAKULTETI-OSTALI.md)
+
+| Red | Što se gradi | Za koga | Stanje 21. 12. 2026. |
+| --- | --- | --- | --- |
+| 1 | Statistika, jača Matematika, pisanje po PDF-u | gotovo svi | u izradi |
+| 2 | Statika: grede, okviri i rešetke s postupkom | građevina, strojarstvo, arhitektura, rudarstvo | u izradi |
+| 3 | Izvoz crteža u DXF, uvoz i izvoz STL-a | tehnički fakulteti | u izradi |
+| 4 | Tablica s formulama i XLSX datotekama, zatim računovodstvo | svi, posebno ekonomija | nakon Statistike, zbog zajedničkog modela podataka |
+| 5 | Obrasci i dijagrami: podnesak, plan njege, priprema za sat, genogram, UML | pravo, sestrinstvo, nastavnički studiji, socijalni rad, informatika | sljedeće |
+| 6 | Python i SQL koji se pokreću u pregledniku | računarstvo, informatika, PMF, strojarstvo | odobreno |
+| 7 | Poluvodiči i logika, kemija, karte, notno crtovlje | pojedini fakulteti | kasnije |
+
+Brojevi studenata u istraživanju dijelom su gruba procjena i služe samo za redoslijed, ne za objavu. Prije ponude fakultetu kojem program nije potvrđen treba pitati nastavnika ili studenta.
 
 ## Nove ideje (PRIJEDLOG)
 
@@ -118,4 +139,6 @@ Za početak se preporučuju **zvuk uz rukopis** i **kartice iz bilješki**: kori
 - [x] **Prijava:** Studio ostaje bez prijave; AAI@EduHr služi samo za slanje rada u Ducturu (potvrđeno 21. 12. 2026.).
 - [x] **Kopija u osobni oblak:** da, šifrirana datoteka u studentov iCloud, Drive ili OneDrive, samo na klik (21. 12. 2026.). Ductura pritom nema ni poslužitelj ni trošak.
 - [x] **Vlastiti poslužitelj za usklađivanje:** ne sada. Vlasnik ga može ponovno razmotriti kad tvrtka naraste (21. 12. 2026.). Uvjet: korisnik ne smije moći neograničeno stvarati trošak Ducturi, pa bi prije gradnje trebalo odrediti ograničenje po korisniku i ukupni mjesečni limit.
+- [x] **Python u Studiju:** da, kao neobavezan dodatak koji se jednom preuzme i zatim radi bez interneta. Za to se sigurnosno pravilo stranice (CSP) proširuje samo dopuštenjem za WebAssembly (21. 12. 2026.).
+- [x] **Fusnote i literatura:** ostaju u Ducturi, koja već ima kôd za citate; Studio ih samo prenosi i ne gradi vlastite (21. 12. 2026.).
 - [ ] **Ductura Connect:** gdje je kôd dodatka za računalo? Ako ga nema, QR u aplikaciji može ga zamijeniti za prijenos među uređajima.
