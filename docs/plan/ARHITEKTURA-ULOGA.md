@@ -100,7 +100,10 @@ Pojedinosti su u `sigurnosni-nalazi`. Ovdje je samo neutralan opis popravka.
   - Student briše nacrt (30 dana u košu) i traži brisanje predanog rada, a admin odobrava.
   - `server/deletion/routes.ts` je prazan.
   - D-299 nije ni u jednom postojećem planu zadataka.
-- **ARH-D3** (SRV → admin): pravni dodatak ustanove (D-301); `server/legal/routes.ts` je prazan.
+- **ARH-D3** (SRV → admin): pravni dodatak ustanove (D-301).
+  - Danas dodatak ne postoji ni u bazi ni u domeni. Baza pravnih tekstova čuva samo otisak, a `server/legal/routes.ts` je prazan.
+  - Daniel je 21. 12. 2026. odlučio dvije stvari. Tekst i otisak čuvaju se u bazi pravnih tekstova, uz id ustanove bez stranog ključa među bazama. Admin ustanove predlaže dodatak, a važeći postaje tek kad ga odobri pravnik platforme (admin aplikacije ili operater), uz trag.
+  - Ostali pravni tekstovi (DAN-848) nisu dio ovog zadatka.
 - **ARH-D4** (SRV → admin, K, nakon O8): prijenos kolegija. `institution.hand_over_course` postoji samo kao SQL (`20261111233000_course_handover.sql:70`).
 
 ### Faza 5: jedna API površina po funkciji
