@@ -16,7 +16,7 @@ Mjesto: `docs/plan/STUDIO-V12-CONNECT.md` u `ductura/.github`. Kôd po paketima 
 
 - **Studio mogu koristiti svi**, i fakulteti i studenti bez Ducture. Prvotno je zamišljen kao dio Ducture.
 - **Obični izvozi ostaju** (Word, slika, 3D model, MIDI, CSV, IPYNB…). **Samo u Ducturu ide paket s otiscima i poviješću nastanka**, koji Ductura provjerava. Vrijednost Ducture nije u tome da je jedino mjesto izvoza, nego da je jedino mjesto gdje izvoz nešto dokazuje.
-- **Usklađivanje između studentovih uređaja nikad ne ide preko poslužitelja**: samo šifrirana datoteka, QR kod i izravna veza na istoj mreži (bez STUN i TURN poslužitelja). Ništa se ne plaća.
+- **Usklađivanje između studentovih uređaja nikad ne ide preko poslužitelja**: samo šifrirana datoteka, QR kod i izravna veza na istoj mreži (bez STUN i TURN poslužitelja). Ništa se ne plaća. Dopuna vlasnika 21. 12. 2026.: šifriranu datoteku student smije na klik spremiti i u vlastiti oblak (iCloud, Drive, OneDrive); vlastiti poslužitelj može se razmotriti tek kasnije, uz ograničen trošak ([STUDIO-PLAN.md](STUDIO-PLAN.md), „Odluke vlasnika”).
 - **Uvoz u Ducturu ima dva puta**: ručno datotekom `.ductura` i gumb „Pošalji u Ducturu” s prijavom preko AAI-ja (paket 3b). Oba šalju samo na izričit klik.
 - **Za sada samo PWA.** App Store i Google Play dolaze kad krenu piloti.
 - **Praćenje rada u drugim programima** ide kroz dodatke unutar tih programa i lokalni MCP za AI alate (paketi 7 i 8). Nikad kroz praćenje tipkovnice ili zaslona.
