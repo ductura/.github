@@ -58,10 +58,10 @@ Sljedeća faza počinje tek kad je prethodna potvrđena. Razdvajanje koda ide us
 - [ ] Popraviti šest grešaka iz ovog dokumenta.
 - [ ] Dodati Safari (WebKit) i Firefox u automatske testove.
 - [ ] Dodati test koji na svim širinama traži odrezane i preklopljene gumbe.
-- [ ] Objaviti Studio na adresi `ductura-studio.org`, da se može instalirati na mobitel, tablet i računalo (čeka domenu).
+- [ ] Objaviti Studio na adresi `studio.ductura.org`, da se može instalirati na mobitel, tablet i računalo (besplatna poddomena; čeka uključivanje GitHub Pagesa i DNS zapis kod vlasnika).
 - [ ] Proći popis ručnih provjera na iPhoneu, iPadu s olovkom i Android tabletu. Uređaje nabavlja vlasnik kad se dođe do tog koraka; dotad se ne tvrdi da je na njima provjereno.
 
-**Gotovo kad:** svih 12 studija radi u tri preglednika, Studio se može otvoriti i instalirati s `ductura-studio.org`, a na stvarnim uređajima nema otvorene greške koja sprječava rad.
+**Gotovo kad:** svih 12 studija radi u tri preglednika, Studio se može otvoriti i instalirati s `studio.ductura.org`, a na stvarnim uređajima nema otvorene greške koja sprječava rad.
 
 ### Faza 2: povezani uređaji
 
@@ -114,7 +114,7 @@ Za početak se preporučuju **zvuk uz rukopis** i **kartice iz bilješki**: kori
 
 - [x] **Redoslijed:** faza 1 prije novih funkcija (odobreno 21. 12. 2026.).
 - [x] **Uređaji za probu:** nabavlja ih vlasnik kad dođe na red ručna provjera (21. 12. 2026.).
-- [x] **Adresa:** `ductura-studio.org` (21. 12. 2026.). Dovoljno je mjesto za obične datoteke. Radovi su vezani uz adresu, pa se ona nakon prvih korisnika ne mijenja bez prijenosa radova.
+- [x] **Adresa:** `studio.ductura.org`, besplatna poddomena umjesto kupnje `ductura-studio.org` (21. 12. 2026., kasnija odluka istog dana). Datoteke su na GitHub Pagesu, bez poslužitelja i bez troška. Radovi su vezani uz adresu, pa se ona nakon prvih korisnika ne mijenja bez prijenosa radova.
 - [x] **Prijava:** Studio ostaje bez prijave; AAI@EduHr služi samo za slanje rada u Ducturu (potvrđeno 21. 12. 2026.).
 - [x] **Kopija u osobni oblak:** da, šifrirana datoteka u studentov iCloud, Drive ili OneDrive, samo na klik (21. 12. 2026.). Ductura pritom nema ni poslužitelj ni trošak.
 - [x] **Vlastiti poslužitelj za usklađivanje:** ne sada. Vlasnik ga može ponovno razmotriti kad tvrtka naraste (21. 12. 2026.). Uvjet: korisnik ne smije moći neograničeno stvarati trošak Ducturi, pa bi prije gradnje trebalo odrediti ograničenje po korisniku i ukupni mjesečni limit.
