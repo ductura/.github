@@ -74,7 +74,7 @@ Pojedinosti su u `sigurnosni-nalazi`. Ovdje je samo neutralan opis popravka.
 | ARH-S4 | SRV · K | Potpun admin i operaterski trag; test koji svaku ne-GET admin rutu traži u mapi ili na popisu izuzetaka | — |
 | ARH-S5 | SRV · K | Razina `network_security` prema odluci O2 | O2 |
 | ARH-S6 | WEB | Provjera sigurnosnih zaglavlja u stvarnom buildu `packages/app` | — |
-| ARH-S7 | APS · K | Prijava i trag administratora platforme prema O1. Daniel je 21. 12. 2026. odlučio da se prijava admina APS-a seli u SRV (AAI + FIDO2) odmah, bez privremenog drugog faktora u APS-u, i da do tada APS ostaje samo na internoj mreži (ARH-S7b). | O1 |
+| ARH-S7 | APS · K | Prijava i trag administratora platforme prema O1. Daniel je 21. 12. 2026. odlučio da se prijava admina APS-a seli u SRV (AAI + FIDO2) odmah, bez privremenog drugog faktora u APS-u, i da do tada APS ostaje samo na internoj mreži (ARH-S7b). Mehanizam je jednokratni kod koji SRV izdaje nakon FIDO2, uz razmjenu između servisa (ARH-S7c u SRV-u). Instance podiže samo operater. | O1 |
 | ARH-A3 | SRV | `CONTRACT_ONLY` je prazan (`contracts/inventory.ts:2949`), pa ruta bez handlera prolazi nevidljivo. Treba test „svaka ruta bez handlera je na popisu” i handler za `institution.users.get` prije ADM-KOR-1. | — |
 
 ### Faza 2: jedan model uloga (nakon O1, O4, O5)
