@@ -53,7 +53,7 @@ Daniel je 20. 12. 2026. prihvatio sve preporuke iz ove tablice („Prihvaćam sv
 | O2 | Tko piše globalnu razinu postavki `network_security`? Dokument OP-PRAVA-POSTAVKE se razlikuje od PRODUCT §3. | Globalno samo admin aplikacije ili operater. Za admina ustanove uvesti razinu po ustanovi. | ARH-S5 |
 | O3 | Opseg mrežnog inženjera kojeg imenuje admin jedne ustanove: svoja ustanova ili sve ustanove? | Samo svoja ustanova. Pogled na sve ustanove ide kroz dodjelu operatera, agregirano i uz trag. | ARH-D1, PLT-* |
 | O4 | Osoba s više uloga (admin i nastavnik, nastavnik i doktorand). | Izričit „aktivni prostor” s prekidačem u ljusci. | ARH-B3 |
-| O5 | Osoba bez ikakve uloge danas dobiva ulogu student (migracija `20261224320000`, redak 599). | Stanje „nepotvrđen” (postojeći NoRoleScreen). | ARH-B1 |
+| O5 | Osoba bez ikakve uloge danas dobiva ulogu student (migracija `20261224320000`, redak 599). | Stanje „nepotvrđen” s unosom koda za upis: student se upisuje sam, nastavnik i admin čekaju potvrdu. Dopuna Daniel 21. 12. 2026.: postojeći NoRoleScreen nema unos koda, pa bi zadani prikaz zaključao novog studenta. Redoslijed: prvo ekran u frontu, zatim server. | ARH-B1 |
 | O6 | Pravo čitanja dnevnika prakse nakon prijenosa mentorstva. | Isto pravilo kao `institution.work_relation`. | ARH-S1 |
 | O7 | Poruke: zadano pravilo `allow_from = institution` naspram „po radu ili kolegiju” iz ULOGE-ZADACI. | Zadano `courses_and_mentors`, uz PAR-POR-KONTEKST-SRV. | STE-NOV-1 |
 | O8 | Prijenos kolegija: završava li članstvo starog nastavnika? | Završava u istoj transakciji, a trag ostaje. | ARH-D4 |
