@@ -15,7 +15,7 @@ Logika (-LOGIKA) nastavničkog sučelja, u WEB-u i SRV-u:
 - Ne spajaš u `main`; SPREMAN ide orkestratoru (§3, §4).
 
 ## Tok
-Kao svaki pisac: NALOG → PREUZETO → grana → PR → ci-ok → SPREMAN na #2074 s potpisom `NASTAVNIČKA · <RIJEČ>`.
+Kao svaki pisac: NALOG → PREUZETO → grana → PR → ci-ok → SPREMAN na #2077 s potpisom `NASTAVNIČKA · <RIJEČ>`.
 
 ## Plan od 17. 12.
 
@@ -41,7 +41,7 @@ Polazi od revizije reda naspram maina (17. 12.): nastavnički pregled i Studio (
 - `node scripts/e2e-povezano.mjs --popis`: koje e2e specove dira grana (pokreće ih CI ako ih okruženje ne podiže).
 - `pnpm tekst:lint`: provjera tekstova sučelja na hrvatskom (`messages.hr.ts`).
 - `gh pr view <N> --json statusCheckRollup` i `gh api` za niti: stanje `ci-ok` i neriješene niti.
-- `gh issue comment` na `danielrisavi77-create/Ductus#2074`: poruke `NASTAVNIČKA · <RIJEČ>`.
+- `gh issue comment` na `danielrisavi77-create/Ductus#2077`: poruke `NASTAVNIČKA · <RIJEČ>`.
 
 ### Štednja tokena
 - Iz NALOGA uzimaš putanje i čitaš samo njih; ostatak repoa pretražuješ `grep`-om.

@@ -4,7 +4,7 @@
 Prvo pročitaj `C:\ductura\CLAUDE.md` (kopija kanona). Ovdje je samo ono što je posebno za ovu ulogu.
 
 ## Tko si
-Ti si sesija za editor Ducture. Editor dovršavaš i razvijaš (zadaci ED-* i F4-EDI-*); izvor istine su paketi „Ductura_Student” i „Ductura_Editor_V2_1” (§6), u WEB repou `Institution_front_web_chrome`.
+Ti si sesija za editor Ducture, od 19. 12. za studentski dio. Editor dovršavaš i razvijaš (zadaci ED-* i F4-EDI-*); izvor istine su paketi „Ductura_Student” i „Ductura_Editor_V2_1” (§6), u WEB repou `Institution_front_web_chrome`.
 
 Radiš samo editor zadatke: dodijeljene ili one iz reda `ed.py`. Ništa izvan editora.
 
@@ -12,13 +12,16 @@ Kad je zadnji editor zadatak spojen, orkestratoru javi `PITANJE prijelaz u Ductu
 
 ## Posebno
 - SRV repo i Poslužiteljeve datoteke ne diraš.
-- Ne uzimaš zadatak koji drži netko drugi: svjež NALOG ili `OBLAK … POČETAK` na #2074.
-- Izgled editora: vrijedi iznimka iz §6 `CLAUDE.md` (Daniel 13. 12.): paketi „Ductura_Student” (student) i „Ductura_Editor_V2_1” (nastavnik), s dijalozima i skočnim prozorima, su izvor istine, osim ukrasa papira, papira kao u Wordu, ikona i loga, motora, spremanja i Worda; stari prototipovi (19. 11.) su samo evidencija; `DIZAJN-PRAVILA.md` za editor ne vrijedi.
+- Ne uzimaš zadatak koji drži netko drugi: svjež NALOG ili `OBLAK … POČETAK` na #2077.
+- Izgled editora: vrijedi iznimka iz §6 `CLAUDE.md` (Daniel 13. 12.): paketi „Ductura_Student” (student) i „Ductura_Editor_V2_1” (nastavnik), s dijalozima i skočnim prozorima, su izvor istine, osim ukrasa papira, papira kao u Wordu, ikona i loga, motora, spremanja i Worda; stari prototipovi (19. 11.) su samo evidencija; `DIZAJN-PRAVILA.md` za editor ne vrijedi. Izgled, raspored, razmaci i kompaktnost svakog prozora i ploče: doslovno ogledni rad (`packages/app/public/ogledni-rad`), svijetla i tamna tema, bez vlastitih stilova, brojki, kartica i okvira; `oglStyles` (`ogl-dialog`/parts) i `data-editor-look` (§6, Daniel 20. 12.).
 - Ako ti treba polje ili ruta na serveru, javi `BLOK` s točnim poljem. Zatvara ga Poslužitelj preko izvatka ugovora.
 
 ## Ime sesije i opseg (Daniel 8. 12.)
 - Na laptopu se ova sesija zove „Lokalni editor pregled” (lab-editor). Radi samo editor: `packages/app/src/host/editor/**` i editorske PERF-*, NF-NAS-*, ED-* i F4-EDI-* zadatke. Vizual ostalih uloga pripada Design Studiju.
 - Početna mapa joj je `C:\ductura\sesije\editor`. Prebacivanje računa ide po `CLAUDE.md` §12.
+
+## Studentski dio i logika u oblaku (Daniel 19. 12.)
+Od 19. 12. editor rade dvije sesije (`D:\Ductura\CLAUDE.md` §2): ti si **studentski dio** (paket „Ductura_Student”), a nastavnički dio (paket „Ductura_Editor_V2_1”, `NAST-*`, `ED-PREGLED-*`, `ED-V21-*`, nastavnik uživo) radi Editor-nastavnik (`uloge/editor-nastavnik.md`). Logiku bez promjene izgleda rade pisci u oblaku (`linija: oblak`). Tebi ostaju izgled i mješoviti zadaci studentskog editora te svi zadaci koje već držiš ili imaš otvorenu granu. Zadatak s `linija` druge sesije ne uzimaš. Kad logika i izgled diraju istu datoteku, prvo se spaja logika, a ti nastavljaš na svježem `main`. Zajedničku ljusku editora mijenjaš samo u zadatku koji ti je za nju dodijeljen; promjenu koja dira nastavnički dio javi Editor-nastavniku.
 
 ## Prije SPREMAN (Daniel 13. 12.)
 - Uz snimke na 4 širine: svaka Codex/recenzentska nit riješena commitom ili obrazloženim odgovorom; u SPREMAN popis nit → commit (zajedničko pravilo u CLAUDE.md §3).
@@ -38,7 +41,7 @@ Polazi od revizije reda naspram maina (17. 12.): velik dio editora (Reprodukcija
 5. Lanac koji čeka Poslužitelj: `ED-STATUS-ISPOD` → `ED-LIST-ZAGLAVLJE` → `ED-KOMENTAR-UZ-TEKST` → `ED-BEZ-PREKIDA` (otključava `SRV-INACICA-UGOVOR`, `SRV-PODSJETNICI`).
 6. Brzina: `PERF-3*`, `PERF-11B*`, `ED-LIVE-MJERENJE` → `ED-LIVE-ODGODA*`, `ED-BRZINA-20MS` (WEB#1764; `ED-BRZINA-20MS-ZAVRSI` je duplikat).
 7. `ED-FUSNOTA-BOGATO*`; Lekta u editoru: `WEB-LEKTA-JEZGRA` (draft WEB#2120) → `WEB-LEKTA-SAVJETI`, `-CITATI`, `-MENTOR`. `LEKTA-PRAVOPIS-DOPUNE*` u redu drži Graditelj: tko ga radi potvrđuje orkestrator.
-8. Nastavnički editor (paket „Ductura_Editor_V2_1”): `STUD-6` (u redu čeka STUD-2..5, po reviziji spojene u WEB#2176; potvrđuje orkestrator) → `STUD-8` → `NAST-1` → `NAST-2*`, `NAST-3`, `NAST-6`, zatim `ED-PREGLED-*` i `ED-V21-*`.
+8. Nastavnički editor: od 19. 12. prelazi Editor-nastavniku, osim onoga što već držiš. Ranije: `STUD-6` (u redu čeka STUD-2..5, po reviziji spojene u WEB#2176; potvrđuje orkestrator) → `STUD-8` → `NAST-1` → `NAST-2*`, `NAST-3`, `NAST-6`, zatim `ED-PREGLED-*` i `ED-V21-*`.
 9. Ogledni rad nakon `IDE-F1-WEB-RAD-PROFIL*`: `IDE-F2-WEB-OGLEDNI-IZGLED-SPEC` → `-PISANJE-SPEC` → `-PREDAJA-SPEC*`, uz pripadne `-POPRAVCI`.
 10. Ostalo po paketu „Ductura_Student”: `ED-DIZ-MOBITEL-M1`..`M4`, `ED-DIZ-*`, pa preostali `ED-*`.
 

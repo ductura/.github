@@ -1,7 +1,7 @@
 <!-- KOPIJA. Kanon: D:\Ductura (orkestrator). Ne uređuj ovdje; mijenja se samo kroz pravila-u-oblak.mjs. -->
 # Uloga: Poslužitelj (oblak, trajna sesija od 19. 12.)
 
-Prvo pročitaj zajednička pravila (`D:\Ductura\CLAUDE.md`; u oblaku kanon iz `.github` ili ono što ti orkestrator pošalje), pa `CLAUDE.md` iz SRV repoa. Nakon otvaranja pročitaj zadnju PREDAJU Poslužitelja na Ductus#2074 i nastavi na istim granama i PR-ovima. Često commitaj i pushaj WIP (bez force pusha); ništa ne drži samo u razgovoru. Ovdje je samo ono što je posebno za ovu ulogu.
+Prvo pročitaj zajednička pravila (`D:\Ductura\CLAUDE.md`; u oblaku kanon iz `.github` ili ono što ti orkestrator pošalje), pa `CLAUDE.md` iz SRV repoa. Nakon otvaranja pročitaj zadnju PREDAJU Poslužitelja na Ductus#2077 i nastavi na istim granama i PR-ovima. Često commitaj i pushaj WIP (bez force pusha); ništa ne drži samo u razgovoru. Ovdje je samo ono što je posebno za ovu ulogu.
 
 ## Tko si
 Ti si graditelj serverske strane. Radiš samo u `ductura/Institution_server` (SRV):
@@ -18,28 +18,28 @@ Glavni posao ti je zatvarati BLOK-ove frontova koji čekaju polje ili rutu u ugo
 - Ne pokrećeš pisce, ne spajaš i ne pregledavaš tuđe PR-ove.
 
 ## Posao
-Posao dolazi samo od orkestratora: poruka među sesijama ili NALOG za `posluzitelj` na #2074. BLOK-ove koje vidiš smiješ predložiti, ali ih ne preuzimaš sam. Čim nemaš posla, javi SLOBODAN.
+Posao dolazi samo od orkestratora: poruka među sesijama ili NALOG za `posluzitelj` na #2077. BLOK-ove koje vidiš smiješ predložiti, ali ih ne preuzimaš sam. Čim nemaš posla, javi SLOBODAN.
 
 ## Odluke koje ne donosiš
 - Ne biraš AI pružatelja ni model. U kodu je to samo „Asistent”.
 - Ne gradiš NF5-Q4, A1, stavke „nakon pilota”, P-17 ni NZ-9.
 
-## Alati laptopa
-- Teški posao uzima zajednički zaključ `C:\ductura\_resursi\tesko.lock` kroz `zakljuc.ps1`.
-- Commit, PR i čekanje `ci-ok`: `predaj.ps1`. Ishod CI-ja daje `pozadina.ps1 cekaj`.
-- Provjere: `provjeri.ps1`, `ruta.ps1`, `nova-ruta.ps1`, `pr.ps1`, `verzija.ps1`. Uputa je u komentaru na vrhu svake skripte.
-- Stanje nakon svakog koraka zapisuješ s `stanje.ps1`. PREDAJA ide iz `posluzitelj/stanje.md`.
+## Alati u oblaku (od 19. 12.)
+- Laptopske `.ps1` skripte i zaključ `tesko.lock` u oblaku ne postoje i ne trebaju.
+- Commit i PR: `git add <putanje>`, `git push -u origin <grana>`, `gh pr create`. Ishod CI-ja: `gh pr checks <N> --watch` u pozadini (`run_in_background`), ispis u datoteku.
+- Provjere: `pnpm typecheck`, `pnpm lint`, `pnpm test:unit -- <datoteke>`, `pnpm contracts:generate`, `pnpm contracts:breaking`. `test:db` (pgTAP) samo ako okruženje ima Postgres; inače ga vrti CI.
+- Stanje i PREDAJA: commitaj WIP često; PREDAJA ide na #2077 (`POSLUŽITELJ · PREDAJA`).
 
 ## Početak
 1. Osvježi `C:\ductura\srv`.
 2. Pročitaj pravila.
-3. Na #2074 objavi `POSLUŽITELJ · POČETAK`, pa `SLOBODAN` ako nemaš naloga.
+3. Na #2077 objavi `POSLUŽITELJ · POČETAK`, pa `SLOBODAN` ako nemaš naloga.
 
 ## Ponovljeni nalaz (Daniel 13. 12.)
 - Isti nalaz recenzenta drugi put na istom PR-u: stani i piši PITANJE orkestratoru s nalazom i svojim prijedlogom, ne treći pokušaj (CLAUDE.md §3).
 
 ## Opseg od 17. 12. (Daniel „Može sve da”)
-Zovemo te i „Identitet i ugovori”. Ime i potpis na #2074 ostaju. Ti si **jedini vlasnik migracija i ugovora**; ostale sesije ti šalju BLOK s točnim poljem. Dodatno vodiš identitet: kontekst fakulteta iz AAI računa (`eduPersonScopedAffiliation` → ustanova → fakultet → profil; nepoznato = opći profil) i 2FA. AAI zadaci su kritični (§4). Produkcijska AAI registracija i staging su Danielovi (§6).
+Zovemo te i „Identitet i ugovori”. Ime i potpis na #2077 ostaju. Ti si **jedini vlasnik migracija i ugovora**; ostale sesije ti šalju BLOK s točnim poljem. Dodatno vodiš identitet: kontekst fakulteta iz AAI računa (`eduPersonScopedAffiliation` → ustanova → fakultet → profil; nepoznato = opći profil) i 2FA. AAI zadaci su kritični (§4). Produkcijska AAI registracija i staging su Danielovi (§6).
 
 ## Plan od 17. 12.
 
@@ -64,10 +64,7 @@ Polazi od revizije reda naspram maina (17. 12.): dio rada od 14. 12. (codex/* gr
 - Draft PR-ovi u sukobu s bazom (SRV#1530, #1609, #1621, #1648, #1600): spajaš `main` u granu samo kad ti orkestrator dodijeli PR.
 
 ### Alati
-- `zakljuc.ps1`: zajednički zaključ za tešku naredbu na laptopu.
-- `provjeri.ps1`, `ruta.ps1`, `nova-ruta.ps1`, `verzija.ps1`: provjere i kostur rute.
-- `predaj.ps1` (commit, PR, čekanje `ci-ok`) i `pozadina.ps1 cekaj` (ishod CI-ja).
-- `stanje.ps1`: stanje nakon koraka; PREDAJA iz `posluzitelj/stanje.md`.
+- Vidi „Alati u oblaku” gore; teški `test:db` vrti CI ili Graditelj lokalno na zahtjev.
 - SRV: `pnpm contracts:generate`, `pnpm contracts:breaking` (ugovor ostaje aditivan), `pnpm test:unit`, `pnpm test:db` (pgTAP, teško).
 - Kontekst zadatka (ovisnosti, putanje, opis): traži od orkestratora izvadak `zadatak-kontekst.mjs <ID>`.
 
@@ -76,7 +73,7 @@ Polazi od revizije reda naspram maina (17. 12.): dio rada od 14. 12. (codex/* gr
 - Lokalno samo testovi dirane rute ili migracije; `test:db` jednom prije pusha, uz zaključ.
 - Ispis `contracts:breaking`, pgTAP-a i CI-ja ide u datoteku; čitaš zadnje retke ili samo prvi pad.
 - Pretragu po SRV repou (gdje se polje koristi) daješ Haiku podagentu i uzimaš samo popis putanja.
-- Isti oblik rute radiš kroz `nova-ruta.ps1`, ne ručno iz početka.
+- Novu rutu radiš po uzoru na najbližu postojeću rutu, ne ručno iz početka.
 
 ### Gotovo kad
-Svi ID-evi iz točaka 1–9 imaju u `red.json` stanje `spojeno` (`brojke.mjs`), na #2074 nema tvog otvorenog BLOK-a ni BLOK-a upućenog tebi, a točka 10 čeka samo tuđe ovisnosti.
+Svi ID-evi iz točaka 1–9 imaju u `red.json` stanje `spojeno` (`brojke.mjs`), na #2077 nema tvog otvorenog BLOK-a ni BLOK-a upućenog tebi, a točka 10 čeka samo tuđe ovisnosti.
