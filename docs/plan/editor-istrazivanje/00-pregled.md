@@ -10,6 +10,10 @@ Daniel je 19. 12. zatražio detaljno istraživanje u dva smjera: kako poboljšat
 | D: tijek pisanja, mobitel, pristupačnost | `D-tijek-pristupacnost.md` | 27 | 11 | 11 | 5 |
 | E: kružni izbornik (Design Studio) | `E-kruzni-izbornik.md` | 1 | | | |
 
+Dopuna 23. 12.: rad izravno na listu i krug na klik su u `H-izravno-uredivanje.md`, a zadaci ED-POB-76 do 102 u `F-plan-zadataka.md`, odjeljak 10b.
+
+Druga dopuna 23. 12.: usporedba s Wordom i LibreOfficeom, literatura po fakultetu i alati za sve struke su u `I-word-libreoffice-struke.md`, a zadaci ED-POB-103 do 162 u `F-plan-zadataka.md`, odjeljak 10c.
+
 ## Najveći dobici
 
 1. **Izbornik nad odabirom ovisi o vrsti odabira** (A). Isti skup radnji vrijedi za desni klik i kružni izbornik (E). Desni klik dobiva Lekta ispravak, „Poveži izvor” i „Pitaj nastavnika”.
@@ -30,5 +34,5 @@ Daniel je 19. 12. zatražio detaljno istraživanje u dva smjera: kako poboljšat
 - **Kritično (evidencija):** lijepljenje, drop, sukob kartica, oporavak i diktat. Svaki takav zadatak treba ODOBRENO.
 - **SRV:** Word izvoz i uvoz, DOI dohvat i metapodaci idu Poslužitelju.
 - **Neprovjereno:** upute FER-a i Arhitektonskog fakulteta, te dio ponašanja Worda, Overleafa i Notiona. U datotekama su označeni kao „provjeriti”.
-- **Odluka (Daniel, 19. 12.):** u plan ide svih 186 prijedloga iz A do D. Raspored je u `F-plan-zadataka.md`, a 111 zadataka (ED-POB-*, ED-NOV-* i njihovi SRV parovi) u `F-red.json`. Jedanaest prijedloga još nema zadatak (F, odjeljak 11).
+- **Odluka (Daniel, 19. 12.):** u plan ide svih 186 prijedloga iz A do D. Raspored je u `F-plan-zadataka.md`, a 111 zadataka (ED-POB-*, ED-NOV-* i njihovi SRV parovi) u `F-red.json`. Prijedlozi koji tada nisu imali zadatak dobili su ga 23. 12. (F, odjeljak 11).
 - **Otvoreno:** prečac kružnog izbornika Mod+. sudara se s „Načinom fokusa” (F, odjeljak 13).
