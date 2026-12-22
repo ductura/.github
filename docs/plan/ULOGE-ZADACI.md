@@ -44,6 +44,7 @@ Ovaj plan nadopunjuje `EKRANI-ZADACI.md`. Ništa od navedenog nije postojalo na 
 | ZAJ-2 | prvi ulazak nastavnika i admina | Isto upoznavanje za nastavnika i admina (dijeli komponentu sa STE-NOV-4) | NAS + PIS | |
 | ZAJ-1 | `/profil` „Izgled” | Provjera da STU-POSTAVKE-PRIKAZA vrijedi za sve uloge, ne samo studenta | DS | |
 | ZAJ-3 | središte obavijesti | „Označi sve pročitano”, filtar po vrsti | PIS | |
+| ZAJ-4 | ljuska, sve uloge | Traka s porukama platforme o smetnjama iz postojećeg `platform.service-notices.get`: otvorene i riješene u zadnjih 7 dana. Greška čitanja ne ruši stranicu. Istu traku poslije koriste ADM-NOV-3 i OPR-ODR-1 | PIS | |
 
 ## Val 2: temelji poslužitelja, pa WEB
 
@@ -114,6 +115,11 @@ SRV dijelovi rade se paralelno, unutar SRV granice od 12 pisaca. WEB dio pojedin
 | PAR-ZAL-SRV | Žalba na ocjenu: rok fakulteta, obrazloženje, odluka, trag | SRV + LAB | K | |
 | STE-NOV-2 | Zahtjev za ponovni pregled ocjene | STD | K | PAR-ZAL-SRV |
 | NTE-NOV-7 | Odgovor na žalbu | NAS | K | PAR-ZAL-SRV |
+| ZAJ-5 | „Preuzmi moje podatke” na `/profil`, sve uloge. Postojeće rute `profile.my-data-exports.post` i `profile.my-data-export.get`. Poveznica vrijedi 24 sata i jednom, a token se ne sprema i ne zapisuje. Ne zamjenjuje ADM-NOV-5 | PIS | K | |
+| ADM-PRI-1 | `/ustanova/pregled-pristupa` (novi): tko ima koju ulogu, otkad i tko ju je potvrdio; izvoz CSV. Postojeće rute `institution.access-list.get` i `institution.access-list-export.get`. Ekran piše da se svako čitanje bilježi | PIS | K | |
+| ADM-ODL-1 | „Osoba odlazi” na pregledu pristupa, uz razlog i potvrdu. Postojeća ruta `institution.person-offboarding.post`. Prije potvrde piše da se gase uloge i sesije, a kolegiji i mentorstva ostaju, uz poveznicu na prijenos | PIS | K | ADM-PRI-1 |
+| ADM-IST-1-SRV | Čitanje isteka uloge za pregled pristupa: tko ima istek, do kada i zašto. `institution.role-expiry.post` istek samo upisuje, a nijedan odgovor `institution.*` ga ne vraća. Dodatna ruta, bez promjene postojećih | SRV | K | |
+| ADM-IST-1 | Istek uloge nastavnika ili admina na pregledu pristupa: prikaz postojećeg isteka, postavljanje uz datum i razlog, ukidanje. Upis kroz postojeću rutu `institution.role-expiry.post`. Datum po satu ustanove; 409 kad nijedan drugi admin nema ulogu bez isteka | PIS | K | ADM-PRI-1, ADM-IST-1-SRV |
 
 ## Val 4: admin cijele aplikacije (nova uloga)
 
@@ -153,11 +159,13 @@ Sve ide redom iza PLT-ULO-1-SRV. Pristup je samo s drugim faktorom (sigurnosni k
 
 | Val | Zadataka | Kritičnih |
 |---|---|---|
-| 1 | 11 | 0 |
+| 1 | 12 | 0 |
 | 2 | 37 | 0 |
-| 3 | 21 | 21 |
+| 3 | 26 | 26 |
 | 4 | 20 | 12 |
 | Čeka Daniela | 2 | 0 |
-| **Ukupno** | **91** | **33** |
+| **Ukupno** | **97** | **38** |
 
 Uz to svaki WEB zadatak dobiva par **-IZGLED** (DS).
+
+Dodano 22. 12. 2026. iz [ARHITEKTURA-ULOGA](ARHITEKTURA-ULOGA.md), faza 8: ZAJ-4, ZAJ-5, ADM-PRI-1, ADM-ODL-1 i ADM-IST-1. Poslužitelj za njih postoji, osim čitanja isteka uloge: zato je uz ADM-IST-1 dodan preduvjet ADM-IST-1-SRV. Gradnja čeka odobrenje orkestratora.
