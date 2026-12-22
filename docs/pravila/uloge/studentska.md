@@ -51,7 +51,7 @@ Polazi od revizije reda naspram maina (17. 12.): dio studentskog rada (STU-*, �
 - Prije koda provjeri `git log origin/main --oneline -- <putanja>`: posao je možda već spojen bez ID-a.
 - Lokalno samo `vitest related`; typecheck radi pre-push, puni skup CI.
 - Ispis CI-ja ne kopiraš u razgovor: samo ime posla koji je pao i prvi redak greške.
-- Jedan zadatak po grani; ne otvaraš usputne popravke izvan NALOGA.
+- Jedan zadatak ili jedna cjelina (CLAUDE.md §1) po grani; ne otvaraš usputne popravke izvan NALOGA.
 
 ### Gotovo kad
 Stavke 1–8 su u `red.json` `spojeno` (`brojke.mjs`), a preostale (9, 10) čekaju samo tuđu ovisnost ili Daniela, što stoji u PREDAJI.
