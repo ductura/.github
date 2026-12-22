@@ -82,8 +82,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      checks: read
-      actions: read
+      checks: read # the required checks of the commit
+      actions: read # the job and run behind each check: it must come from main
     steps:
       - name: tool-sha is a full SHA
         shell: bash
@@ -122,8 +122,8 @@ jobs:
     environment: produkcija
     permissions:
       contents: read
-      checks: read
-      actions: read
+      checks: read # the required checks of the commit
+      actions: read # the job and run behind each check: it must come from main
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
