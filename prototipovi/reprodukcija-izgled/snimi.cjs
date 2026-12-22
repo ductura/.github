@@ -28,4 +28,17 @@ await p.click('[data-w=opseg]');await provjeri(p,'opseg');await p.locator('[data
 await p.click('#biljeg');if(await p.getAttribute('#biljeg','aria-pressed')!=='true')bad('oznaka');
 await p.keyboard.press('f');if(await p.locator('#tijek').isVisible())bad('samo tekst');await provjeri(p,'samo tekst');await p.keyboard.press('Escape');
 const l=await open(844,'dark',31,390);await provjeri(l,'vodoravno');
+// drugi krug: pisma fakulteta, vrste, ponavljanje, uvećana sesija, stanja, karta ulaza
+{const q=await open(1440,'light');
+ for(const [k,f] of [['drustveni','Times New Roman'],['ekonomski','Arial']]){await q.goto(url+'?promjena=31&fakultet='+k);if(!(await q.evaluate(()=>getComputedStyle(document.querySelector('.papir')).fontFamily)).includes(f))bad('pismo',k)}await slika(q,'1440-light-arial');
+ await q.click('.top [data-w=izgled]');await provjeri(q,'izgled');await slika(q,'1440-light-izgled');await q.keyboard.press('Escape');
+ await q.click('[data-vr=lijep]');if(await q.locator('#redci .red').count()!==2)bad('filtar vrsta');await provjeri(q,'vrste');await slika(q,'1440-light-zalijepljeno');await q.click('[data-vr=lijep]');
+ await q.click('#petg');await provjeri(q,'petlja');await slika(q,'1440-light-ponavljanje');await q.fill('#pod','5');await q.fill('#pdo','6');await q.click('[data-r=oddo]');const vid=new Set();for(let i=0;i<40;i++){vid.add(await q.locator('#broj').innerText());await q.waitForTimeout(150)}if([...vid].some(x=>!/ (5|6) od/.test(x))||vid.size!==2)bad('petlja',[...vid].join('|'));await q.click('#igraj');
+ await q.click('[data-w=postavke]');await q.locator('#dlg').getByText('Samo ova sesija',{exact:true}).click();await q.keyboard.press('Escape');if(await q.locator('.seg').count()!==1)bad('uvecana sesija');await provjeri(q,'uvecana sesija');await slika(q,'1440-light-uvecana-sesija');
+ await q.click('#uspor');const br=q.locator('.br').first(),n=await br.innerText();await br.click();if(!(await q.locator('#broj').innerText()).includes(' '+n+' od'))bad('broj u usporedbi');
+ await q.context().close()}
+for(const w of [1440,1050,400])for(const t of ['light','dark']){const q=await open(w,t);await q.goto(url+'?ulazi=1');await provjeri(q,`karta ${w} ${t}`);await slika(q,`${w}-${t}-karta-ulaza`);
+ if(w===1440&&t==='light'){const u=await q.locator('[data-ulaz]').count();for(let i=0;i<u;i++){const r=q.locator('[data-ulaz]').nth(i),v=(await r.locator('span').last().innerText()).trim();await r.click();if((await q.locator('#izlaz').innerText()).trim()!==v)bad('povratak',i,v);await provjeri(q,'ulaz '+i);if([5,6,9].includes(i)&&!(await q.locator('#broj').innerText()).endsWith('od 32'))bad('zapis nije do predane verzije',i);await q.click('#izlaz');if(!await q.locator('#karta').isVisible())bad('nema karte',i)}}
+ for(const s of ['ucitavanje','greska','prazno']){await q.goto(url+'?stanje='+s);await provjeri(q,s+w+t);if(t==='light')await slika(q,`${w}-light-${s}`)}
+ await q.context().close()}
 console.log('gotovo, lose:',lose);await b.close();process.exit(lose?1:0)})();
