@@ -176,10 +176,10 @@ Ovo nije nalog za gradnju. Gradnju odobrava orkestrator. Stavke su pripremljene 
 | Izvoz osobnih podataka, `profile.my-data-exports.post` | ZAJ-5 |
 | Pregled pristupa i izvoz | ADM-PRI-1 |
 | Odlazak osobe | ADM-ODL-1 |
-| Istek uloge | ADM-IST-1 |
+| Istek uloge (upis postoji, čitanje ne) | ADM-IST-1-SRV, ADM-IST-1 |
 | Zaključak rada | NTE-ZAK-1, STE-ZAK-1 |
 
-Ispravak 22. 12. 2026.: ekran već imaju kalendar kao pretplata (WEB `host/settings/calendar/port.ts:54`, `host/teacher/calendar/port.ts:15`), anonimno ocjenjivanje (`host/teacher/anonymous-grading/port.ts:55,58`) i glasovni komentar (`host/studio-audio/`).
+Ispravak 22. 12. 2026.: ekran već imaju kalendar kao pretplata za studenta (WEB `host/settings/calendar/port.ts:54`; pretplata nastavnika je i dalje posao, NTE-KAL-1), anonimno ocjenjivanje (`host/teacher/anonymous-grading/port.ts:55,58`) i glasovni komentar (`host/studio-audio/`).
 
 ## 4a. Stanje na mainu, 22. 12. 2026.
 
@@ -226,7 +226,7 @@ Pregledano na: SRV `8f9c13b0`, WEB `4269ed8f`, APS `9c7db17f`, APF `57595ee4`, L
 | WEB #2624 | dodijeljeno | WEB-6. Cilj „verzija” ne vrijedi za nastavnika (WEB `n09/entry.ts`, `replayEntry`). |
 | G1 | djelomično | Usporedba postoji (WEB `.github/workflows/ci.yml:876-902`), ali je savjetodavna i nije dio `ci-ok`. |
 | G2, G3, G4 | u radu | WEB-4 |
-| G5 | nije počelo | 53 iznimke u `src/client/no-direct-api.baseline.json`. Čeka sesiju za editor. |
+| G5 | nije počelo | 53 iznimke u `src/client/no-direct-api.baseline.json` (od korijena). Čeka sesiju za editor. |
 | G6 | dodijeljeno | WEB-7. Četiri mrtva modula, vidi fazu 7. |
 
 **Odluke.** Provedene su O4 (B3), O5 (B1) i O8 (D4). O1 je provedena u kodu, a uvođenje prijave administratora nije provjereno (S7). Za O2 (S5) i O6 (S1) kod je spojen, bez pregleda redak po redak. O3 je djelomična zbog D1. **O7 nije provedena do kraja, dodijeljena je SRV-10:** zadano je i dalje `institution` (SRV `server/domain/settings/catalogue.ts:598-601`), a vrijednost koju postavi ustanova nema učinka (`20261225310000_conversation_allow_from.sql:77`).

@@ -118,7 +118,8 @@ SRV dijelovi rade se paralelno, unutar SRV granice od 12 pisaca. WEB dio pojedin
 | ZAJ-5 | „Preuzmi moje podatke” na `/profil`, sve uloge. Postojeće rute `profile.my-data-exports.post` i `profile.my-data-export.get`. Poveznica vrijedi 24 sata i jednom, a token se ne sprema i ne zapisuje. Ne zamjenjuje ADM-NOV-5 | PIS | K | |
 | ADM-PRI-1 | `/ustanova/pregled-pristupa` (novi): tko ima koju ulogu, otkad i tko ju je potvrdio; izvoz CSV. Postojeće rute `institution.access-list.get` i `institution.access-list-export.get`. Ekran piše da se svako čitanje bilježi | PIS | K | |
 | ADM-ODL-1 | „Osoba odlazi” na pregledu pristupa, uz razlog i potvrdu. Postojeća ruta `institution.person-offboarding.post`. Prije potvrde piše da se gase uloge i sesije, a kolegiji i mentorstva ostaju, uz poveznicu na prijenos | PIS | K | ADM-PRI-1 |
-| ADM-IST-1 | Istek uloge nastavnika ili admina na pregledu pristupa: datum i razlog, ili ukidanje isteka. Postojeća ruta `institution.role-expiry.post`. Datum po satu ustanove; 409 kad nijedan drugi admin nema ulogu bez isteka | PIS | K | ADM-PRI-1 |
+| ADM-IST-1-SRV | Čitanje isteka uloge za pregled pristupa: tko ima istek, do kada i zašto. `institution.role-expiry.post` istek samo upisuje, a nijedan odgovor `institution.*` ga ne vraća. Dodatna ruta, bez promjene postojećih | SRV | K | |
+| ADM-IST-1 | Istek uloge nastavnika ili admina na pregledu pristupa: prikaz postojećeg isteka, postavljanje uz datum i razlog, ukidanje. Upis kroz postojeću rutu `institution.role-expiry.post`. Datum po satu ustanove; 409 kad nijedan drugi admin nema ulogu bez isteka | PIS | K | ADM-PRI-1, ADM-IST-1-SRV |
 
 ## Val 4: admin cijele aplikacije (nova uloga)
 
@@ -160,11 +161,11 @@ Sve ide redom iza PLT-ULO-1-SRV. Pristup je samo s drugim faktorom (sigurnosni k
 |---|---|---|
 | 1 | 12 | 0 |
 | 2 | 37 | 0 |
-| 3 | 25 | 25 |
+| 3 | 26 | 26 |
 | 4 | 20 | 12 |
 | Čeka Daniela | 2 | 0 |
-| **Ukupno** | **96** | **37** |
+| **Ukupno** | **97** | **38** |
 
 Uz to svaki WEB zadatak dobiva par **-IZGLED** (DS).
 
-Dodano 22. 12. 2026. iz [ARHITEKTURA-ULOGA](ARHITEKTURA-ULOGA.md), faza 8: ZAJ-4, ZAJ-5, ADM-PRI-1, ADM-ODL-1 i ADM-IST-1. Poslužitelj za njih postoji. Gradnja čeka odobrenje orkestratora.
+Dodano 22. 12. 2026. iz [ARHITEKTURA-ULOGA](ARHITEKTURA-ULOGA.md), faza 8: ZAJ-4, ZAJ-5, ADM-PRI-1, ADM-ODL-1 i ADM-IST-1. Poslužitelj za njih postoji, osim čitanja isteka uloge: zato je uz ADM-IST-1 dodan preduvjet ADM-IST-1-SRV. Gradnja čeka odobrenje orkestratora.
