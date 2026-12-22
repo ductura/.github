@@ -46,6 +46,27 @@ export const foreignDomainsInBytes = (bytes) => {
   return [...new Set(views.flatMap(foreignDomains))];
 };
 
+/**
+ * Names in the unmodified editor packages that only look like domains: browser
+ * storage keys and one format version. Each entry is one exact name in one
+ * exact file. The packages stay byte for byte as delivered (SHA256SUMS), so the
+ * names are listed here instead of being renamed there. The part after
+ * "ductura." stands alone, so this file never names a finding itself.
+ */
+const STORAGE_NAMES = new Set([
+  ["prototipovi/editor-nastavnik-predano/dist/predaja/reader.js", "final-reader.v1.lana"],
+  ["prototipovi/editor-nastavnik-predano/dist/predaja/reader.js", "final-look"],
+  ["prototipovi/editor-nastavnik-predano/dist/studio/assessment.js", "d30.assessment.sets"],
+  ["prototipovi/editor-nastavnik-predano/dist/studio/core.js", "studio30.v1.p"],
+  ["prototipovi/editor-nastavnik-predano/dist/studio/core.js", "studio30.v1"],
+  ["prototipovi/editor-nastavnik-predano/dist/studio/portable.js", "continue.1"],
+  ["prototipovi/editor-student/dist/model.js", "student.prototype.v1"],
+].map(([file, rest]) => `${file}: ductura.${rest}`));
+
+/** Findings in one tracked file as "file: name", without the exact names listed above. */
+const fileFindings = (file, bytes) =>
+  foreignDomainsInBytes(bytes).map((d) => `${file}: ${d}`).filter((f) => !STORAGE_NAMES.has(f));
+
 const tracked = () =>
   execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8" }).split("\0").filter(Boolean);
 
@@ -121,10 +142,26 @@ test("checker accepts ductura.org, package names, repo paths and prose", () => {
   }
 });
 
+test("a storage name is accepted only as listed: exact name, exact file, still present", () => {
+  for (const entry of STORAGE_NAMES) {
+    const [file, name] = entry.split(": ");
+    const bytes = readFileSync(join(ROOT, file));
+    assert.ok(foreignDomainsInBytes(bytes).includes(name), `stale entry: ${entry}`);
+    assert.deepEqual(fileFindings(file, bytes), [], entry);
+    // A real foreign domain in the same file is still a finding, also when it extends the listed name.
+    for (const bad of [spell("ductura.<c>"), spell("c.ductura.<t>"), `ductura.${"com"}`, spell(`${name}.<c>`), `${name}.com`]) {
+      const added = Buffer.concat([bytes, Buffer.from(`\n// https://${bad}/x\n`)]);
+      assert.equal(fileFindings(file, added).length, 1, `${file}: ${bad}`);
+    }
+    // The same name in any other file is a finding.
+    assert.equal(fileFindings("docs/plan/PLAN-MIGRACIJE.md", Buffer.from(name)).length, 1, name);
+  }
+});
+
 test("no tracked file names a ductura domain other than ductura.org", () => {
   const findings = [];
   for (const file of tracked()) {
-    for (const d of foreignDomainsInBytes(readFileSync(join(ROOT, file)))) findings.push(`${file}: ${d}`);
+    findings.push(...fileFindings(file, readFileSync(join(ROOT, file))));
   }
   assert.deepEqual(findings, []);
 });
