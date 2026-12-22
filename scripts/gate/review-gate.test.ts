@@ -122,10 +122,64 @@ test("a fork PR on the head of a green PR here takes the green back, without rea
   );
 });
 
-test("a failed run marks the head pending and fails the job", async () => {
+function delayedResponses(
+  fetchImpl: ReturnType<typeof setup>["fetchImpl"],
+  matches: (url: string, method: string) => boolean,
+  failures: readonly number[],
+) {
+  let attempts = 0;
+  const delays: number[] = [];
+  return {
+    fetch: async (url: string, init?: RequestInit) => {
+      if (matches(url, init?.method ?? "GET")) {
+        const failed = failures[attempts++];
+        if (failed !== undefined) return new Response(null, { status: failed });
+      }
+      return fetchImpl(url, init);
+    },
+    sleep: async (ms: number) => { delays.push(ms); },
+    attempts: () => attempts,
+    delays,
+  };
+}
+
+const commentsGet = (url: string, method: string) => method === "GET" && url.includes("/comments");
+
+test("retries 502 and 504 reads before evaluating the real verdict", async () => {
+  const { calls, env, fetchImpl } = setup({ pull_request: { number: 7 } }, openPr(), [[passReview]]);
+  const api = delayedResponses(fetchImpl, commentsGet, [502, 504]);
+  assert.equal((await run(env, api.fetch, api.sleep))?.state, "success");
+  assert.equal(api.attempts(), 3);
+  assert.deepEqual(api.delays, [250, 750]);
+  assert.deepEqual(posts(calls).map((body) => body.state), ["pending", "success"]);
+});
+
+test("persistent 502 stops after three reads and keeps the head pending", async () => {
   const { calls, env, fetchImpl } = setup({ pull_request: { number: 7 } }, openPr(), [[]], true);
-  await assert.rejects(run(env, fetchImpl), /502/);
-  assert.equal((calls.at(-1)?.body as { state?: string } | null)?.state, "pending");
+  const api = delayedResponses(fetchImpl, commentsGet, []);
+  await assert.rejects(run(env, api.fetch, api.sleep), /502/);
+  assert.equal(api.attempts(), 3);
+  assert.deepEqual(api.delays, [250, 750]);
+  assert.ok(posts(calls).length > 0 && posts(calls).every((body) => body.state === "pending"));
+});
+
+test("a 403 or 429 read fails without repeating or writing green", async () => {
+  for (const status of [403, 429]) {
+    const { calls, env, fetchImpl } = setup({ pull_request: { number: 7 } }, openPr());
+    const api = delayedResponses(fetchImpl, commentsGet, [status]);
+    await assert.rejects(run(env, api.fetch, api.sleep), new RegExp(String(status)));
+    assert.equal(api.attempts(), 1);
+    assert.deepEqual(api.delays, []);
+    assert.ok(posts(calls).length > 0 && posts(calls).every((body) => body.state === "pending"));
+  }
+});
+
+test("a failed status POST is never repeated by the REST retry", async () => {
+  const { env, fetchImpl } = setup({ pull_request: { number: 7 } }, openPr());
+  const api = delayedResponses(fetchImpl, (_url, method) => method === "POST", [502]);
+  await assert.rejects(run(env, api.fetch, api.sleep), /502/);
+  assert.equal(api.attempts(), 1);
+  assert.deepEqual(api.delays, []);
 });
 
 test("an event without a PR writes nothing", async () => {

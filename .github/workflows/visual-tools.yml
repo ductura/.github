@@ -1,0 +1,44 @@
+name: Visual tools
+on:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: visual-base
+          sparse-checkout: docs/prototip/reprodukcija
+      - name: Prepare reference
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p tools/visual/artifacts
+          cp visual-base/docs/prototip/reprodukcija/index.html tools/visual/artifacts/base.html
+          echo "VISUAL_BASE=1" >> "$GITHUB_ENV"
+      - name: Install and verify
+        working-directory: tools/visual
+        run: |
+          npm ci
+          DUCTURA_CHROMIUM="$(command -v google-chrome)"
+          test -x "$DUCTURA_CHROMIUM"
+          export DUCTURA_CHROMIUM
+          npm run check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: visual-check
+          path: tools/visual/artifacts/*.png
+          retention-days: 7

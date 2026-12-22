@@ -3,7 +3,20 @@
     "ductus-skills": {
       "type": "stdio",
       "command": "python",
-      "args": ["tools/ductus-skills-mcp/server.py"]
+      "args": [
+        "tools/ductus-skills-mcp/server.py"
+      ]
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "tools/visual/playwright.mjs"
+      ]
+    },
+    "storybook": {
+      "type": "http",
+      "url": "http://127.0.0.1:6006/mcp"
     }
   }
 }

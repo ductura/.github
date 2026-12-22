@@ -124,3 +124,39 @@ Izvor: dva videa istog autora, „20 Design Terms You Should Know” i „20 Pra
     - Prazno stanje kaže zašto je prazno i nudi idući korak ako postoji („Nema otvorenih rokova.” nema gumb jer nema što napraviti).
     - Na mobitelu traka, dno i plutajući dijelovi poštuju sigurno područje (`env(safe-area-inset-*)`).
 
+## 4. Odluke prije redizajna (Daniel 30. 11.)
+
+Izvor: Figma „Ductura · pregled stanja”, stranica Odluke („Deset pitanja prije redizajna”). Ovdje su odluke 1, 3, 4 i 7–10. Pitanja 2, 5 i 6 nisu dio ovog popisa.
+
+1. **Sadržaj je staklo (1A).** Kartice i ploče sa sadržajem su staklene, kao i ljuska. To mijenja dio D-188 prema kojem je sadržaj na papiru. Orkestrator to upisuje kao novu odluku u DECISIONS.md. Ostatak D-188 vrijedi i dalje, npr. boje i pravilo da je zlato samo za glavnu radnju i odabir.
+2. **Gustoća po ulozi (3C).**
+   - Student ima prozračan prikaz: razmak 24 px, tekst 16 px, redak 56 px.
+   - Nastavnik, mentor, administrator i operater imaju zbijen prikaz: razmak 12 px, tekst 14 px, redak 40 px.
+   - Uloga se čita iz `data-role` na stranici. Tokeni su `--dens-gap`, `--dens-text` i `--dens-row`.
+   - Mete ostaju najmanje 44 px i u zbijenom prikazu (§1/7).
+3. **Tablica postaje kartice (4A).** Na uskom ekranu, do 640 px, svaki redak tablice postaje jedna staklena kartica (provjereno na 390 px). Naslov kartice je imenska ćelija. Ostale vrijednosti stoje ispod imena svojeg stupca.
+4. **Redak popisa (7A).** Redak ima ime, a ispod njega redak s pojedinostima. Desno su oznaka stanja i radnja. Između redaka je crta od 1 px, a nakon zadnjeg retka nema crte. Na mobitelu radnja prelazi ispod teksta i zauzima punu širinu.
+5. **Sekcija je staklena ploča (8A).** Svaka sekcija stranice je staklena ploča. Naslov sekcije je u Newsreaderu, a između blokova je razmak od 24 px.
+6. **Jedna glavna radnja i „Više” (9A).** Kartica ima jednu glavnu radnju. Ostale radnje su u izborniku „Više”. Opasne radnje dolaze zadnje i odvojene su crtom (§3/10).
+7. **Polja (10A).** Polje je visoko 44 px i zauzima punu širinu stupca. Natpis stoji iznad polja (§3/7).
+
+Odluke 1, 3 i 6 mijenja §5/3 (Daniel 17. 12.): sadržaj više nije u karticama. Odluku 5 mijenja §5/3 (Daniel 18. 12.): sekcija nema okvir.
+
+## 5. Odluke 17. 12. (Daniel)
+
+1. **Svaki gumb se lagano miče.** Vrijedi za sve gumbe u aplikaciji, osim u editoru.
+   - Na prijelaz mišem gumb se podigne za 1 px (samo na uređajima s mišem).
+   - Na pritisak se skupi na 0,97 i vrati se (§2/5).
+   - Uz `prefers-reduced-motion` nema pomaka, ostaje samo promjena boje.
+   - Onemogućen gumb se ne miče.
+2. **Izbornik u stranici gura sadržaj prema dolje.** Izbornik ili ploča koju otvara gumb u stranici (poredak, filtar, prijedlozi pretraživanja, kalendar u polju datuma, obavijesti) otvara se u toku stranice, ispod svojeg gumba, i pomiče ono što slijedi. Nikad ne prekriva tekst.
+   - Otvaranje 210 ms, zatvaranje 140 ms (§2/2, §2/3), rastom visine i prozirnošću; zatvoren izbornik je `inert`.
+   - Preko sadržaja ostaju samo: izbornik desnog klika, traka alata nad odabranim objektom, dijalozi, ladice, vodič, izbornici u uskim zaglavljima i bočnim trakama (traka, avatar, povećalo pretraživanja u zaglavlju) te skočne ploče editora.
+3. **Bez kartica.** Sadržaj se više ne slaže u kartice. Mijenja §4/1, §4/3 i §4/6.
+   - Popis je niz redaka prema §4/4: ime, ispod pojedinosti, desno stanje i radnja, između redaka crta od 1 px.
+   - Sekcija nema okvir (Daniel 18. 12., mijenja §4/5): to je naslov i redci ispod njega, a sekciju od sljedeće dijeli crta od 1 px. Nema stakla, ruba, zaobljenja ni sjene. Staklenu ploču zadržava samo izgled „Staklo” iz postavki prikaza. Unutar sekcije nema kartica jedna do druge ni kartice u kartici.
+   - Iznimke koje zadržavaju svoju površinu: dijalozi, ladice, skočne ploče, editor i brojke na operaterskim pločama (mjerni podaci, ne sadržaj).
+   - Tablica na uskom ekranu (do 640 px) postaje niz redaka iste građe, ne kartice.
+   - Redak ima jednu glavnu radnju; ostale su u izborniku „Više” (opasne zadnje, odvojene crtom).
+4. **Otvoren redak ne posivi (Daniel 18. 12.).** Siva podloga na prijelaz mišem označava samo zatvoren redak. Kad se redak otvori u detalj, detalj stoji u istom retku bez sive podloge i bez okvira; od susjeda ga dijeli samo crta od 1 px.
+
