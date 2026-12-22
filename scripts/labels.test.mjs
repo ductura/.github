@@ -39,7 +39,17 @@ test("required set includes the labels named by DAN-746", () => {
   const names = REQUIRED_LABELS.map((r) => r.name);
   for (const n of ["risk:low", "risk:standard", "risk:critical", "ready-for-claude", "claude:in-progress",
     "plan-napada", "bug", "security", "pitanje-za-grok"]) assert.ok(names.includes(n), n);
-  for (const g of ["area", "role", "state"]) assert.ok(REQUIRED_LABELS.some((r) => r.group === g), g);
+  for (const g of ["role", "state"]) assert.ok(REQUIRED_LABELS.some((r) => r.group === g), g);
+});
+
+test("DAN-1117: the canonical list includes the six triage labels and no area:* labels", () => {
+  const { labels } = parseLabels(readFileSync(LABELS, "utf8"));
+  const names = labels.map((label) => label.name.toLowerCase());
+  for (const name of ["bug", "security", "role:backend", "role:frontend", "role:platforma", "ready-for-claude"]) {
+    assert.ok(names.includes(name), name);
+  }
+  assert.ok(names.every((name) => !name.startsWith("area:")));
+  assert.ok(REQUIRED_LABELS.every((label) => !label.name.toLowerCase().startsWith("area:")));
 });
 
 test("CLI accepts labels.yml and prints JSON with --json", () => {
@@ -70,7 +80,7 @@ test("CLI rejects a file missing a required label", () => {
 const valid = { name: "bug", color: "d73a4a", description: "Opis", group: "bot" };
 const structural = [
   ["accepts a valid label", [valid], null],
-  ["accepts a prefixed label in its group", [{ ...valid, name: "area:db", group: "area" }], null],
+  ["accepts a prefixed label in its group", [{ ...valid, name: "role:backend", group: "role" }], null],
   ["duplicate name", [valid, valid], /duplicate/],
   ["duplicate differing only in case", [valid, { ...valid, name: "BUG" }], /duplicate/],
   ["colour with #", [{ ...valid, color: "#d73a4a" }], /color/],
@@ -85,10 +95,12 @@ const structural = [
   ["name over 50 characters", [{ ...valid, name: "x".repeat(51) }], /name/],
   ["name with surrounding space", [{ ...valid, name: " bug" }], /name/],
   ["unknown group", [{ ...valid, group: "misc" }], /group/],
-  ["prefix in the wrong group", [{ ...valid, name: "area:db", group: "role" }], /group/],
-  ["group prefix without the prefix", [{ ...valid, name: "db", group: "area" }], /group/],
-  ["uppercase prefix outside its group", [{ ...valid, name: "AREA:auth", group: "bot" }], /group/],
-  ["uppercase prefix in its group", [{ ...valid, name: "Area:auth", group: "area" }], null],
+  ["prefix in the wrong group", [{ ...valid, name: "role:backend", group: "bot" }], /group/],
+  ["group prefix without the prefix", [{ ...valid, name: "backend", group: "role" }], /group/],
+  ["uppercase prefix outside its group", [{ ...valid, name: "ROLE:backend", group: "bot" }], /group/],
+  ["uppercase prefix in its group", [{ ...valid, name: "Role:backend", group: "role" }], null],
+  ["legacy area group", [{ ...valid, name: "area:db", group: "area" }], /area:\*/],
+  ["area name disguised as a bot label", [{ ...valid, name: "AREA:db", group: "bot" }], /area:\*/],
 ];
 
 for (const [name, labels, pattern] of structural) {
@@ -100,7 +112,7 @@ for (const [name, labels, pattern] of structural) {
 }
 
 test("every group is reachable", () => {
-  assert.deepEqual([...GROUPS].sort(), ["area", "bot", "risk", "role", "state"]);
+  assert.deepEqual([...GROUPS].sort(), ["bot", "risk", "role", "state"]);
 });
 
 // --- syntax classes (parseLabels) --------------------------------------------
