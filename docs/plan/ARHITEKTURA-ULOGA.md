@@ -115,9 +115,23 @@ Pojedinosti su u `sigurnosni-nalazi`. Ovdje je samo neutralan opis popravka.
 | ARH-E3 | Predana verzija | `submitted-version.get` | `submission-version.get` | Otvara ranije runde |
 | ARH-E4 | Izjava i predaja | `declaration-second`, `submit-second` | `declaration-third`, `submit-fourth` | v2 daje 503 iznad 500 AI prijenosa. Uskladiti s editor sesijom. |
 | ARH-E5 | Postavke D-298 | više spremišta | jedan put app → ustanova → kolegij → korisnik | Stil citiranja ima tri izvora. Pragovi v1 i v2. Razina ustanove nema ekran. |
-| ARH-E6 | Izravno uređivanje nastavnika | isključeno (`teacher/direct-edit/port.ts`) | `live.document.put` s If-Match | Premisa „server nema rutu” je zastarjela |
+| ARH-E6 | Izravno uređivanje nastavnika | isključeno (`teacher/direct-edit/port.ts`) | `collaboration.suggestions.post` | Ispravak 22. 12. 2026.: D-34 traži jednog pisača dokumenta, pa je izravna izmjena prijedlog koji studentov klijent sam primijeni. `live.document.put` za nastavnika nije taj put. Primjenu u studentovu editoru radi vlasnik editora; do tada ostaje isključeno. |
 | ARH-E7 | Banka komentara | `feedback-snippets` i `comment-bank` | jedna ruta | Druga se u ugovoru označava kao zastarjela |
 | ARH-E8 | Dnevnik operatera | dvije stranice nad `ops.action-log.get` | jedna stranica | Ustanova dobiva pogled `institution.operator-actions.get` (D-199) |
+
+### Popravci iz pregleda izvedbe (21. 12. 2026.)
+
+Nakon prvih faza pregledani su prava, web i ugovor poslužitelja. Daniel je naložio da se popravi sve nađeno. Trenutačni status je na PR-ovima i u najavama na Ductus #2077, ne ovdje.
+
+| ID | Što |
+|---|---|
+| ARH-S8a do S8d | Pristup prati trenutačni odnos i kod pisanja, čitanja i anonimnog ocjenjivanja; test čuvar za sve operacije |
+| ARH-S9a | Ispravni zahtjevi koji vraćaju 503 ili prazan popis umjesto 403 |
+| ARH-S9b | Ključ zahtjeva: dvostruko slanje ne stvara dva zapisa (najprije objave ustanove i poruke) |
+| ARH-S9c | Neispravan unos daje 422, ne 503 |
+| ARH-S9d | Potpun trag operatera i administratorskih radnji kroz dijeljene rute |
+| ARH-S5h | Svaka postavka ima čitatelja ili oznaku da još nije u uporabi |
+| ARH-W1 do W3 | Ishod radnje i unos ostaju nakon greške; rokovi i vrijeme po satu ustanove (Europe/Zagreb) |
 
 ### Faza 6: reprodukcija
 
@@ -130,7 +144,9 @@ Pojedinosti su u `sigurnosni-nalazi`. Ovdje je samo neutralan opis popravka.
 - **ARH-R2** (SRV): ograničeni paralelizam čitanja payloada (`server/evidence/replay.ts:382`) i oznake zapisa jednom po zapisu.
 - **ARH-R3** (SRV): ukloniti mrtvi fork motora (`server/domain/projection/replay-{timeline,player}.ts`) i zamijeniti ga paritetnim testom nad klijentskim fixtureom.
 - **ARH-R4** (SRV i WEB, K): isti vektori dokaza u oba repoa, kroz jedan izvor ili CI provjeru istovjetnosti.
-- **ARH-R5** (odluka): restore i prijedlog danas su anotacija uz potpisani lanac. Treba ili zapisati da su anotacija, ili uvesti novi tip eventa.
+- **ARH-R5** (odluka, riješeno): vraćanje verzije i prihvaćeni prijedlog nastavnika ostaju anotacija uz potpisani lanac. Daniel je to potvrdio 22. 12. 2026. Nova vrsta potpisanog događaja se ne uvodi.
+  - Tekst i njegove promjene dio su potpisanog lanca. Podatak da je promjena bila vraćanje verzije ili prihvaćeni prijedlog zapisuje poslužitelj zasebno (`evidence.revision_restore` i zapis primjene prijedloga), a reprodukcija ga vraća u poljima `restores` i `suggestions`.
+  - Ta oznaka nije dio potpisa. Nijedan tekst, izvoz ni potvrda ne smiju tvrditi da je potpisana.
 - **ARH-R6** (Lab): parser zapisa iz tipova ugovora. Ručna kopija je već jednom pukla (#133).
 - Uz otvorene PR-ove:
   - WEB #2625: test prebacivanja brzi ↔ puni uz pauzu i brzinu.
