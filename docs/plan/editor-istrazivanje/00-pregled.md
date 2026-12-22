@@ -10,6 +10,8 @@ Daniel je 19. 12. zatražio detaljno istraživanje u dva smjera: kako poboljšat
 | D: tijek pisanja, mobitel, pristupačnost | `D-tijek-pristupacnost.md` | 27 | 11 | 11 | 5 |
 | E: kružni izbornik (Design Studio) | `E-kruzni-izbornik.md` | 1 | | | |
 
+Dopuna 23. 12.: rad izravno na listu i krug na klik su u `H-izravno-uredivanje.md`, a zadaci ED-POB-76 do 102 u `F-plan-zadataka.md`, odjeljak 10b.
+
 ## Najveći dobici
 
 1. **Izbornik nad odabirom ovisi o vrsti odabira** (A). Isti skup radnji vrijedi za desni klik i kružni izbornik (E). Desni klik dobiva Lekta ispravak, „Poveži izvor” i „Pitaj nastavnika”.

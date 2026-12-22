@@ -2,7 +2,9 @@
 
 Daniel je 19. 12. odlučio da u plan ide apsolutno sve iz drugog kruga istraživanja (A, B, C, D). Ovaj plan pretvara prijedloge u zadatke ED-POB-NN (poboljšanja postojećeg) i ED-NOV-NN (nove funkcije). Nastavlja se na `../editor-funkcije-istrazivanje.md` (ED-FAK, valovi 1 do 4), na ED-STU-01..18 iz `prijedlozi-student-karta.md` (odjeljak „Editor (radni prostor)”) i na ED-OGL-20..27. Kružni izbornik (E) je već predložen kao ED-KRUG-01 i ovdje se samo koristi kao ovisnost.
 
-**Dopuna 22. 12. 2026.:** nakon pregleda što uređivaču još nedostaje prema Wordu, Daniel je odlučio da sve ide u ovaj plan, a ne u zaseban. Sedam postojećih zadataka je prošireno, a dodani su ED-POB-62 do 75 (odjeljak 10a). Plan sada ima 132 zapisa u `F-red.json`: 95 WEB i 37 SRV.
+**Dopuna 22. 12. 2026.:** nakon pregleda što uređivaču još nedostaje prema Wordu, Daniel je odlučio da sve ide u ovaj plan, a ne u zaseban. Sedam postojećih zadataka je prošireno, a dodani su ED-POB-62 do 75 (odjeljak 10a). Plan je tada imao 132 zapisa u `F-red.json`: 95 WEB i 37 SRV.
+
+**Dopuna 23. 12. 2026.:** na zahtjev korisnika dodani su ED-POB-76 do 102 (odjeljak 10b): pomicanje i uređivanje izravno na listu te krug na klik, uz alat ili prozor kao drugi put. Plan sada ima 161 zapis: 122 WEB i 39 SRV.
 
 ## 1. Pravila plana
 
@@ -11,7 +13,7 @@ Daniel je 19. 12. odlučio da u plan ide apsolutno sve iz drugog kruga istraživ
 - **Kritično (da)** je svaki zadatak koji dira evidenciju, predaju, lijepljenje, drop, sukob kartica, oporavak ili diktat u tekst, te svaki koji dira prijavu, sesije, prava ili migracije baze (`db/main/migrations`). SRV par s migracijom je kritičan i kad njegov WEB dio nije. Takav PR traži ODOBRENO neovisnog pregleda na točnom headu (CLAUDE.md §4).
 - **Vizualni (da)** znači da se radi samo lokalno (Design Studio, Lab-editor ili Graditelj), uz snimke na 1440, 1250, 1050 i 400 px prije SPREMAN. Izgled ostaje ogledni rad, sve dodatno ide u prozor.
 - **SRV par** je zadatak `ED-xxx-NN-SRV` za Poslužitelja. Otvara se samo kad se mijenja ugovor, migracija, Word izvoz ili uvoz, ili DOI dohvat. WEB dio ne počinje prije ugovora.
-- **SRV par bez migracije:** POB-38, 42, 47, 48, 51, 53, 58 i NOV-07, 08, 17, 19, 21 mijenjaju samo izvoz ili njegov ugovor. Isto vrijedi za POB-65, 66 i 74, a POB-62 i 64 mijenjaju ugovor, bez migracije. Ako se pokaže da migracija ipak treba, zadatak staje i postaje kritičan.
+- **SRV par bez migracije:** POB-38, 42, 47, 48, 51, 53, 58 i NOV-07, 08, 17, 19, 21 mijenjaju samo izvoz ili njegov ugovor. Isto vrijedi za POB-65, 66 i 74, a POB-62, 64, 90 i 101 mijenjaju ugovor, bez migracije. Ako se pokaže da migracija ipak treba, zadatak staje i postaje kritičan.
 - Ovisnosti o ED-FAK navode se ID-em iz `red.json` (skraćeno `ED-FAK-01` do `ED-FAK-10`, puni ID je u tablici niže). Broj praznine (#) je iz `editor-funkcije-istrazivanje.md`.
 - Svi valovi počinju tek nakon ED-OGL-11..27 i ED-KRUG-01. Redoslijed unutar plana: prioritet A ide u ranije valove, B i C kasnije. Isto vrijedi za SRV parove. Valovi 6 do 13 nastavljaju numeraciju istraživanja; ED-FAK u `red.json` ima valove 1 do 4, a val 5 ne postoji.
 - **Redoslijed valova je preporuka.** Obvezne su samo ovisnosti u polju `deps` u `F-red.json`: svaki zadatak čeka ED-OGL-27 i ED-KRUG-01, a ostalo samo ako je navedeno. Stupac „Ovisi o” u pregledu valova opisuje temu vala i ne blokira pojedini zadatak.
@@ -43,6 +45,7 @@ Zadatak još nemaju praznine #8, #15, #20, #22, #25 i #34 iz valova 1 do 4, ni p
 |---|---|---|---|
 | 6 | Interakcija, pristupačnost, mobitel, prikaz spremanja (bez sheme, bez evidencije) | POB-01..10 | ED-OGL-11..27, ED-KRUG-01 |
 | 6 i 7, dopuna | Uvoz Worda, nova inačica rada, tablice i slike, načini prikaza | POB-62..71, 75 | odjeljak 10a |
+| 6 do 10, dopuna | Rad izravno na listu i krug | POB-76..102 | odjeljak 10b |
 | 7 | Lijepljenje, drop, sukob kartica, oporavak, zatvaranje, brzina (kritično) | POB-11..19 | val 6 (POB-12 nakon POB-11) |
 | 8 | Lekta nad živim dokumentom i priprema predaje | POB-20..25, NOV-01..05 | ED-FAK-01 (Word izvoz) |
 | 9 | Izvori, navodi i uvoz | POB-26..37 | ED-FAK-02 do 06 (stilovi, vrste izvora, dohvat), ED-FAK-10 (jezici) |
@@ -210,6 +213,72 @@ Izvan dopune su istodobno pisanje više osoba (nakon pilota) i slobodan izbor fo
 
 ED-OGL-21 (opis slike, WEB #2444) ne spaja se prije POB-64-SRV: poslužitelj danas odbija nepoznato polje `alt`.
 
+## 10b. Dopuna 23. 12.: rad izravno na listu i krug
+
+Korisnik je zatražio da se sve u radu može pomicati i uređivati mišem na samom listu, da se na klik otvori krug s izborom i da uz to ostane i put kroz alat ili prozor. Načelo, tablica alata i sadržaj kruga su u `H-izravno-uredivanje.md`. `K` = `src/components/editor`. Ovisnosti ED-OGL-27 i ED-KRUG-01 vrijede za sve i nisu ispisane.
+
+### Pravilo
+
+| ID i naslov | Val | Putanje | Krit. | Viz. | SRV | Deps |
+|---|---|---|---|---|---|---|
+| ED-POB-76 Jedna radnja, dva puta: zajednički popis svih radnji editora kaže za svaku gdje je na listu, a gdje u prozoru; oba puta zovu istu naredbu. Test pada kad radnja ima samo jedan put, a razlog nije upisan | 6 | `K/commands/`, `H/toolbar/context-button.ts`, `H/toolbar/context-menu-model.ts` | ne | ne | ne | POB-01 |
+
+### Krug
+
+| ID i naslov | Val | Putanje | Krit. | Viz. | SRV | Deps |
+|---|---|---|---|---|---|---|
+| ED-POB-77 Krug na klik: klik na ručku bloka ili na „+” otvara krug za taj blok (tablica, slika, formula, kod, okvir, fusnota, popis, prazan redak, više blokova); povlačenje ručke i dalje pomiče blok | 7 | `H/selection-bubble/`, `H/toolbar/context-button.ts` | ne | da | ne | POB-13, POB-76, POB-82 |
+| ED-POB-78 Drugi krug i pregled uživo: izbor koji ima više vrijednosti (boja, poravnanje, razina naslova, vrsta okvira, širina slike) otvara drugi krug; promjena se vidi na listu prije potvrde, Esc je vraća, potvrda je jedan korak za Ctrl+Z | 7 | `H/selection-bubble/` | ne | da | ne | POB-77 |
+| ED-POB-79 Krug po mjeri: student zamijeni pet radnji svojima za svaku vrstu mjesta, šesta ostaje „Svi alati”; pamti se na uređaju, uz „Vrati zadano” | 8 | `H/selection-bubble/`, `H/editor-addons/` | ne | da | ne | POB-77 |
+| ED-POB-80 Krug nudi umetanje bez prozora: tablica se bira mrežom (redci × stupci), okvir, popis, formula i prijelom stranice umeću se odmah na mjesto klika | 7 | `H/selection-bubble/`, `H/insert-blocks/`, `K/triggers/` | ne | da | ne | POB-77 |
+
+### Pomicanje na listu
+
+| ID i naslov | Val | Putanje | Krit. | Viz. | SRV | Deps |
+|---|---|---|---|---|---|---|
+| ED-POB-81 „Pomakni gore” i „Pomakni dolje” rade za svaki blok: tablicu, sliku, formulu, kod, okvir i prijelom stranice (danas samo za odlomak s kursorom); „Dupliciraj” i „Obriši” za svaki blok | 7 | `EC/outline/`, `H/selection-bubble/selection-actions.ts` | da | ne | ne |  |
+| ED-POB-82 Povlačenje jednog ili više odabranih blokova ručkom: crta pokazuje mjesto, list se pomiče kad se vuče do ruba, Esc prekida, sve je jedan korak; bilježi se kao premještanje, ne kao zalijepljen tekst | 7 | `EC/editor/source.ts`, `EC/outline/`, `H/selection-bubble/` | da | da | ne | POB-13, POB-81 |
+| ED-POB-83 Stavke popisa povlače se zajedno s podstavkama; povlačenje udesno ili ulijevo mijenja razinu | 7 | `EC/editor/`, `EC/outline/` | da | da | ne | POB-82 |
+| ED-POB-84 Povuci iz ploče na list: izvor iz literature postaje navod na mjestu ispuštanja, odlomak s Police vraća se u tekst, slika iz priloga postaje slika | 8 | `H/bibliography/`, `H/draft-panel/`, `H/attachments/`, `EC/editor/source.ts` | da | da | ne | POB-82 |
+
+### Tablice
+
+| ID i naslov | Val | Putanje | Krit. | Viz. | SRV | Deps |
+|---|---|---|---|---|---|---|
+| ED-POB-85 Odabir više ćelija povlačenjem i sa Shift+strelice, pa brisanje sadržaja, boja, kopiranje i spajanje za sve odabrane | 7 | `EC/editor/table-view.ts`, `H/table/` | ne | da | ne | POB-76 |
+| ED-POB-86 Lijepljenje raspona iz Excela ili Worda od odabrane ćelije nadalje; tablica se po potrebi proširi, a prije prepisivanja punih ćelija editor pita (danas sve ide u jednu ćeliju) | 7 | `H/table/TableHost.tsx`, `H/table/paste-table.ts`, `EC/editor/table-view.ts` | da | ne | ne | POB-85 |
+| ED-POB-87 Redci i stupci na samoj tablici: povlačenje na drugo mjesto, „+” na rubu za novi, povlačenje ruba za širinu (spremanje širine je ED-POB-65) | 8 | `EC/editor/table-view.ts`, `H/table/table-edit.ts`, `H/table/ColumnPreview.tsx` | ne | da | ne | POB-65, POB-85 |
+| ED-POB-88 Sortiranje po stupcu s hrvatskom abecedom i brojevima; zbroj i prosjek stupca upisuju se kao običan broj i ne mijenjaju se sami | 8 | `K/rich/table-image/table-ops.ts`, `H/table/table-edit.ts` | ne | da | ne | POB-85 |
+| ED-POB-89 Podjela tablice na dvije od odabranog retka i spajanje dviju susjednih s istim brojem stupaca | 10 | `K/rich/table-image/table-ops.ts`, `H/table/table-edit.ts` | ne | ne | ne | POB-85 |
+| ED-POB-90 Obrubi tablice: svi, samo vodoravni, samo vanjski, bez obruba | 10 | `EC/document/document/`, `H/table/` | ne | da | ED-POB-90-SRV: Polje za obrub u ugovoru dokumenta i prijenos u Word i ODT | POB-85 |
+
+### Slike
+
+| ID i naslov | Val | Putanje | Krit. | Viz. | SRV | Deps |
+|---|---|---|---|---|---|---|
+| ED-POB-91 Slika se povuče s računala na list ili zalijepi s Ctrl+V, uz ista ograničenja vrste i veličine kao kod odabira datoteke; ulaz ostaje zabilježen kao zalijepljen ili ispušten | 7 | `H/image/`, `H/attachments/`, `EC/editor/source.ts` | da | da | ne | POB-64 |
+| ED-POB-92 Slike iz Worda ostaju pri lijepljenju kad ih preglednik preda; inače poruka kaže koju sliku treba dodati i otvara odabir datoteke (danas ostaje „[Slika nije umetnuta]”) | 8 | `EC/editor/word-paste.ts`, `H/image/` | da | ne | ne | POB-91 |
+| ED-POB-93 Izrezivanje na samoj slici povlačenjem rubova, uz „Zamijeni sliku” bez gubitka potpisa. Polje za izrez već postoji u zapisu rada i izvozu, a prikaz ga u editoru ne crta | 8 | `H/image/image-view.ts`, `K/rich/table-image/` | ne | da | ne | POB-78 |
+
+### Uređivanje na mjestu
+
+| ID i naslov | Val | Putanje | Krit. | Viz. | SRV | Deps |
+|---|---|---|---|---|---|---|
+| ED-POB-94 Natpisi na mjestu: klik na naslov ili izvor tablice, potpis, izvor ili opis slike i natpis koda otvara polje ondje gdje tekst stoji | 7 | `EC/editor/table-view.ts`, `H/image/image-view.ts`, `H/code-block/code-view.ts` | ne | da | ne | POB-64, POB-76 |
+| ED-POB-95 Formula na mjestu: klik otvara malo polje uz formulu i rezultat se crta dok se piše; „Otvori u prozoru” prenosi započeto u graditelj formula | 8 | `H/formula/` | ne | da | ne | POB-76 |
+| ED-POB-96 Fusnota, navod, poveznica i unakrsna referenca mijenjaju se u malom prozoru uz mjesto: tekst fusnote, izvor i stranica navoda, adresa i cilj (ED-POB-02 daje samo pregled) | 8 | `H/footnote/`, `H/link/`, `H/quick-citation/` | ne | da | ne | POB-02, POB-76 |
+| ED-POB-97 Oznaka bloka je ujedno i izbor: klik na broj naslova, vrstu okvira, jezik koda ili znak popisa mijenja razinu, vrstu, jezik ili oblik popisa | 8 | `H/code-block/code-view.ts`, `H/rich-blocks/`, `H/selection-bubble/` | ne | da | ne | POB-78 |
+| ED-POB-98 Sadržaj, popisi slika i tablica te grafikon: klik na njih nudi postavke na mjestu (dubina sadržaja, vrsta grafikona, „Osvježi”, „Uredi tablicu”) | 10 | `H/toc/`, `H/table/useTableChart.ts` | ne | da | ne | POB-67, POB-78 |
+
+### Tekst
+
+| ID i naslov | Val | Putanje | Krit. | Viz. | SRV | Deps |
+|---|---|---|---|---|---|---|
+| ED-POB-99 „Pretvori u”: odlomak u naslov, popis, citat ili okvir i natrag; redci s tabulatorom ili znakom &#124; u tablicu, tablica u tekst; sadržaj se ne gubi, a ono što novi oblik ne može nositi editor prvo pokaže | 8 | `H/selection-bubble/`, `H/table/`, `EC/editor/` | ne | da | ne | POB-77 |
+| ED-POB-100 Kopiraj oblikovanje: preuzmi oblik s jednog mjesta i primijeni na drugo, a dvoklik ga zadrži za više mjesta do Esc | 8 | `H/toolbar/`, `EC/editor/` | ne | da | ne |  |
+| ED-POB-101 Novi redak unutar istog odlomka (Shift+Enter); danas otvara novi odlomak | 10 | `EC/document/document/`, `EC/editor/` | da | ne | ED-POB-101-SRV (kritično): Prijelom retka u ugovoru dokumenta, koracima izmjene, uvozu i izvozu u Word i ODT; rad v4 s njim se odbija |  |
+| ED-POB-102 Klik između dviju tablica ili slika, i ispred prve ili iza zadnje, otvara mjesto za pisanje; „+” na tom mjestu otvara krug | 7 | `EC/editor/schema.ts`, `H/selection-bubble/` | ne | da | ne | POB-80 |
+
 ## 11. Prijedlozi bez vlastitog zadatka u ovom planu
 
 Prijedloge iz prve skupine pokriva postojeći zadatak. Za 9 prijedloga praznina je opisana u prvom istraživanju, ali zadatak u `red.json` još ne postoji, pa danas nisu pokriveni. Orkestrator odlučuje hoće li za njih upisati zadatke.
@@ -289,3 +358,4 @@ Zbroj je 17 + 114 + 28 + 27 = 186, isto kao u `00-pregled.md`. Daniel je 19. 12.
 2. **Stariji radovi.** Radovi v4 ostaju v4, bez pretvorbe (odluka 19. 12.). Ako student u starom radu želi nove alate, moguća je samo kopija u novi rad, s vidljivim podrijetlom. Takvog zadatka u planu nema dok Daniel ne odluči.
 3. **Praćene izmjene (POB-73).** **Odlučeno 22. 12.:** predlažu mentor i nastavnici s pristupom radu, a odlučuje samo student; autor se vidi kao uloga, bez imena; Word s izmjenama smiju izvesti student i nastavnik rada uz izričit odabir, predajna datoteka ih nikad ne sadrži. Vidi `G-pracene-izmjene.md`.
 4. **Komentari iz Worda (POB-36).** Čitanje njihova sadržaja i autora mijenja ADR K8.
+5. **Klik koji otvara krug.** Odluka od 19. 12. (Shift i desni klik) ostaje. ED-POB-77 dodaje klik na ručku bloka i na „+”. Otvoreno je želi li se krug i na obični klik u tekst; plan to ne predviđa jer taj klik postavlja kursor za pisanje.

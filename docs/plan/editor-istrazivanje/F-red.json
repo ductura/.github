@@ -2164,5 +2164,488 @@
     ],
     "kriticno": false,
     "opis": "Automatski test izvoza i ponovnog uvoza na sintetičnom radu; popis dopuštenih gubitaka stoji u testu (pregled 22. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-76",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "src/components/editor/commands/",
+      "packages/app/src/host/editor/toolbar/context-button.ts",
+      "packages/app/src/host/editor/toolbar/context-menu-model.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-01"
+    ],
+    "kriticno": false,
+    "opis": "Jedna radnja, dva puta: zajednički popis svih radnji editora kaže za svaku gdje je na listu, a gdje u prozoru; oba puta zovu istu naredbu. Test pada kad radnja ima samo jedan put, a razlog nije upisan (dopuna 23. 12.; val 6)."
+  },
+  {
+    "id": "ED-POB-77",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/selection-bubble/",
+      "packages/app/src/host/editor/toolbar/context-button.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-13",
+      "ED-POB-76",
+      "ED-POB-82"
+    ],
+    "kriticno": false,
+    "opis": "Krug na klik: klik na ručku bloka ili na „+” otvara krug za taj blok (tablica, slika, formula, kod, okvir, fusnota, popis, prazan redak, više blokova); povlačenje ručke i dalje pomiče blok (dopuna 23. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-78",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/selection-bubble/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-77"
+    ],
+    "kriticno": false,
+    "opis": "Drugi krug i pregled uživo: izbor koji ima više vrijednosti (boja, poravnanje, razina naslova, vrsta okvira, širina slike) otvara drugi krug; promjena se vidi na listu prije potvrde, Esc je vraća, potvrda je jedan korak za Ctrl+Z (dopuna 23. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-79",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/selection-bubble/",
+      "packages/app/src/host/editor/editor-addons/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-77"
+    ],
+    "kriticno": false,
+    "opis": "Krug po mjeri: student zamijeni pet radnji svojima za svaku vrstu mjesta, šesta ostaje „Svi alati”; pamti se na uređaju, uz „Vrati zadano” (dopuna 23. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-80",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/selection-bubble/",
+      "packages/app/src/host/editor/insert-blocks/",
+      "src/components/editor/triggers/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-77"
+    ],
+    "kriticno": false,
+    "opis": "Krug nudi umetanje bez prozora: tablica se bira mrežom (redci × stupci), okvir, popis, formula i prijelom stranice umeću se odmah na mjesto klika (dopuna 23. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-81",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/outline/",
+      "packages/app/src/host/editor/selection-bubble/selection-actions.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": true,
+    "opis": "„Pomakni gore” i „Pomakni dolje” rade za svaki blok: tablicu, sliku, formulu, kod, okvir i prijelom stranice (danas samo za odlomak s kursorom); „Dupliciraj” i „Obriši” za svaki blok (dopuna 23. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-82",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/editor/source.ts",
+      "packages/editor-core/src/outline/",
+      "packages/app/src/host/editor/selection-bubble/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-13",
+      "ED-POB-81"
+    ],
+    "kriticno": true,
+    "opis": "Povlačenje jednog ili više odabranih blokova ručkom: crta pokazuje mjesto, list se pomiče kad se vuče do ruba, Esc prekida, sve je jedan korak; bilježi se kao premještanje, ne kao zalijepljen tekst (dopuna 23. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-83",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/editor/",
+      "packages/editor-core/src/outline/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-82"
+    ],
+    "kriticno": true,
+    "opis": "Stavke popisa povlače se zajedno s podstavkama; povlačenje udesno ili ulijevo mijenja razinu (dopuna 23. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-84",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/bibliography/",
+      "packages/app/src/host/editor/draft-panel/",
+      "packages/app/src/host/editor/attachments/",
+      "packages/editor-core/src/editor/source.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-82"
+    ],
+    "kriticno": true,
+    "opis": "Povuci iz ploče na list: izvor iz literature postaje navod na mjestu ispuštanja, odlomak s Police vraća se u tekst, slika iz priloga postaje slika (dopuna 23. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-85",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/editor/table-view.ts",
+      "packages/app/src/host/editor/table/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-76"
+    ],
+    "kriticno": false,
+    "opis": "Odabir više ćelija povlačenjem i sa Shift+strelice, pa brisanje sadržaja, boja, kopiranje i spajanje za sve odabrane (dopuna 23. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-86",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/table/TableHost.tsx",
+      "packages/app/src/host/editor/table/paste-table.ts",
+      "packages/editor-core/src/editor/table-view.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-85"
+    ],
+    "kriticno": true,
+    "opis": "Lijepljenje raspona iz Excela ili Worda od odabrane ćelije nadalje; tablica se po potrebi proširi, a prije prepisivanja punih ćelija editor pita (danas sve ide u jednu ćeliju) (dopuna 23. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-87",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/editor/table-view.ts",
+      "packages/app/src/host/editor/table/table-edit.ts",
+      "packages/app/src/host/editor/table/ColumnPreview.tsx"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-65",
+      "ED-POB-85"
+    ],
+    "kriticno": false,
+    "opis": "Redci i stupci na samoj tablici: povlačenje na drugo mjesto, „+” na rubu za novi, povlačenje ruba za širinu (spremanje širine je ED-POB-65) (dopuna 23. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-88",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "src/components/editor/rich/table-image/table-ops.ts",
+      "packages/app/src/host/editor/table/table-edit.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-85"
+    ],
+    "kriticno": false,
+    "opis": "Sortiranje po stupcu s hrvatskom abecedom i brojevima; zbroj i prosjek stupca upisuju se kao običan broj i ne mijenjaju se sami (dopuna 23. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-89",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "src/components/editor/rich/table-image/table-ops.ts",
+      "packages/app/src/host/editor/table/table-edit.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-85"
+    ],
+    "kriticno": false,
+    "opis": "Podjela tablice na dvije od odabranog retka i spajanje dviju susjednih s istim brojem stupaca (dopuna 23. 12.; val 10)."
+  },
+  {
+    "id": "ED-POB-90",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/document/document/",
+      "packages/app/src/host/editor/table/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-85",
+      "ED-POB-90-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Obrubi tablice: svi, samo vodoravni, samo vanjski, bez obruba (dopuna 23. 12.; val 10)."
+  },
+  {
+    "id": "ED-POB-90-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "server/contracts",
+      "packages/contracts",
+      "server/downloads/export"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-65-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Polje za obrub u ugovoru dokumenta i prijenos u Word i ODT. Poslužiteljski dio za ED-POB-90, mora biti spojen prije WEB dijela (dopuna 23. 12.; val 10)."
+  },
+  {
+    "id": "ED-POB-91",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/image/",
+      "packages/app/src/host/editor/attachments/",
+      "packages/editor-core/src/editor/source.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-64"
+    ],
+    "kriticno": true,
+    "opis": "Slika se povuče s računala na list ili zalijepi s Ctrl+V, uz ista ograničenja vrste i veličine kao kod odabira datoteke; ulaz ostaje zabilježen kao zalijepljen ili ispušten (dopuna 23. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-92",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/editor/word-paste.ts",
+      "packages/app/src/host/editor/image/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-91"
+    ],
+    "kriticno": true,
+    "opis": "Slike iz Worda ostaju pri lijepljenju kad ih preglednik preda; inače poruka kaže koju sliku treba dodati i otvara odabir datoteke (danas ostaje „[Slika nije umetnuta]”) (dopuna 23. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-93",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/image/image-view.ts",
+      "src/components/editor/rich/table-image/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-78"
+    ],
+    "kriticno": false,
+    "opis": "Izrezivanje na samoj slici povlačenjem rubova, uz „Zamijeni sliku” bez gubitka potpisa. Polje za izrez već postoji u zapisu rada i izvozu, a prikaz ga u editoru ne crta (dopuna 23. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-94",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/editor/table-view.ts",
+      "packages/app/src/host/editor/image/image-view.ts",
+      "packages/app/src/host/editor/code-block/code-view.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-64",
+      "ED-POB-76"
+    ],
+    "kriticno": false,
+    "opis": "Natpisi na mjestu: klik na naslov ili izvor tablice, potpis, izvor ili opis slike i natpis koda otvara polje ondje gdje tekst stoji (dopuna 23. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-95",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/formula/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-76"
+    ],
+    "kriticno": false,
+    "opis": "Formula na mjestu: klik otvara malo polje uz formulu i rezultat se crta dok se piše; „Otvori u prozoru” prenosi započeto u graditelj formula (dopuna 23. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-96",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/footnote/",
+      "packages/app/src/host/editor/link/",
+      "packages/app/src/host/editor/quick-citation/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-02",
+      "ED-POB-76"
+    ],
+    "kriticno": false,
+    "opis": "Fusnota, navod, poveznica i unakrsna referenca mijenjaju se u malom prozoru uz mjesto: tekst fusnote, izvor i stranica navoda, adresa i cilj (ED-POB-02 daje samo pregled) (dopuna 23. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-97",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/code-block/code-view.ts",
+      "packages/app/src/host/editor/rich-blocks/",
+      "packages/app/src/host/editor/selection-bubble/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-78"
+    ],
+    "kriticno": false,
+    "opis": "Oznaka bloka je ujedno i izbor: klik na broj naslova, vrstu okvira, jezik koda ili znak popisa mijenja razinu, vrstu, jezik ili oblik popisa (dopuna 23. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-98",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/toc/",
+      "packages/app/src/host/editor/table/useTableChart.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-67",
+      "ED-POB-78"
+    ],
+    "kriticno": false,
+    "opis": "Sadržaj, popisi slika i tablica te grafikon: klik na njih nudi postavke na mjestu (dubina sadržaja, vrsta grafikona, „Osvježi”, „Uredi tablicu”) (dopuna 23. 12.; val 10)."
+  },
+  {
+    "id": "ED-POB-99",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/selection-bubble/",
+      "packages/app/src/host/editor/table/",
+      "packages/editor-core/src/editor/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-77"
+    ],
+    "kriticno": false,
+    "opis": "„Pretvori u”: odlomak u naslov, popis, citat ili okvir i natrag; redci s tabulatorom ili znakom | u tablicu, tablica u tekst; sadržaj se ne gubi, a ono što novi oblik ne može nositi editor prvo pokaže (dopuna 23. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-100",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/toolbar/",
+      "packages/editor-core/src/editor/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Kopiraj oblikovanje: preuzmi oblik s jednog mjesta i primijeni na drugo, a dvoklik ga zadrži za više mjesta do Esc (dopuna 23. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-101",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/document/document/",
+      "packages/editor-core/src/editor/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-101-SRV"
+    ],
+    "kriticno": true,
+    "opis": "Novi redak unutar istog odlomka (Shift+Enter); danas otvara novi odlomak (dopuna 23. 12.; val 10)."
+  },
+  {
+    "id": "ED-POB-101-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "server/contracts",
+      "packages/contracts",
+      "server/import/docx/",
+      "server/downloads/export"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-64-SRV"
+    ],
+    "kriticno": true,
+    "opis": "Prijelom retka u ugovoru dokumenta, koracima izmjene, uvozu i izvozu u Word i ODT; rad v4 s njim se odbija. Poslužiteljski dio za ED-POB-101, mora biti spojen prije WEB dijela (dopuna 23. 12.; val 10)."
+  },
+  {
+    "id": "ED-POB-102",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/editor/schema.ts",
+      "packages/app/src/host/editor/selection-bubble/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-80"
+    ],
+    "kriticno": false,
+    "opis": "Klik između dviju tablica ili slika, i ispred prve ili iza zadnje, otvara mjesto za pisanje; „+” na tom mjestu otvara krug (dopuna 23. 12.; val 7)."
   }
 ]

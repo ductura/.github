@@ -43,3 +43,7 @@ Napomena uz točku 2 (22. 12.): Mod+. je na Windowsu Ctrl+., koji je zauzet „N
 ## Redoslijed
 
 Ide nakon ED-OGL-11..27 (izgled kao ogledni rad), zajedno s prijedlogom iz faze A o izborniku nad odabirom.
+
+## Dopuna 23. 12.
+
+Krug se otvara i klikom na ručku bloka i na „+”, dobiva drugi stupanj izbora i skupove za sve vrste blokova. Vidi `H-izravno-uredivanje.md` i ED-POB-77 do 80. Odluke od 19. 12. ostaju.
