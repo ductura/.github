@@ -6,14 +6,17 @@
 // computed for), optional GATE_TRUSTED_LOGINS (spaces or
 // newlines), GITHUB_API_URL, GITHUB_SERVER_URL, GITHUB_RUN_ID.
 import { readFileSync } from "node:fs";
+import { setTimeout as sleep } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { type Comment, evaluateVerdicts, type GateResult } from "./verdicts.ts";
 
 export const STATUS_CONTEXT = "Engineering review gate";
 const TIMEOUT_MS = 20_000;
+const READ_RETRY_DELAYS_MS: readonly number[] = [250, 750];
 const MAX_PAGES = 50;
 
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
+type Sleep = (ms: number) => Promise<void>;
 type Env = Record<string, string | undefined>;
 type PullRequest = {
   number: number;
@@ -30,22 +33,34 @@ export function prNumberFromEvent(event: unknown): number | null {
   return Number.isSafeInteger(number) && (number as number) > 0 ? (number as number) : null;
 }
 
-function client(fetchImpl: Fetch, env: Env) {
+function client(fetchImpl: Fetch, env: Env, wait: Sleep) {
   const base = (env.GITHUB_API_URL ?? "https://api.github.com").replace(/\/+$/, "");
   return async (path: string, init: RequestInit = {}): Promise<unknown> => {
-    const response = await fetchImpl(`${base}${path}`, {
-      ...init,
-      headers: {
-        accept: "application/vnd.github+json",
-        authorization: `Bearer ${env.GITHUB_TOKEN ?? ""}`,
-        "x-github-api-version": "2022-11-28",
-        ...(init.body ? { "content-type": "application/json" } : {}),
-      },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-    if (!response.ok) throw new Error(`GitHub API ${init.method ?? "GET"} ${path}: ${response.status}`);
-    const text = await response.text();
-    return text ? (JSON.parse(text) as unknown) : null;
+    const method = init.method ?? "GET";
+    for (let attempt = 0; ; attempt += 1) {
+      const response = await fetchImpl(`${base}${path}`, {
+        ...init,
+        headers: {
+          accept: "application/vnd.github+json",
+          authorization: `Bearer ${env.GITHUB_TOKEN ?? ""}`,
+          "x-github-api-version": "2022-11-28",
+          ...(init.body ? { "content-type": "application/json" } : {}),
+        },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (response.ok) {
+        const text = await response.text();
+        return text ? (JSON.parse(text) as unknown) : null;
+      }
+      const delay = READ_RETRY_DELAYS_MS[attempt];
+      // Only a transient response to a read can be retried. Status writes
+      // and permanent refusals retain their single-attempt behavior.
+      if (method !== "GET" || response.status < 500 || response.status > 599 || delay === undefined) {
+        throw new Error(`GitHub API ${method} ${path}: ${response.status}`);
+      }
+      await response.body?.cancel().catch(() => undefined);
+      await wait(delay);
+    }
   };
 }
 
@@ -96,7 +111,7 @@ async function shared(status: (result: GateResult) => Promise<void>): Promise<Ga
 }
 
 /** Evaluates one PR and writes its status; returns the result, or null when no status is written. */
-export async function run(env: Env, fetchImpl: Fetch = fetch): Promise<GateResult | null> {
+export async function run(env: Env, fetchImpl: Fetch = fetch, wait: Sleep = sleep): Promise<GateResult | null> {
   const repository = env.GITHUB_REPOSITORY ?? "";
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository)) throw new Error("GITHUB_REPOSITORY is missing or invalid.");
   const number = prNumberFromEvent(JSON.parse(readFileSync(env.GITHUB_EVENT_PATH ?? "", "utf8")));
@@ -104,7 +119,7 @@ export async function run(env: Env, fetchImpl: Fetch = fetch): Promise<GateResul
     console.log("No pull request in this event; nothing to evaluate.");
     return null;
   }
-  const api = client(fetchImpl, env);
+  const api = client(fetchImpl, env, wait);
   const pr = (await api(`/repos/${repository}/pulls/${number}`)) as PullRequest;
   if (pr.state !== "open") {
     console.log(`PR #${number} is closed; no status written.`);
