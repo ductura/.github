@@ -12,7 +12,7 @@ Dok čekaš, radi sljedeće neovisno.
 
 ## Pravila
 - `red.json` mijenjaš samo kroz `red-uredi.mjs`. Brojke samo iz `brojke.mjs`.
-- Kad se odobrenje prenosi na novi head, alatom dokaži da je razlika samo `main` bez sukoba i zapiši oba heada na PR.
+- Kad se odobrenje prenosi na novi head, s `node prijenos.mjs <srv|web> <N>` dokaži da je razlika samo `main` bez sukoba i zapiši oba heada na PR.
 - Crveni WEB `main` šalješ Graditelju, SRV Poslužitelju, Lab njegovoj sesiji.
 - `drzi` ostaje dok se razlog ne ispuni. Prijedlog sesije upisuješ sam, osim: §6, sukoba s Ustavom, naplate, stvarnih osobnih podataka i promjene zapisa odluka.
 - Okidače oblaka samo ti stvaraš. Okidače starog računa samo pratiš.
