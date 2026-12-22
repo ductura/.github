@@ -1,7 +1,7 @@
 # AI za crteže u Studiju
 
 - Datum: 22. 12. 2026.
-- Status: vlasnik je 22. 12. 2026. prihvatio smjer („može sve”). Pojedinosti u ovom dokumentu su PRIJEDLOG i ne grade se dok ih vlasnik ne potvrdi.
+- Status: vlasnik je 22. 12. 2026. prihvatio smjer („može sve”) i oba prijedloga s kraja dokumenta („Da, vrijede oba prijedloga”). Gradnja je u tijeku.
 - Vezano: [STUDIO-PLAN.md](STUDIO-PLAN.md), [STUDIO-V12-CONNECT.md](STUDIO-V12-CONNECT.md) (paket 8), Ductus `docs/PRODUCT.md` §5 i §8.
 
 Student opiše crtež, AI alat koji već koristi složi prvu verziju, a Studio je pretvori u crtež koji se može uređivati. Studio pritom ništa ne šalje na internet i nitko ne plaća dodatno. U povijesti ostaje zapisano da je početak crteža došao iz AI alata.
@@ -26,7 +26,7 @@ Upit traži odgovor u zatvorenom zapisu (popis elemenata s mjerama), ne kao prog
 
 ## Što nastavnik vidi
 
-- U povijesti crteža stoji korak **„navedeno: iz AI alata”**, s nazivom alata koji je student upisao, opisom i vremenom. To je studentova izjava. Studio ne vidi razgovor i ne može potvrditi koji je alat korišten.
+- U povijesti crteža stoji korak **„navedeno: iz AI alata”**, s nazivom alata koji je student upisao, upitom i vremenom. Student prije slanja vidi što se šalje. To je studentova izjava. Studio ne vidi razgovor i ne može potvrditi koji je alat korišten.
 - Svaka promjena nakon umetanja bilježi se kao i svako drugo crtanje.
 - Slika ili datoteka napravljena drugdje ima samo oznaku „uvezeno”. Studio ne pogađa je li je napravio AI i ne prikazuje postotke.
 
@@ -47,7 +47,7 @@ Studio ne nudi AI za pisanje. U Ducturi AI pomoćnik za tekst ostaje prema posto
 - **Prijava AI računom u Studiju.** Obične pretplate uglavnom se ne mogu koristiti iz tuđe aplikacije, a ključ za programski pristup student plaća zasebno. Uz to bi Studio morao slati podatke na internet, što danas ne radi.
 - **Izravna veza s AI alatom na računalu.** Predviđena je u paketu 8 (lokalni MCP) i može doći kasnije.
 
-## Pitanja za vlasnika
+## Odluke vlasnika (22. 12. 2026.)
 
-- [ ] Je li oznaka „navedeno: iz AI alata” dovoljna ili nastavnik treba vidjeti i upit koji je student koristio? Preporuka: spremiti i upit, jer ga Studio ionako slaže. Student prije slanja vidi što se šalje.
-- [ ] Ako zadatak nema pravilo o AI-ju, što vrijedi? Preporuka: funkcija radi, a uz crtež uvijek stoji oznaka.
+- [x] **Upit:** uz oznaku „navedeno: iz AI alata” sprema se i upit koji je Studio složio. Nastavnik ga vidi u poslanom radu, a student prije slanja vidi što se šalje.
+- [x] **Zadatak bez pravila o AI-ju:** funkcija radi, a uz crtež uvijek stoji oznaka.
