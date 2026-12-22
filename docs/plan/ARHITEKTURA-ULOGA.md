@@ -183,7 +183,7 @@ Ispravak 22. 12. 2026.: ekran već imaju kalendar kao pretplata (WEB `host/setti
 
 ## 4a. Stanje na mainu, 22. 12. 2026.
 
-Pregledano na: SRV `8f9c13b0`, WEB `4269ed8f`, APS `9c7db17f`, APF `57595ee4`, Lab `f17205e`. Kod je samo čitan, a testovi za ovaj pregled nisu pokretani. „U radu” znači da stavka nije na mainu, a sesija je iz rasporeda na Ductus #2077. Putanje u WEB-u bez prefiksa su pod `packages/app/src/`.
+Pregledano na: SRV `8f9c13b0`, WEB `4269ed8f`, APS `9c7db17f`, APF `57595ee4`, Lab `f17205e`. Kod je samo čitan, a testovi za ovaj pregled nisu pokretani. „U radu” znači da stavka nije na mainu, a sesija je iz rasporeda na Ductus #2077. „Dodijeljeno” znači da stavka ima sesiju, a početak rada nije provjeren. Putanje u WEB-u bez prefiksa su pod `packages/app/src/`.
 
 | ID | Stanje | Dokaz ili što nedostaje |
 |---|---|---|
@@ -197,14 +197,14 @@ Pregledano na: SRV `8f9c13b0`, WEB `4269ed8f`, APS `9c7db17f`, APF `57595ee4`, L
 | S5h | u radu | SRV-3 |
 | W1 | u radu | WEB-1, #2844 |
 | W2, W3, W4 | u radu | WEB-1 (W2), WEB-2 (W3 i W4) |
-| A3 | djelomično, u radu | Popis ruta bez handlera postoji (`server/contracts/inventory.ts`, `CONTRACT_ONLY`). Handler za `institution.users.get` radi SRV-8. Bez handlera su i `student.work-profile.get/.patch` i `teacher.work-profile.get`. |
+| A3 | djelomično, u radu | Popis ruta bez handlera postoji (`server/contracts/inventory.ts`, `CONTRACT_ONLY`). Handler za `institution.users.get` radi SRV-8, a vlasnik je to čitanje potvrdio 22. 12. Bez handlera su i `student.work-profile.get/.patch` i `teacher.work-profile.get`. |
 | B1 | gotovo | SRV `server/contracts/routes/profile.ts:134-135`, WEB `host/signin/unconfirmed.ts:5` |
 | B2 | gotovo | WEB `routes.ts:355` |
 | B3 | gotovo | WEB `host/shell/active-space/`, `SignedInHost.tsx:47,96,200` |
 | B4 | gotovo | WEB `src/client/api.ts:752` (od korijena repozitorija) |
 | B5 | gotovo | SRV `20261226460000_institution_registry.sql`, `server/http/internal-institutions.ts:128`; APS #28 |
 | C1 | djelomično, u radu | Vraćanje na doradu traži prikazanu predaju (SRV `return-for-revision.ts:31,111`). Ključ ocjene radi SRV-2, objavu i etape SRV-4, dopune SRV-3. |
-| C2 | djelomično | Vraćanje na doradu šalje prikazanu predaju (WEB `host/editor/work/review/ReviewHost.tsx:96-107`). Bodovi su u #2844 (WEB-1). Ocjena je bez nje (`host/teacher/work/rubric/work-grade-port.ts:35`) i nema sesiju. |
+| C2 | djelomično | Vraćanje na doradu šalje prikazanu predaju (WEB `host/editor/work/review/ReviewHost.tsx:96-107`). Bodovi su u #2844 (WEB-1). Ocjena je bez nje (`host/teacher/work/rubric/work-grade-port.ts:35`) i čeka da ugovor SRV-2 i SRV-4 bude na mainu. |
 | D1 | djelomično | Imenovanje radi (WEB `host/institution/InstitutionPage.tsx:11,27`). Birač osoba čeka A3. |
 | D2 | gotovo | WEB `host/admin/deletion-requests/read.ts:6,8`, SRV `server/http/work-deletion/index.ts:140` |
 | D3 | djelomično, u radu | Prijedlog radi (WEB `host/admin/legal-addendum/read.ts:7,8`). Ekran za popis i odobravanje je D3g, WEB-2. |
@@ -214,26 +214,35 @@ Pregledano na: SRV `8f9c13b0`, WEB `4269ed8f`, APS `9c7db17f`, APF `57595ee4`, L
 | E3, E4 | u radu | WEB-3 |
 | E5 | djelomično | Ekrani ustanove postoje (WEB `host/admin/institution-config/config.ts:59,76`, `rules.ts:71,101`, `user-defaults.ts:90,129`). Jedan izvor za sve postavke nije potvrđen. |
 | E6 | u radu | Na mainu isključeno (WEB `host/teacher/direct-edit/port.ts:13`). Studentova strana je #2857, nastavnička WEB-4. |
-| E7 | djelomično | Banka se koristi (WEB `comment-bank/port.ts:84`). `teacher.comment-bank-use.post` nema poziva u webu. |
+| E7 | djelomično | Banka se koristi (WEB `comment-bank/port.ts:84`). `teacher.comment-bank-use.post` nema poziva u webu, dodijeljeno WEB-7. |
 | E8 | gotovo | WEB `operator-actions/read.ts:3`, `operator-log/read.ts:3` |
 | R1 | djelomično, u radu | Predmemoriranje postoji. Prikaz nakon prve stranice ne postoji, a test opsega pokriva 100 i 300 sesija i pokreće se ručno (WEB `packages/app/e2e/replay-thesis-scale.stress.ts`). WEB-6. |
 | R2 | gotovo | SRV `server/evidence/replay.ts:85-90,390-399` |
 | R3 | gotovo | Mrtvi fork motora više nije na mainu. |
 | R4 | gotovo | SRV #1867, WEB #2724, `packages/app/e2e/replay-parity.spec.ts` |
 | R5 | riješeno odlukom | SRV `docs/contracts/replay-restores-v1.md:49` |
-| R6 | u radu | LAB-1, Lab #136 |
+| R6 | odgođeno | Lab #136 čeka 1. 1. 2027. |
 | WEB #2625 | gotovo | WEB `packages/app/e2e/replay-quick.spec.ts:70` |
-| WEB #2624 | nije počelo | Cilj „verzija” ne vrijedi za nastavnika (WEB `n09/entry.ts`, `replayEntry`). |
+| WEB #2624 | dodijeljeno | WEB-6. Cilj „verzija” ne vrijedi za nastavnika (WEB `n09/entry.ts`, `replayEntry`). |
 | G1 | djelomično | Usporedba postoji (WEB `.github/workflows/ci.yml:876-902`), ali je savjetodavna i nije dio `ci-ok`. |
 | G2, G3, G4 | u radu | WEB-4 |
 | G5 | nije počelo | 53 iznimke u `src/client/no-direct-api.baseline.json`. Čeka sesiju za editor. |
-| G6 | nije počelo | Četiri mrtva modula, vidi fazu 7. |
+| G6 | dodijeljeno | WEB-7. Četiri mrtva modula, vidi fazu 7. |
 
-**Odluke.** Provedene su O4 (B3), O5 (B1) i O8 (D4). O1 je provedena u kodu, a uvođenje prijave administratora nije provjereno (S7). Za O2 (S5) i O6 (S1) kod je spojen, bez pregleda redak po redak. O3 je djelomična zbog D1. **O7 nije provedena do kraja:** zadano je i dalje `institution` (SRV `server/domain/settings/catalogue.ts:598-601`), a vrijednost koju postavi ustanova nema učinka (`20261225310000_conversation_allow_from.sql:77`).
+**Odluke.** Provedene su O4 (B3), O5 (B1) i O8 (D4). O1 je provedena u kodu, a uvođenje prijave administratora nije provjereno (S7). Za O2 (S5) i O6 (S1) kod je spojen, bez pregleda redak po redak. O3 je djelomična zbog D1. **O7 nije provedena do kraja, dodijeljena je SRV-10:** zadano je i dalje `institution` (SRV `server/domain/settings/catalogue.ts:598-601`), a vrijednost koju postavi ustanova nema učinka (`20261225310000_conversation_allow_from.sql:77`).
 
-**Nalazi predani sesijama za editor (§2).** Poveznice na starije predane verzije: nije izvedeno. Oznaka viđene revizije u `work.review.post`: nije izvedeno. Obrana kroz `work.defence.*`: nije izvedeno, čeka zajedničku odluku.
+**Nalazi iz §2.** Nijedan još nije na mainu. Reprodukciju starijih predanih verzija radi WEB-6, a oznaku viđene revizije SRV-9 i WEB-7. Obrana je u popisu ispod.
 
-**Bez sesije u rasporedu** (nalozi su poslani koordinatoru): O7, oznaka viđene revizije, obrana, WEB #2624, G6, ocjena uz prikazanu predaju u webu i odluka o rutama `work-profile`.
+### Predaja liniji uređivača
+
+Ove dijelove sesije ARH ne diraju:
+
+| Što | Mjesto (WEB) | Što treba |
+|---|---|---|
+| Reprodukcija starijih predanih verzija | `teacher/n06/VersionsDialog.tsx:45` | Uskladiti gumb s onim što se može otvoriti, nakon rada WEB-6. |
+| Obrana | `host/defence.ts`, `teacher/n06/StudioDefence.tsx` | Odlučiti hoće li obrana ići kroz `work.defence.*`. Danas ide kroz tekst komentara, a te rute nemaju poziv u webu. |
+| Korištenje banke komentara | mjesto umetanja u uređivaču, ako je u `n06` | Pozvati `teacher.comment-bank-use.post` nakon umetanja. Ostatak radi WEB-7. |
+| Rute `student.work-profile.get/.patch` i `teacher.work-profile.get` | SRV `CONTRACT_ONLY`, u webu nema poziva | **Pitanje: graditi ili ukloniti?** |
 
 ## 5. Što je dobro i ne treba dirati
 
