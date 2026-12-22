@@ -1,0 +1,6 @@
+[mcp_servers.playwright]
+command = "node"
+args = ["tools/visual/playwright.mjs"]
+
+[mcp_servers.storybook]
+url = "http://127.0.0.1:6006/mcp"

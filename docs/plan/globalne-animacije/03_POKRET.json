@@ -1,0 +1,443 @@
+{
+  "format": "ductura-motion-brief-1",
+  "status": "Prijedlog za primjenu u postojećim komponentama. Nema učinka na aplikaciju.",
+  "language": "hr",
+  "baseCommit": "d408fdbcaf5149d351ff149dba8c96f43158f787",
+  "unit": "ms",
+  "curves": {
+    "enter": "cubic-bezier(.2,.8,.2,1)",
+    "exit": "cubic-bezier(.4,0,1,1)",
+    "move": "cubic-bezier(.65,0,.35,1)"
+  },
+  "rules": {
+    "transitionMaxMs": 300,
+    "feedbackThresholdMsExclusive": 400,
+    "feedbackTarget": "Prvi mogući prikaz nakon događaja",
+    "blockInput": false,
+    "waitForAnimationToNavigate": false,
+    "delayOfNetworkRequestMs": 0,
+    "interrupted": "Nastavi od vidljivog položaja prema zadnjoj valjanoj namjeri.",
+    "reduced": {
+      "anyOf": [
+        "prefers-reduced-motion: reduce",
+        "data-display-motion=reduce"
+      ],
+      "ms": 0,
+      "delayMs": 0,
+      "scroll": "instant",
+      "finishInFlight": true
+    },
+    "effectSelection": "Izaberi samo primjenjive prijelaze. Pokreni ih paralelno unutar trajanja radnje. Nikad ne zbrajaj niz.",
+    "confirmation": "Prikaži stvarni ishod. Predaja, ocjena, evidencija, brisanje i ovlasti čekaju poslužitelj.",
+    "noMotionFor": [
+      "tekst i kursor u editoru",
+      "sadržaj bez ovlasti",
+      "osjetljivi podaci u prijelazu",
+      "ponovno učitavanje istog popisa",
+      "kritična pogreška",
+      "simulacija podataka"
+    ]
+  },
+  "tracks": {
+    "immediate": {
+      "naziv": "Bez pomaka",
+      "ms": 0,
+      "curve": null
+    },
+    "press": {
+      "naziv": "Pritisak i otpuštanje",
+      "ms": 90,
+      "curve": "enter",
+      "reverseMs": 135,
+      "reverseCurve": "enter",
+      "minScale": 0.97,
+      "minCardScale": 0.99
+    },
+    "hover": {
+      "naziv": "Odaziv na pokazivač",
+      "ms": 120,
+      "curve": "enter",
+      "reverseMs": 80,
+      "reverseCurve": "exit",
+      "maxShiftPx": 2,
+      "maxIconRotationDeg": 6,
+      "maxIconScale": 1.08
+    },
+    "choice": {
+      "naziv": "Podloga aktivnog odabira",
+      "ms": 300,
+      "curve": "move",
+      "reverseMs": 300,
+      "reverseCurve": "move"
+    },
+    "search": {
+      "naziv": "Otvaranje polja za pretragu",
+      "ms": 240,
+      "curve": "enter",
+      "reverseMs": 160,
+      "reverseCurve": "exit"
+    },
+    "query": {
+      "naziv": "Novi skup rezultata pretrage",
+      "ms": 180,
+      "curve": "move",
+      "reverseMs": 180,
+      "reverseCurve": "move"
+    },
+    "initial": {
+      "naziv": "Prvi ulaz popisa",
+      "ms": 180,
+      "curve": "enter",
+      "staggerMs": 35,
+      "staggerCount": 4,
+      "tailDelayMs": 105,
+      "totalMs": 285,
+      "shiftPx": 4
+    },
+    "filter": {
+      "naziv": "Preslagivanje pri promjeni filtra",
+      "ms": 260,
+      "curve": "move",
+      "reverseMs": 260,
+      "reverseCurve": "move"
+    },
+    "sort": {
+      "naziv": "Preslagivanje po roku ili kolegiju",
+      "ms": 280,
+      "curve": "move",
+      "reverseMs": 280,
+      "reverseCurve": "move"
+    },
+    "item": {
+      "naziv": "Pojava i uklanjanje pojedinog retka",
+      "ms": 150,
+      "curve": "enter",
+      "reverseMs": 100,
+      "reverseCurve": "exit",
+      "shiftPx": 4
+    },
+    "disclosure": {
+      "naziv": "Detalj unutar retka",
+      "ms": 240,
+      "curve": "enter",
+      "reverseMs": 160,
+      "reverseCurve": "exit",
+      "contentDelayMs": 45,
+      "contentMs": 180
+    },
+    "popover": {
+      "naziv": "Izbornik ili izlet",
+      "ms": 210,
+      "curve": "enter",
+      "reverseMs": 140,
+      "reverseCurve": "exit",
+      "contentDelayMs": 45,
+      "contentMs": 150,
+      "maskedScale": 0.98,
+      "fallbackScale": 0.95
+    },
+    "surface": {
+      "naziv": "Dijalog ili bočna ploča",
+      "ms": 240,
+      "curve": "enter",
+      "reverseMs": 160,
+      "reverseCurve": "exit",
+      "contentDelayMs": 50,
+      "contentMs": 175,
+      "maskedScale": 0.98,
+      "fallbackScale": 0.95
+    },
+    "rail": {
+      "naziv": "Pomak prostora uz bočnu traku",
+      "ms": 220,
+      "curve": "move",
+      "reverseMs": 220,
+      "reverseCurve": "move"
+    },
+    "pin": {
+      "naziv": "Pribadača do dostupnog odredišta",
+      "ms": 280,
+      "curve": "move",
+      "reverseMs": 180,
+      "reverseCurve": "move",
+      "maxArcPx": 24
+    },
+    "route": {
+      "naziv": "Dopušteni zajednički naslov pri prijelazu",
+      "ms": 280,
+      "curve": "move",
+      "reverseMs": 180,
+      "reverseCurve": "move"
+    },
+    "fade": {
+      "naziv": "Lokalna zamjena sigurnog sadržaja",
+      "ms": 120,
+      "curve": "enter",
+      "reverseMs": 80,
+      "reverseCurve": "exit"
+    },
+    "icon": {
+      "naziv": "Zamjena postojeće ikone",
+      "ms": 200,
+      "curve": "enter",
+      "reverseMs": 200,
+      "reverseCurve": "enter",
+      "iconScale": 0.8,
+      "maxBlurPx": 4
+    },
+    "pulse": {
+      "naziv": "Jednokratna potvrda radnje",
+      "ms": 300,
+      "curve": "enter",
+      "repeats": 1
+    },
+    "anchor": {
+      "naziv": "Naglasak postojeće oznake teksta",
+      "ms": 180,
+      "curve": "enter",
+      "reverseMs": 120,
+      "reverseCurve": "exit"
+    },
+    "live": {
+      "naziv": "Promjena jedne oznake na podatku",
+      "ms": 120,
+      "curve": "enter",
+      "reverseMs": 80,
+      "reverseCurve": "exit"
+    }
+  },
+  "profiles": {
+    "still": {
+      "naziv": "Miran sadržaj",
+      "tracks": [
+        "immediate"
+      ],
+      "provjere": [
+        "G01",
+        "G05"
+      ]
+    },
+    "press": {
+      "naziv": "Izravna radnja",
+      "tracks": [
+        "press",
+        "hover"
+      ],
+      "provjere": [
+        "G01",
+        "G02"
+      ]
+    },
+    "choice": {
+      "naziv": "Odabir i kartice",
+      "tracks": [
+        "choice"
+      ],
+      "provjere": [
+        "G01",
+        "G03"
+      ]
+    },
+    "search": {
+      "naziv": "Pretraga",
+      "tracks": [
+        "search",
+        "query",
+        "item"
+      ],
+      "provjere": [
+        "M03",
+        "G03"
+      ]
+    },
+    "list": {
+      "naziv": "Popis i poredak",
+      "tracks": [
+        "initial",
+        "filter",
+        "sort",
+        "item"
+      ],
+      "provjere": [
+        "M02",
+        "G04"
+      ]
+    },
+    "disclosure": {
+      "naziv": "Dodatni sadržaj na mjestu",
+      "tracks": [
+        "disclosure"
+      ],
+      "provjere": [
+        "G03",
+        "G06"
+      ]
+    },
+    "surface": {
+      "naziv": "Izbornici i ploče",
+      "tracks": [
+        "popover",
+        "surface"
+      ],
+      "provjere": [
+        "G06",
+        "G07"
+      ]
+    },
+    "route": {
+      "naziv": "Prelazak na povezani prikaz",
+      "tracks": [
+        "route",
+        "fade"
+      ],
+      "provjere": [
+        "G04",
+        "G05"
+      ]
+    },
+    "icon": {
+      "naziv": "Potvrda kopiranja ili izmjene ikone",
+      "tracks": [
+        "icon",
+        "pulse"
+      ],
+      "provjere": [
+        "G02",
+        "G08"
+      ]
+    },
+    "status": {
+      "naziv": "Čekanje i odgovor",
+      "tracks": [
+        "press",
+        "icon",
+        "fade"
+      ],
+      "provjere": [
+        "G08",
+        "G09"
+      ]
+    },
+    "commit": {
+      "naziv": "Radnja s potvrdom poslužitelja",
+      "tracks": [
+        "press",
+        "icon",
+        "pulse"
+      ],
+      "provjere": [
+        "G08",
+        "G09"
+      ]
+    },
+    "receipt": {
+      "naziv": "Prva potvrda predaje",
+      "tracks": [
+        "pulse"
+      ],
+      "provjere": [
+        "G08",
+        "M08"
+      ]
+    },
+    "document": {
+      "naziv": "Uređivanje i pregled dokumenta",
+      "tracks": [
+        "immediate",
+        "surface",
+        "icon"
+      ],
+      "provjere": [
+        "E01",
+        "E02",
+        "E04"
+      ]
+    },
+    "anchor": {
+      "naziv": "Veza oznake i odlomka",
+      "tracks": [
+        "anchor"
+      ],
+      "provjere": [
+        "E03",
+        "G04"
+      ]
+    },
+    "data": {
+      "naziv": "Odabir skupine podataka",
+      "tracks": [
+        "fade"
+      ],
+      "provjere": [
+        "U02",
+        "U03"
+      ]
+    },
+    "live": {
+      "naziv": "Ažuriranje uživo",
+      "tracks": [
+        "live"
+      ],
+      "provjere": [
+        "U03",
+        "G05"
+      ]
+    },
+    "shell": {
+      "naziv": "Navigacija aplikacije",
+      "tracks": [
+        "rail",
+        "popover",
+        "surface",
+        "pin"
+      ],
+      "provjere": [
+        "M05",
+        "G07"
+      ]
+    },
+    "notice": {
+      "naziv": "Obavijesti i povrat radnje",
+      "tracks": [
+        "icon",
+        "fade",
+        "item"
+      ],
+      "provjere": [
+        "U04",
+        "G09"
+      ]
+    }
+  },
+  "shared": [
+    "shell",
+    "notice",
+    "press",
+    "surface",
+    "choice",
+    "search"
+  ],
+  "pilot": {
+    "route": "/student/moji-zadaci",
+    "profiles": [
+      "list",
+      "choice",
+      "search",
+      "disclosure",
+      "shell",
+      "route",
+      "document",
+      "receipt"
+    ],
+    "checks": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08"
+    ]
+  }
+}

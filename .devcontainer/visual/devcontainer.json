@@ -1,0 +1,6 @@
+{
+  "name": "Ductura visual tools",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "postCreateCommand": "cd tools/visual && npm ci && npx --no-install playwright install --with-deps chromium && npm run check",
+  "forwardPorts": [6006]
+}
