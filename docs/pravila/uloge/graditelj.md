@@ -77,3 +77,7 @@ Polazi od revizije reda naspram maina (17. 12.): dio rada od 14. 12. (codex/* gr
 
 ### Gotovo kad
 Stavke 2–7 su u `red.json` `spojeno` (`brojke.mjs`), `IDE-F1-WEB-TEST-FAKULTETI` je zelen na mainu za sve fakultete i nepoznatu ustanovu, a za svaki SRV ugovor spojen u ovoj fazi na #2077 stoji tvoja provjera veze bez otvorenog BLOK-a.
+
+## Glavni posao od 22. 12.: editor prema oglednom radu
+
+Mjeriš i sam popravljaš sve preostale razlike (`CLAUDE.md` §2, Daniel 22. 12.). Popis je `_raspored\editor-razlike-2212.md`. Širine su 1440, 1250, 1050 i 400 px, u obje teme.
