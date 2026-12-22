@@ -2086,7 +2086,6 @@
     "r": "WEB",
     "linija": "lab-editor",
     "paths": [
-      "packages/editor-core/src/document/document/",
       "packages/app/src/host/editor/comments/",
       "packages/app/src/host/editor/export/"
     ],
@@ -2098,7 +2097,7 @@
       "ED-POB-73-SRV"
     ],
     "kriticno": true,
-    "opis": "Prave praćene izmjene: prijedlog kao zamjena teksta, prihvati ili odbij po izmjeni, izvoz u Word s autorom. Prvo kratki nacrt i Danielova odluka, tek onda kod (pokriva B-Komentari-2; val 11)."
+    "opis": "Prave praćene izmjene: prijedlog kao zamjena teksta, prihvati ili odbij po izmjeni, izvoz u Word s ulogom autora. Odlučeno 22. 12.; dijelovi a do g u G-pracene-izmjene.md, a i b ne čekaju SRV (pokriva B-Komentari-2; val 11)."
   },
   {
     "id": "ED-POB-73-SRV",
@@ -2116,7 +2115,7 @@
       "ED-POB-58-SRV"
     ],
     "kriticno": true,
-    "opis": "Zapis izmjene s autorom, prihvaćanje kao unos „iz prijedloga mentora”, Word `w:ins` i `w:del`; počinje tek nakon odluke o nacrtu. Poslužiteljski dio za ED-POB-73, mora biti spojen prije WEB dijela (pokriva B-Komentari-2; val 11)."
+    "opis": "Umetanje, više odlomaka, povlačenje i promjena vlastitog prijedloga, uloga autora, Word `w:ins` i `w:del` kao zasebna inačica izvoza. Odlučeno 22. 12.; unos u evidenciju već postoji. Poslužiteljski dio za ED-POB-73, dijelovi c, e i f u G-pracene-izmjene.md (pokriva B-Komentari-2; val 11)."
   },
   {
     "id": "ED-POB-74",

@@ -178,12 +178,12 @@ Slabosti: zapis je samo u pregledniku (gubi se na drugom računalu, ne ide u izv
 
 Sada: `comments/` (uloge student, nastavnik, suradnik; vrste must, sugg, q, praise; mjesto je citat s pozicijom i znakom „izgubljeno”; odgovori; predlošci; prijedlog teksta koji student prihvaća ili odbija; ponavljanje nakon predaje `earlier-place`), `mentor/` (ploča obrane, pripreme, runde).
 
-Slabosti: mjesto komentara je tekst (`from`, `to`, `quote`), pa komentar na sliku, tablicu, formulu ili bilješku nije moguć (provjeriti u `Place`); prijedlog je samo tekst `text` (nije stvarna zamjena označenog dijela kao u Docs suggestion mode); nema izvoza komentara; nema @spominjanja, ni „riješeno” filtera s povijesti (planirano kao ED-OGL-22).
+Slabosti: mjesto komentara je tekst (`from`, `to`, `quote`), pa komentar na sliku, tablicu, formulu ili bilješku nije moguć (provjeriti u `Place`); prijedlog zamjene vidi se samo na ploči, ne u tekstu (ispravak 22. 12.: prihvaćanje već stvarno mijenja označeni dio, vidi `G-pracene-izmjene.md`); nema izvoza komentara; nema @spominjanja, ni „riješeno” filtera s povijesti (planirano kao ED-OGL-22).
 
 | Poboljšanje | Zašto | Kako rade drugi | Prio | Dira |
 |---|---|---|---|---|
 | Komentar na blok (slika, tablica, formula, kutija) i na bilješku | Mentor komentira tablicu češće nego rečenicu | Word, Docs | A | S |
-| Prijedlog kao stvarna zamjena označenog teksta s prikazom prije i poslije i prihvaćanjem u jednom koraku; prihvaćanje se bilježi kao unos „iz prijedloga mentora” | Danas je prijedlog slobodan tekst | Docs suggesting mode, Word Track Changes, Overleaf tracked changes | A | S, K |
+| Prijedlog kao stvarna zamjena označenog teksta s prikazom prije i poslije i prihvaćanjem u jednom koraku; prihvaćanje se bilježi kao unos „iz prijedloga mentora” | Zamjena i unos u evidenciju već postoje (ispravak 22. 12.); nedostaje prikaz u tekstu i pisanje izravno u tekst | Docs suggesting mode, Word Track Changes, Overleaf tracked changes | A | S, K |
 | Izvoz komentara u Word (komentari u `.docx`) i ispis s margina | Mentori često rade u Wordu | Word, Docs | B | W |
 | Filtriranje „riješeno”, „traži odgovor”, po poglavlju, po vrsti uz brojke (dio već postoji) i spremljene prikaze | Dug rad ima stotine komentara | Docs, Word | B | - |
 | Podsjetnik i rok uz komentar tipa „obavezno” (`must`), vidljiv u ploči roka | Veže na plan rada | Linear/Asana stil | C | SRV |
