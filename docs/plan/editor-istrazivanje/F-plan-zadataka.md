@@ -287,5 +287,5 @@ Zbroj je 17 + 114 + 28 + 27 = 186, isto kao u `00-pregled.md`. Daniel je 19. 12.
 
 1. **Prečac kružnog izbornika.** Mod+. je na Windowsu Ctrl+., a taj prečac u editoru već uključuje „Način fokusa” (`H/toolbar/messages.hr.ts`). Prije ED-KRUG-01 treba odlučiti: krug dobiva drugi prečac ili se premješta „Način fokusa”. Do tada ni ED-KRUG-01 ni POB-04 ne mijenjaju postojeći prečac.
 2. **Stariji radovi.** Radovi v4 ostaju v4, bez pretvorbe (odluka 19. 12.). Ako student u starom radu želi nove alate, moguća je samo kopija u novi rad, s vidljivim podrijetlom. Takvog zadatka u planu nema dok Daniel ne odluči.
-3. **Praćene izmjene (POB-73).** Treba odluka o nacrtu: tko smije predložiti zamjenu, kako se vidi autor i smije li Word s izmjenama izaći iz aplikacije.
+3. **Praćene izmjene (POB-73).** Treba odluka o nacrtu: tko smije predložiti zamjenu, kako se vidi autor i smije li Word s izmjenama izaći iz aplikacije. Nacrt s preporukama: `G-pracene-izmjene.md`.
 4. **Komentari iz Worda (POB-36).** Čitanje njihova sadržaja i autora mijenja ADR K8.
