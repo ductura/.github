@@ -34,7 +34,7 @@ Nije provjereno: privatni repo `ductura/Ductura-plagijat` (moguće preklapanje s
 5. Isporuka kroz GitHub PR-ove (dizajn u `docs/design/ductura`, kod s `Task: DAN-xxx`); odluke iz chata zapisuje orkestrator na #2012.
 6. Nijedan zadatak ne mijenja bodovanje profila ni sadržaj pravila; to su odluke vlasnika.
 
-## Zadaci u Lekta repou (L1 do L4)
+## Zadaci u Lekta repou (L1 do L10)
 
 ### L1. Zajednička jezgra `packages/core`
 
@@ -59,6 +59,21 @@ Nije provjereno: privatni repo `ductura/Ductura-plagijat` (moguće preklapanje s
 
 - Semver tag na svaki zeleni main koji mijenja jezgru ili pakete pravila.
 - Generirani `docs/STANJE.md` (broj profila, provjera, fixera, zadnji gate); zastarjele primopredaje u `docs/arhiva/`.
+
+### L5 do L10. Bolje provjere za editor (dopuna 23. 12. 2026.)
+
+Nalazi proba i razlozi su u `editor-istrazivanje/J-lekta-u-editoru.md`. Vode se u Lekta sesiji (pravilo 1). Nijedan ne mijenja bodovanje ni sadržaj pravila fakulteta (pravilo 6). Svi testovi koriste samo izmišljene rečenice.
+
+| ID | Zadatak | Gotovo kad | Ductura preuzima u |
+| --- | --- | --- | --- |
+| L5 | Ogledni skup za jezik: za svako pravilo ispravne i pogrešne rečenice, s mjerom propuštenog i lažnog | skup radi u CI-ju; uz svako pravilo piše rezultat; predloženi prag za podcrtavanje je najviše 2 lažna nalaza na 100 ispravnih rečenica | ED-POB-164 |
+| L6 | Nova pravila u `grammar-hr`: kondicional kad pisac govori o sebi, sročnost zbirnih imenica (djeca, braća), „zbog toga jer”, s/sa, zarez ispred „i” u nabrajanju, veći popis anglizama | svako novo pravilo prolazi prag iz L5; dvojbeni slučajevi se ne prijavljuju | ED-POB-164 |
+| L7 | `numeric-consistency` za sve struke: ispitanici, ankete, udjeli, zbrojevi i godine, ne samo mjere iz tehnike | nalazi 120 i 95 ispitanika; ne javlja podskup („od 120 ispitanika 95 je žena”) | ED-POB-165 |
+| L8 | Svaki nalaz nosi svoje odlomke (`paragraphIndex`) kad ih provjera zna | nalazi bez mjesta su samo oni koji vrijede za cijeli rad | ED-POB-166 |
+| L9 | `register` kao jedini popis stila: spojiti izraze iz editora; pravilo o prvom licu čita profil fakulteta | editor nema vlastiti popis izraza | ED-POB-167 |
+| L10 | Provjere cjeline rada nad modelom iz L1: najave u uvodu, sažetak prema tekstu, novo u zaključku, tablica bez objašnjenja, ravnoteža izvora, lice i vrijeme | svaka provjera ima ogledni skup i može se isključiti | ED-POB-172 do 176 i 180 |
+
+Redoslijed: L5 prije L6. L10 čeka L1.
 
 ## Zadaci u Ductura repoima (D0 do D5)
 

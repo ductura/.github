@@ -14,6 +14,8 @@ Dopuna 23. 12.: rad izravno na listu i krug na klik su u `H-izravno-uredivanje.m
 
 Druga dopuna 23. 12.: usporedba s Wordom i LibreOfficeom, literatura po fakultetu i alati za sve struke su u `I-word-libreoffice-struke.md`, a zadaci ED-POB-103 do 162 u `F-plan-zadataka.md`, odjeljak 10c.
 
+Treća dopuna 23. 12.: Lekta u editoru je u `J-lekta-u-editoru.md`, a zadaci ED-POB-163 do 181 u `F-plan-zadataka.md`, odjeljak 10d.
+
 ## Najveći dobici
 
 1. **Izbornik nad odabirom ovisi o vrsti odabira** (A). Isti skup radnji vrijedi za desni klik i kružni izbornik (E). Desni klik dobiva Lekta ispravak, „Poveži izvor” i „Pitaj nastavnika”.
