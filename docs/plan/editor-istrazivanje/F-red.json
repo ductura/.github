@@ -335,7 +335,7 @@
       "ED-POB-18"
     ],
     "kriticno": false,
-    "opis": "Pravila Lekta paketa nad modelom dokumenta (JSON, ne docx), pokretanje po bloku s odgodom (pokriva B-Lekta-1, B-Lekta-3; val 8)."
+    "opis": "Pravila Lekta paketa nad modelom dokumenta (JSON, ne docx), pokretanje po bloku s odgodom. Dopuna 22. 12.: isto vrijedi za gramatiku; postojeći `grammarLint` radi po promijenjenom odlomku i ništa se ne šalje izvan aplikacije (pokriva B-Lekta-1, B-Lekta-3; val 8)."
   },
   {
     "id": "ED-POB-21",
@@ -352,7 +352,7 @@
       "ED-POB-06"
     ],
     "kriticno": false,
-    "opis": "Nalazi uz mjesto u tekstu: podcrtavanje, kartica s „Popravi”, razine, isključivanje pravila po radu (pokriva B-Lekta-2, B-Lekta-4; val 8)."
+    "opis": "Nalazi uz mjesto u tekstu: podcrtavanje, kartica s „Popravi”, razine, isključivanje pravila po radu. Dopuna 22. 12.: i gramatika se podcrtava u tekstu, uz „Popravi”, „Zanemari” i isključivanje; mjesto se traži po isječku dok Lekta ne vrati položaj (L-zadatak za Lektu, D-224) (pokriva B-Lekta-2, B-Lekta-4; val 8)."
   },
   {
     "id": "ED-POB-22",
@@ -764,10 +764,11 @@
       "ED-OGL-27",
       "ED-KRUG-01",
       "ED-POB-34",
-      "ED-POB-35-SRV"
+      "ED-POB-35-SRV",
+      "ED-POB-62"
     ],
     "kriticno": false,
-    "opis": "Uvoz: oblikovanje (indeks, eksponent, poveznica, podcrtano, razine popisa), slike i OMML formule (pokriva B-Uvoz-2, B-Uvoz-3; val 9)."
+    "opis": "Uvoz: oblikovanje (indeks, eksponent, poveznica, podcrtano, razine popisa), slike i OMML formule. Dopuna 22. 12.: slike i formule poslužitelj već čita, u rad ulaze kroz ED-POB-62; ovdje ostaje preostalo oblikovanje i potpis slike (pokriva B-Uvoz-2, B-Uvoz-3; val 9)."
   },
   {
     "id": "ED-POB-35-SRV",
@@ -781,10 +782,11 @@
     "deps": [
       "ED-OGL-27",
       "ED-KRUG-01",
-      "ED-POB-34-SRV"
+      "ED-POB-34-SRV",
+      "ED-POB-62-SRV"
     ],
     "kriticno": true,
-    "opis": "Ugovor i poslužiteljski dio za ED-POB-35, mora biti spojen prije WEB dijela (pokriva B-Uvoz-2, B-Uvoz-3; val 9)."
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-35, mora biti spojen prije WEB dijela. Dopuna 22. 12.: nadograđuje potvrdu uvoza iz ED-POB-62-SRV (pokriva B-Uvoz-2, B-Uvoz-3; val 9)."
   },
   {
     "id": "ED-POB-36",
@@ -801,7 +803,7 @@
       "ED-POB-36-SRV"
     ],
     "kriticno": false,
-    "opis": "Uvoz: komentari iz Worda, veća granica (10 MB) uz skeniranje, izvještaj uvoza po vrsti i mjestu (pokriva B-Uvoz-4, B-Uvoz-5, B-Uvoz-6; val 9)."
+    "opis": "Uvoz: komentari iz Worda, veća granica (10 MB) uz skeniranje, izvještaj uvoza po vrsti i mjestu. Dopuna 22. 12.: izvještaj navodi i izostavljena zaglavlja, podnožja, tekstne okvire i krajnje bilješke (pokriva B-Uvoz-4, B-Uvoz-5, B-Uvoz-6; val 9)."
   },
   {
     "id": "ED-POB-36-SRV",
@@ -818,7 +820,7 @@
       "ED-POB-35-SRV"
     ],
     "kriticno": true,
-    "opis": "Ugovor i poslužiteljski dio za ED-POB-36, mora biti spojen prije WEB dijela (pokriva B-Uvoz-4, B-Uvoz-5, B-Uvoz-6; val 9)."
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-36, mora biti spojen prije WEB dijela. Dopuna 22. 12.: sadržaj i autori Word komentara danas se namjerno ne čitaju (ADR K8), pa prvo treba odluka; dio zapisa rada ima granicu 2 MiB, što treba riješiti uz datoteku od 10 MB (pokriva B-Uvoz-4, B-Uvoz-5, B-Uvoz-6; val 9)."
   },
   {
     "id": "ED-POB-37",
@@ -938,10 +940,11 @@
       "ED-FAK-07-PSEUDOKOD",
       "ED-FAK-08-NUMERACIJA",
       "ED-FAK-10-RTL-JEZICI",
-      "ED-POB-42-SRV"
+      "ED-POB-42-SRV",
+      "ED-POB-65"
     ],
     "kriticno": false,
-    "opis": "Tablica: poravnanje po stupcu (i po decimalnoj točki); LaTeX tablica sa spajanjima, poravnanjem, zaglavljem i `longtable` (pokriva B-Tablice-1, B-Tablice-9; val 10)."
+    "opis": "Tablica: poravnanje po stupcu (i po decimalnoj točki); LaTeX tablica sa spajanjima, poravnanjem, zaglavljem i `longtable`. Dopuna 22. 12.: radi se nakon spremanja širina stupaca (ED-POB-65) (pokriva B-Tablice-1, B-Tablice-9; val 10)."
   },
   {
     "id": "ED-POB-42-SRV",
@@ -954,10 +957,11 @@
     "deps": [
       "ED-OGL-27",
       "ED-KRUG-01",
-      "ED-FAK-01-SRV"
+      "ED-FAK-01-SRV",
+      "ED-POB-65-SRV"
     ],
     "kriticno": false,
-    "opis": "Ugovor i poslužiteljski dio za ED-POB-42 (Word), mora biti spojen prije WEB dijela (pokriva B-Tablice-1, B-Tablice-9; val 10)."
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-42 (Word), mora biti spojen prije WEB dijela. Dopuna 22. 12.: poravnanje se dodaje uz širine stupaca iz ED-POB-65-SRV (pokriva B-Tablice-1, B-Tablice-9; val 10)."
   },
   {
     "id": "ED-POB-43",
@@ -1355,7 +1359,7 @@
       "ED-POB-58-SRV"
     ],
     "kriticno": false,
-    "opis": "Izvoz komentara u Word i ispis s margina (pokriva B-Komentari-3; val 11)."
+    "opis": "Izvoz komentara u Word i ispis s margina. Dopuna 22. 12.: komentari u Wordu su izbor pri izvozu, zadano isključen, uz upozorenje da primatelj vidi razgovor; predajna datoteka ih nikad ne sadrži (pokriva B-Komentari-3; val 11)."
   },
   {
     "id": "ED-POB-58-SRV",
@@ -1371,7 +1375,7 @@
       "ED-FAK-01-SRV"
     ],
     "kriticno": false,
-    "opis": "Ugovor i poslužiteljski dio za ED-POB-58, mora biti spojen prije WEB dijela (pokriva B-Komentari-3; val 11)."
+    "opis": "Ugovor i poslužiteljski dio za ED-POB-58, mora biti spojen prije WEB dijela. Dopuna 22. 12.: pravi Word komentari na označenom mjestu, samo kad je u zahtjevu traženo i samo oni koje korisnik smije vidjeti (pokriva B-Komentari-3; val 11)."
   },
   {
     "id": "ED-NOV-06",
@@ -1683,10 +1687,11 @@
     "deps": [
       "ED-OGL-27",
       "ED-KRUG-01",
-      "ED-POB-07"
+      "ED-POB-07",
+      "ED-POB-68"
     ],
     "kriticno": false,
-    "opis": "Zum teksta s pamćenjem po uređaju, opis postavke razmaka (disleksija), glas hr i tipke pauze u čitanju naglas (pokriva D-12, D-23, D-24; val 13)."
+    "opis": "Zum teksta s pamćenjem po uređaju, opis postavke razmaka (disleksija), glas hr i tipke pauze u čitanju naglas. Dopuna 22. 12.: radi se nakon ED-POB-68, jer dijele kontrolu zuma (pokriva D-12, D-23, D-24; val 13)."
   },
   {
     "id": "ED-POB-61",
@@ -1832,5 +1837,333 @@
     ],
     "kriticno": false,
     "opis": "Ugovor i poslužiteljski dio za ED-NOV-21, mora biti spojen prije WEB dijela (pokriva C-25; val 13)."
+  },
+  {
+    "id": "ED-POB-62",
+    "r": "WEB",
+    "linija": "oblak",
+    "paths": [
+      "packages/app/src/host/editor/import/",
+      "src/client/import.ts"
+    ],
+    "deps": [
+      "ED-POB-62-SRV"
+    ],
+    "kriticno": true,
+    "opis": "Uvoz Worda do kraja: potvrda uvoza unosi tablice, slike, formule i fusnote u rad, s oznakom `imported` (prvi dio B-Uvoz-3 (ostatak u POB-35); val 6)."
+  },
+  {
+    "id": "ED-POB-62-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "server/import/docx/",
+      "server/contracts",
+      "packages/contracts"
+    ],
+    "deps": [],
+    "kriticno": true,
+    "opis": "Potvrda uvoza za radove v4 i v5: ponovno poslana datoteka, provjera osnovne verzije, `appendDocxV4`, vezanje uvoza uz verziju; ponovljeni zahtjev ne stvara dvostruki unos. Poslužiteljski dio za ED-POB-62, mora biti spojen prije WEB dijela (prvi dio B-Uvoz-3 (ostatak u POB-35); val 6)."
+  },
+  {
+    "id": "ED-POB-63",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "src/components/editor/commands/messages.hr.ts"
+    ],
+    "deps": [
+      "ED-POB-63-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Novi radovi otvaraju se u novoj inačici dokumenta (v5); u starijem radu alat koji traži v5 kaže zašto nije dostupan. Stari radovi ostaju v4, bez pretvorbe (odluka 19. 12.) (pregled 22. 12.; val 6)."
+  },
+  {
+    "id": "ED-POB-63-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "db/main/migrations",
+      "server/contracts",
+      "packages/contracts"
+    ],
+    "deps": [],
+    "kriticno": true,
+    "opis": "`app.open_student_work` stvara novi tekstni rad kao v5 (danas v4); uvjet je da su uređivač, izvoz, pregled i usporedba potvrđeni na v5. Poslužiteljski dio za ED-POB-63, mora biti spojen prije WEB dijela (pregled 22. 12.; val 6)."
+  },
+  {
+    "id": "ED-POB-64",
+    "r": "WEB",
+    "linija": "oblak",
+    "paths": [
+      "packages/editor-core/src/document/document/"
+    ],
+    "deps": [
+      "ED-POB-64-SRV"
+    ],
+    "kriticno": true,
+    "opis": "Četiri neobavezna polja v5 odjednom: opis slike `alt`, širine stupaca `columnWidths`, tekst oko slike `wrap`, izvor grafikona `chartSource` (pregled 22. 12.; val 6)."
+  },
+  {
+    "id": "ED-POB-64-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "server/domain/document",
+      "docs/contracts",
+      "server/contracts",
+      "packages/contracts"
+    ],
+    "deps": [],
+    "kriticno": true,
+    "opis": "Validatori, koraci izmjene, zlatni primjeri i tekst ugovora za sva četiri polja; rad v4 s njima se odbija. `alt` je uvjet za spajanje WEB #2444. Poslužiteljski dio za ED-POB-64, mora biti spojen prije WEB dijela (pregled 22. 12.; val 6)."
+  },
+  {
+    "id": "ED-POB-65",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/table/ColumnPreview.tsx",
+      "packages/app/src/host/editor/table/table-edit.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-64",
+      "ED-POB-65-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Širine stupaca tablice spremaju se u rad (danas samo pregled) i prenose u Word (pregled 22. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-65-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "server/downloads/export",
+      "server/contracts",
+      "packages/contracts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-64-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Word izvoz: stvarne širine u `gridCol` umjesto jednakih i opis slike u `descr`. Poslužiteljski dio za ED-POB-65, mora biti spojen prije WEB dijela (pregled 22. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-66",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/image/ImagePlacement.tsx",
+      "packages/app/src/host/editor/image/messages.hr.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-64",
+      "ED-POB-66-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Tekst oko slike: izbor lijevo ili desno se sprema i vidi u tekstu; na 400 px slika je pune širine (pregled 22. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-66-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "server/downloads/export",
+      "server/contracts",
+      "packages/contracts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-64-SRV",
+      "ED-POB-65-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Word i ODT izvoz slike s tekstom oko nje (`wp:anchor`, `wrapSquare`). Poslužiteljski dio za ED-POB-66, mora biti spojen prije WEB dijela (pregled 22. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-67",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/table/table-chart.ts",
+      "packages/app/src/host/editor/table/useTableChart.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-64",
+      "ED-POB-65"
+    ],
+    "kriticno": false,
+    "opis": "Grafikon pamti tablicu iz koje je nastao; kad se tablica promijeni, nudi „Osvježi grafikon” (pregled 22. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-68",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/status/StatusZoom.tsx",
+      "packages/app/src/host/editor/toolbar/text-size.ts",
+      "packages/app/src/host/editor/paged/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01"
+    ],
+    "kriticno": false,
+    "opis": "Zum stranice: „Širina stranice” i „Cijela stranica” (danas se mijenja samo veličina teksta) (pregled 22. 12.; val 6)."
+  },
+  {
+    "id": "ED-POB-69",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/toolbar/view-menu.ts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-68"
+    ],
+    "kriticno": false,
+    "opis": "Jedan prozor „Prikaz” za sve načine prikaza, u stilu oglednog rada (pregled 22. 12.; val 6)."
+  },
+  {
+    "id": "ED-POB-70",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/paged/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-69"
+    ],
+    "kriticno": false,
+    "opis": "Dvije stranice jedna uz drugu, za prikaz A4 od 1250 px (pregled 22. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-71",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/split/",
+      "packages/app/src/host/editor/readonly/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-69"
+    ],
+    "kriticno": true,
+    "opis": "Podijeljeni prikaz: drugi dio istog rada samo za čitanje uz mjesto pisanja; evidencija se vodi samo iz glavnog uređivača (pregled 22. 12.; val 7)."
+  },
+  {
+    "id": "ED-POB-72",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/work-history/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-OGL-26"
+    ],
+    "kriticno": false,
+    "opis": "„Moje izmjene”: dodano i obrisano u odnosu na zadnju predanu ili pregledanu verziju, u samom tekstu; samo prikaz, ništa se ne sprema (pregled 22. 12.; val 8)."
+  },
+  {
+    "id": "ED-POB-73",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/editor-core/src/document/document/",
+      "packages/app/src/host/editor/comments/",
+      "packages/app/src/host/editor/export/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-57",
+      "ED-POB-72",
+      "ED-POB-73-SRV"
+    ],
+    "kriticno": true,
+    "opis": "Prave praćene izmjene: prijedlog kao zamjena teksta, prihvati ili odbij po izmjeni, izvoz u Word s autorom. Prvo kratki nacrt i Danielova odluka, tek onda kod (pokriva B-Komentari-2; val 11)."
+  },
+  {
+    "id": "ED-POB-73-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "db/main/migrations",
+      "server/downloads/export",
+      "server/contracts",
+      "packages/contracts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-58-SRV"
+    ],
+    "kriticno": true,
+    "opis": "Zapis izmjene s autorom, prihvaćanje kao unos „iz prijedloga mentora”, Word `w:ins` i `w:del`; počinje tek nakon odluke o nacrtu. Poslužiteljski dio za ED-POB-73, mora biti spojen prije WEB dijela (pokriva B-Komentari-2; val 11)."
+  },
+  {
+    "id": "ED-POB-74",
+    "r": "WEB",
+    "linija": "lab-editor",
+    "paths": [
+      "packages/app/src/host/editor/footnote/",
+      "packages/editor-core/src/document/document/"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-38",
+      "ED-POB-74-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Fusnote: brojanje iz početka po poglavlju i krajnje bilješke, samo za fakultete koji ih traže (Lekta bilješke na kraju dokumenta inače prijavljuje kao pogrešku) (pokriva B-Fusnote-4; val 13)."
+  },
+  {
+    "id": "ED-POB-74-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "server/downloads/export",
+      "server/import/docx/",
+      "server/contracts",
+      "packages/contracts"
+    ],
+    "deps": [
+      "ED-OGL-27",
+      "ED-KRUG-01",
+      "ED-POB-38-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Postavka bilješki u ugovoru, uvoz i izvoz krajnjih bilješki u Wordu. Poslužiteljski dio za ED-POB-74, mora biti spojen prije WEB dijela (pokriva B-Fusnote-4; val 13)."
+  },
+  {
+    "id": "ED-POB-75-SRV",
+    "r": "SRV",
+    "linija": "posluzitelj",
+    "paths": [
+      "server/import/docx/"
+    ],
+    "deps": [
+      "ED-POB-62-SRV"
+    ],
+    "kriticno": false,
+    "opis": "Automatski test izvoza i ponovnog uvoza na sintetičnom radu; popis dopuštenih gubitaka stoji u testu (pregled 22. 12.; val 7)."
   }
 ]
