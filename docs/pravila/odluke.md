@@ -25,10 +25,10 @@ Izvor: `D:\Ductura\CLAUDE.md`, 22. 12. 2026. Oznake: **ostaje** = isto značenje
 | O18 | Design Studio spaja sam (4. 12.) | ostaje | §4, uloga Ostali web |
 | O19 | Spajanje sa sažimanjem commitova (7. 12.) | ostaje | uloga Ostali web |
 | O20 | Dizajn samo kroz vlak (12. 12.) | ostaje | uloga Ostali web |
-| O21 | Kritični dizajn traži odobrenje (4. 12.) | ostaje | §4, uloga Ostali web |
+| O21 | Kritični dizajn traži odobrenje (4. 12.) | PROMIJENJENO: odobrenje ostaje i kad bez sukoba uđe samo novi `main` (Daniel 22. 12.) | §4, uloga Ostali web |
 | O22 | Editorske sesije spajaju same (19. 12.) | PROMIJENJENO | spaja orkestrator, §4 |
-| O23 | Lab spaja sam (12. 12.) | ostaje | §4 |
-| O24 | Studio spaja sam (22. 12.) | ostaje | §4 |
+| O23 | Lab spaja sam (12. 12.) | PROMIJENJENO: isto kao O21 | §4 |
+| O24 | Studio spaja sam (22. 12.) | PROMIJENJENO: isto kao O21 | §4 |
 | O25 | Nekritično bez recenzenta (26. 11.) | ostaje | §4 |
 | O26 | Brže spajanje, četiri mjere (22. 12.) | ostaje | §3, §4 |
 | O27 | Granica 12 i 6 PR-ova (22. 12.) | ostaje | §4 |
