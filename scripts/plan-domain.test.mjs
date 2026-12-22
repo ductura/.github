@@ -47,9 +47,9 @@ export const foreignDomainsInBytes = (bytes) => {
 };
 
 /**
- * Names in the unmodified editor packages that only look like domains: browser
+ * Names in the approved prototypes that only look like domains: browser
  * storage keys and one format version. Each entry is one exact name in one
- * exact file. The packages stay byte for byte as delivered (SHA256SUMS), so the
+ * exact file. The prototypes are not edited to fit this test, so the
  * names are listed here instead of being renamed there. The part after
  * "ductura." stands alone, so this file never names a finding itself.
  */
@@ -60,7 +60,14 @@ const STORAGE_NAMES = new Set([
   ["prototipovi/editor-nastavnik-predano/dist/studio/core.js", "studio30.v1.p"],
   ["prototipovi/editor-nastavnik-predano/dist/studio/core.js", "studio30.v1"],
   ["prototipovi/editor-nastavnik-predano/dist/studio/portable.js", "continue.1"],
-  ["prototipovi/editor-student/dist/model.js", "student.prototype.v1"],
+  ["prototipovi/editor-student-predano/napravi.cjs", "final-reader.v1.lana"],
+  ["prototipovi/editor-student-predano/napravi.cjs", "student-submitted.v1.lana"],
+  ["prototipovi/editor-student-predano/predaja/student.js", "student-submitted.v1.lana"],
+  ["prototipovi/editor-student-predano/predaja/student.js", "final-look"],
+  ["prototipovi/editor-student-predano/snimi.cjs", "final-look"],
+  ["prototipovi/studio-nastavnik/napravi.cjs", "final-reader.v1.lana"],
+  ["prototipovi/studio-nastavnik/napravi.cjs", "studio-teacher.v1.lana"],
+  ["prototipovi/studio-nastavnik/snimi.cjs", "final-look"],
 ].map(([file, rest]) => `${file}: ductura.${rest}`));
 
 /** Findings in one tracked file as "file: name", without the exact names listed above. */

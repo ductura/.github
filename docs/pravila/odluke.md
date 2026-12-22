@@ -61,3 +61,4 @@ Izvor: `D:\Ductura\CLAUDE.md`, 22. 12. 2026. Oznake: **ostaje** = isto značenje
 | Z10 | Ne gase se tuđi procesi | ostaje | §6 |
 | Z11 | Novi posao prvo u red | ostaje | §3 |
 | Z12 | Izvor izgleda | ostaje | §13 |
+| Z13 | Prototipovi (Daniel, 22. 12.): ostaje ono od 21. i 22. 12., staro se briše; aplikacija mora biti identična | zamjenjuje pakete Ductura_Student i Ductura_Editor_V2_1 | §13 |

@@ -102,7 +102,7 @@ Novih komponenti ne treba. Treba jedna zajednička React ljuska, „StudioProzor
   - analitika ustanove i nastavnika;
   - `NADZOR-PRIJEDLOG.md`;
   - rokovi čuvanja podataka;
-  - `prototipovi/inventar/INVENTAR-{student,nastavnik,editor}.md`.
+  - `INVENTAR-{student,nastavnik,editor}.md` ([povijest repozitorija](https://github.com/ductura/.github/tree/12410d841eacd4edbf5165c776adb18d4d4672b3/prototipovi/inventar); uklonjeno 22. 12. 2026.).
 - Ovaj plan je zato prvi zapis o Studiju. Daniel je 19. 12. odobrio; zadaci S1–S7 idu u `red.json`.
 
 Postojećih 9 e2e testova Studija ostaje. Svaki ulaz dobiva jedan e2e: otvori, pa je li početni alat ispravan, pa zatvori.
