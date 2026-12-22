@@ -1,7 +1,7 @@
 # Shared label list for Ductura repositories (DAN-746, T-0.1).
 # Source: labels of danielrisavi77-create/Ductus on 2026-11-14; colours lowercased.
-# New here: risk:* (Ductus has only an undescribed "critical") and the
-# area:docs description (empty in Ductus).
+# New here: risk:* (Ductus has only an undescribed "critical").
+# DAN-1117: repo scope replaces area:* in Ductura; the old Ductus is unchanged.
 #
 # Strict YAML subset read by scripts/labels.mjs: name, color and description
 # are double-quoted (only \" and \\ escapes), group is a bare word. Check with
@@ -21,35 +21,6 @@ labels:
     color: "b60205"
     description: "Rizik critical: identitet, ovlasti, evidencija, predaja, workflowi; review i QA"
     group: risk
-  # area
-  - name: "area:auth"
-    color: "1d76db"
-    description: "Područje: prijava i ovlasti"
-    group: area
-  - name: "area:ci"
-    color: "1d76db"
-    description: "CI, GitHub Actions workflowi, gate provjere"
-    group: area
-  - name: "area:db"
-    color: "1d76db"
-    description: "Područje: baza"
-    group: area
-  - name: "area:docs"
-    color: "ededed"
-    description: "Područje: dokumentacija"
-    group: area
-  - name: "area:platforma"
-    color: "1d76db"
-    description: "Razvojna platforma, alati, demo stog, botovi"
-    group: area
-  - name: "area:sync"
-    color: "1d76db"
-    description: "Područje: sinkronizacija"
-    group: area
-  - name: "area:ui"
-    color: "1d76db"
-    description: "Područje: sučelje"
-    group: area
   # role
   - name: "role:backend"
     color: "5319e7"

@@ -1,0 +1,606 @@
+{
+  "od": "2021-01-01",
+  "najmanje": 3,
+  "casopisi": [
+    {
+      "set": "journal:1",
+      "name": "Croatica Chemica Acta",
+      "na_prvoj_stranici": 38,
+      "od": 100
+    },
+    {
+      "set": "journal:3",
+      "name": "Kemija u industriji",
+      "na_prvoj_stranici": 32,
+      "od": 100
+    },
+    {
+      "set": "journal:7",
+      "name": "Arhiv za higijenu rada i toksikologiju",
+      "na_prvoj_stranici": 74,
+      "od": 100
+    },
+    {
+      "set": "journal:14",
+      "name": "Drvna industrija",
+      "na_prvoj_stranici": 100,
+      "od": 100
+    },
+    {
+      "set": "journal:15",
+      "name": "Radovi",
+      "na_prvoj_stranici": 22,
+      "od": 32
+    },
+    {
+      "set": "journal:30",
+      "name": "Sigurnost",
+      "na_prvoj_stranici": 47,
+      "od": 100
+    },
+    {
+      "set": "journal:37",
+      "name": "Cris",
+      "na_prvoj_stranici": 9,
+      "od": 100
+    },
+    {
+      "set": "journal:43",
+      "name": "Colloquia Maruliana",
+      "na_prvoj_stranici": 9,
+      "od": 88
+    },
+    {
+      "set": "journal:45",
+      "name": "Prilozi Instituta za arheologiju u Zagrebu",
+      "na_prvoj_stranici": 52,
+      "od": 84
+    },
+    {
+      "set": "journal:46",
+      "name": "Annales Instituti Archaeologici",
+      "na_prvoj_stranici": 82,
+      "od": 95
+    },
+    {
+      "set": "journal:47",
+      "name": "Hrvatski geografski glasnik",
+      "na_prvoj_stranici": 64,
+      "od": 78
+    },
+    {
+      "set": "journal:51",
+      "name": "Natura Croatica",
+      "na_prvoj_stranici": 11,
+      "od": 100
+    },
+    {
+      "set": "journal:68",
+      "name": "Metalurgija",
+      "na_prvoj_stranici": 7,
+      "od": 100
+    },
+    {
+      "set": "journal:76",
+      "name": "KoG",
+      "na_prvoj_stranici": 14,
+      "od": 36
+    },
+    {
+      "set": "journal:84",
+      "name": "Revija za sociologiju",
+      "na_prvoj_stranici": 62,
+      "od": 100
+    },
+    {
+      "set": "journal:89",
+      "name": "FLUMINENSIA",
+      "na_prvoj_stranici": 68,
+      "od": 84
+    },
+    {
+      "set": "journal:94",
+      "name": "Rudarsko-geološko-naftni zbornik",
+      "na_prvoj_stranici": 100,
+      "od": 100
+    },
+    {
+      "set": "journal:112",
+      "name": "Građevinar",
+      "na_prvoj_stranici": 100,
+      "od": 100
+    },
+    {
+      "set": "journal:122",
+      "name": "Scrinia Slavonica",
+      "na_prvoj_stranici": 51,
+      "od": 100
+    },
+    {
+      "set": "journal:124",
+      "name": "Socijalna ekologija",
+      "na_prvoj_stranici": 52,
+      "od": 100
+    },
+    {
+      "set": "journal:126",
+      "name": "NAŠE MORE",
+      "na_prvoj_stranici": 3,
+      "od": 100
+    },
+    {
+      "set": "journal:148",
+      "name": "Peristil",
+      "na_prvoj_stranici": 84,
+      "od": 100
+    },
+    {
+      "set": "journal:150",
+      "name": "Geoadria",
+      "na_prvoj_stranici": 41,
+      "od": 75
+    },
+    {
+      "set": "journal:151",
+      "name": "Ekonomska misao i praksa",
+      "na_prvoj_stranici": 100,
+      "od": 100
+    },
+    {
+      "set": "journal:153",
+      "name": "Disputatio philosophica",
+      "na_prvoj_stranici": 3,
+      "od": 53
+    },
+    {
+      "set": "journal:161",
+      "name": "Magistra Iadertina",
+      "na_prvoj_stranici": 39,
+      "od": 85
+    },
+    {
+      "set": "journal:164",
+      "name": "Croatica et Slavica Iadertina",
+      "na_prvoj_stranici": 52,
+      "od": 100
+    },
+    {
+      "set": "journal:171",
+      "name": "Senjski zbornik",
+      "na_prvoj_stranici": 60,
+      "od": 76
+    },
+    {
+      "set": "journal:183",
+      "name": "Crkva u svijetu",
+      "na_prvoj_stranici": 59,
+      "od": 100
+    },
+    {
+      "set": "journal:185",
+      "name": "Food Technology and Biotechnology",
+      "na_prvoj_stranici": 96,
+      "od": 100
+    },
+    {
+      "set": "journal:186",
+      "name": "Medicina Fluminensis",
+      "na_prvoj_stranici": 71,
+      "od": 100
+    },
+    {
+      "set": "journal:188",
+      "name": "Kairos",
+      "na_prvoj_stranici": 44,
+      "od": 100
+    },
+    {
+      "set": "journal:191",
+      "name": "Libellarium",
+      "na_prvoj_stranici": 52,
+      "od": 72
+    },
+    {
+      "set": "journal:195",
+      "name": "Archaeologia Adriatica",
+      "na_prvoj_stranici": 75,
+      "od": 81
+    },
+    {
+      "set": "journal:202",
+      "name": "Jezikoslovlje",
+      "na_prvoj_stranici": 66,
+      "od": 90
+    },
+    {
+      "set": "journal:225",
+      "name": "Acta medico-historica Adriatica",
+      "na_prvoj_stranici": 21,
+      "od": 43
+    },
+    {
+      "set": "journal:231",
+      "name": "Hrvatski časopis za prehrambenu tehnologiju, biotehnologiju i nutricionizam",
+      "na_prvoj_stranici": 5,
+      "od": 59
+    },
+    {
+      "set": "journal:235",
+      "name": "Acta Iadertina",
+      "na_prvoj_stranici": 19,
+      "od": 64
+    },
+    {
+      "set": "journal:249",
+      "name": "Služba Božja",
+      "na_prvoj_stranici": 11,
+      "od": 100
+    },
+    {
+      "set": "journal:250",
+      "name": "Jahr",
+      "na_prvoj_stranici": 27,
+      "od": 45
+    },
+    {
+      "set": "journal:268",
+      "name": "Croatian Studies Review",
+      "na_prvoj_stranici": 4,
+      "od": 34
+    },
+    {
+      "set": "journal:278",
+      "name": "Oeconomica Jadertina",
+      "na_prvoj_stranici": 58,
+      "od": 94
+    },
+    {
+      "set": "journal:287",
+      "name": "Riječki teološki časopis",
+      "na_prvoj_stranici": 6,
+      "od": 32
+    },
+    {
+      "set": "journal:292",
+      "name": "Cardiologia Croatica",
+      "na_prvoj_stranici": 5,
+      "od": 100
+    },
+    {
+      "set": "journal:300",
+      "name": "Acta Medica Croatica",
+      "na_prvoj_stranici": 52,
+      "od": 100
+    },
+    {
+      "set": "journal:311",
+      "name": "Policija i sigurnost",
+      "na_prvoj_stranici": 59,
+      "od": 100
+    },
+    {
+      "set": "journal:326",
+      "name": "Političke analize",
+      "na_prvoj_stranici": 8,
+      "od": 82
+    },
+    {
+      "set": "journal:346",
+      "name": "Ars Adriatica",
+      "na_prvoj_stranici": 67,
+      "od": 100
+    },
+    {
+      "set": "journal:363",
+      "name": "Socijalna psihijatrija",
+      "na_prvoj_stranici": 68,
+      "od": 100
+    },
+    {
+      "set": "journal:367",
+      "name": "Studia lexicographica",
+      "na_prvoj_stranici": 18,
+      "od": 100
+    },
+    {
+      "set": "journal:369",
+      "name": "Croatica",
+      "na_prvoj_stranici": 45,
+      "od": 100
+    },
+    {
+      "set": "journal:376",
+      "name": "Miscellanea Hadriatica et Mediterranea",
+      "na_prvoj_stranici": 23,
+      "od": 34
+    },
+    {
+      "set": "journal:381",
+      "name": "Anafora",
+      "na_prvoj_stranici": 74,
+      "od": 100
+    },
+    {
+      "set": "journal:393",
+      "name": "Glasnik Hrvatskog botaničkog društva",
+      "na_prvoj_stranici": 58,
+      "od": 100
+    },
+    {
+      "set": "journal:416",
+      "name": "Vinodolski zbornik",
+      "na_prvoj_stranici": 13,
+      "od": 100
+    },
+    {
+      "set": "journal:417",
+      "name": "Časopis za povijest Zapadne Hrvatske",
+      "na_prvoj_stranici": 9,
+      "od": 37
+    },
+    {
+      "set": "journal:422",
+      "name": "Zbornik Lovranšćine",
+      "na_prvoj_stranici": 29,
+      "od": 62
+    },
+    {
+      "set": "journal:425",
+      "name": "Educatio biologiae",
+      "na_prvoj_stranici": 48,
+      "od": 49
+    },
+    {
+      "set": "journal:428",
+      "name": "Larus - Godišnjak Zavoda za ornitologiju Hrvatske akademije znanosti i umjetnosti",
+      "na_prvoj_stranici": 49,
+      "od": 63
+    },
+    {
+      "set": "journal:448",
+      "name": "Strani jezici",
+      "na_prvoj_stranici": 40,
+      "od": 100
+    },
+    {
+      "set": "journal:463",
+      "name": "Psihoterapija",
+      "na_prvoj_stranici": 39,
+      "od": 82
+    },
+    {
+      "set": "journal:472",
+      "name": "Strategos",
+      "na_prvoj_stranici": 55,
+      "od": 78
+    },
+    {
+      "set": "journal:477",
+      "name": "Bilten Hrvatskog društva za medicinsku informatiku (Online)",
+      "na_prvoj_stranici": 25,
+      "od": 66
+    },
+    {
+      "set": "journal:478",
+      "name": "Vjesnik za arheologiju i historiju dalmatinsku",
+      "na_prvoj_stranici": 57,
+      "od": 65
+    },
+    {
+      "set": "journal:483",
+      "name": "Zbornik sveučilišta Libertas",
+      "na_prvoj_stranici": 9,
+      "od": 84
+    },
+    {
+      "set": "journal:495",
+      "name": "e-Zbornik, elektronički zbornik radova Građevinskog fakulteta",
+      "na_prvoj_stranici": 78,
+      "od": 78
+    },
+    {
+      "set": "journal:510",
+      "name": "Odgojno-obrazovne teme",
+      "na_prvoj_stranici": 10,
+      "od": 89
+    },
+    {
+      "set": "journal:516",
+      "name": "Knjižničarstvo",
+      "na_prvoj_stranici": 33,
+      "od": 98
+    },
+    {
+      "set": "journal:517",
+      "name": "Geografski horizont",
+      "na_prvoj_stranici": 44,
+      "od": 100
+    },
+    {
+      "set": "journal:525",
+      "name": "MemorabiLika",
+      "na_prvoj_stranici": 25,
+      "od": 66
+    },
+    {
+      "set": "journal:526",
+      "name": "South Eastern European Journal of Communication",
+      "na_prvoj_stranici": 7,
+      "od": 100
+    },
+    {
+      "set": "journal:530",
+      "name": "Knjižničar/Knjižničarka",
+      "na_prvoj_stranici": 13,
+      "od": 54
+    },
+    {
+      "set": "journal:545",
+      "name": "Hrvatski časopis zdravstvenih znanosti",
+      "na_prvoj_stranici": 66,
+      "od": 100
+    },
+    {
+      "set": "journal:546",
+      "name": "Mjera",
+      "na_prvoj_stranici": 29,
+      "od": 89
+    },
+    {
+      "set": "journal:551",
+      "name": "Novi uvez",
+      "na_prvoj_stranici": 59,
+      "od": 100
+    },
+    {
+      "set": "journal:554",
+      "name": "Nastavnička revija",
+      "na_prvoj_stranici": 7,
+      "od": 100
+    },
+    {
+      "set": "journal:557",
+      "name": "Suvremeni Mediteran",
+      "na_prvoj_stranici": 3,
+      "od": 29
+    },
+    {
+      "set": "journal:558",
+      "name": "Bjelovarski učitelj",
+      "na_prvoj_stranici": 15,
+      "od": 100
+    },
+    {
+      "set": "journal:563",
+      "name": "ET²eR – ekonomija, turizam, telekomunikacije i računarstvo",
+      "na_prvoj_stranici": 82,
+      "od": 100
+    },
+    {
+      "set": "journal:565",
+      "name": "Arheološki radovi i rasprave",
+      "na_prvoj_stranici": 77,
+      "od": 100
+    },
+    {
+      "set": "journal:567",
+      "name": "SPONDE",
+      "na_prvoj_stranici": 4,
+      "od": 76
+    },
+    {
+      "set": "journal:580",
+      "name": "Svjedok",
+      "na_prvoj_stranici": 23,
+      "od": 73
+    },
+    {
+      "set": "journal:584",
+      "name": "Glasnik Hrvatskog katoličkog liječničkog društva",
+      "na_prvoj_stranici": 39,
+      "od": 40
+    },
+    {
+      "set": "journal:586",
+      "name": "Zbornik Umjetničke akademije u Splitu",
+      "na_prvoj_stranici": 21,
+      "od": 42
+    },
+    {
+      "set": "journal:588",
+      "name": "Podplješivički graničari",
+      "na_prvoj_stranici": 30,
+      "od": 51
+    },
+    {
+      "set": "journal:591",
+      "name": "Paviljon",
+      "na_prvoj_stranici": 18,
+      "od": 31
+    },
+    {
+      "set": "journal:593",
+      "name": "Prirodoslovlje",
+      "na_prvoj_stranici": 37,
+      "od": 61
+    },
+    {
+      "set": "journal:594",
+      "name": "Odgojitelj i učitelj",
+      "na_prvoj_stranici": 19,
+      "od": 22
+    },
+    {
+      "set": "journal:599",
+      "name": "ANNALES MEDICINAE URGENTIS",
+      "na_prvoj_stranici": 19,
+      "od": 23
+    },
+    {
+      "set": "journal:611",
+      "name": "MIANU – Science and Practice (SAP)",
+      "na_prvoj_stranici": 7,
+      "od": 51
+    },
+    {
+      "set": "journal:612",
+      "name": "KAČIĆ",
+      "na_prvoj_stranici": 9,
+      "od": 10
+    },
+    {
+      "set": "journal:614",
+      "name": "Dispozitiv",
+      "na_prvoj_stranici": 3,
+      "od": 20
+    },
+    {
+      "set": "journal:618",
+      "name": "Školski knjižničar",
+      "na_prvoj_stranici": 3,
+      "od": 21
+    },
+    {
+      "set": "journal:619",
+      "name": "Filozofski savjetnik",
+      "na_prvoj_stranici": 16,
+      "od": 40
+    },
+    {
+      "set": "journal:620",
+      "name": "Anamnesis",
+      "na_prvoj_stranici": 4,
+      "od": 65
+    },
+    {
+      "set": "journal:621",
+      "name": "Ban Dvor",
+      "na_prvoj_stranici": 8,
+      "od": 12
+    },
+    {
+      "set": "journal:625",
+      "name": "Bioznalac",
+      "na_prvoj_stranici": 35,
+      "od": 35
+    }
+  ],
+  "iskljuceni": [
+    {
+      "set": "journal:625",
+      "name": "Bioznalac",
+      "razlog": "podnaslov: „časopis učeničkih istraživanja iz biologije”; objavljuje učeničke radove"
+    },
+    {
+      "set": "journal:619",
+      "name": "Filozofski savjetnik",
+      "razlog": "opis na Hrčku: prihvaća radove studenata diplomskih studija"
+    },
+    {
+      "set": "journal:517",
+      "name": "Geografski horizont",
+      "razlog": "opis na Hrčku: prati učenička natjecanja; isključen iz opreza"
+    }
+  ],
+  "provjera": "Opis svakog časopisa na Hrčku pretražen je 18. 12. 2026. za „student”, „učenik”, „doktorand”, „diplomski” i „završni”; pogoci su pregledani ručno, a Anafora (studenti kao čitatelji) i usputni pogoci („završna verzija”, „završni tekst”) ostaju."
+}

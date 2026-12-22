@@ -1,0 +1,183 @@
+{
+  "opis": "Izmišljeni ulomci za korpus RAZ-1: nijedan nije iz stvarnog rada, a imena autora u navodima su izmišljena. Oznaku svake rečenice dala je Studentska sesija pri pisanju (izvor oznake: izmisljeno). Služe kao primjeri oznaka koje su u sažecima rijetke (definicija, tvrdnja s izvorom, ograničenje).",
+  "radovi": [
+    {
+      "id": "izm-01",
+      "naslov": "Navike čitanja u gradskim knjižnicama",
+      "recenice": [
+        ["Čitanje u slobodno vrijeme posljednjih je desetljeća predmet brojnih rasprava.", "tvrdnja_bez_izvora"],
+        ["Prema Vrančaku (2017), broj posudbi u gradskim knjižnicama pada već petnaest godina.", "tvrdnja_s_izvorom"],
+        ["Cilj je ovog rada utvrditi koliko često odrasli korisnici posuđuju knjige i zašto.", "teza"],
+        ["Pod pojmom redovitog čitatelja podrazumijeva se osoba koja posudi barem jednu knjigu mjesečno.", "definicija"],
+        ["Podaci su prikupljeni anketom među 412 korisnika triju gradskih knjižnica.", "metoda"],
+        ["Rezultati pokazuju da redoviti čitatelji čine 38 % ispitanika.", "rezultat"],
+        ["Najčešći razlog posudbe bio je odmor od posla, a ne obrazovanje.", "rezultat"],
+        ["Uzorak je ograničen na tri grada, pa se nalazi ne mogu poopćiti na cijelu zemlju.", "ogranicenje"],
+        ["Zaključuje se da knjižnice trebaju više programa za odrasle čitatelje.", "zakljucak"]
+      ]
+    },
+    {
+      "id": "izm-02",
+      "naslov": "Potrošnja vode u kućanstvima",
+      "recenice": [
+        ["Voda je resurs čija se vrijednost često podcjenjuje.", "tvrdnja_bez_izvora"],
+        ["Istraživanja u susjednim zemljama pokazala su sezonske razlike u potrošnji (Lukač i Ferk, 2020).", "tvrdnja_s_izvorom"],
+        ["Rad se bavi pitanjem mijenja li se potrošnja vode nakon uvođenja pametnih brojila.", "teza"],
+        ["Pametno brojilo definira se kao uređaj koji svakih sat vremena bilježi i šalje potrošnju.", "definicija"],
+        ["Potrošnja je mjerena u 85 kućanstava tijekom dvanaest mjeseci.", "metoda"],
+        ["Za usporedbu razdoblja prije i poslije ugradnje korišten je t-test za zavisne uzorke.", "metoda"],
+        ["Nakon ugradnje prosječna se mjesečna potrošnja smanjila za 11 %.", "rezultat"],
+        ["Razlika je statistički značajna (p < 0,01).", "rezultat"],
+        ["Kućanstva nisu nasumično odabrana, što je glavno ograničenje istraživanja.", "ogranicenje"],
+        ["Na temelju rezultata preporučuje se postupno uvođenje brojila u cijelom gradu.", "zakljucak"]
+      ]
+    },
+    {
+      "id": "izm-03",
+      "naslov": "Pojam digitalne pismenosti",
+      "recenice": [
+        ["Digitalna pismenost u javnim se raspravama koristi u vrlo različitim značenjima.", "tvrdnja_bez_izvora"],
+        ["Digitalna pismenost definira se kao sposobnost pronalaženja, procjene i stvaranja informacija u digitalnom okruženju.", "definicija"],
+        ["Tomić-Bralo (2015) razlikuje tehničku, informacijsku i kritičku sastavnicu tog pojma.", "tvrdnja_s_izvorom"],
+        ["Neki autori pojam proširuju i na sigurnost na mreži [4, 7].", "tvrdnja_s_izvorom"],
+        ["U ovom se radu propituje je li takvo proširenje korisno za nastavu.", "teza"],
+        ["Analizirano je dvadeset nastavnih programa iz pet zemalja.", "metoda"],
+        ["U većini programa sigurnost na mreži pojavljuje se kao zaseban predmet, a ne kao dio pismenosti.", "rezultat"],
+        ["Programi su analizirani samo na engleskom i hrvatskom jeziku.", "ogranicenje"],
+        ["Prema tome, uže je određenje pojma prikladnije za planiranje nastave.", "zakljucak"]
+      ]
+    },
+    {
+      "id": "izm-04",
+      "naslov": "Buka i koncentracija učenika",
+      "recenice": [
+        ["Razredi u starim školskim zgradama često su izloženi buci s ulice.", "tvrdnja_bez_izvora"],
+        ["Ranija su istraživanja povezala buku sa slabijim pamćenjem kod djece (Sertić et al., 2018).", "tvrdnja_s_izvorom"],
+        ["Hipoteza je rada da buka iznad 55 dB smanjuje uspjeh u zadacima pažnje.", "teza"],
+        ["U eksperimentu je sudjelovalo 120 učenika četvrtih razreda.", "metoda"],
+        ["Učenici su rješavali isti zadatak u tihoj i u bučnoj prostoriji, nasumičnim redoslijedom.", "metoda"],
+        ["U bučnoj su prostoriji učenici točno riješili u prosjeku četiri zadatka manje.", "rezultat"],
+        ["Učinak je bio veći kod mlađih učenika nego kod starijih.", "rezultat"],
+        ["Mjerenje je trajalo samo jedan dan, pa dugoročni učinak ostaje nepoznat.", "ogranicenje"],
+        ["Buduća istraživanja trebala bi pratiti iste učenike kroz cijelu školsku godinu.", "ogranicenje"],
+        ["Rezultati upućuju na potrebu zvučne izolacije učionica uz prometne ulice.", "zakljucak"]
+      ]
+    },
+    {
+      "id": "izm-05",
+      "naslov": "Sezonski rad u turizmu",
+      "recenice": [
+        ["Turizam je za obalne općine najvažniji izvor prihoda.", "tvrdnja_bez_izvora"],
+        ["Sezonski radnik je osoba zaposlena na određeno vrijeme samo tijekom turističke sezone.", "definicija"],
+        ["Prema Grubišić-Zorku (2016), udio sezonskih radnika iz drugih regija stalno raste.", "tvrdnja_s_izvorom"],
+        ["Svrha istraživanja je opisati uvjete smještaja sezonskih radnika.", "teza"],
+        ["Provedeno je 30 polustrukturiranih intervjua s radnicima i poslodavcima.", "metoda"],
+        ["Intervjui su snimljeni, prepisani i kodirani tematskom analizom.", "metoda"],
+        ["Većina sugovornika navela je da dijeli sobu s troje ili više kolega.", "rezultat"],
+        ["Poslodavci su smještaj češće opisivali kao privremeno rješenje nego kao dio plaće.", "rezultat"],
+        ["Sugovornici su pronađeni preporukom, pa uzorak nije reprezentativan.", "ogranicenje"],
+        ["Rad zaključuje da bi propisi o smještaju trebali obuhvatiti i sezonske radnike.", "zakljucak"]
+      ]
+    },
+    {
+      "id": "izm-06",
+      "naslov": "Gradski bicikli i promet",
+      "recenice": [
+        ["Sustavi javnih bicikala uvedeni su u mnogim europskim gradovima.", "tvrdnja_bez_izvora"],
+        ["Javni bicikl označava vozilo koje korisnik iznajmljuje na jednoj postaji i vraća na drugoj.", "definicija"],
+        ["Autori ranijih studija tvrde da takvi sustavi smanjuju broj kratkih vožnji automobilom (Pavišić, 2019).", "tvrdnja_s_izvorom"],
+        ["Ovaj rad ispituje vrijedi li ta tvrdnja za grad srednje veličine.", "teza"],
+        ["Korišteni su anonimni podaci o 18 000 najmova iz jedne godine.", "metoda"],
+        ["Prosječna vožnja trajala je 14 minuta.", "rezultat"],
+        ["Najviše najmova zabilježeno je radnim danom između 7 i 9 sati.", "rezultat"],
+        ["Podaci ne govore čime bi korisnici putovali da bicikla nema.", "ogranicenje"],
+        ["Sustav je stoga koristan ponajprije za putovanja na posao.", "zakljucak"]
+      ]
+    },
+    {
+      "id": "izm-07",
+      "naslov": "Uloga bilješki u učenju",
+      "recenice": [
+        ["Pisanje bilješki jedna je od najstarijih tehnika učenja.", "tvrdnja_bez_izvora"],
+        ["Neka istraživanja pokazuju da bilješke pisane rukom bolje pomažu pamćenju od onih tipkanih (Herceg i Vuk, 2014).", "tvrdnja_s_izvorom"],
+        ["Drugi autori tu razliku nisu potvrdili [2].", "tvrdnja_s_izvorom"],
+        ["Istraživačko pitanje glasi: ovisi li korist od bilješki o vrsti gradiva?", "teza"],
+        ["Studenti su nasumično podijeljeni u dvije skupine, od kojih je jedna pisala rukom, a druga tipkala.", "metoda"],
+        ["Znanje je provjereno istim testom tjedan dana kasnije.", "metoda"],
+        ["Kod pojmovnog gradiva skupina koja je pisala rukom imala je bolji uspjeh.", "rezultat"],
+        ["Kod činjeničnog gradiva razlike nije bilo.", "rezultat"],
+        ["Test je obuhvatio samo jedno predavanje.", "ogranicenje"],
+        ["Korist od bilješki čini se većom kada gradivo traži razumijevanje, a ne samo pamćenje.", "zakljucak"]
+      ]
+    },
+    {
+      "id": "izm-08",
+      "naslov": "Kratka povijest jednog trga",
+      "recenice": [
+        ["Trg je nastao u 18. stoljeću kao sajmište ispred gradskih vrata.", "tvrdnja_bez_izvora"],
+        ["Prema gradskim zapisnicima, prve stalne kuće sagrađene su oko 1780. godine.", "tvrdnja_s_izvorom"],
+        ["Ovdje se pokušava rekonstruirati kako se mijenjala namjena trga.", "teza"],
+        ["Pregledani su katastarski planovi, razglednice i novinski članci.", "metoda"],
+        ["Između dvaju ratova trg je služio kao parkiralište.", "rezultat"],
+        ["Pješačka zona uređena je tek krajem 20. stoljeća.", "rezultat"],
+        ["Za razdoblje prije 1850. sačuvano je malo izvora.", "ogranicenje"],
+        ["Namjena trga uvijek je slijedila promjene u prometu, a ne obrnuto.", "zakljucak"]
+      ]
+    },
+    {
+      "id": "izm-09",
+      "naslov": "Zadovoljstvo pacijenata čekaonicama",
+      "recenice": [
+        ["Čekanje na pregled važan je dio iskustva pacijenta.", "tvrdnja_bez_izvora"],
+        ["Zadovoljstvo prostorom ovdje se odnosi na ocjenu udobnosti, čistoće i buke u čekaonici.", "definicija"],
+        ["Cilj ovog istraživanja bio je usporediti zadovoljstvo u obnovljenim i neobnovljenim čekaonicama.", "teza"],
+        ["Ispitanici su ispunili kratki upitnik od deset pitanja nakon pregleda.", "metoda"],
+        ["Ukupno je prikupljeno 640 upitnika.", "metoda"],
+        ["U obnovljenim čekaonicama ocjene su bile više za gotovo jedan bod na ljestvici od pet.", "rezultat"],
+        ["Ocjena buke nije se razlikovala među čekaonicama.", "rezultat"],
+        ["Upitnik nije pitao koliko je pacijent čekao, što je moglo utjecati na ocjene.", "ogranicenje"],
+        ["Ulaganje u prostor čini se opravdanim, ali ne rješava problem buke.", "zakljucak"]
+      ]
+    },
+    {
+      "id": "izm-10",
+      "naslov": "Tko odlazi iz malih općina",
+      "recenice": [
+        ["Male općine u unutrašnjosti gube stanovnike već nekoliko desetljeća.", "tvrdnja_bez_izvora"],
+        ["Iseljavanje se u literaturi najčešće objašnjava nedostatkom posla (Kranjčević, 2012).", "tvrdnja_s_izvorom"],
+        ["U radu se postavlja pitanje odlaze li mladi zbog posla ili zbog usluga poput škola i zdravstva.", "teza"],
+        ["Korištene su regresijske analize podataka popisa stanovništva za 120 općina.", "metoda"],
+        ["Udaljenost od srednje škole jače je povezana s iseljavanjem mladih nego stopa nezaposlenosti.", "rezultat"],
+        ["Podaci popisa ne prate pojedince, pa se uzrok i posljedica ne mogu razlučiti.", "ogranicenje"],
+        ["Implikacija je da politika zadržavanja stanovništva ne smije gledati samo na radna mjesta.", "zakljucak"]
+      ]
+    },
+    {
+      "id": "izm-11",
+      "naslov": "Metafora u političkom govoru",
+      "recenice": [
+        ["Političari se često služe slikovitim jezikom.", "tvrdnja_bez_izvora"],
+        ["Konceptualna metafora je razumijevanje jednog područja iskustva pomoću drugog.", "definicija"],
+        ["Tu su teoriju razvili autori koji su metaforu smatrali temeljnim načinom mišljenja (Brajdić i Lonza, 1998).", "tvrdnja_s_izvorom"],
+        ["Autorica analizira metafore puta i putovanja u saborskim govorima.", "teza"],
+        ["Korpus čini 150 govora iz jednog saziva.", "metoda"],
+        ["Metafora puta pojavljuje se u gotovo svakom drugom govoru.", "rezultat"],
+        ["Govornici iz vlade i oporbe koriste je jednako često, ali s drukčijim ciljevima.", "rezultat"],
+        ["Rad doprinosi razumijevanju kako se jezikom oblikuje politička rasprava.", "zakljucak"]
+      ]
+    },
+    {
+      "id": "izm-12",
+      "naslov": "Kratke napomene i ostalo",
+      "recenice": [
+        ["Sadržaj.", "ostalo"],
+        ["Ključne riječi: knjižnica, čitanje, odrasli.", "ostalo"],
+        ["Tablica 2.", "ostalo"],
+        ["Zahvaljujemo recenzentima na korisnim primjedbama.", "ostalo"],
+        ["Rad je dio projekta koji financira zaklada.", "ostalo"],
+        ["Ostatak rada organiziran je na sljedeći način.", "ostalo"],
+        ["U drugom poglavlju opisan je teorijski okvir, a u trećem postupak istraživanja.", "ostalo"]
+      ]
+    }
+  ]
+}

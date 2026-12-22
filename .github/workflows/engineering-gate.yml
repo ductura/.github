@@ -58,9 +58,9 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: read
-      issues: read
-      pull-requests: read
-      statuses: write
+      issues: read # verdict lines in the PR's comments
+      pull-requests: read # the PR's head, author and labels
+      statuses: write # the "Engineering review gate" status on the head
     steps:
       - name: Inputs are valid
         shell: bash
@@ -91,7 +91,7 @@ jobs:
           repository: ductura/.github
           ref: ${{ inputs.gate-sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: Evaluate independent review and QA on the PR head

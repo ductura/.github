@@ -6,9 +6,9 @@
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-export const GROUPS = new Set(["risk", "area", "role", "state", "bot"]);
-// Groups whose labels must carry the group name as a prefix ("area:db").
-const PREFIXED = new Set(["risk", "area", "role"]);
+export const GROUPS = new Set(["risk", "role", "state", "bot"]);
+// Groups whose labels must carry the group name as a prefix ("role:backend").
+const PREFIXED = new Set(["risk", "role"]);
 const KEYS = ["name", "color", "description", "group"];
 const QUOTED_KEYS = new Set(["name", "color", "description"]);
 // GitHub limits: 50 characters for a name, 100 for a description.
@@ -24,10 +24,6 @@ export const REQUIRED_LABELS = [
   { name: "risk:low", group: "risk", source: "ENGINEERING_SYSTEM.md risk levels (the gate reads Risk: from the description; the label mirrors it)" },
   { name: "risk:standard", group: "risk", source: "ENGINEERING_SYSTEM.md risk levels" },
   { name: "risk:critical", group: "risk", source: "ENGINEERING_SYSTEM.md risk levels" },
-  { name: "area:auth", group: "area", source: "CLAUDE.md, Trijaža bot labels area:auth" },
-  { name: "area:db", group: "area", source: "CLAUDE.md, Trijaža bot labels area:db" },
-  { name: "area:sync", group: "area", source: "CLAUDE.md, Trijaža bot labels area:sync" },
-  { name: "area:ui", group: "area", source: "CLAUDE.md, Trijaža bot labels area:ui" },
   { name: "role:backend", group: "role", source: "CLAUDE.md, Trijaža bot labels role:backend" },
   { name: "role:frontend", group: "role", source: "CLAUDE.md, Trijaža bot labels role:frontend" },
   { name: "role:platforma", group: "role", source: "CLAUDE.md, Trijaža bot labels role:platforma" },
@@ -142,10 +138,14 @@ export function validateLabels(labels) {
     if (typeof l.description !== "string" || /^[ \t]*$/.test(l.description) || l.description.length > MAX_DESCRIPTION) {
       problems.push(`${at}: description must be non-empty and at most ${MAX_DESCRIPTION} characters`);
     }
+    // DAN-1117: the repository already identifies the area. Refuse even a
+    // disguised (e.g. AREA:db) area label, irrespective of its declared group.
+    if (typeof l.name === "string" && /^area:/i.test(l.name)) {
+      problems.push(`${at}: area:* labels are not used in Ductura repositories`);
+    }
     if (!GROUPS.has(l.group)) {
       problems.push(`${at}: unknown group ${JSON.stringify(l.group)}`);
     } else if (typeof l.name === "string") {
-      // Names are case-insensitive on GitHub, so "AREA:x" is an area label too.
       const prefix = /^([a-z]+):/.exec(l.name.toLowerCase())?.[1];
       const wantPrefix = PREFIXED.has(l.group);
       if (wantPrefix ? prefix !== l.group : PREFIXED.has(prefix)) {

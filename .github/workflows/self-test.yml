@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: Install the test dependencies (package-lock.json, no scripts)
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: Install the YAML parser (package-lock.json, no scripts)
@@ -88,9 +88,30 @@ jobs:
             exit 0
           fi
           # The checkout is the merge commit: its first parent is the base.
-          git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/files.txt"
+          # Without rename detection a move into docs/ also lists the old path.
+          git diff --no-renames --name-only HEAD^1 HEAD > "$RUNNER_TEMP/files.txt"
           cat "$RUNNER_TEMP/files.txt"
           node scripts/docs-only.mjs < "$RUNNER_TEMP/files.txt" | tee -a "$GITHUB_OUTPUT"
+
+  # Tests of scripts/mutate (DAN-1090-POPRAVAK), including the two acceptance
+  # tests that run the real, pinned Stryker. In the needs of ci-ok like every
+  # job (scripts/ci-ok.test.mjs requires it); the required check is unchanged.
+  mutate-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Install the pinned Stryker (package-lock.json, no scripts)
+        working-directory: scripts/mutate
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Mutate tests
+        working-directory: scripts/mutate
+        run: npm test
 
   # Verdict core and runner of the engineering gate (scripts/gate) over invented PRs.
   gate:
@@ -100,11 +121,28 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: Gate tests
         run: node --test scripts/gate/*.test.ts
+
+  # Promotion to produkcija (scripts/production, PROD-GRANA) against a fake
+  # API, and the shape of promote-production.yml and production-pr-guard.yml.
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Install the YAML parser (package-lock.json, no scripts)
+        run: npm ci --ignore-scripts
+      - name: Promotion tests
+        run: node --test scripts/production/*.test.ts
 
   # The reusable engineering-gate.yml itself, called with real inputs over
   # fixtures/gate: the cases that must pass and those that must stay pending
@@ -127,7 +165,7 @@ jobs:
           - { case: critical-no-qa, risk: critical }
           - { case: below-floor, risk: critical }
           - { case: floor-stale, floor: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb }
-    permissions: { contents: read, issues: read, pull-requests: read, statuses: write }
+    permissions: { contents: read, issues: read, pull-requests: read, statuses: write } # what engineering-gate.yml needs
     uses: ./.github/workflows/engineering-gate.yml
     with:
       gate-sha: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -150,20 +188,20 @@ jobs:
       max-parallel: 4
       matrix:
         case: [cdata, code-fence, comment-only, del-da, docs-only, fence-between, filled-table, filled-template, line-separator, math-cell, mixed-indent, raw-html-hidden, template, zero-rows]
-    permissions: { contents: read, pull-requests: read }
+    permissions: { contents: read, pull-requests: read } # what tests-table.yml needs
     uses: ./.github/workflows/tests-table.yml
     with:
       tool-sha: ${{ github.event.pull_request.head.sha || github.sha }}
       self-test: ${{ matrix.case }}
 
   node-ok:
-    permissions: { contents: read, packages: read }
+    permissions: { contents: read, packages: read } # what ci-node.yml needs
     uses: ./.github/workflows/ci-node.yml
     with:
       working-directory: fixtures/node-ok
 
   node-ok-multiline:
-    permissions: { contents: read, packages: read }
+    permissions: { contents: read, packages: read } # what ci-node.yml needs
     uses: ./.github/workflows/ci-node.yml
     with:
       working-directory: fixtures/node-ok
@@ -174,7 +212,7 @@ jobs:
   # A Node project whose test fails on purpose (DAN-971): ci-node.yml stays
   # green only because expect-failure asserts that the test failed.
   node-fail:
-    permissions: { contents: read, packages: read }
+    permissions: { contents: read, packages: read } # what ci-node.yml needs
     uses: ./.github/workflows/ci-node.yml
     with:
       working-directory: fixtures/node-fail
@@ -183,7 +221,7 @@ jobs:
 
   # A required job that never runs; ci-ok must not count it as passed.
   node-skipped:
-    if: ${{ false }}
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -200,7 +238,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: ci-ok is red over a failed test and a skipped job
@@ -247,7 +285,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           package_json_file: fixtures/node-ok/package.json
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: fixtures/node-ok/.nvmrc
           cache: pnpm
@@ -282,7 +320,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: Clean repo passes, a leak and a folder without history fail
@@ -326,7 +364,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: A vulnerable lockfile and a folder without one fail, a clean one passes
@@ -368,16 +406,19 @@ jobs:
   # fixtures/lint-presets (was presets-self-test.yml; needs cannot see
   # another workflow, so every job of a pull request lives here).
   lint-presets:
-    permissions: { contents: read, packages: read }
+    permissions: { contents: read, packages: read } # what ci-node.yml needs
     uses: ./.github/workflows/ci-node.yml
     with:
       working-directory: fixtures/lint-presets
       scripts: lint format typecheck test
 
+  visual-tools:
+    uses: ./.github/workflows/visual-tools.yml
+
   # The reusable ci-ok.yml called for real, as other repositories call it.
   ci-ok-reusable:
     if: ${{ always() }}
-    needs: [changes, actionlint, pin-check, permissions-check, gate, engineering-gate, tests-table, node-ok, node-ok-multiline, node-fail, red-aggregate, presets, lint-presets, secret-scan, secret-scan-negative, osv-scan, osv-scan-negative, dependency-review]
+    needs: [changes, visual-tools, actionlint, pin-check, permissions-check, mutate-tests, gate, production, engineering-gate, tests-table, node-ok, node-ok-multiline, node-fail, red-aggregate, presets, lint-presets, secret-scan, secret-scan-negative, osv-scan, osv-scan-negative, dependency-review]
     uses: ./.github/workflows/ci-ok.yml
     with:
       results: ${{ toJSON(needs) }}
@@ -390,14 +431,14 @@ jobs:
   ci-ok:
     name: ci-ok
     if: ${{ always() }}
-    needs: [changes, actionlint, pin-check, permissions-check, gate, engineering-gate, tests-table, node-ok, node-ok-multiline, node-fail, red-aggregate, presets, lint-presets, secret-scan, secret-scan-negative, osv-scan, osv-scan-negative, dependency-review, ci-ok-reusable]
+    needs: [changes, visual-tools, actionlint, pin-check, permissions-check, mutate-tests, gate, production, engineering-gate, tests-table, node-ok, node-ok-multiline, node-fail, red-aggregate, presets, lint-presets, secret-scan, secret-scan-negative, osv-scan, osv-scan-negative, dependency-review, ci-ok-reusable]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: Every needed job succeeded

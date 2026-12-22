@@ -12,12 +12,13 @@ on:
         description: Lowest vulnerability severity that fails (low, moderate, high, critical)
         type: string
         default: moderate
-      # LGPL-2.1-only also admits LGPL-2.1-or-later packages; an -or-later entry
-      # here would admit LGPL-3.0 too (owner decision T8 is LGPL-2.1, DAN-1033).
+      # LGPL is allowed for unmodified, separate packages (owner, 2026-12-22;
+      # replaces T8, DAN-1033). Each -only entry also admits its -or-later
+      # packages; GPL and AGPL stay out.
       allow-licenses:
         description: Comma-separated SPDX licences that are allowed
         type: string
-        default: MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause, 0BSD, MPL-2.0, BlueOak-1.0.0, CC0-1.0, CC-BY-4.0, Python-2.0, LGPL-2.1-only
+        default: MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause, 0BSD, MPL-2.0, BlueOak-1.0.0, CC0-1.0, CC-BY-4.0, Python-2.0, LGPL-2.1-only, LGPL-3.0-only
 permissions:
   contents: read
 jobs:
@@ -32,7 +33,7 @@ jobs:
         run: |
           echo "::error::dependency-review needs a pull_request event, got $EVENT_NAME"
           exit 1
-      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: ${{ inputs.fail-on-severity }}
           allow-licenses: ${{ inputs.allow-licenses }}

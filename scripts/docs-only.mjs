@@ -4,7 +4,7 @@
 // 2026). Fails closed: any other path, an empty list or an unreadable line
 // keeps every fixture job. Markdown outside docs/ is not a document here: the
 // pull request template is a tests-table fixture input.
-// Usage: git diff --name-only HEAD^1 HEAD | node scripts/docs-only.mjs
+// Usage: git diff --no-renames --name-only HEAD^1 HEAD | node scripts/docs-only.mjs
 //        prints fixtures=true or fixtures=false
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";

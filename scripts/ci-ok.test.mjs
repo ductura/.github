@@ -184,6 +184,21 @@ test("self-test ci-ok-reusable calls ci-ok.yml over every job but ci-ok", () => 
   assert.equal(reusable.with?.["allow-skipped"], allowSkipped);
 });
 
+// The real expression and the real block over every job: which single skipped
+// job still passes (CI-BRZINA). GitHub's operators here read the same in JS.
+test("self-test ci-ok accepts a skipped job only behind a docs-only answer or off pull requests", () => {
+  const evaluate = new Function("github", "needs", `return ${allowSkipped.slice(3, -2)};`);
+  const jobs = needsOf(jobsOf(selfTest)["ci-ok"]);
+  const accepted = (event_name, fixtures) => {
+    const allow = evaluate({ event_name }, { changes: { outputs: { fixtures } } });
+    return jobs.filter((job) => run(needs(Object.fromEntries(jobs.map((j) => [j, j === job ? "skipped" : "success"]))), allow).code === 0).sort();
+  };
+  assert.deepEqual(accepted("pull_request", "false"), ["engineering-gate", "tests-table"]);
+  assert.deepEqual(accepted("pull_request", "true"), []);
+  assert.deepEqual(accepted("pull_request", ""), []);
+  assert.deepEqual(accepted("push", "true"), ["dependency-review"]);
+});
+
 test("self-test.yml itself runs on pull requests", () => {
   assert.ok(eventsOf(selfTest).includes("pull_request"));
 });
@@ -227,7 +242,8 @@ test("self-test runs ci-ok over a failed fixture and a skipped job", () => {
   const jobs = jobsOf(selfTest);
   assert.deepEqual(jobs["node-fail"].with, { "working-directory": "fixtures/node-fail", scripts: "test", "expect-failure": true });
   assert.equal(jobs["node-fail"].uses, "./.github/workflows/ci-node.yml");
-  assert.equal(jobs[SKIPPED].if, "${{ false }}");
+  // A plain false: zizmor reads `${{ false }}` as obfuscation (DAN-1078).
+  assert.equal(jobs[SKIPPED].if, false);
   const red = jobs["red-aggregate"];
   assert.deepEqual(needsOf(red), ["node-fail", SKIPPED]);
   assert.equal(red.if, "${{ always() }}");

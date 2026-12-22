@@ -1,6 +1,6 @@
-// DAN-1033 (owner decision T8): the default allow-licenses of
-// dependency-review.yml admits LGPL-2.1 and no LGPL-3.0, while GPL-3.0 still
-// fails. The action reads licences from GitHub's dependency graph, so it cannot
+// Owner decision of 2026-12-22 (replaces T8, DAN-1033): the default
+// allow-licenses of dependency-review.yml admits LGPL-2.1 and LGPL-3.0, while
+// GPL and AGPL still fail. The action reads licences from GitHub's dependency graph, so it cannot
 // run over a fixture; this test runs its matcher instead, the same libraries at
 // the versions of the pinned action's package-lock.json, and mirrors
 // getInvalidLicenseChanges (src/licenses.ts, src/spdx.ts, src/config.ts).
@@ -11,7 +11,7 @@ import { parseDocument } from "yaml";
 import parse from "spdx-expression-parse";
 import spdxSatisfies from "spdx-satisfies";
 
-const ACTION = "actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294";
+const ACTION = "actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec";
 const RECHECK = `re-check every pin below against the package-lock.json of ${ACTION}, together`;
 // Every spdx-* package of package-lock.json, by lock path, then by name. The
 // top-level parser and spdx-satisfies are the action's; spdx-compare, spdx-ranges
@@ -19,7 +19,7 @@ const RECHECK = `re-check every pin below against the package-lock.json of ${ACT
 // 6.0.0's ranges. Change together with ACTION, never alone.
 const PATHS = {
   "node_modules/spdx-satisfies": "6.0.0",
-  "node_modules/spdx-expression-parse": "4.0.0",
+  "node_modules/spdx-expression-parse": "5.0.0",
   "node_modules/spdx-compare": "1.0.0",
   "node_modules/spdx-ranges": "2.1.1",
   "node_modules/spdx-satisfies/node_modules/spdx-expression-parse": "3.0.1",
@@ -100,19 +100,22 @@ for (const bad of ["MIT,\r\nISC", "MIT,\tISC", "MIT,\u00a0ISC", "MIT,ISC", "MIT,
 
 const cases = {
   forbidden: [
-    // GPL-3.0 still fails (DAN-1033 acceptance), and nothing GPL comes with LGPL-2.1.
-    "GPL-3.0-only", "GPL-3.0-or-later", "GPL-3.0", "GPL-3.0+", "AGPL-3.0-only", "GPL-2.0-only", "GPL-2.0-or-later", "GPL-2.0+",
-    // T8 allows LGPL-2.1, not 3.0: why the list has LGPL-2.1-only and no -or-later.
-    "LGPL-3.0-only", "LGPL-3.0-or-later", "LGPL-3.0",
+    // GPL-3.0 still fails (DAN-1033 acceptance), and nothing GPL comes with LGPL.
+    "GPL-3.0-only", "GPL-3.0-or-later", "GPL-3.0", "GPL-3.0+", "AGPL-3.0-only", "AGPL-3.0-or-later", "AGPL-3.0", "GPL-2.0-only", "GPL-2.0-or-later", "GPL-2.0+",
+    "SSPL-1.0", "EUPL-1.2", "CPAL-1.0", "EPL-2.0",
+    "LGPL-3.0-only AND GPL-3.0-only", "LGPL-3.0-or-later AND AGPL-3.0-only", "LGPL-3.0-only AND OTHER",
+    "LGPL-3.0-only WITH Classpath-exception-2.0", "LicenseRef-LGPL-3.0",
     "LGPL-2.1-only AND GPL-3.0-only", "LGPL-2.1-only AND OTHER", "LGPL-2.1-only WITH Classpath-exception-2.0",
     "LGPL-2.1-or-later WITH Classpath-exception-2.0", "LicenseRef-LGPL-2.1", "SISSL", "LGPL-2.0-only",
-    // Valid for parser 4.0.0, but spdx-satisfies' nested parser 3.0.1 throws on a lower-case "or".
+    // Valid for parser 5.0.0, but spdx-satisfies' nested parser 3.0.1 throws on a lower-case "or".
     "LGPL-2.1-only or MIT", "(LGPL-2.1 or SISSL)",
   ],
   unresolved: ["lgpl-2.1-only", "LGPL-2.1-only WITH OTHER"],
   unlicensed: ["NOASSERTION"],
   allowed: [
     "LGPL-2.1-only", "LGPL-2.1-or-later", "LGPL-2.1", "LGPL-2.1+",
+    "LGPL-3.0-only", "LGPL-3.0-or-later", "LGPL-3.0", "LGPL-3.0+",
+    "Apache-2.0 AND LGPL-3.0-or-later", "Apache-2.0 AND LGPL-3.0-or-later AND MIT", // sharp, through next
     "(LGPL-2.1 OR SISSL)", // dictionary-hr
     "MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later", // Hunspell
     "LGPL-2.1-only OR GPL-3.0-only", "LGPL-2.1-only OR OTHER",
@@ -128,8 +131,8 @@ for (const [want, licenses] of Object.entries(cases)) {
   }
 }
 
-test("the list is the one before T8 plus LGPL-2.1-only, nothing else", () => {
+test("the list is the one before T8 plus LGPL-2.1-only and LGPL-3.0-only, nothing else", () => {
   const before = ["MIT", "ISC", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "MPL-2.0", "BlueOak-1.0.0", "CC0-1.0", "CC-BY-4.0", "Python-2.0"];
-  assert.deepEqual(allow, [...before, "LGPL-2.1-only"]);
+  assert.deepEqual(allow, [...before, "LGPL-2.1-only", "LGPL-3.0-only"]);
   for (const id of before) assert.equal(verdict(id, allow), "allowed", id);
 });
