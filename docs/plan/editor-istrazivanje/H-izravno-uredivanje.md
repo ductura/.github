@@ -80,6 +80,6 @@ Radnja koja se na tom mjestu ne može izvesti ostaje na svom mjestu, siva i s ra
 ## Granice
 
 - Rad v4 ostaje v4. Što traži novo polje (obrubi, prijelom retka), radi samo u v5, a u starijem radu krug to kaže.
-- Kurziv i formula u ćeliji, zaglavlje koje se ponavlja, bilješka ispod tablice i podslike i dalje nemaju zadatak (F, odjeljak 11).
+- Kurziv i formula u ćeliji, zaglavlje koje se ponavlja, bilješka ispod tablice i podslike su u ED-POB-136, 137 i 141.
 - Zašto slike iz Worda nekad ne stignu do preglednika, treba provjeriti prije ED-POB-92.
 - Izgled kruga i ručke radi se lokalno i Daniel ga vidi prije PR-a, kao u `E-kruzni-izbornik.md`.
