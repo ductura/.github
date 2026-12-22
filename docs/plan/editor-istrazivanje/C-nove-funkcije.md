@@ -49,7 +49,7 @@ Oznake u stupcu "dira": S shema dokumenta, W Word i izvoz, R SRV (ugovor, migrac
 | 16 | Osobni dvojezični pojmovnik rada (hr/en) uz provjeru dosljednosti | višejezični studenti | nemamo | B | S | provjera dosljednosti pojmova već je planirana (ED-STU); ovdje je unos pojmovnika |
 | 17 | Povezane bilješke: veze među bilješkama, odlomcima i izvorima, uz povratne veze | svi, posebno veći radovi | djelomično (`host/editor/assist/work-notes.ts` samo u pregledniku; `source-notebook/`) | B | R | bilješke ne ulaze u dokument ni predaju, pravilo ostaje |
 | 18 | Arhivska poveznica i automatski datum pristupa mrežnog izvora | svi | djelomično (polje datuma pristupa postoji) | B | R | automatski unos pri dodavanju izvora |
-| 19 | Skup dopuštenih vrsta izvora po uputama fakulteta (npr. bez Wikipedije i tuđih seminarskih radova) | EFZG i slični | nepoznato (vjerojatno pokriveno s ED-FAK, popis nije bio dostupan) | B | S | provjeriti prije nego se stavka dodijeli |
+| 19 | Skup dopuštenih vrsta izvora po uputama fakulteta (npr. bez Wikipedije i tuđih seminarskih radova) | EFZG i slični | djelomično: vrste izvora donose ED-FAK-04-PRAVNI-IZVORI i ED-FAK-05-VRSTE-IZVORA, a skup dopuštenih vrsta po fakultetu treba provjeriti | B | S | provjeriti prije nego se stavka dodijeli |
 | 20 | Plakat i prezentacijski list (A1, A0, QR poveznica na rad) | prirodne znanosti, arhitektura | nemamo (`packages/editor-core/src/slides` nije provjeren za plakat) | C | S, W | |
 | 21 | Provjera slika i grafikona za daltoniste i crno-bijeli ispis | svi | nemamo | C | W | |
 | 22 | Jedinice i brojevi (SI, razmak, decimalni zarez) | prirodne i tehničke znanosti | djelomično (`packages/lekta/src/tools/typo-lint.ts`) | C | - | |
@@ -75,7 +75,7 @@ Prvi prolaz imao je valove 1 do 5 (izlaz i stilovi, izvori, STEM, doseg stranice
 
 - Web-dohvat nije bio dostupan, rad je na isječcima pretrage. Zahtjevi FER-a i Arhitektonskog fakulteta nisu pronađeni, pa im se ništa ne pripisuje.
 - Uputa Medicinskog fakulteta nije dodatno tražena (u prvom prolazu je Vancouver).
-- Popis ED-FAK-01..10 nije bio dostupan u mapi planova, pa stavka 19 nije potvrđena kao nova.
+- Popis ED-FAK-01..10 sada je poznat (`F-plan-zadataka.md`, odjeljak 1). Stavka 19 je ED-NOV-16; prije početka treba provjeriti opseg ED-FAK-04 i ED-FAK-05.
 - Za Word Accessibility Checker, Obsidian, Notion, Overleaf, Typst, Grammarly i LanguageTool nema provjerenog izvora u ovom prolazu; stavke se oslanjaju na prethodno znanje i označene su kao takve.
 
 ## Izvori

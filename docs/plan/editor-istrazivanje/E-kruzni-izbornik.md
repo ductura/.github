@@ -22,13 +22,13 @@ Izvor: `packages/app/public/studio60/studio/writing.js` (redci 84, 117, 251–26
 
 | Pitanje | Prijedlog | Zašto |
 |---|---|---|
-| Otvaranje mišem | Shift i desni klik (odluka Daniela 19. 12.) | Desni klik bez Shifta ostaje kontekstni izbornik (TextMenu.tsx). Firefox na Shift i desni klik uvijek otvara svoj izbornik, a stranica ga ne može presresti. Zato krug ide na `pointerdown` desne tipke uz Shift, a ne na događaj `contextmenu`. Ako Firefox ipak prikaže svoj izbornik, ostaju Mod+. i stavka u desnom kliku „Kružni alati”. Ponašanje treba provjeriti u Chromeu, Edgeu, Firefoxu i Safariju. |
+| Otvaranje mišem | Shift i desni klik (odluka Daniela 19. 12.) | Desni klik bez Shifta ostaje kontekstni izbornik (TextMenu.tsx). Firefox na Shift i desni klik uvijek otvara svoj izbornik, a stranica ga ne može presresti. Zato krug ide na `pointerdown` desne tipke uz Shift, a ne na događaj `contextmenu`. Ako Firefox ipak prikaže svoj izbornik, ostaju prečac s tipkovnice i stavka u desnom kliku „Kružni alati”. Ponašanje treba provjeriti u Chromeu, Edgeu, Firefoxu i Safariju. |
 | Otvaranje dodirom | Dugi pritisak 0,5 s | Isto kao u Design Studiju. Na mobitelu zamjenjuje desni klik. |
-| Otvaranje tipkovnicom | Prečac Mod+. (točka) i stavka u paleti naredbi | Na Windowsu Alt+Space otvara izbornik prozora, a Mod+K je paleta. Prečac još treba provjeriti protiv popisa iz faze A. |
+| Otvaranje tipkovnicom | Prečac Mod+. (točka) i stavka u paleti naredbi | Na Windowsu Alt+Space otvara izbornik prozora, a Mod+K je paleta. **Otvoreno pitanje:** Ctrl+. u editoru već uključuje „Način fokusa”, pa se prije ED-KRUG-01 mora odlučiti koji od njih mijenja prečac. |
 | Gdje se pojavljuje | Oko kursora, unutar zaslona; na mobitelu iznad tipkovnice (visualViewport) | Kao u Design Studiju. |
 | Sadržaj | Šest radnji po vrsti mjesta (tekst, odabir, navod, naslov, formula, tablica, slika). Šesta je uvijek „Svi alati”. | Isto načelo kao Design Studio. Radnje se uzimaju iz postojećih naredbi editora (palette.ts), ne dodaju se nove funkcije. |
 | Uz oba prozora | Isti skup radnji kao izbornik nad odabirom (faza A, prijedlog 3), samo raspoređen u krug | Jedan izvor radnji za izbornik nad odabirom, desni klik i krug. |
-| Postavka | „Kružni izbornik” uključen ili isključen u postavkama editora; zadano uključen na dodirnim uređajima | Kao u Design Studiju. |
+| Postavka | „Kružni izbornik” uključen ili isključen u postavkama editora; zadano uključen na računalu, tabletu i mobitelu (odluka niže) | Kao u Design Studiju. |
 | Pristupačnost | Strelice kruže kroz gumbe, Enter pokreće, Esc zatvara i vraća fokus. `role="menu"`, smanjeno kretanje bez animacije. | WCAG 2.1.1, 2.4.3 i 2.3.3. |
 | Izgled | Prema Design Studiju (Staklo), tamni i svijetli | Vizual radi samo lokalno. Daniel ga vidi prije PR-a. |
 | Evidencija | Krug samo poziva postojeće naredbe i ne mijenja evidenciju. Ako radnja umeće tekst, ide kroz isti put kao gumb na traci. | Nije kritično, osim ako se doda „Zalijepi”. |
@@ -37,6 +37,8 @@ Izvor: `packages/app/public/studio60/studio/writing.js` (redci 84, 117, 251–26
 
 1. Mišem se kružni izbornik otvara **desnim klikom uz Shift**. Desni klik bez Shifta ostaje kontekstni izbornik. Držanje lijeve tipke ne otvara krug.
 2. Kružni izbornik je **zadano uključen na računalu, tabletu i mobitelu**. Na dodirnim uređajima otvara se dugim pritiskom, a tipkovnicom prečacem Mod+.. U postavkama se može isključiti.
+
+Napomena uz točku 2 (22. 12.): Mod+. je na Windowsu Ctrl+., koji je zauzet „Načinom fokusa”. Odluka o prečacu je otvorena (`F-plan-zadataka.md`, odjeljak 13).
 
 ## Redoslijed
 

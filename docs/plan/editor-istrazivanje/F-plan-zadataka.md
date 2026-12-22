@@ -1,16 +1,36 @@
 # Editor: plan zadataka po valovima (faza F, 19. 12. 2026.)
 
-Daniel je 19. 12. odlučio da u plan ide apsolutno sve iz drugog kruga istraživanja (A, B, C, D). Ovaj plan pretvara prijedloge u zadatke ED-POB-NN (poboljšanja postojećeg) i ED-NOV-NN (nove funkcije). Nastavlja se na `../editor-funkcije-istrazivanje.md` (ED-FAK, valovi 1 do 5), na ED-STU-01..18 iz `prijedlozi-student-karta.md` (odjeljak „Editor (radni prostor)”) i na ED-OGL-20..27. Kružni izbornik (E) je već predložen kao ED-KRUG-01 i ovdje se samo koristi kao ovisnost.
+Daniel je 19. 12. odlučio da u plan ide apsolutno sve iz drugog kruga istraživanja (A, B, C, D). Ovaj plan pretvara prijedloge u zadatke ED-POB-NN (poboljšanja postojećeg) i ED-NOV-NN (nove funkcije). Nastavlja se na `../editor-funkcije-istrazivanje.md` (ED-FAK, valovi 1 do 4), na ED-STU-01..18 iz `prijedlozi-student-karta.md` (odjeljak „Editor (radni prostor)”) i na ED-OGL-20..27. Kružni izbornik (E) je već predložen kao ED-KRUG-01 i ovdje se samo koristi kao ovisnost.
 
 ## 1. Pravila plana
 
 - Repo je za sve zadatke WEB. Putanje su kratice: `H` = `packages/app/src/host/editor`, `EC` = `packages/editor-core/src`, `LK` = `packages/lekta/src`.
 - Jedan zadatak je jedan PR, oko 400 redaka koda. Što bi prešlo granicu, već je razdvojeno u dva zadatka.
-- **Kritično (da)** je svaki zadatak koji dira evidenciju, predaju, lijepljenje, drop, sukob kartica, oporavak ili diktat u tekst. Takav PR traži ODOBRENO neovisnog pregleda na točnom headu (CLAUDE.md §4).
+- **Kritično (da)** je svaki zadatak koji dira evidenciju, predaju, lijepljenje, drop, sukob kartica, oporavak ili diktat u tekst, te svaki koji dira prijavu, sesije, prava ili migracije baze (`supabase/migrations`). SRV par s migracijom je kritičan i kad njegov WEB dio nije. Takav PR traži ODOBRENO neovisnog pregleda na točnom headu (CLAUDE.md §4).
 - **Vizualni (da)** znači da se radi samo lokalno (Design Studio, Lab-editor ili Graditelj), uz snimke na 1440, 1250, 1050 i 400 px prije SPREMAN. Izgled ostaje ogledni rad, sve dodatno ide u prozor.
 - **SRV par** je zadatak `ED-xxx-NN-SRV` za Poslužitelja. Otvara se samo kad se mijenja ugovor, migracija, Word izvoz ili uvoz, ili DOI dohvat. WEB dio ne počinje prije ugovora.
-- ED-FAK nema u dostupnim dokumentima brojeve ED-FAK-01..10 po stavkama, pa se ovisnost navodi kao „ED-FAK val N” i brojem praznine (#) iz `editor-funkcije-istrazivanje.md`.
-- Svi valovi počinju tek nakon ED-OGL-11..27 i ED-KRUG-01. Redoslijed unutar plana: prioritet A ide u ranije valove, B i C kasnije. Valovi 6 do 13 nastavljaju numeraciju nakon ED-FAK valova 1 do 5.
+- **SRV par bez migracije:** POB-38, 42, 47, 48, 51, 53, 58 i NOV-07, 08, 17, 19, 21 mijenjaju samo izvoz ili njegov ugovor. Ako se pokaže da migracija ipak treba, zadatak staje i postaje kritičan.
+- Ovisnosti o ED-FAK navode se ID-em iz `red.json` (skraćeno `ED-FAK-01` do `ED-FAK-10`, puni ID je u tablici niže). Broj praznine (#) je iz `editor-funkcije-istrazivanje.md`.
+- Svi valovi počinju tek nakon ED-OGL-11..27 i ED-KRUG-01. Redoslijed unutar plana: prioritet A ide u ranije valove, B i C kasnije. Isto vrijedi za SRV parove. Valovi 6 do 13 nastavljaju numeraciju istraživanja; ED-FAK u `red.json` ima valove 1 do 4, a val 5 ne postoji.
+
+### ED-FAK u red.json
+
+Veza ID-a i praznine izvedena je iz naziva zadatka, a opseg određuje opis u `red.json`.
+
+| Val | ID | Praznina | SRV par |
+|---|---|---|---|
+| 1 | ED-FAK-01-WORD-IZVOZ | #11 | ED-FAK-01-SRV (spojen) |
+| 1 | ED-FAK-02-CITATNI-STILOVI | #1 | |
+| 1 | ED-FAK-03-CHICAGO-BILJESKE | #3 | |
+| 2 | ED-FAK-04-PRAVNI-IZVORI | #2 | ED-FAK-04-SRV |
+| 2 | ED-FAK-05-VRSTE-IZVORA | #4 | ED-FAK-05-SRV |
+| 2 | ED-FAK-06-DOHVAT-IZVORA | #5 | ED-FAK-06-SRV (spojen) |
+| 3 | ED-FAK-07-PSEUDOKOD | #7 | |
+| 3 | ED-FAK-08-NUMERACIJA | #9 | |
+| 4 | ED-FAK-09-ODJELJCI | #10 | |
+| 4 | ED-FAK-10-RTL-JEZICI | #6, #12 | |
+
+Zadatak još nemaju praznine #8, #15, #20, #22, #25 i #34 iz valova 1 do 4, ni praznine iz vala 5 (#13, #14, #16, #18, #19, #21, #23, #24). Zadaci plana na njih ne čekaju.
 
 ## 2. Pregled valova
 
@@ -18,12 +38,12 @@ Daniel je 19. 12. odlučio da u plan ide apsolutno sve iz drugog kruga istraživ
 |---|---|---|---|
 | 6 | Interakcija, pristupačnost, mobitel, prikaz spremanja (bez sheme, bez evidencije) | POB-01..10 | ED-OGL-11..27, ED-KRUG-01 |
 | 7 | Lijepljenje, drop, sukob kartica, oporavak, zatvaranje, brzina (kritično) | POB-11..19 | val 6 (POB-12 nakon POB-11) |
-| 8 | Lekta nad živim dokumentom i priprema predaje | POB-20..25, NOV-01..05 | ED-FAK val 1 (Word izvoz, stilovi) |
-| 9 | Izvori, navodi i uvoz | POB-26..37 | ED-FAK val 2 (vrste izvora, DOI), val 1 (CSL JSON uvoz) |
-| 10 | Sadržaj dokumenta: fusnote, reference, tablice, formule, kod, teoremi, naslovi, kratice | POB-38..51 | ED-FAK val 3 (shema v5), val 5 za tablice i fusnote |
-| 11 | Izvoz, povijest, rad s mentorom | POB-52..58 | ED-FAK val 1 i val 4 (odjeljci, pristupačan izvoz) |
-| 12 | Studij pisanja i vrste radova (nove funkcije) | NOV-06..16 | ED-FAK val 3 i val 5 |
-| 13 | Prilagodbe, niše, ostatak | POB-59..61, NOV-17..21 | ED-FAK val 5 |
+| 8 | Lekta nad živim dokumentom i priprema predaje | POB-20..25, NOV-01..05 | ED-FAK-01 (Word izvoz) |
+| 9 | Izvori, navodi i uvoz | POB-26..37 | ED-FAK-02 do 06 (stilovi, vrste izvora, dohvat), ED-FAK-10 (jezici) |
+| 10 | Sadržaj dokumenta: fusnote, reference, tablice, formule, kod, teoremi, naslovi, kratice | POB-38..51 | ED-FAK-07, 08 i 10 (shema), ED-FAK-01 (Word) |
+| 11 | Izvoz, povijest, rad s mentorom | POB-52..58 | ED-FAK-01 (Word), ED-FAK-09 (odjeljci) |
+| 12 | Studij pisanja i vrste radova (nove funkcije) | NOV-06..16 | ED-FAK-04, 05, 07, 08 i 10 |
+| 13 | Prilagodbe, niše, ostatak | POB-59..61, NOV-17..21 | ED-FAK-07 do 10 |
 
 ## 3. Val 6: interakcija i pristupačnost
 
@@ -32,7 +52,7 @@ Daniel je 19. 12. odlučio da u plan ide apsolutno sve iz drugog kruga istraživ
 | ED-POB-01 Izbornik nad odabirom ovisi o vrsti odabira (poveznica, naslov, citat, slika, formula, tablica; bubble i nad atomom) | A-5, A-6 | `H/selection-bubble/bubble-model.ts`, `H/toolbar/context-button.ts` | ne | da | ne | ED-KRUG-01 (isti izvor radnji) |
 | ED-POB-02 Pregled bez klika: hover i fokus kartica za navod, fusnotu, poveznicu, referencu; dvoklik na navod i fusnotu; dugi pritisak na dodiru; test hr riječi | A-1, A-8, A-16 | `H/footnote/`, `H/selection-bubble/`, novi `H/hover-preview/` | ne | da | ne | ED-OGL-25 |
 | ED-POB-03 Odabir: Ctrl/Cmd+klik rečenica, Mod+Shift+strelice šire odabir, Esc odabire blok, Shift+strelica preko atoma | A-2, A-3, A-4, A-12 | `H/selection-bubble/selection-unit.ts`, `EC/editor/arrow-collapse.ts` | ne | ne | ne | ED-OGL-23 |
-| ED-POB-04 Prečaci i paleta: pretraga po sadržanom tekstu i sinonimima, Mod+Shift+V u popisu, prozor popisa prečaca s pretragom, skok na poglavlje i oznaka trenutnog poglavlja | A-10, A-11, D-14, D-27 | `H/triggers/items.ts`, `H/commands/shortcut-definitions.ts`, `H/commands/palette.ts`, `H/left/ChapterPanel.tsx` | ne | da | ne | ED-KRUG-01 (Mod+. rezerviran) |
+| ED-POB-04 Prečaci i paleta: pretraga po sadržanom tekstu i sinonimima, Mod+Shift+V u popisu, prozor popisa prečaca s pretragom, skok na poglavlje i oznaka trenutnog poglavlja | A-10, A-11, D-14, D-27 | `H/triggers/items.ts`, `H/commands/shortcut-definitions.ts`, `H/commands/palette.ts`, `H/left/ChapterPanel.tsx` | ne | da | ne | ED-KRUG-01 (prečac kruga je otvoreno pitanje, vidi odjeljak 13) |
 | ED-POB-05 Traži i zamijeni bez razlike u dijakriticima i u fusnotama | A-15 | `H/find-replace/use-find-replace.ts`, `H/find/FindRow.tsx` | ne | ne | ne | |
 | ED-POB-06 Trajna živa regija: najave promjena, stanja spremanja (samo pogreška, sukob, oporavak) i broja Lekta nalaza po zastoju | A-17, D-2, D-20 | `H/LocalDocument.tsx`, `H/lekta/`, `H/triggers/TriggerPopover.tsx` | ne (čita stanje) | ne | ne | |
 | ED-POB-07 Pristupačnost editora: ručni prolaz NVDA i VoiceOver upisan u axe, test fokusa u prozorima, globalno smanjeno kretanje, visoki kontrast | D-13, D-19, D-21, D-22 | `H/shell/prototype-look.css`, `H/ogl-alati/typewriter.ts`, `e2e/` | ne | da | ne | POB-06 |
@@ -58,7 +78,7 @@ Svaki zadatak osim POB-18 i POB-19 je kritičan. Izmjena teksta ide kroz `asAppC
 
 ## 5. Val 8: Lekta nad dokumentom i priprema predaje
 
-Ovisi o ED-FAK val 1 (Word izvoz, stilovi). Zadaci NOV-02 i NOV-05 traže ugovor Poslužitelja prije koda.
+NOV-02 ovisi o ED-FAK-01 (Word izvoz). Zadaci NOV-02 i NOV-05 traže ugovor Poslužitelja prije koda.
 
 | ID i naslov | Pokriva | Putanje | Krit. | Viz. | SRV | Deps |
 |---|---|---|---|---|---|---|
@@ -67,60 +87,60 @@ Ovisi o ED-FAK val 1 (Word izvoz, stilovi). Zadaci NOV-02 i NOV-05 traže ugovor
 | ED-POB-22 Pravopisni rječnik rada (riječi koje student označi kao dobre) | B-Lekta-7 | `H/spelling/` | ne | ne | POB-22-SRV | POB-20 |
 | ED-POB-23 Provjere sažetka: broj riječi po pravilu fakulteta, 3 do 5 ključnih riječi, podudarnost hr i en, ključne riječi kao popis | B-Sazetak-2, B-Sazetak-3 | `H/skeleton/`, `LK/` | ne | ne | ne | POB-20 |
 | ED-POB-24 Ciljevi po poglavlju uz predviđanje rokom („još 340 riječi dnevno”) | B-Brojanje-3 | `H/chapter-length/`, `H/writing-pace/` | ne | da | POB-24-SRV | |
-| ED-POB-25 Zaslon „spremno za predaju” prije izvoza: nalazi Lekte, nerazriješeni komentari, pokvarene reference, prazne slike | B-Izvoz-6 | `H/export/preparation.ts`, `H/comments/` | da (predaja) | da | ne | POB-20, ED-STU predaja |
+| ED-POB-25 Zaslon „spremno za predaju” prije izvoza: nalazi Lekte, nerazriješeni komentari, pokvarene reference, prazne slike | B-Izvoz-6 | `H/export/preparation.ts`, `H/comments/` | da (predaja) | da | ne | POB-20, ED-STUD-PRIJE-PREDAJE (prozor „Prije predaje”) |
 | ED-NOV-01 Provjera pristupačnosti dokumenta s „Popravi”: alt tekst slika, redoslijed naslova, zaglavlja tablica, jezik, MathML | C-1, B-Tablice-5, B-Naslovi-5, B-Formule-8 | `LK/` (novo pravilo), `H/image/`, `H/table/`, `H/formula/` | ne | da | ne | ED-OGL-21, POB-20 |
-| ED-NOV-02 Metapodaci za repozitorij: ograničenja sažetka po jeziku, dvojezični naslov, ključne riječi na dva jezika, licenca, ograničenje pristupa; metapodaci u izvezenom PDF-u i Wordu | C-2, B-Sazetak-4 | `LK/title-pages/`, `LK/tools/title-page.ts`, `H/export/` | da (predaja) | da | NOV-02-SRV | POB-23, ED-FAK val 1 |
+| ED-NOV-02 Metapodaci za repozitorij: ograničenja sažetka po jeziku, dvojezični naslov, ključne riječi na dva jezika, licenca, ograničenje pristupa; metapodaci u izvezenom PDF-u i Wordu | C-2, B-Sazetak-4 | `LK/title-pages/`, `LK/tools/title-page.ts`, `H/export/` | da (predaja) | da | NOV-02-SRV | POB-23, ED-FAK-01 |
 | ED-NOV-03 Pravilo brojanja riječi po profilu, znakovi s razmacima i bez, kartica, autorski arak, brojanje odabranog, izjava o broju riječi | C-3, B-Brojanje-1, B-Brojanje-2, B-Brojanje-4 | `EC/document/document/word-count.ts`, `H/ogl-alati/word-count.ts`, `H/chapter-length/assignment-rules.ts` | ne | da | ne | |
 | ED-NOV-04 Provjera osobnih podataka u dokumentu (imena, OIB, datumi, adrese), nalaz s „Idi na mjesto”, bez automatske izmjene | C-4 | `H/assistant-chat/personal-data.ts` (proširiti), `LK/` | ne | da | ne | POB-21 |
 | ED-NOV-05 Upozorenje na ponovnu uporabu vlastitog ranije predanog rada, student odlučuje | C-5 | `LK/fingerprint/`, `H/export/` | da (evidencija, predaja) | da | NOV-05-SRV | ED-NOV-04 |
 
 ## 6. Val 9: izvori, navodi i uvoz
 
-Ovisi o ED-FAK val 2 (vrste izvora, DOI/ISBN dohvat) i val 1 (CSL JSON uvoz).
+Ovisi o ED-FAK-04, 05 i 06 (vrste izvora i dohvat) te o ED-FAK-02 i 03 (stilovi i bilješke). ED-FAK-06-SRV je spojen u užem opsegu: DOI ili ISBN čita se iz same adrese, a adresa se ne otvara.
 
 | ID i naslov | Pokriva | Putanje | Krit. | Viz. | SRV | Deps |
 |---|---|---|---|---|---|---|
-| ED-POB-26 Izvor s manjkom polja ulazi s oznakom „nepotpuno”; polja doi, isbn, edition, translator, series, pages, accessed za sve vrste | B-Izvori-1, B-Izvori-2 | `H/bibliography/student/` (`toSource`, model), `EC/document/citation/` | ne | da | POB-26-SRV (ugovor, migracija) | ED-FAK val 2 |
+| ED-POB-26 Izvor s manjkom polja ulazi s oznakom „nepotpuno”; polja doi, isbn, edition, translator, series, pages, accessed za sve vrste | B-Izvori-1, B-Izvori-2 | `H/bibliography/student/` (`toSource`, model), `EC/document/citation/` | ne | da | POB-26-SRV (ugovor, migracija) | ED-FAK-04, 05, 06 |
 | ED-POB-27 Pravi BibTeX tokenizer (ugniježđene zagrade, `@string`, LaTeX naglasci, `and others`, čestice prezimena) | B-Izvori-3 | `H/bibliography/student/import-refs.ts` | ne | ne | ne | |
 | ED-POB-28 Izvještaj uvoza po zapisu s popravkom u prozoru; spajanje duplikata po DOI-ju i normaliziranom naslovu | B-Izvori-4, B-Izvori-7 | `H/bibliography/student/` | ne | da | ne | POB-26, POB-27 |
 | ED-POB-29 Navod s više izvora, prefiksom, sufiksom i „bez autora”; vrste lokatora (str., pogl., čl., st., t.) | B-Izvori-8, B-Izvori-9 | `EC/document/citation/`, `H/citation-styles/` | ne | da | ne | POB-26 |
-| ED-POB-30 Potvrda stilova s fakultetom (uklanjanje „derived”, testovi na primjerima priručnika), prikaz popisa (ponovljeni autor, sortiranje) | B-Izvori-10, B-Izvori-14 | `H/citation-styles/catalog.ts`, `config/citation-styles/*.json` | ne | ne | ne | ED-FAK val 1 (#1, #3) |
-| ED-POB-31 Motor za oblikovanje navoda bez copyleft koda: citeproc-js je pod licencom CPAL/AGPL i ne smije u kod; IEEE CSL stil je Daniel već dopustio kao podatke; motor pišemo sami (vlastiti kod, uz vlastiti JSON format stilova `config/citation-styles/*.json`) ili koristimo MIT/BSD biblioteku ako postoji. Kandidati koje znamo, svi uz oznaku „licencu provjeriti”: `citation-js` (jezgra je navodno MIT, ali njegov dodatak za CSL povlači citeproc-js, pa ne ulazi), `@retorquere/bibtex-parser` (navodno MIT, samo uvoz, ne oblikovanje), `citeproc-rs` (MPL-2.0, zabranjen po §6, ne ulazi). CSL JSON kao format podataka smije za uvoz i izvoz | B-Izvori-11 | `H/citation-styles/` | ne | ne | ne | |
-| ED-POB-32 Izvoz popisa izvora (.bib, RIS, CSL JSON) i u ZIP LaTeX paketa; `babel` prema jeziku rada i oznaci `lang` | B-Izvori-12, B-Izvoz-5 | `H/bibliography/student/export-refs.ts`, `H/stem/latex*.ts` | ne | ne | ne | ED-FAK val 4 (#12) |
-| ED-POB-33 LaTeX: stvarni `\cite` i `.bib` u paketu. Bez citeproc-js (CPAL/AGPL, ne smije u kod); IEEE CSL stil smije kao podaci (Daniel već dopustio); `\cite` i `thebibliography` generira naš vlastiti motor iz POB-31 (vlastiti kod ili MIT/BSD biblioteka, licencu provjeriti) | B-Izvoz-4 | `H/stem/latex*.ts` | ne | ne | ne | POB-32, POB-31 |
-| ED-POB-34 Uvoz .docx: čitanje Zotero i Mendeley polja (CSL JSON podaci) u izvore i atome navoda | B-Uvoz-1 | `H/import/`, `H/bibliography/student/` | ne (oznaka `imported` ostaje) | ne | POB-34-SRV | POB-26, ED-FAK val 1 (#20) |
+| ED-POB-30 Potvrda stilova s fakultetom (uklanjanje „derived”, testovi na primjerima priručnika), prikaz popisa (ponovljeni autor, sortiranje) | B-Izvori-10, B-Izvori-14 | `H/citation-styles/catalog.ts`, `config/citation-styles/*.json` | ne | ne | ne | ED-FAK-02, 03 |
+| ED-POB-31 Motor za oblikovanje navoda bez copyleft koda: ostaje vlastiti oblikovatelj (D-83) i vlastiti JSON format stilova `config/citation-styles/*.json`. Po D-255 ne ulaze citeproc-js (CPAL/AGPL), `@citation-js/plugin-csl` (MIT, ali povlači citeproc-js) ni CSL XML stilovi (CC-BY-SA-3.0). MPL-2.0 je od 18. 12. dopušten ako je paket nepromijenjen, zaseban i nije naplatan (§6), pa licenca paketa `citeproc-rs` (MPL-2.0, provjeriti) sama nije zapreka, ali on radi nad CSL XML-om i zato ne ulazi. Samo za uvoz, ne za oblikovanje, mogući su `@citation-js/core` (MIT) i `@retorquere/bibtex-parser` (ISC). CSL JSON kao format podataka smije za uvoz i izvoz | B-Izvori-11 | `H/citation-styles/` | ne | ne | ne | |
+| ED-POB-32 Izvoz popisa izvora (.bib, RIS, CSL JSON) i u ZIP LaTeX paketa; `babel` prema jeziku rada i oznaci `lang` | B-Izvori-12, B-Izvoz-5 | `H/bibliography/student/export-refs.ts`, `H/stem/latex*.ts` | ne | ne | ne | ED-FAK-10 |
+| ED-POB-33 LaTeX: stvarni `\cite` i `.bib` u paketu. Bez citeproc-js i bez CSL XML stilova (D-255); `\cite` i `thebibliography` generira naš vlastiti oblikovatelj iz POB-31 | B-Izvoz-4 | `H/stem/latex*.ts` | ne | ne | ne | POB-32, POB-31 |
+| ED-POB-34 Uvoz .docx: čitanje Zotero i Mendeley polja (CSL JSON podaci) u izvore i atome navoda | B-Uvoz-1 | `H/import/`, `H/bibliography/student/` | ne (oznaka `imported` ostaje) | ne | POB-34-SRV | POB-26 (#20 nema zadatak; CSL JSON iz polja čita ovaj zadatak) |
 | ED-POB-35 Uvoz: oblikovanje (indeks, eksponent, poveznica, podcrtano, razine popisa), slike i OMML formule | B-Uvoz-2, B-Uvoz-3 | `H/import/` | ne | ne | POB-35-SRV | POB-34 |
 | ED-POB-36 Uvoz: komentari iz Worda, veća granica (10 MB) uz skeniranje, izvještaj uvoza po vrsti i mjestu | B-Uvoz-4, B-Uvoz-5, B-Uvoz-6 | `H/import/`, `H/comments/` | ne | da | POB-36-SRV | POB-35 |
 | ED-POB-37 Lijepljenje iz Docsa, Worda i weba s očuvanjem navoda i bilješki | B-Uvoz-7 | `H/paste-source/`, `EC/editor/source.ts` | da | ne | ne | POB-11 |
 
 ## 7. Val 10: sadržaj dokumenta (shema)
 
-Ovisi o ED-FAK val 3 (shema v5 s jednim paketom izmjena). Tablični zadaci (POB-42, 43) i fusnote (POB-38, 39) čekaju i ED-FAK val 5. Migracije i ugovore radi samo Poslužitelj.
+Zadaci koji mijenjaju shemu dokumenta (`schema.ts`: POB-38 i 47, uz njih tablični POB-42) čekaju ED-FAK-07, 08 i 10, jer i oni mijenjaju shemu. Val 5 zadataka ED-FAK u `red.json` ne postoji, pa se na njega ne čeka. Migracije i ugovore radi samo Poslužitelj.
 
 | ID i naslov | Pokriva | Putanje | Krit. | Viz. | SRV | Deps |
 |---|---|---|---|---|---|---|
-| ED-POB-38 Fusnote: oblikovan tekst (kurziv, indeks, poveznica) i navod iz popisa izvora u bilješci | B-Fusnote-1, B-Fusnote-2 | `H/footnote/`, `EC/document/document/schema.ts` | ne | da | POB-38-SRV (Word bilješke) | POB-29 |
+| ED-POB-38 Fusnote: oblikovan tekst (kurziv, indeks, poveznica) i navod iz popisa izvora u bilješci | B-Fusnote-1, B-Fusnote-2 | `H/footnote/`, `EC/document/document/schema.ts` | ne | da | POB-38-SRV (Word bilješke) | POB-29, ED-FAK-07, 08, 10 |
 | ED-POB-39 Fusnote: poveznica na bilješku iz teksta, bočna ploča svih bilješki, LaTeX `\footnotemark` u tablici | B-Fusnote-5, B-Fusnote-6, B-Fusnote-7 | `H/footnote/`, `H/bibliography/student/footnote-list.ts`, `H/stem/latex.ts` | ne | da | ne | POB-38 |
-| ED-POB-40 Reference: oblik navoda („Slika 3”, „sl. 3”, „(3)”, „na str. 12”), vidljiv popis pokvarenih referenci s popravkom, jedan izvor istine za ciljeve | B-Unakrsne-2, B-Unakrsne-3, B-Unakrsne-5 | `EC/editor/cross-references.ts`, `H/footnote/footnote-model.ts` | ne | da | ne | ED-FAK val 3 (#9) |
-| ED-POB-41 Reference: ciljevi dokaz, sažetak i prilozi; LaTeX `cleveref` | B-Unakrsne-6, B-Unakrsne-7 | `EC/editor/cross-references.ts`, `H/stem/latex.ts` | ne | ne | ne | POB-40, ED-FAK val 3 (#15) |
-| ED-POB-42 Tablica: poravnanje po stupcu (i po decimalnoj točki); LaTeX tablica sa spajanjima, poravnanjem, zaglavljem i `longtable` | B-Tablice-1, B-Tablice-9 | `H/table/table-ops.ts`, `H/table/table-edit.ts`, `H/stem/latex.ts` | ne | da | POB-42-SRV (Word) | ED-FAK val 5 (#19) |
+| ED-POB-40 Reference: oblik navoda („Slika 3”, „sl. 3”, „(3)”, „na str. 12”), vidljiv popis pokvarenih referenci s popravkom, jedan izvor istine za ciljeve | B-Unakrsne-2, B-Unakrsne-3, B-Unakrsne-5 | `EC/editor/cross-references.ts`, `H/footnote/footnote-model.ts` | ne | da | ne | ED-FAK-08 |
+| ED-POB-41 Reference: ciljevi dokaz, sažetak i prilozi; LaTeX `cleveref` | B-Unakrsne-6, B-Unakrsne-7 | `EC/editor/cross-references.ts`, `H/stem/latex.ts` | ne | ne | ne | POB-40, ED-FAK-08 (#15 prilozi nema zadatak) |
+| ED-POB-42 Tablica: poravnanje po stupcu (i po decimalnoj točki); LaTeX tablica sa spajanjima, poravnanjem, zaglavljem i `longtable` | B-Tablice-1, B-Tablice-9 | `H/table/table-ops.ts`, `H/table/table-edit.ts`, `H/stem/latex.ts` | ne | da | POB-42-SRV (Word) | ED-FAK-07, 08, 10 (#19 nema zadatak) |
 | ED-POB-43 Popis slika i tablica s kratkim naslovom; poruka i prijedlog pri granici od 3000 ćelija i 1000 znakova | B-Tablice-8, B-Tablice-10 | `H/toc/`, `H/table/` | ne | da | ne | POB-42 |
 | ED-POB-44 Formule: poruka KaTeX greške s mjestom, kopiranje kao LaTeX, MathML i slika, makroi rada | B-Formule-1, B-Formule-4, B-Formule-5 | `H/formula/render.ts`, `H/formula/FormulaDialog.tsx` | ne | da | ne | |
 | ED-POB-45 Vizualni unos formula (MathLive, MIT, provjeriti verziju) uz TeX prikaz | B-Formule-2 | `H/formula/` | ne | da | ne | POB-44 |
-| ED-POB-46 Kod: isticanje redaka, crno-bijela tema za ispis, prelom dugog retka, LaTeX `listings` s UTF-8 i `minted` | B-Kod-3, B-Kod-4, B-Kod-5, B-Kod-6 | `H/code-block/`, `H/stem/latex.ts` | ne | da | ne | ED-FAK val 3 (#8) |
-| ED-POB-47 Teoremi: naslov kutije i znak kraja dokaza, izbor zajedničkog brojača ili po vrsti, referenca s imenom u zagradi | B-Teoremi-1, B-Teoremi-2, B-Teoremi-5 | `EC/document/document/schema.ts` (`box`), `H/stem/latex.ts` | ne | da | POB-47-SRV (Word) | ED-FAK val 3 (#9) |
-| ED-POB-48 Poglavlja bez broja (sažetak, zahvale, literatura, prilozi); sadržaj s brojevima stranica u pregledu i izvozu | B-Naslovi-1, B-Naslovi-3 | `H/toc/`, `EC/editor/outline` | ne | da | POB-48-SRV (TOC polje) | ED-OGL-24, ED-FAK val 3 (#15) |
+| ED-POB-46 Kod: isticanje redaka, crno-bijela tema za ispis, prelom dugog retka, LaTeX `listings` s UTF-8 i `minted` | B-Kod-3, B-Kod-4, B-Kod-5, B-Kod-6 | `H/code-block/`, `H/stem/latex.ts` | ne | da | ne | ED-FAK-07 (#8 nema zadatak) |
+| ED-POB-47 Teoremi: naslov kutije i znak kraja dokaza, izbor zajedničkog brojača ili po vrsti, referenca s imenom u zagradi | B-Teoremi-1, B-Teoremi-2, B-Teoremi-5 | `EC/document/document/schema.ts` (`box`), `H/stem/latex.ts` | ne | da | POB-47-SRV (Word) | ED-FAK-07, 08, 10 |
+| ED-POB-48 Poglavlja bez broja (sažetak, zahvale, literatura, prilozi); sadržaj s brojevima stranica u pregledu i izvozu | B-Naslovi-1, B-Naslovi-3 | `H/toc/`, `EC/editor/outline` | ne | da | POB-48-SRV (TOC polje) | ED-OGL-24, ED-FAK-08 (#15 nema zadatak) |
 | ED-POB-49 Status poglavlja (nacrt, za pregled, gotovo); prikaz 4. razine ili upozorenje; popis definicija i teorema u ploči strukture | B-Naslovi-2, B-Naslovi-4, B-Teoremi-4 | `H/left/ChapterPanel.tsx`, `H/chapter-length/` | ne | da | ne | POB-48 |
 | ED-POB-50 Kratice: spremanje naziva u dokument umjesto `localStorage`, upozorenje za upotrebu prije definicije i za nekorištene | B-Kratice-1, B-Kratice-2 | `H/abbreviations/abbreviations.ts` | ne | ne | POB-50-SRV (ako metapodaci rada) | |
-| ED-POB-51 Kratice: stranica „Popis kratica” u PDF-u, Wordu i LaTeXu; prepoznavanje bez zagrade i množinski oblici | B-Kratice-3, B-Kratice-5 | `H/abbreviations/`, `H/export/` | ne | ne | POB-51-SRV (Word) | POB-50, ED-FAK val 1 |
+| ED-POB-51 Kratice: stranica „Popis kratica” u PDF-u, Wordu i LaTeXu; prepoznavanje bez zagrade i množinski oblici | B-Kratice-3, B-Kratice-5 | `H/abbreviations/`, `H/export/` | ne | ne | POB-51-SRV (Word) | POB-50, ED-FAK-01 |
 
 ## 8. Val 11: izvoz, povijest, mentor
 
-Ovisi o ED-FAK val 1 (Word izvoz) i val 4 (odjeljci stranice, pristupačan izvoz).
+POB-52 ovisi o ED-FAK-09 (odjeljci stranice), a SRV parovi s Word izvozom o ED-FAK-01-SRV. Pristupačan izvoz (#22) nema zadatak u `red.json`.
 
 | ID i naslov | Pokriva | Putanje | Krit. | Viz. | SRV | Deps |
 |---|---|---|---|---|---|---|
-| ED-POB-52 Profil fakulteta (margine, font, razmak, naslovnica, brojevi stranica) jednako u PDF-u, Wordu i LaTeXu | B-Izvoz-2 | `H/page-format/`, `H/export/`, `H/stem/latex.ts` | ne | ne | POB-52-SRV | ED-FAK val 4 (#10) |
+| ED-POB-52 Profil fakulteta (margine, font, razmak, naslovnica, brojevi stranica) jednako u PDF-u, Wordu i LaTeXu | B-Izvoz-2 | `H/page-format/`, `H/export/`, `H/stem/latex.ts` | ne | ne | POB-52-SRV | ED-FAK-09 |
 | ED-POB-53 Automatski test „jednako na ekranu i u PDF-u” s tolerancijom; izvoz samo jednog poglavlja ili odabranog dijela | B-Izvoz-3, B-Izvoz-9 | `H/paged/`, `H/export/`, `e2e/` | ne | ne | POB-53-SRV | POB-52 |
 | ED-POB-54 Usporedba dviju proizvoljnih verzija; imenovane verzije s bilješkom | B-Povijest-1, B-Povijest-2 | `H/work-history/`, `H/import/CloudVersions` | ne | da | POB-54-SRV | ED-OGL-20, ED-OGL-26 |
 | ED-POB-55 Usporedba atoma (navod, formula, slika, tablica) i prepoznavanje premještenog odlomka | B-Povijest-3, B-Povijest-4 | `H/work-history/compare-current.ts` | ne | da | ne | POB-54 |
@@ -130,21 +150,21 @@ Ovisi o ED-FAK val 1 (Word izvoz) i val 4 (odjeljci stranice, pristupačan izvoz
 
 ## 9. Val 12: studij pisanja i vrste radova (nove funkcije)
 
-Ovisi o ED-FAK val 3 (shema v5) i val 5. Zadaci s oznakom S mijenjaju shemu, pa ugovor ide prvi.
+NOV-06 mijenja shemu dokumenta, pa čeka ED-FAK-07, 08 i 10, a ugovor ide prvi. NOV-12 čeka ED-FAK-10, a NOV-16 ED-FAK-04 i 05.
 
 | ID i naslov | Pokriva | Putanje | Krit. | Viz. | SRV | Deps |
 |---|---|---|---|---|---|---|
-| ED-NOV-06 Rad kao skup članaka: poglavlje po članku, status objave, udio studenta, dozvola izdavača, izjava o doprinosu (CRediT) | C-6 | `H/skeleton/`, `EC/document/document/schema.ts` | da (evidencija, timska predaja) | da | NOV-06-SRV | ED-STU-15 |
+| ED-NOV-06 Rad kao skup članaka: poglavlje po članku, status objave, udio studenta, dozvola izdavača, izjava o doprinosu (CRediT) | C-6 | `H/skeleton/`, `EC/document/document/schema.ts` | da (evidencija, timska predaja) | da | NOV-06-SRV | ED-STU-15, ED-FAK-07, 08, 10 |
 | ED-NOV-07 Vremenska crta slučaja i izjava o pristanku (CARE); strukturirani sažetak sa zaglavljima | C-7, C-10 | `H/skeleton/` | ne | da | NOV-07-SRV (Word) | NOV-02 |
 | ED-NOV-08 Tablica mjerenja s mjernom nesigurnošću i značajnim znamenkama; etički blok i vremenski plan prijedloga | C-9, C-11 | `H/table/`, `H/skeleton/` | ne | da | NOV-08-SRV (Word) | POB-42 |
 | ED-NOV-09 Nova pravila Lekte: statističko izvješćivanje, oprezan jezik (jake tvrdnje bez izvora), jedinice i brojevi; samo nalazi | C-8, C-14, C-22 | `LK/tools/typo-lint.ts`, `LK/` | ne | ne | ne | POB-20 |
 | ED-NOV-10 Trajne oznake u PDF-u izvora (isticanje i bilješka vezani uz mjesto) s prijenosom u bilježnicu izvora | C-12 | `H/pdf-reader/reader-model.ts`, `H/source-notebook/notebook.ts` | ne | da | NOV-10-SRV | ED-STU-05 |
 | ED-NOV-11 Lokalna provjera parafraze prema priloženom izvoru: oznaka kad je rečenica preblizu, bez prepisivanja | C-13 | `H/stem/quote-check.ts`, `H/assistant-match-notice/segment-check.ts` | ne | da | ne | POB-20 |
-| ED-NOV-12 Fraze po disciplini i jeziku (en, de) i statičan podsjetnik na jezične zamke | C-15, C-26 | `H/phrases/phrases.ts` | ne | da | ne | ED-FAK val 4 (#12) |
+| ED-NOV-12 Fraze po disciplini i jeziku (en, de) i statičan podsjetnik na jezične zamke | C-15, C-26 | `H/phrases/phrases.ts` | ne | da | ne | ED-FAK-10 |
 | ED-NOV-13 Osobni dvojezični pojmovnik rada (hr i en) povezan s kraticama, uz provjeru dosljednosti | C-16, B-Kratice-4 | `H/abbreviations/`, `H/draft-panel/` | ne | da | ne | POB-50, ED-STU-07 |
 | ED-NOV-14 Povezane bilješke: veze među bilješkama, odlomcima i izvorima, povratne veze; bilješke ne ulaze u predaju | C-17 | `H/assist/work-notes.ts`, `H/source-notebook/` | ne | da | NOV-14-SRV | ED-STU-05 |
 | ED-NOV-15 Arhivska poveznica i automatski datum pristupa mrežnog izvora | C-18 | `H/bibliography/student/` | ne | ne | NOV-15-SRV | POB-26 |
-| ED-NOV-16 Skup dopuštenih vrsta izvora po uputama fakulteta (prvo provjeriti nije li pokriveno ED-FAK val 2) | C-19 | `H/bibliography/student/`, `LK/` | ne | da | ne | ED-FAK val 2 |
+| ED-NOV-16 Skup dopuštenih vrsta izvora po uputama fakulteta (prvo provjeriti nije li pokriveno ED-FAK-04 ili ED-FAK-05) | C-19 | `H/bibliography/student/`, `LK/` | ne | da | ne | ED-FAK-04, 05 |
 
 ## 10. Val 13: prilagodbe i niše
 
@@ -153,35 +173,35 @@ Ovisi o ED-FAK val 3 (shema v5) i val 5. Zadaci s oznakom S mijenjaju shemu, pa 
 | ED-POB-59 Tijek pisanja: položaj pisaće mašine (sredina, 42 %, donja trećina), fokus na rečenicu ili odlomak, tihi isključivi podsjetnik na pauzu | D-10, D-11, D-26 | `H/ogl-alati/typewriter.ts`, `H/toolbar/view-menu.ts` | ne | da | ne | POB-07 |
 | ED-POB-60 Zum teksta s pamćenjem po uređaju, opis postavke razmaka (disleksija), glas hr i tipke pauze u čitanju naglas | D-12, D-23, D-24 | `H/host/shared/reading-prefs/model.ts`, `H/read-aloud/` | ne | da | ne | POB-07 |
 | ED-POB-61 ipynb: slike izlaza i tablice rezultata uz izbor | B-Uvoz-8 | `H/import/` | ne | ne | ne | POB-35 |
-| ED-NOV-17 Plakat i prezentacijski list (A1, A0, QR poveznica na rad) | C-20 | `EC/slides` (provjeriti) | ne | da | NOV-17-SRV (Word) | ED-FAK val 4 (#10) |
+| ED-NOV-17 Plakat i prezentacijski list (A1, A0, QR poveznica na rad) | C-20 | `EC/slides` (provjeriti) | ne | da | NOV-17-SRV (Word) | ED-FAK-09 |
 | ED-NOV-18 Provjera slika i grafikona za daltoniste i crno-bijeli ispis; kredit i licenca za svaku sliku | C-21, C-28 | `H/image/image-view.ts`, `LK/` | ne | da | ne | NOV-01 |
-| ED-NOV-19 Blok-citat po stilu (granica duljine); recenzija knjige s zaglavnim blokom | C-23, C-27 | `H/skeleton/`, `EC/document/document/schema.ts` | ne | da | NOV-19-SRV (Word) | ED-FAK val 5 |
+| ED-NOV-19 Blok-citat po stilu (granica duljine); recenzija knjige s zaglavnim blokom | C-23, C-27 | `H/skeleton/`, `EC/document/document/schema.ts` | ne | da | NOV-19-SRV (Word) | ED-FAK-07, 08, 10 |
 | ED-NOV-20 Pregled poglavlja kao redovi sa sažetkom uz premještanje (bez kartica), mapa rada | C-24, B-Naslovi-6 | `H/left/` | ne | da | ne | POB-49 |
 | ED-NOV-21 Naziv izvezene datoteke po konvenciji repozitorija | C-25 | `H/export/` | ne | ne | NOV-21-SRV | NOV-02 |
 
-## 11. Prijedlozi koje već pokrivaju postojeći zadaci (bez duplikata)
+## 11. Prijedlozi bez vlastitog zadatka u ovom planu
 
-Pokrivenost ED-FAK navedena je po valu i broju praznine (#); točni ED-FAK-NN brojevi nisu bili u dostupnim dokumentima.
+Prijedloge iz prve skupine pokriva postojeći zadatak. Za 11 prijedloga praznina je opisana u prvom istraživanju, ali zadatak u `red.json` još ne postoji, pa danas nisu pokriveni. Orkestrator odlučuje hoće li za njih upisati zadatke.
 
 | Oznaka | Pokriva |
 |---|---|
-| B-Izvori-5 | ED-FAK val 1 (#20 CSL JSON uvoz) |
-| B-Izvori-6 | ED-FAK val 2 (#5 dohvat po DOI i ISBN) |
-| B-Izvori-13 | ED-FAK val 1 (#20 sinkronizacija s Zoterom i Mendeleyem) |
-| B-Fusnote-3 | ED-FAK val 1 (#3 generator bilješke, skraćeni oblik, „isto”) |
-| B-Fusnote-4 | ED-FAK val 5 (#13 krajnje bilješke) |
-| B-Unakrsne-1, B-Formule-6, B-Teoremi-3 | ED-FAK val 3 (#9 numeracija po poglavlju) |
-| B-Unakrsne-4, B-Formule-3, B-Sazetak-1, B-Lekta-8 | ED-FAK val 4 (#12 višejezičnost) |
-| B-Tablice-2, B-Tablice-3, B-Tablice-4 | ED-FAK val 5 (#19 duge tablice, bilješka, formule u ćelijama) |
-| B-Tablice-7 | ED-FAK val 5 (#23 podslike) |
+| B-Izvori-5 | praznina #20, zadatak u red.json još ne postoji (CSL JSON uvoz) |
+| B-Izvori-6 | ED-FAK-06 (#5 dohvat po DOI i ISBN) |
+| B-Izvori-13 | praznina #20, zadatak u red.json još ne postoji (sinkronizacija s Zoterom i Mendeleyem) |
+| B-Fusnote-3 | ED-FAK-03 (#3 generator bilješke, skraćeni oblik, „isto”) |
+| B-Fusnote-4 | praznina #13, zadatak u red.json još ne postoji (krajnje bilješke) |
+| B-Unakrsne-1, B-Formule-6, B-Teoremi-3 | ED-FAK-08 (#9 numeracija po poglavlju) |
+| B-Unakrsne-4, B-Formule-3, B-Sazetak-1, B-Lekta-8 | ED-FAK-10 (#12 višejezičnost) |
+| B-Tablice-2, B-Tablice-3, B-Tablice-4 | praznina #19, zadatak u red.json još ne postoji (duge tablice, bilješka, formule u ćelijama) |
+| B-Tablice-7 | praznina #23, zadatak u red.json još ne postoji (podslike) |
 | B-Tablice-6 | ED-STU-12 (tablica iz CSV-a) |
-| B-Kod-1, B-Kod-2 | ED-FAK val 3 (#8 više jezika koda, jedna lista) |
-| B-Komentari-2 | ED-FAK val 5 (#21 praćenje izmjena, kritično) |
+| B-Kod-1, B-Kod-2 | praznina #8, zadatak u red.json još ne postoji (više jezika koda, jedna lista) |
+| B-Komentari-2 | praznina #21, zadatak u red.json još ne postoji (praćenje izmjena, kritično) |
 | B-Lekta-5, B-Lekta-9 | ED-STU-07 (stil i čitljivost u Lekti) |
 | B-Lekta-6 | ED-STU-04 (necitirano i bez izvora) |
 | B-Povijest-6 | ED-STU-13 (vrati verziju ili poglavlje, kritično) |
-| B-Izvoz-1, B-Formule-7 | ED-FAK val 1 (#11 Word izvoz s OMML) |
-| B-Izvoz-7 | ED-FAK val 4 (#22 PDF/UA) |
+| B-Izvoz-1, B-Formule-7 | ED-FAK-01 (#11 Word izvoz s OMML) |
+| B-Izvoz-7 | praznina #22, zadatak u red.json još ne postoji (PDF/UA) |
 | B-Izvoz-8 | ED-STU-11 (naslovna stranica i izjava) |
 | D-25 | ED-STU-14 (diktat, kritično) |
 
@@ -197,21 +217,21 @@ A-1 POB-02; A-2 POB-03; A-3 POB-03; A-4 POB-03; A-5 POB-01; A-6 POB-01; A-7 POB-
 
 ### B (114)
 
-- Izvori (14): 1 POB-26; 2 POB-26; 3 POB-27; 4 POB-28; 5 pokriva ED-FAK val 1; 6 pokriva ED-FAK val 2; 7 POB-28; 8 POB-29; 9 POB-29; 10 POB-30; 11 POB-31; 12 POB-32; 13 pokriva ED-FAK val 1; 14 POB-30.
-- Fusnote (7): 1 POB-38; 2 POB-38; 3 pokriva ED-FAK val 1; 4 pokriva ED-FAK val 5; 5 POB-39; 6 POB-39; 7 POB-39.
-- Unakrsne (7): 1 pokriva ED-FAK val 3; 2 POB-40; 3 POB-40; 4 pokriva ED-FAK val 4; 5 POB-40; 6 POB-41; 7 POB-41.
-- Tablice (10): 1 POB-42; 2 pokriva ED-FAK val 5; 3 pokriva ED-FAK val 5; 4 pokriva ED-FAK val 5; 5 NOV-01; 6 pokriva ED-STU-12; 7 pokriva ED-FAK val 5; 8 POB-43; 9 POB-42; 10 POB-43.
-- Formule (8): 1 POB-44; 2 POB-45; 3 pokriva ED-FAK val 4; 4 POB-44; 5 POB-44; 6 pokriva ED-FAK val 3; 7 pokriva ED-FAK val 1; 8 NOV-01.
-- Kod (6): 1 pokriva ED-FAK val 3; 2 pokriva ED-FAK val 3; 3 POB-46; 4 POB-46; 5 POB-46; 6 POB-46.
-- Teoremi (5): 1 POB-47; 2 POB-47; 3 pokriva ED-FAK val 3; 4 POB-49; 5 POB-47.
+- Izvori (14): 1 POB-26; 2 POB-26; 3 POB-27; 4 POB-28; 5 bez zadatka (#20); 6 pokriva ED-FAK-06; 7 POB-28; 8 POB-29; 9 POB-29; 10 POB-30; 11 POB-31; 12 POB-32; 13 bez zadatka (#20); 14 POB-30.
+- Fusnote (7): 1 POB-38; 2 POB-38; 3 pokriva ED-FAK-03; 4 bez zadatka (#13); 5 POB-39; 6 POB-39; 7 POB-39.
+- Unakrsne (7): 1 pokriva ED-FAK-08; 2 POB-40; 3 POB-40; 4 pokriva ED-FAK-10; 5 POB-40; 6 POB-41; 7 POB-41.
+- Tablice (10): 1 POB-42; 2 bez zadatka (#19); 3 bez zadatka (#19); 4 bez zadatka (#19); 5 NOV-01; 6 pokriva ED-STU-12; 7 bez zadatka (#23); 8 POB-43; 9 POB-42; 10 POB-43.
+- Formule (8): 1 POB-44; 2 POB-45; 3 pokriva ED-FAK-10; 4 POB-44; 5 POB-44; 6 pokriva ED-FAK-08; 7 pokriva ED-FAK-01; 8 NOV-01.
+- Kod (6): 1 bez zadatka (#8); 2 bez zadatka (#8); 3 POB-46; 4 POB-46; 5 POB-46; 6 POB-46.
+- Teoremi (5): 1 POB-47; 2 POB-47; 3 pokriva ED-FAK-08; 4 POB-49; 5 POB-47.
 - Naslovi (6): 1 POB-48; 2 POB-49; 3 POB-48; 4 POB-49; 5 NOV-01; 6 NOV-20.
-- Sazetak (4): 1 pokriva ED-FAK val 4; 2 POB-23; 3 POB-23; 4 NOV-02.
+- Sazetak (4): 1 pokriva ED-FAK-10; 2 POB-23; 3 POB-23; 4 NOV-02.
 - Kratice (5): 1 POB-50; 2 POB-50; 3 POB-51; 4 NOV-13; 5 POB-51.
-- Komentari (6): 1 POB-57; 2 pokriva ED-FAK val 5; 3 POB-58; 4 POB-57; 5 POB-56; 6 POB-56.
-- Lekta (9): 1 POB-20; 2 POB-21; 3 POB-20; 4 POB-21; 5 pokriva ED-STU-07; 6 pokriva ED-STU-04; 7 POB-22; 8 pokriva ED-FAK val 4; 9 pokriva ED-STU-07.
+- Komentari (6): 1 POB-57; 2 bez zadatka (#21); 3 POB-58; 4 POB-57; 5 POB-56; 6 POB-56.
+- Lekta (9): 1 POB-20; 2 POB-21; 3 POB-20; 4 POB-21; 5 pokriva ED-STU-07; 6 pokriva ED-STU-04; 7 POB-22; 8 pokriva ED-FAK-10; 9 pokriva ED-STU-07.
 - Brojanje (4 prijedloga): 1 NOV-03; 2 NOV-03; 3 POB-24; 4 NOV-03.
 - Povijest (6): 1 POB-54; 2 POB-54; 3 POB-55; 4 POB-55; 5 POB-56; 6 pokriva ED-STU-13.
-- Izvoz (9): 1 pokriva ED-FAK val 1; 2 POB-52; 3 POB-53; 4 POB-33; 5 POB-32; 6 POB-25; 7 pokriva ED-FAK val 4; 8 pokriva ED-STU-11; 9 POB-53.
+- Izvoz (9): 1 pokriva ED-FAK-01; 2 POB-52; 3 POB-53; 4 POB-33; 5 POB-32; 6 POB-25; 7 bez zadatka (#22); 8 pokriva ED-STU-11; 9 POB-53.
 - Uvoz (8): 1 POB-34; 2 POB-35; 3 POB-35; 4 POB-36; 5 POB-36; 6 POB-36; 7 POB-37; 8 POB-61.
 
 ### C (28)
@@ -224,12 +244,16 @@ D-1 POB-09; D-2 POB-06; D-3 POB-09; D-4 POB-15; D-5 POB-16; D-6 POB-17; D-7 POB-
 
 ### Zbroj
 
-| Dio | Redaka | U zadacima | Pokriva postojeće |
-|---|---|---|---|
-| A | 17 | 17 | 0 |
-| B | 114 | 90 | 24 |
-| C | 28 | 28 | 0 |
-| D | 27 | 26 | 1 |
-| Ukupno | 186 | 161 | 25 |
+| Dio | Redaka | U zadacima | Pokriva postojeće | Bez zadatka |
+|---|---|---|---|---|
+| A | 17 | 17 | 0 | 0 |
+| B | 114 | 86 | 17 | 11 |
+| C | 28 | 28 | 0 | 0 |
+| D | 27 | 26 | 1 | 0 |
+| Ukupno | 186 | 157 | 18 | 11 |
 
-**Odstupanje od 183:** datoteka `D-tijek-pristupacnost.md` i `00-pregled.md` navode 24 prijedloga u fazi D, ali tablica u D-u ima 27 redaka (11 A, 11 B, 5 C). Svih 27 je pokriveno, pa je stvarni zbroj 17 + 114 + 28 + 27 = 186. Daniel je 19. 12. odlučio da u plan ide apsolutno sve, pa svih 186 ostaje u planu, uključujući D-18, D-23 i D-14 (POB-08, POB-60, POB-04).
+Zbroj je 17 + 114 + 28 + 27 = 186, isto kao u `00-pregled.md`. Daniel je 19. 12. odlučio da u plan ide apsolutno sve, pa svih 186 ostaje u planu, uključujući D-18, D-23 i D-14 (POB-08, POB-60, POB-04). Jedanaest prijedloga odjeljka B čeka da orkestrator upiše zadatak (odjeljak 11).
+
+## 13. Otvorena pitanja
+
+1. **Prečac kružnog izbornika.** Mod+. je na Windowsu Ctrl+., a taj prečac u editoru već uključuje „Način fokusa” (`H/toolbar/messages.hr.ts`). Prije ED-KRUG-01 treba odlučiti: krug dobiva drugi prečac ili se premješta „Način fokusa”. Do tada ni ED-KRUG-01 ni POB-04 ne mijenjaju postojeći prečac.

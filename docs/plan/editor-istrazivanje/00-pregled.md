@@ -26,8 +26,9 @@ Daniel je 19. 12. zatražio detaljno istraživanje u dva smjera: kako poboljšat
 
 ## Napomene
 
-- **Licence:** citeproc-js i CSL stilovi traže odluku o licenci prije uporabe (CLAUDE.md §6). Ne uzimaju se bez Danielova „da”.
+- **Licence:** citeproc-js, `@citation-js/plugin-csl` i CSL XML stilovi ne ulaze (D-255). Ostaje vlastiti oblikovatelj navoda (D-83). CSL JSON smije kao format podataka za uvoz i izvoz.
 - **Kritično (evidencija):** lijepljenje, drop, sukob kartica, oporavak i diktat. Svaki takav zadatak treba ODOBRENO.
 - **SRV:** Word izvoz i uvoz, DOI dohvat i metapodaci idu Poslužitelju.
 - **Neprovjereno:** upute FER-a i Arhitektonskog fakulteta, te dio ponašanja Worda, Overleafa i Notiona. U datotekama su označeni kao „provjeriti”.
-- **Sljedeći korak:** Daniel bira što ide u plan. Odabrano se zatim upisuje u `red.json` kao ED-POB-* (poboljšanja) i ED-NOV-* (nove funkcije), po valovima nakon ED-FAK.
+- **Odluka (Daniel, 19. 12.):** u plan ide svih 186 prijedloga iz A do D. Raspored je u `F-plan-zadataka.md`, a 111 zadataka (ED-POB-*, ED-NOV-* i njihovi SRV parovi) u `F-red.json`. Jedanaest prijedloga još nema zadatak (F, odjeljak 11).
+- **Otvoreno:** prečac kružnog izbornika Mod+. sudara se s „Načinom fokusa” (F, odjeljak 13).
