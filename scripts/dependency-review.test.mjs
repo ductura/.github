@@ -11,7 +11,7 @@ import { parseDocument } from "yaml";
 import parse from "spdx-expression-parse";
 import spdxSatisfies from "spdx-satisfies";
 
-const ACTION = "actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294";
+const ACTION = "actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec";
 const RECHECK = `re-check every pin below against the package-lock.json of ${ACTION}, together`;
 // Every spdx-* package of package-lock.json, by lock path, then by name. The
 // top-level parser and spdx-satisfies are the action's; spdx-compare, spdx-ranges
@@ -19,7 +19,7 @@ const RECHECK = `re-check every pin below against the package-lock.json of ${ACT
 // 6.0.0's ranges. Change together with ACTION, never alone.
 const PATHS = {
   "node_modules/spdx-satisfies": "6.0.0",
-  "node_modules/spdx-expression-parse": "4.0.0",
+  "node_modules/spdx-expression-parse": "5.0.0",
   "node_modules/spdx-compare": "1.0.0",
   "node_modules/spdx-ranges": "2.1.1",
   "node_modules/spdx-satisfies/node_modules/spdx-expression-parse": "3.0.1",
@@ -107,7 +107,7 @@ const cases = {
     "LGPL-3.0-only WITH Classpath-exception-2.0", "LicenseRef-LGPL-3.0",
     "LGPL-2.1-only AND GPL-3.0-only", "LGPL-2.1-only AND OTHER", "LGPL-2.1-only WITH Classpath-exception-2.0",
     "LGPL-2.1-or-later WITH Classpath-exception-2.0", "LicenseRef-LGPL-2.1", "SISSL", "LGPL-2.0-only",
-    // Valid for parser 4.0.0, but spdx-satisfies' nested parser 3.0.1 throws on a lower-case "or".
+    // Valid for parser 5.0.0, but spdx-satisfies' nested parser 3.0.1 throws on a lower-case "or".
     "LGPL-2.1-only or MIT", "(LGPL-2.1 or SISSL)",
   ],
   unresolved: ["lgpl-2.1-only", "LGPL-2.1-only WITH OTHER"],
