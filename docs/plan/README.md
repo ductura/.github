@@ -26,3 +26,4 @@ Kopije plana u drugim repozitorijima i kod orkestratora samo su snimke; uređuje
 - [Provjera podudarnosti s izvorima: analiza tri dokumenta, provjera tvrdnji i prijedlog uz D-260 (PRIJEDLOG)](PROVJERA-PODUDARNOSTI-ISTR.md)
 - [Verita, Numeris i Replikata: plan v2, tablica i stranica za orkestratora (PRIJEDLOG)](verita-numeris-replikata/README.md)
 - [Arhitektura po ulogama: pregled i plan bez editora (PRIJEDLOG)](ARHITEKTURA-ULOGA.md)
+- [Fakultet se postavlja sam pri prijavi: pravila, citiranje i izgled (ZADATAK)](FAKULTET-AUTOMATSKI.md)
