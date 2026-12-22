@@ -187,7 +187,7 @@ NOV-06 mijenja shemu dokumenta, pa čeka ED-FAK-07, 08 i 10, a ugovor ide prvi. 
 
 ## 10a. Dopuna 22. 12.: ono u čemu je Word još bolji
 
-Redoslijed preporuke: prvo POB-62, 63 i 64, jer bez njih student ne vidi ni uvezenu sliku ni nove alate, zatim tablice, slike i načini prikaza, a jezik (POB-18, 20, 21) odmah nakon toga. POB-73 čeka Danielovu odluku, POB-74 ide zadnji.
+Redoslijed preporuke: prvo POB-62, 63 i 64, jer bez njih student ne vidi ni uvezenu sliku ni nove alate, zatim tablice, slike i načini prikaza, a jezik (POB-18, 20, 21) odmah nakon toga. POB-73 je odlučen 22. 12. i ide po dijelovima iz `G-pracene-izmjene.md`, POB-74 ide zadnji.
 
 | ID i naslov | Pokriva | Val | Putanje | Krit. | Viz. | SRV | Deps |
 |---|---|---|---|---|---|---|---|
@@ -202,7 +202,7 @@ Redoslijed preporuke: prvo POB-62, 63 i 64, jer bez njih student ne vidi ni uvez
 | ED-POB-70 Dvije stranice jedna uz drugu, za prikaz A4 od 1250 px | pregled 22. 12. | 7 | `H/paged/` | ne | da | ne | POB-69 |
 | ED-POB-71 Podijeljeni prikaz: drugi dio istog rada samo za čitanje uz mjesto pisanja; evidencija se vodi samo iz glavnog uređivača | pregled 22. 12. | 7 | `H/split/`, `H/readonly/` | da | da | ne | POB-69 |
 | ED-POB-72 „Moje izmjene”: dodano i obrisano u odnosu na zadnju predanu ili pregledanu verziju, u samom tekstu; samo prikaz, ništa se ne sprema | pregled 22. 12. | 8 | `H/work-history/` | ne | da | ne | ED-OGL-26 |
-| ED-POB-73 Prave praćene izmjene: prijedlog kao zamjena teksta, prihvati ili odbij po izmjeni, izvoz u Word s autorom. Prvo kratki nacrt i Danielova odluka, tek onda kod | B-Komentari-2 | 11 | `EC/document/document/`, `H/comments/`, `H/export/` | da | da | POB-73-SRV (kritično): Zapis izmjene s autorom, prihvaćanje kao unos „iz prijedloga mentora”, Word `w:ins` i `w:del`; počinje tek nakon odluke o nacrtu | POB-57, POB-72 |
+| ED-POB-73 Prave praćene izmjene: prijedlog kao zamjena teksta, prihvati ili odbij po izmjeni, izvoz u Word s ulogom autora. Odlučeno 22. 12., dijelovi u `G-pracene-izmjene.md` | B-Komentari-2 | 11 | `H/comments/`, `H/export/` | da | da | POB-73-SRV (kritično): Umetanje, više odlomaka, povlačenje i promjena vlastitog prijedloga, uloga autora, Word `w:ins` i `w:del` kao zasebna inačica izvoza | POB-57, POB-72 |
 | ED-POB-74 Fusnote: brojanje iz početka po poglavlju i krajnje bilješke, samo za fakultete koji ih traže (Lekta bilješke na kraju dokumenta inače prijavljuje kao pogrešku) | B-Fusnote-4 | 13 | `H/footnote/`, `EC/document/document/` | ne | da | POB-74-SRV: Postavka bilješki u ugovoru, uvoz i izvoz krajnjih bilješki u Wordu | POB-38 |
 | ED-POB-75-SRV Test kruga Worda: izvezeni rad ponovno se uveze i usporedi (tekst, tablice, slike, formule, fusnote) | pregled 22. 12. | 7 | `server/import/docx/` | ne | ne | samo SRV | POB-62-SRV |
 
@@ -287,5 +287,5 @@ Zbroj je 17 + 114 + 28 + 27 = 186, isto kao u `00-pregled.md`. Daniel je 19. 12.
 
 1. **Prečac kružnog izbornika.** Mod+. je na Windowsu Ctrl+., a taj prečac u editoru već uključuje „Način fokusa” (`H/toolbar/messages.hr.ts`). Prije ED-KRUG-01 treba odlučiti: krug dobiva drugi prečac ili se premješta „Način fokusa”. Do tada ni ED-KRUG-01 ni POB-04 ne mijenjaju postojeći prečac.
 2. **Stariji radovi.** Radovi v4 ostaju v4, bez pretvorbe (odluka 19. 12.). Ako student u starom radu želi nove alate, moguća je samo kopija u novi rad, s vidljivim podrijetlom. Takvog zadatka u planu nema dok Daniel ne odluči.
-3. **Praćene izmjene (POB-73).** Treba odluka o nacrtu: tko smije predložiti zamjenu, kako se vidi autor i smije li Word s izmjenama izaći iz aplikacije. Nacrt s preporukama: `G-pracene-izmjene.md`.
+3. **Praćene izmjene (POB-73).** **Odlučeno 22. 12.:** predlažu mentor i nastavnici s pristupom radu, a odlučuje samo student; autor se vidi kao uloga, bez imena; Word s izmjenama smiju izvesti student i nastavnik rada uz izričit odabir, predajna datoteka ih nikad ne sadrži. Vidi `G-pracene-izmjene.md`.
 4. **Komentari iz Worda (POB-36).** Čitanje njihova sadržaja i autora mijenja ADR K8.

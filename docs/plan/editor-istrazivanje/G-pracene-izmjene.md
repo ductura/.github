@@ -1,6 +1,6 @@
-# Praćene izmjene: nacrt za odluku (ED-POB-73, 22. 12. 2026.)
+# Praćene izmjene: odobren nacrt (ED-POB-73, 22. 12. 2026.)
 
-Status: **PRIJEDLOG**. Kod ne počinje dok Daniel ne odluči o tri pitanja iz odjeljka 6. Stanje u odjeljcima 1 i 2 pročitano je iz koda na `main` (WEB i SRV, 22. 12.); aplikacija za ovaj nacrt nije pokretana.
+Status: **ODLUČENO** (Daniel, 22. 12. 2026.: „Da, prihvaćam sve tri”). Vrijede sve tri preporuke iz odjeljka 6. Izrada ide redom kroz `red.json`. Stanje u odjeljcima 1 i 2 pročitano je iz koda na `main` (WEB i SRV, 22. 12.); aplikacija za ovaj nacrt nije pokretana.
 
 ## 1. Što već radi
 
@@ -48,11 +48,11 @@ Izgled slijedi ogledni rad. Snimke idu Danielu prije spajanja.
 - Obični izvoz ostaje potpuno isti, s istim kontrolnim zbrojem. Datoteka za predaju nikad ne sadrži izmjene.
 - Povratak Word datoteke s izmjenama u aplikaciju nije dio ovog zadatka.
 
-## 6. Tri odluke
+## 6. Tri odluke (prihvaćene 22. 12.)
 
-1. **Tko smije predlagati?** Preporuka: mentor i nastavnici koji već imaju pristup radu. Odlučuje samo student. Kolege studenti ne predlažu zamjene.
-2. **Kako se vidi autor?** Preporuka: uloga („Mentor” ili „Nastavnik”), a autoru „Vaš prijedlog”. Ime se ne prikazuje. Razlika između mentora i nastavnika traži promjenu na poslužitelju, jer je danas nema.
-3. **Smije li Word s izmjenama izaći iz aplikacije?** Preporuka: da, studentu i nastavniku tog rada, uz izričit odabir pri izvozu. Kao autor u Wordu piše uloga, ne ime.
+1. **Tko smije predlagati?** Odluka: mentor i nastavnici koji već imaju pristup radu. Odlučuje samo student. Kolege studenti ne predlažu zamjene.
+2. **Kako se vidi autor?** Odluka: uloga („Mentor” ili „Nastavnik”), a autoru „Vaš prijedlog”. Ime se ne prikazuje. Razlika između mentora i nastavnika traži promjenu na poslužitelju, jer je danas nema.
+3. **Smije li Word s izmjenama izaći iz aplikacije?** Odluka: da, studentu i nastavniku tog rada, uz izričit odabir pri izvozu. Kao autor u Wordu piše uloga, ne ime.
 
 ## 7. Podjela posla nakon odluke
 
@@ -62,13 +62,13 @@ Svaki redak je zaseban PR. Oznake a do g su radne; u `red.json` ih upisuje orkes
 |---|---|---|---|---|
 | a | WEB | Postojeći prijedlozi vidljivi u tekstu, sljedeća i prethodna, prihvati i odbij na mjestu | da | POB-57 |
 | b | WEB | Prihvati sve i odbij sve | da | a |
-| c | SRV | Umetanje bez označenog teksta, povlačenje i promjena vlastitog prijedloga, uloga autora | da | odluke 1 i 2 |
+| c | SRV | Umetanje bez označenog teksta, povlačenje i promjena vlastitog prijedloga, uloga autora | da | - |
 | d | WEB | Način „Predlažem” za mentora | da | a, c |
 | e | SRV | Izmjena preko više odlomaka | da | c |
-| f | SRV | Word s izmjenama kao zasebna inačica izvoza | da | odluka 3, POB-58-SRV |
+| f | SRV | Word s izmjenama kao zasebna inačica izvoza | da | POB-58-SRV |
 | g | WEB | Odabir pri izvozu | da | f |
 
-Dijelovi a i b rade s današnjim poslužiteljem i ne ovise o tri odluke, pa mogu prvi. Bez dijela e način „Predlažem” kod izmjene preko više odlomaka javlja da to još nije moguće.
+Dijelovi a i b rade s današnjim poslužiteljem, pa mogu prvi. Bez dijela e način „Predlažem” kod izmjene preko više odlomaka javlja da to još nije moguće.
 
 Opseg ED-POB-73-SRV time je manji: unos „iz prijedloga mentora” već postoji.
 
