@@ -121,7 +121,7 @@ Pojedinosti su u `sigurnosni-nalazi`. Ovdje je samo neutralan opis popravka.
 
 ### Popravci iz pregleda izvedbe (21. 12. 2026.)
 
-Nakon prvih faza pregledani su prava, web i ugovor poslužitelja. Daniel je naložio da se popravi sve nađeno. Trenutačni status je na PR-ovima i u najavama na Ductus #2077, ne ovdje.
+Nakon prvih faza pregledani su prava, web i ugovor poslužitelja. Daniel je naložio da se popravi sve nađeno. Presjek stanja je u §4a, a promjene nakon njega na PR-ovima i u najavama na Ductus #2077.
 
 | ID | Što |
 |---|---|
@@ -162,19 +162,78 @@ Nakon prvih faza pregledani su prava, web i ugovor poslužitelja. Daniel je nalo
   - Korijenski `src/app` i `src/components/{teacher,student,admin}`.
   - 53 iznimke u `no-direct-api.baseline.json`.
 - **ARH-G6** (WEB): mrtve module montirati ili obrisati:
-  - `student/qual-search`, `student/statistical-analysis`, `student/portable-record`;
-  - `teacher/rubric-history`, `teacher/similarity-categories`;
-  - `admin/institution-config/user-defaults.ts`.
+  - `student/qual-search`, `student/portable-record`;
+  - `teacher/rubric-history`, `teacher/similarity-categories`.
+  - Ispravak 22. 12. 2026.: `student/statistical-analysis` i `admin/institution-config/user-defaults.ts` se koriste i ne brišu se.
 
 ### Faza 8: ekrani za gotove serverske funkcije
 
-Ovo nije nalog za gradnju. Orkestrator najprije upisuje stavke u EKRANI-ZADACI ili ULOGE-ZADACI. Najveća vrijednost:
+Ovo nije nalog za gradnju. Gradnju odobrava orkestrator. Stavke su pripremljene u [ULOGE-ZADACI](ULOGE-ZADACI.md) i [EKRANI-ZADACI](EKRANI-ZADACI.md):
 
-- `platform.service-notices.get`: obavijesti o incidentima.
-- `profile.my-data-exports.post`: izvoz osobnih podataka.
-- Pregled pristupa i odlazak osobe za admina.
-- Kalendar kao pretplata.
-- Kod nastavnika: anonimno ocjenjivanje, zaključak rada i glasovni komentar.
+| Funkcija | Stavka |
+|---|---|
+| Obavijesti o incidentima, `platform.service-notices.get` | ZAJ-4 |
+| Izvoz osobnih podataka, `profile.my-data-exports.post` | ZAJ-5 |
+| Pregled pristupa i izvoz | ADM-PRI-1 |
+| Odlazak osobe | ADM-ODL-1 |
+| Istek uloge | ADM-IST-1 |
+| Zaključak rada | NTE-ZAK-1, STE-ZAK-1 |
+
+Ispravak 22. 12. 2026.: ekran već imaju kalendar kao pretplata (WEB `host/settings/calendar/port.ts:54`, `host/teacher/calendar/port.ts:15`), anonimno ocjenjivanje (`host/teacher/anonymous-grading/port.ts:55,58`) i glasovni komentar (`host/studio-audio/`).
+
+## 4a. Stanje na mainu, 22. 12. 2026.
+
+Pregledano na: SRV `8f9c13b0`, WEB `4269ed8f`, APS `9c7db17f`, APF `57595ee4`, Lab `f17205e`. Kod je samo čitan, a testovi za ovaj pregled nisu pokretani. „U radu” znači da stavka nije na mainu, a sesija je iz rasporeda na Ductus #2077. Putanje u WEB-u bez prefiksa su pod `packages/app/src/`.
+
+| ID | Stanje | Dokaz ili što nedostaje |
+|---|---|---|
+| S1, S2, S4, S5 | spojeno | SRV #1854, #1855, #1859, #1860. Utvrđeno da je kod na mainu, ali nije pregledan redak po redak. |
+| S3 | gotovo | SRV `server/contracts/schema/second-factor-class.ts`, `second-factor-gate.test.ts` |
+| S6 | gotovo | WEB `packages/app/next.config.ts:39-44`, `packages/app/e2e/http-zaglavlja*.spec.ts` |
+| S7 | djelomično | Kod je spojen u SRV, APS i APF. Uvođenje u okruženju nije provjereno. |
+| S8a | spojeno | SRV #1906. Kod nije pregledan redak po redak. |
+| S8b, S8c, S8d, S8e | u radu | SRV-1, SRV-6 i WEB-5, SRV-7, SRV-3 |
+| S9a, S9b, S9c, S9d | u radu | SRV-3, SRV-2, SRV-5, SRV-5 i WEB-2 |
+| S5h | u radu | SRV-3 |
+| W1 | u radu | WEB-1, #2844 |
+| W2, W3, W4 | u radu | WEB-1 (W2), WEB-2 (W3 i W4) |
+| A3 | djelomično, u radu | Popis ruta bez handlera postoji (`server/contracts/inventory.ts`, `CONTRACT_ONLY`). Handler za `institution.users.get` radi SRV-8. Bez handlera su i `student.work-profile.get/.patch` i `teacher.work-profile.get`. |
+| B1 | gotovo | SRV `server/contracts/routes/profile.ts:134-135`, WEB `host/signin/unconfirmed.ts:5` |
+| B2 | gotovo | WEB `routes.ts:355` |
+| B3 | gotovo | WEB `host/shell/active-space/`, `SignedInHost.tsx:47,96,200` |
+| B4 | gotovo | WEB `src/client/api.ts:752` (od korijena repozitorija) |
+| B5 | gotovo | SRV `20261226460000_institution_registry.sql`, `server/http/internal-institutions.ts:128`; APS #28 |
+| C1 | djelomično, u radu | Vraćanje na doradu traži prikazanu predaju (SRV `return-for-revision.ts:31,111`). Ključ ocjene radi SRV-2, objavu i etape SRV-4, dopune SRV-3. |
+| C2 | djelomično | Vraćanje na doradu šalje prikazanu predaju (WEB `host/editor/work/review/ReviewHost.tsx:96-107`). Bodovi su u #2844 (WEB-1). Ocjena je bez nje (`host/teacher/work/rubric/work-grade-port.ts:35`) i nema sesiju. |
+| D1 | djelomično | Imenovanje radi (WEB `host/institution/InstitutionPage.tsx:11,27`). Birač osoba čeka A3. |
+| D2 | gotovo | WEB `host/admin/deletion-requests/read.ts:6,8`, SRV `server/http/work-deletion/index.ts:140` |
+| D3 | djelomično, u radu | Prijedlog radi (WEB `host/admin/legal-addendum/read.ts:7,8`). Ekran za popis i odobravanje je D3g, WEB-2. |
+| D4 | djelomično, u radu | Prijenos radi (WEB `host/institution/course-handover/handover.ts:48`). Ostaje D4c, SRV-3. |
+| E1 | gotovo | WEB `src/client/student-deadline-requests.ts:110,129`, `src/client/deadline-requests.ts:72,110` (od korijena) |
+| E2 | gotovo | WEB `src/client/mentorship-requests.ts:110-118` (od korijena) |
+| E3, E4 | u radu | WEB-3 |
+| E5 | djelomično | Ekrani ustanove postoje (WEB `host/admin/institution-config/config.ts:59,76`, `rules.ts:71,101`, `user-defaults.ts:90,129`). Jedan izvor za sve postavke nije potvrđen. |
+| E6 | u radu | Na mainu isključeno (WEB `host/teacher/direct-edit/port.ts:13`). Studentova strana je #2857, nastavnička WEB-4. |
+| E7 | djelomično | Banka se koristi (WEB `comment-bank/port.ts:84`). `teacher.comment-bank-use.post` nema poziva u webu. |
+| E8 | gotovo | WEB `operator-actions/read.ts:3`, `operator-log/read.ts:3` |
+| R1 | djelomično, u radu | Predmemoriranje postoji. Prikaz nakon prve stranice ne postoji, a test opsega pokriva 100 i 300 sesija i pokreće se ručno (WEB `packages/app/e2e/replay-thesis-scale.stress.ts`). WEB-6. |
+| R2 | gotovo | SRV `server/evidence/replay.ts:85-90,390-399` |
+| R3 | gotovo | Mrtvi fork motora više nije na mainu. |
+| R4 | gotovo | SRV #1867, WEB #2724, `packages/app/e2e/replay-parity.spec.ts` |
+| R5 | riješeno odlukom | SRV `docs/contracts/replay-restores-v1.md:49` |
+| R6 | u radu | LAB-1, Lab #136 |
+| WEB #2625 | gotovo | WEB `packages/app/e2e/replay-quick.spec.ts:70` |
+| WEB #2624 | nije počelo | Cilj „verzija” ne vrijedi za nastavnika (WEB `n09/entry.ts`, `replayEntry`). |
+| G1 | djelomično | Usporedba postoji (WEB `.github/workflows/ci.yml:876-902`), ali je savjetodavna i nije dio `ci-ok`. |
+| G2, G3, G4 | u radu | WEB-4 |
+| G5 | nije počelo | 53 iznimke u `src/client/no-direct-api.baseline.json`. Čeka sesiju za editor. |
+| G6 | nije počelo | Četiri mrtva modula, vidi fazu 7. |
+
+**Odluke.** Provedene su O4 (B3), O5 (B1) i O8 (D4). O1 je provedena u kodu, a uvođenje prijave administratora nije provjereno (S7). Za O2 (S5) i O6 (S1) kod je spojen, bez pregleda redak po redak. O3 je djelomična zbog D1. **O7 nije provedena do kraja:** zadano je i dalje `institution` (SRV `server/domain/settings/catalogue.ts:598-601`), a vrijednost koju postavi ustanova nema učinka (`20261225310000_conversation_allow_from.sql:77`).
+
+**Nalazi predani sesijama za editor (§2).** Poveznice na starije predane verzije: nije izvedeno. Oznaka viđene revizije u `work.review.post`: nije izvedeno. Obrana kroz `work.defence.*`: nije izvedeno, čeka zajedničku odluku.
+
+**Bez sesije u rasporedu** (nalozi su poslani koordinatoru): O7, oznaka viđene revizije, obrana, WEB #2624, G6, ocjena uz prikazanu predaju u webu i odluka o rutama `work-profile`.
 
 ## 5. Što je dobro i ne treba dirati
 
@@ -188,4 +247,4 @@ Ovo nije nalog za gradnju. Orkestrator najprije upisuje stavke u EKRANI-ZADACI i
 
 ## 6. Sljedeći korak
 
-Odluke su donesene. Ova sesija gradi faze redom i javlja svaki PR na #2077. Orkestrator mapira ID-eve `ARH-*` na `red.json`.
+Odluke su donesene. Preostale stavke iz §4a rade sesije iz rasporeda i javljaju svaki PR na #2077. Orkestrator mapira ID-eve `ARH-*` na `red.json`.

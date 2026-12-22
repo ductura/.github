@@ -100,9 +100,11 @@ Linija u obliku „X + DS” znači da X radi logiku i ugovor, a Design Studio i
 | NTE-KLG-4 | Izvoz u ISVU: pregled razlika prije izvoza | NAS + SRV | K |
 | NTE-KAL-1 | Kalendar: svi rokovi, ocjenjivanje i konzultacije u jednom pogledu; webcal pretplata | NAS + SRV + DS | K |
 | NTE-UPI-1 | Upitnik „otvoren do” i podsjetnik neodgovorenima, bez otkrivanja tko je odgovorio | NAS + SRV | K |
-| NTE-PRG-2a | Anonimno ocjenjivanje: imena skrivena do objave | LE + SRV | K |
+| NTE-PRG-2a | Anonimno ocjenjivanje: imena skrivena do objave (ekran postoji: `host/teacher/anonymous-grading/`; ostaje ARH-S8d) | LE + SRV | K |
 | NTE-ZDK-3 | Različiti rokovi za pojedine studente ili grupe | NAS + SRV | K |
 | NTE-KOL-6 | Suradnici na kolegiju (asistent, demonstrator) s ograničenim pravima | SRV + NAS | K |
+| NTE-ZAK-1 | Zaključak rada: nastavnik piše nacrt završnog osvrta, objavljuje ga nakon predaje i preuzima. Postojeće rute `teacher.work-conclusion-draft.get/put`, `-packages.post` i `-export.get`. Kod 409 tekst ostaje. Bez ocjene i bodova. Mjesto na stranici rada uskladiti sa sesijom za editor | NAS | K |
+| STE-ZAK-1 | Student u povratnim informacijama čita zadnji objavljeni završni osvrt i preuzima ga. Postojeće rute `student.work-conclusion.get` i `student.work-conclusion-export.get`. Prije prve objave piše da osvrta još nema. Uz NTE-ZAK-1 | STD | K |
 
 ## Val 6: Ostali B i C (redom kako pilot pokaže)
 
@@ -126,7 +128,7 @@ Linija u obliku „X + DS” znači da X radi logiku i ugovor, a Design Studio i
 | NTE-REC-1 | Recenzija | Automatska raspodjela bez istog tima; kvaliteta recenzija | NAS + SRV |
 | NTE-TIM-2 | Timovi | Ocjena tima i individualna korekcija | NAS + SRV |
 | NTE-MER-1 | Merlin | Pregled sinkronizacije s porukama o greškama | NAS |
-| NTE-PRG-2b | Pregled | Glasovni komentar (provjeri `studio-audio`, vjerojatno postoji); usporedba s prethodnom verzijom | LE |
+| NTE-PRG-2b | Pregled | Usporedba s prethodnom verzijom (glasovni komentar već postoji: `host/studio-audio/`) | LE |
 | NTE-PRG-3 | Pregled | Dva prolaza: komentari, ocjene, objava odjednom | LE + SRV |
 | NTE-RS-5 | Usporedba | Dva rada jedan uz drugi sa sličnostima | LE + LAB |
 | NTE-TIJ-3 | Dnevnik prakse | Skupna potvrda; upozorenje na dane koji nedostaju | NAS |
@@ -154,9 +156,11 @@ Plan je u `STUDIO-UGRADNJA.md`. Zadaci S1–S7 idu paralelno s valovima 1–3:
 | Val 2 | 13 i SRV parovi |
 | Val 3 | 11 |
 | Val 4 | 5 |
-| Val 5 (kritični) | 13 |
+| Val 5 (kritični) | 15 |
 | Val 6 | 29 |
 | Studio | 7 (S1–S7) |
 | Ukupno WEB/SRV zadataka | oko 90 |
 
 Valovi 1 i 3 nemaju međusobnih ovisnosti i mogu ići istodobno do granice pisaca. Val 2 kreće kad su spojeni njegovi `-SRV` zadaci.
+
+Dodano 22. 12. 2026. iz [ARHITEKTURA-ULOGA](ARHITEKTURA-ULOGA.md), faza 8: NTE-ZAK-1 i STE-ZAK-1. Poslužitelj za njih postoji. Gradnja čeka odobrenje orkestratora.
