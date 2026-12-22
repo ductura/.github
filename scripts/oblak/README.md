@@ -9,6 +9,8 @@ node scripts/oblak/orkestrator.mjs spoji <web|srv> <N> <puni head>  # vrata, pa 
 node scripts/oblak/orkestrator.mjs prijenos <web|srv> <N> <odobreni head>
 ```
 
+`vrata` i `spoji` na kraju primaju i raniji odobreni head; odobrenje se tada prenosi samo ako je otad ušao jedino `main` bez sukoba.
+
 Izlaz: 0 može, 1 ne može (uz razlog), 2 provjera nije uspjela. `vrata` za WEB uspoređuju ugovor na stablu nakon spajanja s `main`-om poslužitelja.
 Klonovi se čitaju iz `/home/user`; drugo mjesto zadaj kroz `KLON_WEB` i `KLON_SRV`.
 
