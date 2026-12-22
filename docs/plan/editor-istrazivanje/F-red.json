@@ -141,7 +141,7 @@
       "ED-KRUG-01"
     ],
     "kriticno": false,
-    "opis": "Stalna oznaka stanja spremanja i rečenica „Na uređaju, još nije na poslužitelju”, upozorenje pri odjavi, traženje trajne pohrane (pokriva D-1, D-3; val 6)."
+    "opis": "Stalna oznaka stanja spremanja i rečenica „Na uređaju, još nije na poslužitelju”, upozorenje u editoru prije odjave (tijek odjave i sesije se ne mijenjaju), traženje trajne pohrane (pokriva D-1, D-3; val 6)."
   },
   {
     "id": "ED-POB-10",
@@ -246,8 +246,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -374,8 +375,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -421,8 +423,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -491,8 +494,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -556,8 +560,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -591,8 +596,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -735,8 +741,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -767,8 +774,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -800,8 +808,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -852,6 +861,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [
@@ -938,6 +948,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [
@@ -1035,6 +1046,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [
@@ -1068,6 +1080,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [
@@ -1114,8 +1127,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -1147,6 +1161,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [
@@ -1181,8 +1196,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -1215,6 +1231,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [
@@ -1248,8 +1265,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -1295,8 +1313,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -1343,6 +1362,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [
@@ -1378,8 +1398,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -1409,6 +1430,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [
@@ -1442,6 +1464,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [
@@ -1491,8 +1514,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -1571,8 +1595,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -1602,8 +1627,9 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts",
-      "supabase/migrations"
+      "db/main/migrations"
     ],
     "deps": [
       "ED-OGL-27",
@@ -1698,6 +1724,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [
@@ -1748,6 +1775,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [
@@ -1794,6 +1822,7 @@
     "r": "SRV",
     "linija": "posluzitelj",
     "paths": [
+      "server/contracts",
       "packages/contracts"
     ],
     "deps": [

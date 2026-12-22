@@ -4,7 +4,7 @@ Nastavak dokumenta `docs/plan/editor-funkcije-istrazivanje.md` (36 stavki, valov
 
 ## Sažetak
 
-1. Pronađeno je 28 novih stavki: 5 prioriteta A, 14 B, 9 C. Od njih je 11 djelomično već u kodu, 15 nemamo, a 2 nisu potvrđene.
+1. Pronađeno je 28 novih stavki: 5 prioriteta A, 14 B, 9 C. Od njih je 12 djelomično već u kodu, 15 nemamo, a 1 nije potvrđena.
 2. Za većinu zahtjeva fakulteta editor već ima osnovu (Fraze, PDF čitač, provjera citata, provjera postojanja i povlačenja izvora, ciljevi poglavlja); nedostaju proširenja, a ne novi stupovi.
 3. Najvažnije novo za predaju: provjera pristupačnosti dokumenta, metapodaci za repozitorij s granicama sažetka, pravilo brojanja riječi, provjera osobnih podataka u samom dokumentu i upozorenje na ponovnu uporabu vlastitog rada.
 4. Za studij pisanja: trajne oznake u PDF-u izvora, lokalna provjera parafraze prema priloženom izvoru, oprezan jezik u Lekti, fraze po disciplini i jeziku.

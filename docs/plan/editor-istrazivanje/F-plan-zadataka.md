@@ -6,12 +6,14 @@ Daniel je 19. 12. odlučio da u plan ide apsolutno sve iz drugog kruga istraživ
 
 - Repo je za sve zadatke WEB. Putanje su kratice: `H` = `packages/app/src/host/editor`, `EC` = `packages/editor-core/src`, `LK` = `packages/lekta/src`.
 - Jedan zadatak je jedan PR, oko 400 redaka koda. Što bi prešlo granicu, već je razdvojeno u dva zadatka.
-- **Kritično (da)** je svaki zadatak koji dira evidenciju, predaju, lijepljenje, drop, sukob kartica, oporavak ili diktat u tekst, te svaki koji dira prijavu, sesije, prava ili migracije baze (`supabase/migrations`). SRV par s migracijom je kritičan i kad njegov WEB dio nije. Takav PR traži ODOBRENO neovisnog pregleda na točnom headu (CLAUDE.md §4).
+- **Kritično (da)** je svaki zadatak koji dira evidenciju, predaju, lijepljenje, drop, sukob kartica, oporavak ili diktat u tekst, te svaki koji dira prijavu, sesije, prava ili migracije baze (`db/main/migrations`). SRV par s migracijom je kritičan i kad njegov WEB dio nije. Takav PR traži ODOBRENO neovisnog pregleda na točnom headu (CLAUDE.md §4).
 - **Vizualni (da)** znači da se radi samo lokalno (Design Studio, Lab-editor ili Graditelj), uz snimke na 1440, 1250, 1050 i 400 px prije SPREMAN. Izgled ostaje ogledni rad, sve dodatno ide u prozor.
 - **SRV par** je zadatak `ED-xxx-NN-SRV` za Poslužitelja. Otvara se samo kad se mijenja ugovor, migracija, Word izvoz ili uvoz, ili DOI dohvat. WEB dio ne počinje prije ugovora.
 - **SRV par bez migracije:** POB-38, 42, 47, 48, 51, 53, 58 i NOV-07, 08, 17, 19, 21 mijenjaju samo izvoz ili njegov ugovor. Ako se pokaže da migracija ipak treba, zadatak staje i postaje kritičan.
 - Ovisnosti o ED-FAK navode se ID-em iz `red.json` (skraćeno `ED-FAK-01` do `ED-FAK-10`, puni ID je u tablici niže). Broj praznine (#) je iz `editor-funkcije-istrazivanje.md`.
 - Svi valovi počinju tek nakon ED-OGL-11..27 i ED-KRUG-01. Redoslijed unutar plana: prioritet A ide u ranije valove, B i C kasnije. Isto vrijedi za SRV parove. Valovi 6 do 13 nastavljaju numeraciju istraživanja; ED-FAK u `red.json` ima valove 1 do 4, a val 5 ne postoji.
+- **Redoslijed valova je preporuka.** Obvezne su samo ovisnosti u polju `deps` u `F-red.json`: svaki zadatak čeka ED-OGL-27 i ED-KRUG-01, a ostalo samo ako je navedeno. Stupac „Ovisi o” u pregledu valova opisuje temu vala i ne blokira pojedini zadatak.
+- **Putanje SRV parova:** definicije ruta su u `server/contracts`, zajednički paket ugovora u `packages/contracts`, a migracije u `db/main/migrations`.
 
 ### ED-FAK u red.json
 
@@ -57,7 +59,7 @@ Zadatak još nemaju praznine #8, #15, #20, #22, #25 i #34 iz valova 1 do 4, ni p
 | ED-POB-06 Trajna živa regija: najave promjena, stanja spremanja (samo pogreška, sukob, oporavak) i broja Lekta nalaza po zastoju | A-17, D-2, D-20 | `H/LocalDocument.tsx`, `H/lekta/`, `H/triggers/TriggerPopover.tsx` | ne (čita stanje) | ne | ne | |
 | ED-POB-07 Pristupačnost editora: ručni prolaz NVDA i VoiceOver upisan u axe, test fokusa u prozorima, globalno smanjeno kretanje, visoki kontrast | D-13, D-19, D-21, D-22 | `H/shell/prototype-look.css`, `H/ogl-alati/typewriter.ts`, `e2e/` | ne | da | ne | POB-06 |
 | ED-POB-08 Mobitel: `visualViewport` i traka iznad tipkovnice, provjera svih prozora na 400 px, e2e veličine dodirnih ciljeva | D-16, D-17, D-18 | `H/shell/prototype-look.css`, `H/selection-bubble/` | ne | da | ne | POB-02 |
-| ED-POB-09 Stalna oznaka stanja spremanja i rečenica „Na uređaju, još nije na poslužitelju”, upozorenje pri odjavi, traženje trajne pohrane | D-1, D-3 | `EC/sync/states.ts` (samo čitanje), `H/left/messages.hr.ts` | ne | da | ne | |
+| ED-POB-09 Stalna oznaka stanja spremanja i rečenica „Na uređaju, još nije na poslužitelju”, upozorenje u editoru prije odjave (tijek odjave i sesije se ne mijenjaju; ako bi trebalo, zadatak staje i postaje kritičan), traženje trajne pohrane | D-1, D-3 | `EC/sync/states.ts` (samo čitanje), `H/left/messages.hr.ts` | ne | da | ne | |
 | ED-POB-10 „Nastavi gdje si stao”: položaj kursora po radu na uređaju | D-15 | `H/toolbar/bookmarks.ts`, `H/LocalDocument.tsx` | ne | da | ne | |
 
 ## 4. Val 7: lijepljenje, evidencija i brzina
