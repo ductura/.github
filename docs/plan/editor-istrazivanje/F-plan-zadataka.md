@@ -6,7 +6,9 @@ Daniel je 19. 12. odlučio da u plan ide apsolutno sve iz drugog kruga istraživ
 
 **Dopuna 23. 12. 2026.:** na zahtjev korisnika dodani su ED-POB-76 do 102 (odjeljak 10b): pomicanje i uređivanje izravno na listu te krug na klik, uz alat ili prozor kao drugi put. Plan je tada imao 161 zapis: 122 WEB i 39 SRV.
 
-**Druga dopuna 23. 12. 2026.:** na zahtjev korisnika dodani su ED-POB-103 do 162 (odjeljak 10c): literatura koja ide sama po fakultetu, sve što Word i LibreOffice imaju za akademsko pisanje i alati za sve struke. Zadatak je dobilo i svih devet prijedloga koji ga nisu imali. Plan sada ima 256 zapisa: 182 WEB i 74 SRV.
+**Druga dopuna 23. 12. 2026.:** na zahtjev korisnika dodani su ED-POB-103 do 162 (odjeljak 10c): literatura koja ide sama po fakultetu, sve što Word i LibreOffice imaju za akademsko pisanje i alati za sve struke. Zadatak je dobilo i svih devet prijedloga koji ga nisu imali. Plan je tada imao 256 zapisa: 182 WEB i 74 SRV.
+
+**Treća dopuna 23. 12. 2026.:** na zahtjev korisnika dodani su ED-POB-163 do 181 (odjeljak 10d): popravci slabih mjesta Lekte, pet stvari iz Lekte koje editor još nema i deset novih provjera. Plan sada ima 277 zapisa: 201 WEB i 76 SRV.
 
 ## 1. Pravila plana
 
@@ -49,6 +51,7 @@ Praznine #8, #14, #15, #16, #18, #19, #20, #22, #23, #24, #25 i #34 od 23. 12. i
 | 6 i 7, dopuna | Uvoz Worda, nova inačica rada, tablice i slike, načini prikaza | POB-62..71, 75 | odjeljak 10a |
 | 6 do 10, dopuna | Rad izravno na listu i krug | POB-76..102 | odjeljak 10b |
 | 8 do 16, dopuna | Literatura po fakultetu, Word i LibreOffice, sve struke | POB-103..162 | odjeljak 10c |
+| 8, 9 i 12, dopuna | Lekta u editoru: popravci, prijenos iz Lekte, nove provjere | POB-163..181 | odjeljak 10d; L5 do L10 u Lekti |
 | 7 | Lijepljenje, drop, sukob kartica, oporavak, zatvaranje, brzina (kritično) | POB-11..19 | val 6 (POB-12 nakon POB-11) |
 | 8 | Lekta nad živim dokumentom i priprema predaje | POB-20..25, NOV-01..05 | ED-FAK-01 (Word izvoz) |
 | 9 | Izvori, navodi i uvoz | POB-26..37 | ED-FAK-02 do 06 (stilovi, vrste izvora, dohvat), ED-FAK-10 (jezici) |
@@ -95,7 +98,7 @@ NOV-02 ovisi o ED-FAK-01 (Word izvoz). Zadaci NOV-02 i NOV-05 traže ugovor Posl
 | ID i naslov | Pokriva | Putanje | Krit. | Viz. | SRV | Deps |
 |---|---|---|---|---|---|---|
 | ED-POB-20 Pravila Lekta paketa nad modelom dokumenta (JSON, ne docx), pokretanje po bloku s odgodom. **Dopuna 22. 12.:** i gramatika, po promijenjenom odlomku, lokalno | B-Lekta-1, B-Lekta-3 | `LK/`, `H/lekta/lekta-check.ts`, `H/spelling/` | ne | ne | ne | POB-18 |
-| ED-POB-21 Nalazi uz mjesto u tekstu: podcrtavanje, kartica s „Popravi”, razine, isključivanje pravila po radu. **Dopuna 22. 12.:** i gramatika se podcrtava u tekstu, uz „Popravi”, „Zanemari” i isključivanje; položaj nalaza je L-zadatak za Lektu | B-Lekta-2, B-Lekta-4 | `H/lekta/`, `H/format-check/` | ne | da | ne | POB-20, POB-06 |
+| ED-POB-21 Nalazi uz mjesto u tekstu: podcrtavanje, kartica s „Popravi”, razine, isključivanje pravila po radu. **Dopuna 22. 12.:** i gramatika se podcrtava u tekstu, uz „Popravi”, „Zanemari” i isključivanje; položaj nalaza je L-zadatak za Lektu (L8). **Dopuna 23. 12.:** podcrtavanje gramatike uključuje tek POB-164 | B-Lekta-2, B-Lekta-4 | `H/lekta/`, `H/format-check/` | ne | da | ne | POB-20, POB-06 |
 | ED-POB-22 Pravopisni rječnik rada (riječi koje student označi kao dobre) | B-Lekta-7 | `H/spelling/` | ne | ne | POB-22-SRV | POB-20 |
 | ED-POB-23 Provjere sažetka: broj riječi po pravilu fakulteta, 3 do 5 ključnih riječi, podudarnost hr i en, ključne riječi kao popis | B-Sazetak-2, B-Sazetak-3 | `H/skeleton/`, `LK/` | ne | ne | ne | POB-20 |
 | ED-POB-24 Ciljevi po poglavlju uz predviđanje rokom („još 340 riječi dnevno”) | B-Brojanje-3 | `H/chapter-length/`, `H/writing-pace/` | ne | da | POB-24-SRV | |
@@ -405,6 +408,44 @@ Korisnik je zatražio da editor ima sve što Word i LibreOffice imaju za akadems
 | ED-POB-160 Pristupačan PDF (PDF/UA): oznake, redoslijed čitanja, jezik i opis slika, uz provjeru prije preuzimanja (praznina #22) | 11 | `H/export/` | ne | da | ED-POB-160-SRV: Označeni PDF s poslužitelja i njegova provjera | NOV-01 |
 | ED-POB-161 Ispis i radna kopija: oznaka „NACRT”, raspon stranica, dvije stranice na listu, s komentarima ili bez njih | 11 | `H/export/` | ne | da | ED-POB-161-SRV: Oznaka i raspored stranica u PDF-u | POB-53 |
 | ED-POB-162 Test po struci: za svaku skupinu u ovom popisu jedan izmišljen ogledni rad prolazi pisanje, izvoz u Word i ODT te ponovni uvoz, bez gubitka | 16 | `packages/app/e2e/` | ne | ne | ne | POB-75-SRV |
+
+## 10d. Dopuna 23. 12.: Lekta u editoru
+
+Stanje, nalazi proba i razlozi su u `J-lekta-u-editoru.md`. Oznake L5 do L10 su zadaci u Lekta repou (`../LEKTA-MOTOR.md`); logika provjere mijenja se samo ondje, a editor je preuzima. ED-OGL-27 i ED-KRUG-01 vrijede za sve osim ED-POB-163 i nisu ispisani.
+
+### Popravci slabih mjesta
+
+| ID i naslov | Val | Putanje | Krit. | Viz. | SRV | Deps |
+|---|---|---|---|---|---|---|
+| ED-POB-163 Savjet o prvom licu poštuje fakultet: danas svima piše „Upute FPZG-a traže treće lice ili pasiv”. Navodi se pravilo fakulteta iz zadatka, a bez potvrđenog pravila savjet kaže da student provjeri upute svojeg kolegija | 8 | `H/hints/messages.hr.ts`, `H/hints/HintsHost.tsx` | ne | ne | ne |  |
+| ED-POB-164 Bolja gramatika: editor preuzima nova Lektina pravila (sročnost, kondicional, veznici, s/sa, zarezi, anglizmi). Gramatika se u tekstu podcrtava tek kad Lektin ogledni skup potvrdi da su lažni nalazi rijetki | 8 | `LK/audits/grammar-hr.ts`, `H/lekta-core/advice.ts` | ne | ne | ne | POB-21, L5, L6 |
+| ED-POB-165 Brojke koje se ne slažu: isti uzorak, udio ili zbroj s različitim vrijednostima u radu (npr. 120 i 95 ispitanika). Nalaz pokaže oba mjesta, a student ga može označiti kao opravdan | 8 | `LK/audits/numeric-consistency.ts`, `H/lekta-core/advice.ts`, `K/review/checks.ts` | ne | da | ne | POB-20, L7 |
+| ED-POB-166 Svaki nalaz koji ima mjesto vodi na njega: u provjeri „Provjeri rad” danas samo tri vrste nalaza skaču na odlomak, ostale stoje „za cijeli rad” | 8 | `H/lekta-docx/model.ts`, `H/lekta-docx/LektaDocxCheck.tsx` | ne | ne | ne | POB-21, L8 |
+
+### Iz Lekte u editor
+
+| ID i naslov | Val | Putanje | Krit. | Viz. | SRV | Deps |
+|---|---|---|---|---|---|---|
+| ED-POB-167 Stil iz jednog izvora: Lektina provjera stila („od strane”, razgovorni izrazi, prvo lice, duge rečenice) zamjenjuje kraći popis u editoru, pa podcrtavanje i kartica „Provjere” kažu isto | 8 | `H/hints/hints-model.ts`, `LK/audits/register.ts` | ne | ne | ne | POB-163, POB-20, L9 |
+| ED-POB-168 Usporedba s vlastitim izvorima u editoru: prepisani odlomci bez navoda i brojke kojih nema u izvoru, uz priložene PDF-ove, Word i tekst. Radi na uređaju i pokazuje oba mjesta. Provjera pojedine parafrazirane rečenice ostaje u ED-NOV-11 | 9 | `LK/analysis/source-cross-check.ts`, `H/pdf-reader/`, `H/stem/` | ne | da | ne | POB-21 |
+| ED-POB-169 Mentorovi komentari iz Worda kao zadaci: pri uvozu se čita tekst komentara i mjesto u radu, a student ih rješava jedan po jedan. Komentari ostaju na uređaju i ne ulaze u predaju; odgovori i riješeni komentari iz Worda označe se kao nepročitani | 9 | `LK/mentor/comment-tasks.ts`, `H/import/`, `H/comments/` | ne | da | ne | POB-62 |
+| ED-POB-170 Provjera domaćih izvora: knjige i članci s Hrčka i Dabra provjeravaju se uz Crossref. Ishod je „pronađeno” ili „nije pronađeno”, nikad tvrdnja da je izvor izmišljen | 9 | `H/bibliography/existence/`, `packages/lekta/ductura/adapteri.ts`, `LK/citations/corpus-verify.ts` | ne | ne | ED-POB-170-SRV (kritično): Ruta za pretragu domaćih radova. Šalju se samo autor, naslov, DOI i godina izvora. Prije koda treba odlučiti odakle podaci dolaze (Lektin popis ili izravan upit); vlastita tablica znači migraciju, RLS i retke u matrici pristupa |  |
+| ED-POB-171 Napredak kroz provjere: riješeno, ostalo i novo od zadnje provjere, bez učitavanja datoteka i bez javne ocjene; vidi ga samo student | 9 | `H/lekta-docx/`, `LK/history/finding-revisions.ts` | ne | da | ne | POB-166 |
+
+### Nove provjere i pomoć
+
+| ID i naslov | Val | Putanje | Krit. | Viz. | SRV | Deps |
+|---|---|---|---|---|---|---|
+| ED-POB-172 Obećano i napravljeno: poglavlja, ciljevi, pitanja i hipoteze najavljeni u uvodu uspoređuju se s poglavljima i zaključkom; pokazuje se što nedostaje | 12 | `K/review/checks.ts`, `H/right/` | ne | da | ne | POB-21, L10 |
+| ED-POB-173 Sažetak prema radu: brojke, uzorak, metoda i nazivi u sažetku moraju postojati i u tekstu, i to jednaki; vrijedi i za engleski sažetak | 12 | `K/review/checks.ts`, `H/skeleton/` | ne | da | ne | POB-23, POB-165, L10 |
+| ED-POB-174 Čist zaključak: savjet kad se u zaključku prvi put pojavi izvor, brojka, tablica ili kratica | 12 | `K/review/checks.ts` | ne | ne | ne | POB-21, L10 |
+| ED-POB-175 Tablica ili slika bez objašnjenja: savjet kad je tekst samo spomene, a ne kaže što pokazuje, ili je uopće ne spomene | 12 | `K/review/checks.ts`, `H/table/`, `H/image/` | ne | ne | ne | POB-21, L10 |
+| ED-POB-176 Ravnoteža izvora po poglavlju: oslanjanje na jedan izvor, mnogo doslovnih navoda, stariji izvori i odlomci bez izvora. Pragovi dolaze iz pravila fakulteta; bez njih se prikazuju samo brojevi | 12 | `H/bibliography/`, `H/right/` | ne | da | ne | POB-21, L10 |
+| ED-POB-177 Citat iz druge ruke: navod oblika „prema Horvatu, citirano u…” u stilu fakulteta. U literaturu ide samo pročitani izvor, a student dobije savjet da potraži izvornik | 9 | `H/sources-mention/`, `H/citation-styles/`, `EC/document/citation/` | da | da | ED-POB-177-SRV (kritično): Posredni navod u ugovoru dokumenta (v5), uvozu i izvozu u Word i ODT | POB-107 |
+| ED-POB-178 Moje česte greške: osobni popis onoga što se ponavlja, s kratkim objašnjenjem i primjerom. Čuva se samo na uređaju, student ga može obrisati ili ugasiti, a mentor i ustanova ga ne vide | 12 | `K/review/ignored.ts`, `H/right/` | ne | da | ne | POB-164 |
+| ED-POB-179 Popravi u 15 minuta: nalazi poredani po trudu, najprije mali i sigurni, zatim oni o kojima treba razmisliti. Isti nalaz popravlja se odjednom, uz pregled svakog mjesta i jedno poništavanje | 12 | `K/review/FindingList.tsx`, `H/right/`, `H/lekta/format-actions.ts` | da | da | ne | POB-21, POB-166 |
+| ED-POB-180 Isto lice i vrijeme kroz rad: miješanje „analizirali smo”, „autorica analizira” i „analizirat će se”; dopušta razliku između metode, rezultata i najave | 12 | `K/review/checks.ts` | ne | ne | ne | POB-164, L10 |
+| ED-POB-181 Što mentor traži: uz česte komentare („proširi”, „argumentiraj”, „nejasno”, „izvor?”) stoji kratko objašnjenje i pitanja za provjeru. Tekst je unaprijed napisan, bez AI-ja i bez pisanja umjesto studenta | 12 | `H/comments/`, `H/phrases/` | ne | da | ne | POB-57 |
 
 ## 11. Prijedlozi pokriveni drugdje
 
