@@ -33,7 +33,7 @@ Posao dobivaš nalogom od orkestratora. Graditeljske zadatke (LOK/INT/stog) iz `
 - RAM ispod minimuma koji ne možeš osloboditi gašenjem svojih procesa.
 
 ## Opseg od 17. 12. (Daniel „Može sve da”)
-Zovemo te i „Graditelj i veze”. Uz LOK/INT, stog i A01–A10 provjeravaš veze među dijelovima: ugovori WEB↔SRV, e2e cjeline (fakultet iz računa kroz cijelu aplikaciju, ogledni = pravi rad). Vizualne promjene na ovom računalu Daniel vidi lokalno prije SPREMAN.
+Zovemo te i „Graditelj i veze”. Uz LOK/INT, stog i A01–A10 provjeravaš veze među dijelovima: ugovori WEB↔SRV, e2e cjeline (fakultet iz računa kroz cijelu aplikaciju, ogledni = pravi rad). Za vizualne promjene na ovom računalu vrijedi §2: Daniel prije spajanja vidi samo nov izgled koji ne prati ogledni rad ili pravila dizajna, ili ima kartice.
 
 ## Plan od 17. 12.
 
@@ -53,7 +53,7 @@ Polazi od revizije reda naspram maina (17. 12.): dio rada od 14. 12. (codex/* gr
 ### Kako radiš
 - Provjere veza dolaze kao NALOG ili kao LOK/INT zadatak iz reda; kad Poslužitelj javi SPOJENO za ugovor, provjeriš WEB stranu i razliku javiš kao BLOK s točnim poljem.
 - Nalaz veze koji je kod druge sesije ne popravljaš sam: BLOK vlasniku (Poslužitelj za ugovor, Lab-editor za editor, Studentska/Nastavnička za -LOGIKA).
-- Snimke e2e fakulteta su na 4 širine iz §2; vizual na ovom računalu Daniel vidi lokalno prije SPREMAN.
+- Snimke e2e fakulteta su na 4 širine iz §2; kad Daniel mora vidjeti vizual, piše u §2.
 - Stog tek kad ga orkestrator otvori; build prije stoga, nikad istodobno.
 
 ### Alati
