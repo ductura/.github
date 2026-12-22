@@ -46,7 +46,7 @@ async function ugovorNakonSpajanja(head) {
   } finally { rmSync(mapa, { recursive: true, force: true }); }
 }
 
-async function vrata(koji, n, { komentari, brzo = false } = {}) {
+async function vrata(koji, n, { komentari, brzo = false, odobren } = {}) {
   const r = REPO[koji];
   const pr = await gh(`repos/${r}/pulls/${n}`);
   const [pp, mp, niti, datoteke, k] = await Promise.all([
@@ -55,7 +55,12 @@ async function vrata(koji, n, { komentari, brzo = false } = {}) {
   if (!Array.isArray(niti)) throw new Error("niti pregleda nisu čitljive");
   const otvorene = niti.filter((t) => (t.is_resolved ?? t.isResolved) !== true).length;
   const kriticno = kriticnost(pr.body, datoteke.flatMap((d) => [d.filename, d.previous_filename ?? d.filename]));
-  const presuda = presudaZaHead(k, pr.head.sha);
+  let presuda = presudaZaHead(k, pr.head.sha);
+  // Odobrenje ranijeg heada vrijedi samo uz dokaz da je otad ušao jedino main bez sukoba.
+  if (!presuda && odobren && presudaZaHead(k, odobren)?.odobreno) {
+    git(klon(koji), "fetch", "-q", "origin", "main", pr.head.sha, odobren);
+    if (samoMain(klon(koji), odobren, pr.head.sha, "origin/main") === null) presuda = { ...presudaZaHead(k, odobren), preneseno: odobren };
+  }
   const ugovor = koji === "web" && !brzo && pr.mergeable ? await ugovorNakonSpajanja(pr.head.sha) : null;
   const napomene = [];
   if (stanjeCiOk(mp) === "traje") napomene.push("provjere maina još traju");
@@ -63,7 +68,7 @@ async function vrata(koji, n, { komentari, brzo = false } = {}) {
   return { pr, kriticno, presuda, napomene, zapreke: zapreke({ pr, provjere: pp, niti: otvorene, mainCi: stanjeCiOk(mp), presuda, kriticno, ugovor }) };
 }
 const ispisi = (koji, n, v) => {
-  console.log(`${koji.toUpperCase()} #${n} ${v.pr.head.sha.slice(0, 8)} ${v.kriticno.kriticno ? "kritičan" : "običan"}${v.presuda ? ` ${v.presuda.odobreno ? "ODOBRENO" : "TRAŽI IZMJENE"} c.${v.presuda.id}` : ""}: ${v.zapreke.length === 0 ? "MOŽE" : v.zapreke.join("; ")}`);
+  console.log(`${koji.toUpperCase()} #${n} ${v.pr.head.sha.slice(0, 8)} ${v.kriticno.kriticno ? "kritičan" : "običan"}${v.presuda ? ` ${v.presuda.odobreno ? "ODOBRENO" : "TRAŽI IZMJENE"} c.${v.presuda.id}${v.presuda.preneseno ? ` (preneseno s ${v.presuda.preneseno.slice(0, 8)})` : ""}` : ""}: ${v.zapreke.length === 0 ? "MOŽE" : v.zapreke.join("; ")}`);
   console.log(`   ${v.pr.title}`);
   for (const t of v.napomene) console.log(`   napomena: ${t}`);
 };
@@ -107,10 +112,12 @@ export function samoMain(k, stari, novi, main) {
 
 async function main([naredba, koji, n, ...ostalo]) {
   if (naredba === "krug") { await krug(koji ? Number(koji) : undefined); return 0; }
-  if (!REPO[koji] || !/^\d+$/.test(n ?? "")) throw new Error("upotreba: krug [sati] | vrata|spoji <web|srv> <N> [head] | prijenos <web|srv> <N> <odobreni head>");
+  if (!REPO[koji] || !/^\d+$/.test(n ?? "")) throw new Error("upotreba: krug [sati] | vrata <web|srv> <N> [odobreni head] | spoji <web|srv> <N> <head> [odobreni head] | prijenos <web|srv> <N> <odobreni head>");
   if (naredba === "prijenos") return prijenos(koji, n, ostalo[0]);
   if (naredba !== "vrata" && naredba !== "spoji") throw new Error(`nepoznata naredba ${naredba}`);
-  const v = await vrata(koji, n);
+  const odobren = ostalo[naredba === "spoji" ? 1 : 0];
+  if (odobren && !/^[0-9a-f]{40}$/.test(odobren)) throw new Error("odobreni head mora biti puni SHA");
+  const v = await vrata(koji, n, { odobren });
   ispisi(koji, n, v);
   if (v.zapreke.length > 0) return 1;
   if (naredba === "spoji") {
