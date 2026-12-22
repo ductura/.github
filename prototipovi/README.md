@@ -1,6 +1,29 @@
 # Prototipovi Ducture
 
-Ovo su prototipovi ciljne slike Ducture koje je vlasnik odobrio 19. 11. 2026. Služe piscima kao predložak za izgradnju sučelja. Nisu proizvodni kod.
+## Editor: paketi koji vrijede (vlasnik, 13. 12. 2026.)
+
+Ova tri paketa su izvor izgleda i funkcija za editor, uz prednost oglednog rada. Od 20. 12. 2026. (vlasnik) izgled, raspored, razmaci i kompaktnost svakog prozora i ploče editora preuzimaju se iz oglednog rada (`packages/app/public/ogledni-rad` u repou institucijskog weba). Kad se ogledni rad i paket razlikuju, vrijedi ogledni rad. „Isto kao paket” ispod vrijedi samo uz tu prednost. Paketi su uvijek dostupni za pogled:
+
+- `editor-student/`: studentski editor („Ductura_Student”). Otvara se kroz `editor-student/dist/index.html`.
+  - Studentski editor mora izgledati i raditi isto kao ovaj paket: okvir, paneli i svaka kartica, ploča, skočni prozor i dijalog koji se otvori.
+  - Isto vrijedi za mentorski prikaz u istom paketu, koji je pogled nastavnika dok student piše.
+- `editor-nastavnik-v21/`: nastavnički editor („Ductura_Editor_V2_1”), za pregled rada nakon predaje. Otvara se kroz `editor-nastavnik-v21/dist/index.html`.
+- `editor-nastavnik-predano/`: nastavnički pregled predanog rada („Ductura_Predani_rad”, 13. 12. 2026.). Otvara se kroz `editor-nastavnik-predano/dist/predaja/index.html`.
+  - Nastavnik čita predani rad: sadržaj, oznake pročitanog, pitanja za obranu, privatne bilješke, završni osvrt, usporedba, „O predaji” i ulaz u reprodukciju.
+  - Mora izgledati i raditi isto kao paket, sa svakom opcijom i prozorom koji se otvori. Ono što paket naziva „prototip” u aplikaciji radi stvarno, preko poslužitelja.
+
+Iznimke od „isto kao paket”:
+- Na papiru nema ukrasa iz paketa (valovi i ptice).
+- Papir ostaje naš: list kao u Wordu, u fontu i formatu fakulteta.
+- Ikone i logo „D” ostaju naši.
+- Motor teksta, spremanje i izvoz u Word ostaju naši. Ono što paket radi u pregledniku (localStorage) kod nas radi poslužitelj.
+- Pravila o sučelju (bez obojene lijeve trake, bez „·”) i dalje vrijede.
+
+Iz paketa su izostavljeni `jszip.js` (dvojna licenca s GPL dijelom; zato u studentskom paketu u ovom primjerku ne rade uvoz iz Worda, izvoz u Word ni `checks.cjs`, iako ih njegov README opisuje), `test.log` i izvorni PDF nastavničkog paketa. Fontovi su pod OFL licencom (`dist/fonts/OFL-*.txt`), ikone pod ISC licencom (`dist/vendor/lucide-LICENSE.txt`, `dist/studio/lucide-LICENSE.txt`), a PDF čitač u paketu predanog rada pod Apache-2.0 (`dist/studio/source-assets/PDFJS-LICENSE.txt`). Podaci u paketima su izmišljeni.
+
+## Stari prototipovi (arhiva)
+
+Prototipove ispod vlasnik je odobrio 19. 11. 2026. Od 13. 12. 2026. ostaju samo radi evidencije ekrana i funkcija. Pravilo da sučelje mora biti isto kao oni više ne vrijedi. Za editor vrijede paketi iznad. Nisu proizvodni kod.
 
 ## Sadržaj
 

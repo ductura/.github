@@ -130,6 +130,7 @@ Orkestrator javlja Danielu na svakim vratima. Do kraja vrata ništa novo izvan p
 | Običan kod, testovi, seed/e2e, pregled nekritičnog PR-a | Sonnet | medium |
 | Čitanje, pretraga, sažeci, nadzor, razvrstavanje | Haiku | medium |
 
+- **Verzije (Daniel 21. 12.):** Opus je `claude-opus-5-6`, a Sonnet `claude-sonnet-5-6`, za sve sesije, pisce, recenzente i podagente. Verzija 5.5 se za njih više ne koristi. Haiku i Fable ostaju kao dosad.
 - Model biraju alati: `mk-pisac.mjs` za pisce, `oblak-pregled.mjs` za recenzente. Ako slabiji model dvaput promaši isti zadatak, idući pokušaj ide razinu više.
 - Advisor je uvijek Fable. Zovi ga prije većeg koraka i kad misliš da je gotovo.
 - Štednja tokena:
