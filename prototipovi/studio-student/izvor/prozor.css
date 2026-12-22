@@ -1,0 +1,31 @@
+/* Prozor Studija nad radom, ulazi i prijedlog na papiru. */
+#studio{width:min(1240px,calc(100vw - 48px));max-width:none;height:calc(100dvh - 48px);max-height:none;margin:auto;padding:0;border:1px solid var(--line2);border-radius:19px;background:var(--panel);box-shadow:0 22px 70px #0005;overflow:hidden}
+#studio::backdrop{background:#080b0c85;backdrop-filter:blur(4px)}
+#studioOkvir{display:block;width:100%;height:100%;border:0;background:var(--panel)}
+.studioUlaz{display:inline-flex;align-items:center;gap:7px}
+#bubble{width:max-content}
+#bubble>*{flex:none}
+#bubble button:has(span),#bubble .ib[data-act=cite]{width:auto;white-space:nowrap}
+#bubble .ib[data-act=cite]{padding-inline:8px}
+
+/* Prijedlog stoji na papiru između odlomaka, zato koristi boje papira. */
+#prijedlogStudija{position:absolute;z-index:2;box-sizing:border-box;padding:12px 0 14px;border-block:1px solid color-mix(in srgb,currentColor 24%,transparent);color:#22231f;font:400 .92rem/1.5 var(--ui);text-align:left;outline:0}
+:root[data-paper=dark] #prijedlogStudija{color:#f6f5f0}
+#prijedlogStudija .psGlava{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+#prijedlogStudija .psGlava strong{font-weight:600}
+#prijedlogStudija .psGlava span{font-size:.86rem;opacity:.8}
+#prijedlogStudija p{margin:8px 0 12px;text-indent:0;text-align:left;font:1.04rem/1.6 var(--serif)}
+#prijedlogStudija ol{margin:8px 0 12px;padding-left:1.5em}
+#prijedlogStudija ins{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;background:color-mix(in srgb,#2d7153 17%,transparent);color:inherit}
+#prijedlogStudija del{text-decoration:line-through;background:color-mix(in srgb,#a4473b 13%,transparent);color:inherit}
+#prijedlogStudija .psRadnje{display:flex;gap:8px}
+#prijedlogStudija button{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+#prijedlogStudija .quiet{color:inherit;padding-inline:14px}
+#prijedlogStudija .quiet:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+
+@media(max-width:760px){
+ #studio{width:100vw;height:100dvh;border:0;border-radius:0}
+ #prijedlogStudija button{min-height:44px}
+ #head .headActions .studioUlaz{padding:0;width:35px;justify-content:center}
+ #dock .studioDock{flex:1;justify-content:center;min-height:44px;font-size:.93rem;font-weight:550;color:var(--text)}
+}
