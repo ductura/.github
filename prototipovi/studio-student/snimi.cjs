@@ -122,6 +122,7 @@ async function provjeri(okvir, ime, mob) {
       await S().click('.su-red[data-dgo=alternatives]');
       await S().waitForSelector('textarea[data-side=B]');
       await S().fill('textarea[data-side=B]', novi);
+      mora(g, await S().locator('[data-uradu=A]').isVisible() && !await S().locator('[data-uradu=B]').isVisible(), 'oznaka „U radu” ne prati tekst');
       if (snimi) { await slika('5-alat'); await provjeri(S(), g + ' dvije verzije', false); }
       await S().click('[data-do=df-save-pair]');
       if (await S().locator('[data-do=df-choose][data-letter=B][aria-pressed=false]').count()) await S().click('[data-do=df-choose][data-letter=B]');

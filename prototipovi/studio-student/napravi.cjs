@@ -70,6 +70,9 @@ const zamjene = {
     ['Zamijeniti odlomak inačicom ', 'Poslati u rad prijedlog inačice '],
     ["'Zamijeni odlomak'", "'Pošalji prijedlog'"],
     ["'Primijeni '+p.pick", "'Predloži '+p.pick"],
+    // Oznaka „U radu” prati tekst i dok student piše, ne tek nakon spremanja.
+    ["p[k]===b.text?status('U radu'):''", "`<span data-uradu=\"${k}\"${p[k]===b.text?'':' hidden'}>${status('U radu')}</span>`"],
+    ["p.querySelector('.df-unsaved').hidden=false;", "p.querySelector('[data-uradu=\"'+k+'\"]').hidden=f.value!==b.text;p.querySelector('.df-unsaved').hidden=false;"],
   ],
   evidence: [['Broj u tekstu je usklađen.', 'Prijedlog ispravka broja čeka u radu.']],
   portable: [['Poglavlja su premještena s pripadajućim tekstom.', 'Prijedlog redoslijeda čeka u radu.'], ['Primijeni na rad', 'Predloži u radu'], ['class="d-caret" aria-label', 'class="d-caret" role="img" aria-label']],
