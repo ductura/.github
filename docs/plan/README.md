@@ -17,7 +17,7 @@
 - [Prepoznavanje pisanja programom u editoru, nakon F4 (PRIJEDLOG)](PISANJE-PROGRAMOM.md)
 - [Korisnikov AI agent preko MCP-a, samo čitanje, nakon F4 (PRIJEDLOG)](AGENT-MCP.md)
 - [Ductura Studio V12 · Connect: Studio kao zasebna lokalna aplikacija, uvoz u Ducturu paketom, šest nadogradnji (ZADATAK)](STUDIO-V12-CONNECT.md)
-- [Ductura Studio: ocjena stanja, plan po fazama i nove ideje (faza 1 odobrena, ostalo PRIJEDLOG)](STUDIO-PLAN.md), uz istraživanje programa u nastavi: [tehnički i prirodoslovni](STUDIO-FAKULTETI-TEHNIKA.md) i [ostali fakulteti](STUDIO-FAKULTETI-OSTALI.md)
+- [Ductura Studio: ocjena stanja, plan po fazama i nove ideje (faza 1 odobrena, ostalo PRIJEDLOG)](STUDIO-PLAN.md), uz istraživanje programa u nastavi: [tehnički i prirodoslovni](STUDIO-FAKULTETI-TEHNIKA.md) i [ostali fakulteti](STUDIO-FAKULTETI-OSTALI.md), te prijedlog [AI za crteže](STUDIO-AI-CRTEZI.md)
 
 Izmjene se pregledavaju kroz PR u ovom repozitoriju; u `main` ulaze na vlasnikov „Spoji n”.
 

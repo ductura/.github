@@ -129,7 +129,13 @@ Tri već imaju početak: predlošci zadataka, provjera znanja u studiju Medicina
 | Predlošci po kolegiju | Laboratorijski izvještaj, tlocrt ili analiza partiture, uz postojeće predloške zadataka. | Mala |
 | Pretraga rukopisa | Upišeš riječ i nađeš je u rukom pisanim bilješkama. Prvo provjeriti radi li dovoljno dobro na hrvatskom i bez interneta. | Velika |
 
-Za početak se preporučuju **zvuk uz rukopis** i **kartice iz bilješki**: korisni su svim studentima i ne traže drugi uređaj.
+Vlasnik je 22. 12. 2026. odobrio gradnju ovim redom:
+
+1. **Bogatiji tekst** (u izradi): boje, označivač, obojeni okviri, tablice, formule, slike uz tekst i predlošci. Bilježnica ne postaje kopija Worda; sam rad piše se u Ducturi.
+2. **Zvuk uz bilješke** (u izradi).
+3. **„Gdje sam pogriješio?”** (u izradi): student upiše svoj postupak, a Studio računanjem, bez AI-ja, pokaže prvi korak koji ne slijedi.
+4. **AI za crteže:** prvo prijedlog, [STUDIO-AI-CRTEZI.md](STUDIO-AI-CRTEZI.md), zatim gradnja nakon potvrde.
+5. **Veza među studijima** i **kartice iz bilješki**, nakon Tablice i bogatijeg teksta o kojima ovise.
 
 ## Odluke vlasnika
 
@@ -141,4 +147,5 @@ Za početak se preporučuju **zvuk uz rukopis** i **kartice iz bilješki**: kori
 - [x] **Vlastiti poslužitelj za usklađivanje:** ne sada. Vlasnik ga može ponovno razmotriti kad tvrtka naraste (21. 12. 2026.). Uvjet: korisnik ne smije moći neograničeno stvarati trošak Ducturi, pa bi prije gradnje trebalo odrediti ograničenje po korisniku i ukupni mjesečni limit.
 - [x] **Python u Studiju:** da, kao neobavezan dodatak koji se jednom preuzme i zatim radi bez interneta. Za to se sigurnosno pravilo stranice (CSP) proširuje samo dopuštenjem za WebAssembly (21. 12. 2026.).
 - [x] **Fusnote i literatura:** ostaju u Ducturi, koja već ima kôd za citate; Studio ih samo prenosi i ne gradi vlastite (21. 12. 2026.).
+- [x] **AI u Studiju:** smjer prihvaćen za crteže, uz vidljivu oznaku i dopuštenje nastavnika; za pisanje ga Studio ne nudi (22. 12. 2026.). Pojedinosti su PRIJEDLOG u [STUDIO-AI-CRTEZI.md](STUDIO-AI-CRTEZI.md).
 - [ ] **Ductura Connect:** gdje je kôd dodatka za računalo? Ako ga nema, QR u aplikaciji može ga zamijeniti za prijenos među uređajima.
