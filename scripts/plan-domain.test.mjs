@@ -49,7 +49,7 @@ export const foreignDomainsInBytes = (bytes) => {
 /**
  * Names in the approved prototypes that only look like domains: browser
  * storage keys and one format version. Each entry is one exact name in one
- * exact file. The prototypes stay byte for byte as approved, so the
+ * exact file. The prototypes are not edited to fit this test, so the
  * names are listed here instead of being renamed there. The part after
  * "ductura." stands alone, so this file never names a finding itself.
  */

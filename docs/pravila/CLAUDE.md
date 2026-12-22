@@ -75,6 +75,6 @@ Kvar popravi u alatu, pa u pravilu, pa u memoriji. Zapiši u `_raspored/poboljsa
 Često commitaj i pushaj. Prije sažimanja ili limita piši PREDAJU na #2077: spojeno, grana i head, sljedeća tri koraka, pitanja. Nova sesija čita ovo, ulogu i zadnju PREDAJU. Okidače starog računa ne diraj.
 
 ## 13. Izgled
-- Editor slijedi ogledni rad. Predani rad, reprodukcija i Studio moraju biti identični prototipovima od 22. 12. (`ductura/.github`, `prototipovi/`; popis i odluke u njihovu README-u). Ostalo slijedi `DIZAJN-PRAVILA.md` (`ductura/.github`). Bez kartica. Namjerno naše: papir kao u Wordu, ikone, logo, motor, spremanje i Word.
+- Editor slijedi ogledni rad. Predani rad, reprodukcija i Studio za nastavnika moraju biti identični prototipovima u `ductura/.github`, `prototipovi/` (popis i odluke u README-u). Studio za studenta čeka Danielovu odluku. Ostalo slijedi `DIZAJN-PRAVILA.md` (`ductura/.github`). Bez kartica. Namjerno naše: papir kao u Wordu, ikone, logo, motor, spremanje i Word.
 - Mjeri, ne pretpostavljaj: uzor i naše jedno uz drugo, izračunati stilovi prije i poslije, na 1440, 1250, 1050 i 400 px, u obje teme, s klikovima, tipkovnicom i Esc. Tablica razlika i snimke idu u PR.
 - Popravak i nov izgled po uzoru, bez kartica, spajaju se bez Daniela. Sve drugo novo prvo vidi Daniel.

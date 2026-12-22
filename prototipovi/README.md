@@ -25,7 +25,7 @@ Izgled bez kartica (inačica B) prikazan je u [`docs/plan/usporedba-kartice/`](.
 
 ## Podaci i licence
 
-Podaci su izmišljeni. U paketu `editor-nastavnik-predano` fontovi su pod licencom OFL, ikone pod ISC (`dist/studio/lucide-LICENSE.txt`), a PDF čitač pod Apache-2.0 (`dist/studio/source-assets/PDFJS-LICENSE.txt`).
+Podaci su izmišljeni. Fontovi ugrađeni u `reprodukcija-izgled` (Instrument Sans i Newsreader) također su pod OFL-om; tekst licence je u `editor-nastavnik-predano/dist/fonts/`. U paketu `editor-nastavnik-predano` fontovi su pod licencom OFL, ikone pod ISC (`dist/studio/lucide-LICENSE.txt`), a PDF čitač pod Apache-2.0 (`dist/studio/source-assets/PDFJS-LICENSE.txt`).
 
 ## Uklonjeno 22. 12. 2026.
 
