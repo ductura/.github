@@ -1,4 +1,4 @@
-# Fakultet se postavlja sam pri prijavi (FAK-1 do FAK-13)
+# Fakultet se postavlja sam pri prijavi (FAK-1 do FAK-19)
 
 **Odluka korisnika (23. 12. 2026.):** aplikacija sama prepoznaje fakultet iz AAI prijave i po njemu postavlja sve: pravila rada, citiranje, naslovnicu, provjere, logo, boje i tekstove. Administrator ne mora ništa odabrati. Vrijedi za sve uloge i sve fakultete.
 
@@ -49,7 +49,7 @@ Svaki SRV zadatak najprije mijenja ugovor, a web gradi na spojenom ugovoru. „K
 |---|---|---|---|---|
 | FAK-1-SRV | Imenik fakulteta: domena → sastavnica, naziv, sveučilište. Domene se prepisuju iz javnog AAI popisa matičnih ustanova, uz datum i izvor | svaka od 132 sastavnice ima domenu ili je na popisu „bez domene”; domena koju dijeli više sastavnica označena je i ne pogađa se | K | |
 | FAK-2-SRV | Svi ispravni Lektini paketi dostupni su: popis profila izvodi se iz paketa umjesto ručnog popisa | `LEKTA_CATALOG_SKIPPED` je prazan ili svaki izostavljeni paket ima razlog | | |
-| FAK-3-SRV | Jedna funkcija koja za rad vraća važeći profil i odakle je (rad, ustanova, automatski, opća). Koriste je sva mjesta koja danas čitaju `lekta.profile`, i u bazi | ista pravila u editoru, izvozu, naslovnici i provjeri; pgTAP za četiri reda prednosti; ustanova bez ijedne postavke dobiva svoja pravila | K | FAK-1-SRV, FAK-2-SRV |
+| FAK-3-SRV | Jedna funkcija koja za rad vraća važeći profil i odakle je (rad, ustanova, automatski, opća). Koriste je sva mjesta koja danas čitaju `lekta.profile`, i u bazi | ista pravila u editoru, izvozu, naslovnici i provjeri; pgTAP za četiri reda prednosti; ustanova bez ijedne postavke dobiva svoja pravila | K | FAK-1-SRV, FAK-2-SRV, FAK-15-SRV |
 | FAK-4-SRV | Stil citiranja iz važećeg profila; zadani `fpzg` se uklanja. Nepotvrđen stil primjenjuje se uz oznaku „nije potvrđeno”; bez pravila vrijedi opći stil | nijedan drugi fakultet ne dobiva `fpzg`; predani rad zadržava stil iz trenutka predaje (D-332) | K | FAK-3-SRV |
 | FAK-5-SRV | `profile.me.get` vraća sastavnicu iz imenika svakoj ulozi, i bez postavke administratora | student, nastavnik, administrator, mrežni inženjer i operater dobivaju svoju sastavnicu | | FAK-1-SRV |
 | FAK-6-SRV | Predlošci rada i konfiguracija ustanove primaju stil važećeg profila umjesto samo `fpzg` | stari predlošci se čitaju bez promjene | K | FAK-4-SRV |
@@ -72,6 +72,17 @@ Svaki SRV zadatak najprije mijenja ugovor, a web gradi na spojenom ugovoru. „K
 | FAK-10 | Tekstovi o uporabi alata iz podataka fakulteta; prvo lice rješava ED-POB-163 | naziv jednog fakulteta ne stoji u općim tekstovima | FAK-10-SRV |
 | FAK-11 | Kad je za rad moguće više profila, uzima se studij kolegija; ako ga nema, student jednom izabere svoj studij | nudi se samo popis vlastitog fakulteta; izbor se pamti i može se promijeniti | FAK-3-SRV, ADM-NOV-1-SRV |
 
+### Dva fakulteta, prelazak i isti nazivi
+
+| ID | Zadatak | Gotovo kad | Krit. | Ovisi |
+|---|---|---|---|---|
+| FAK-14-SRV | Uz korisničku oznaku pamti se i trajna (`hrEduPersonPersistentID`) | ista korisnička oznaka s drugom trajnom ne otvara stari račun; prije gradnje provjeriti izdaje li je AAI kroz OIDC | K | |
+| FAK-15-SRV | Kolegij i rad nose sastavnicu. Na domeni jednog fakulteta upisuje se sama, a na zajedničkoj je bira nastavnik ili administrator pri otvaranju kolegija | na istoj domeni dva kolegija istog naziva s dva fakulteta ostaju odvojena; svaki rad ima pravila svojeg fakulteta (FAK-3-SRV čita sastavnicu rada) | K | FAK-1-SRV |
+| FAK-16-SRV | Osoba može imati više studija; danas baza čuva jedan (`identity.student_study_status`) | pravo na mentora računa se po studiju rada | K | FAK-15-SRV |
+| FAK-17-SRV | Student sam traži izvoz svih svojih radova prije odlaska; danas zahtjev upisuje referada (`student-data-export`) | radovi se mogu preuzeti dok AAI račun još vrijedi; izvoz ne briše ništa | K | |
+| FAK-18 | Kod odlaska i drugog AAI računa: jasan naziv ustanove u aplikaciji, „Prijavi se drugim AAI računom” i uvoz starog nacrta na novom fakultetu | uvezeni tekst označen je kao uvezen; nedovršena lokalna kopija prvog računa ostaje sačuvana i nevidljiva drugom | | FAK-17-SRV |
+| FAK-19 | Naziv fakulteta uz sveučilište svugdje gdje se bira ili ispisuje popis više ustanova | „Ekonomski fakultet” nikad ne stoji bez sveučilišta na takvom popisu | | FAK-1-SRV |
+
 ### Provjera cjeline
 
 | ID | Zadatak | Gotovo kad |
@@ -79,13 +90,47 @@ Svaki SRV zadatak najprije mijenja ugovor, a web gradi na spojenom ugovoru. „K
 | FAK-12 | Test koji pada kad se naziv, stil ili pravilo jednog fakulteta upiše u opći kod ili tekst | iznimka mora biti na popisu, uz razlog |
 | FAK-13 | Lokalna prijava s tri izmišljene ustanove i svih pet uloga, bez ijedne postavke administratora | svaka vidi svoj naziv, znak i boju, a student svoja pravila, citiranje, kostur i izvoz; nijedna ne vidi tuđe |
 
+## Dva fakulteta i prelazak: pravila i stanje
+
+Pitanje korisnika od 23. 12. 2026. Provjereno u propisima, na stranicama AAI@EduHr i u kodu.
+
+**Što kažu propisi**
+
+- Dva studija su dopuštena. Ministar posebno uspješnom studentu može odobriti plaćanje još jednog redovitog studija ([Zakon, čl. 79. st. 4.](https://narodne-novine.nn.hr/clanci/sluzbeni/2022_10_119_1834.html)). Ostali ga mogu upisati o svom trošku ([tumačenje MZO-a, 2024.](https://uniri.hr/wp-content/uploads/2024/10/Ostvarenje-prava-na-subvenciju-skolarine_tumacenje-i-upute_MZO_200924.pdf)). Uvjete propisuje fakultet.
+- Status studenta prestaje i ispisom. Prelazak odobrava fakultet na koji student ide (primjer: [Pravilnik Sveučilišta u Osijeku, čl. 23. do 26.](https://www.unios.hr/wp-content/uploads/2026/02/PRAVILNIK-o-studijima-i-studiranju-procisceni-2025.pdf)).
+- AAI identitet daje matična ustanova i vrijedi „dokle god traje njihova povezanost s matičnom ustanovom u kojoj su ga dobili” ([AAI@EduHr](https://www.aaiedu.hr/o-sustavu)). Oznaka je `ime@domena`, s jednom matičnom ustanovom.
+- Zato dva fakulteta s vlastitim domenama znače dva AAI identiteta, ako ga oba izdaju. To je zaključak iz opisa atributa, ne izričito pravilo. Jedan fakultet piše da korisnici „u pravilu posjeduju samo jedan” ([PMF Split](https://www.pmfst.unist.hr/wp-content/uploads/2018/10/ldap_imenik-funkcionalnost_odrzavanje_prava_obaveze_korisnika.pdf)).
+- **Nije pročitan** sam Pravilnik o ustroju AAI@EduHr: poslužitelj odbija automatsko čitanje. Srce treba pitati što vrijedi za studenta dvaju fakulteta i izdaje li se ista korisnička oznaka ikad drugoj osobi.
+
+**Što radi aplikacija**
+
+| Slučaj | Danas | Treba |
+|---|---|---|
+| Dva fakulteta, dva AAI računa (FER i FFZG) | dva potpuno odvojena računa; ništa se ne miješa | samo jasniji prijelaz (FAK-18) |
+| Dva fakulteta, jedan AAI račun (npr. dva riječka, `uniri.hr`) | jedan račun i jedna pravila za cijelo sveučilište: **pogrešno** | pravila po kolegiju i radu (FAK-15-SRV) |
+| Dva fakulteta različitih domena, a student ima samo jedan AAI račun | na drugi se ne može prijaviti | drugi fakultet izdaje mu identitet; druge prijave nema (D-09) |
+| Dva studija na istom fakultetu | čuva se samo jedan studij | FAK-16-SRV i FAK-11 |
+| Prelazak na drugu domenu | nov, prazan račun; stari radovi ostaju starom fakultetu, a student do njih više ne može kad mu se AAI ugasi | FAK-17-SRV i FAK-18 |
+| Prelazak unutar iste domene | isti račun i radovi, ali nema promjene fakulteta | FAK-15-SRV |
+| Dva fakulteta istog naziva | podaci se ne miješaju, jer je ključ domena; naziv u popisu može zbuniti | FAK-19 |
+| Dvije osobe istog imena | odvojeni računi; popisi uz ime pokazuju grupu, kolegij ili rad | ništa |
+| Dva kolegija istog naziva na zajedničkoj domeni | nastavniku se nudi tuđi postojeći kolegij | FAK-15-SRV |
+| Ista korisnička oznaka poslije dodijeljena drugoj osobi | prijava se odbija ako se `sub` razlikuje; ako AAI pošalje isti `sub`, nova osoba dobiva tuđi račun | FAK-14-SRV |
+
+**Pravila**
+
+- Računi se ne spajaju sami, ni po imenu, ni po OIB-u, ni po e-pošti (D-200 za e-poštu). Fakulteti su odvojeni voditelji podataka.
+- Rad ostaje na fakultetu na kojem je nastao, s njegovim pravilima i zapisom nastanka. Zapis se ne prenosi na drugi fakultet.
+- Prelazak nikad ne mijenja stari ni predani rad.
+
 ## Redoslijed
 
 1. FAK-1-SRV i FAK-2-SRV.
-2. FAK-3-SRV, FAK-4-SRV i FAK-5-SRV, zatim FAK-3, FAK-4 i FAK-5. Tu nestaje tuđi FPZG.
+2. FAK-14-SRV i FAK-15-SRV, prije prve stvarne prijave i prije FAK-3-SRV. Zatim FAK-3-SRV, FAK-4-SRV i FAK-5-SRV, pa FAK-3, FAK-4 i FAK-5. Tu nestaje tuđi FPZG.
 3. FAK-6 do FAK-8, oba dijela.
 4. FAK-9 do FAK-11.
 5. FAK-12 ide uz prvi web zadatak, a FAK-13 raste sa svakim korakom.
+6. FAK-16-SRV do FAK-19 nakon koraka 2.
 
 ## Granice
 
@@ -94,6 +139,6 @@ Svaki SRV zadatak najprije mijenja ugovor, a web gradi na spojenom ugovoru. „K
 - **Kvaliteta ovisi o Lekti.** Fakultet bez pravila dobiva opća pravila uz jasnu poruku.
 - Promjena pravila ne mijenja već predani rad.
 - Operater vidi izgled svoje ustanove; to mu ne daje pristup podacima drugih.
-- **Neprovjereno:** odgovara li `hrEduPersonHomeOrg` točno domeni s javnog popisa. Potvrđuje se u FAK-1-SRV i pri prvoj stvarnoj AAI prijavi (S4 u `PLAN-MIGRACIJE.md`), koja još nije isprobana.
+- `hrEduPersonHomeOrg` „odgovara DNS (Internet) domeni matične ustanove” i ima jednu vrijednost ([opis atributa](https://www.aaiedu.hr/sheme/atributi/person/hrEduPersonHomeOrg), pročitano 23. 12. 2026.). Stvarna AAI prijava još nije isprobana (S4 u `PLAN-MIGRACIJE.md`).
 
 Izvor domena: https://www.aaiedu.hr/statistika-i-stanje-sustava/maticne-ustanove
