@@ -49,7 +49,7 @@ Svaki SRV zadatak najprije mijenja ugovor, a web gradi na spojenom ugovoru. „K
 |---|---|---|---|---|
 | FAK-1-SRV | Imenik fakulteta: domena → sastavnica, naziv, sveučilište. Domene se prepisuju iz javnog AAI popisa matičnih ustanova, uz datum i izvor | svaka od 132 sastavnice ima domenu ili je na popisu „bez domene”; domena koju dijeli više sastavnica označena je i ne pogađa se | K | |
 | FAK-2-SRV | Svi ispravni Lektini paketi dostupni su: popis profila izvodi se iz paketa umjesto ručnog popisa | `LEKTA_CATALOG_SKIPPED` je prazan ili svaki izostavljeni paket ima razlog | | |
-| FAK-3-SRV | Jedna funkcija koja za rad vraća važeći profil i odakle je (rad, ustanova, automatski, opća). Koriste je sva mjesta koja danas čitaju `lekta.profile`, i u bazi | ista pravila u editoru, izvozu, naslovnici i provjeri; pgTAP za četiri reda prednosti; ustanova bez ijedne postavke dobiva svoja pravila | K | FAK-1-SRV, FAK-2-SRV, FAK-15-SRV |
+| FAK-3-SRV | Jedna funkcija koja za rad vraća važeći profil i odakle je (rad, ustanova, automatski, opća). Koriste je sva mjesta koja danas čitaju `lekta.profile`, i u bazi | ista pravila u editoru, izvozu, naslovnici i provjeri; pgTAP za četiri reda prednosti; ustanova bez ijedne postavke dobiva svoja pravila; bez određene sastavnice vrijede opća pravila uz napomenu, a u zajedničkom kolegiju pravila iz sastavnice studenta (O3, O6) | K | FAK-1-SRV, FAK-2-SRV, FAK-15-SRV |
 | FAK-4-SRV | Stil citiranja iz važećeg profila; zadani `fpzg` se uklanja. Nepotvrđen stil primjenjuje se uz oznaku „nije potvrđeno”; bez pravila vrijedi opći stil | nijedan drugi fakultet ne dobiva `fpzg`; predani rad zadržava stil iz trenutka predaje (D-332) | K | FAK-3-SRV |
 | FAK-5-SRV | `profile.me.get` vraća sastavnicu iz imenika svakoj ulozi, i bez postavke administratora | student, nastavnik, administrator, mrežni inženjer i operater dobivaju svoju sastavnicu | | FAK-1-SRV |
 | FAK-6-SRV | Predlošci rada i konfiguracija ustanove primaju stil važećeg profila umjesto samo `fpzg` | stari predlošci se čitaju bez promjene | K | FAK-4-SRV |
@@ -77,11 +77,26 @@ Svaki SRV zadatak najprije mijenja ugovor, a web gradi na spojenom ugovoru. „K
 | ID | Zadatak | Gotovo kad | Krit. | Ovisi |
 |---|---|---|---|---|
 | FAK-14-SRV | Uz korisničku oznaku pamti se i trajna (`hrEduPersonPersistentID`) | ista korisnička oznaka s drugom trajnom ne otvara stari račun; prije gradnje provjeriti izdaje li je AAI kroz OIDC | K | |
-| FAK-15-SRV | Kolegij i rad nose sastavnicu. Na domeni jednog fakulteta upisuje se sama, a na zajedničkoj je bira nastavnik ili administrator pri otvaranju kolegija | na istoj domeni dva kolegija istog naziva s dva fakulteta ostaju odvojena; svaki rad ima pravila svojeg fakulteta (FAK-3-SRV čita sastavnicu rada) | K | FAK-1-SRV |
-| FAK-16-SRV | Osoba može imati više studija; danas baza čuva jedan (`identity.student_study_status`) | pravo na mentora računa se po studiju rada | K | FAK-15-SRV |
+| FAK-15-SRV | Kolegij i rad nose sastavnicu. Na domeni jednog fakulteta upisuje se sama, a na zajedničkoj je bira nastavnik ili administrator pri otvaranju kolegija, prema odlukama O1 do O8 niže; ako prelazi oko 400 redaka, dijeli se na manje zadatke | na istoj domeni dva kolegija istog naziva s dva fakulteta ostaju odvojena; svaki rad ima pravila svojeg fakulteta (FAK-3-SRV čita sastavnicu rada); testovi iz [plana napada](https://github.com/danielrisavi77-create/Ductus/issues/2080) | K | FAK-1-SRV |
+| FAK-16-SRV | Osoba može imati više studija; danas baza čuva jedan (`identity.student_study_status`) | pravo na mentora računa se po studiju rada; student dvaju fakulteta smije imati po jedno otvoreno mentorstvo na svakom (O2) | K | FAK-15-SRV |
 | FAK-17-SRV | Student sam traži izvoz svih svojih radova prije odlaska; danas zahtjev upisuje referada (`student-data-export`) | radovi se mogu preuzeti dok AAI račun još vrijedi; izvoz ne briše ništa | K | |
 | FAK-18 | Kod odlaska i drugog AAI računa: jasan naziv ustanove u aplikaciji, „Prijavi se drugim AAI računom” i uvoz starog nacrta na novom fakultetu | uvezeni tekst označen je kao uvezen; nedovršena lokalna kopija prvog računa ostaje sačuvana i nevidljiva drugom | | FAK-17-SRV |
 | FAK-19 | Naziv fakulteta uz sveučilište svugdje gdje se bira ili ispisuje popis više ustanova | „Ekonomski fakultet” nikad ne stoji bez sveučilišta na takvom popisu | | FAK-1-SRV |
+
+**Odluke o sastavnici kolegija i rada**
+
+Odluka korisnika od 23. 12. 2026. Prenio ju je orkestrator kao odgovore P1 do P8 na [plan napada za FAK-15-SRV](https://github.com/danielrisavi77-create/Ductus/issues/2080) ([zapis](https://github.com/danielrisavi77-create/Ductus/issues/2080#issuecomment-7976361890)).
+
+| Oznaka | Pitanje | Odluka |
+|---|---|---|
+| O1 (P1) | Mentorstvo bez kolegija | sastavnicu bira student pri prijavi mentorstva, a mentor je potvrđuje |
+| O2 (P2) | Student dvaju fakulteta | smije imati po jedno otvoreno mentorstvo na svakom |
+| O3 (P3) | Stari kolegiji i radovi na zajedničkoj domeni | sastavnicu određuje administrator; dotad vrijede opća pravila, uz jasnu napomenu |
+| O4 (P4) | Pogrešna sastavnica | ispravlja je nastavnik ili administrator do prve predaje; promjena se bilježi u revizijski trag |
+| O5 (P5) | Koje sastavnice nastavnik smije birati | samo one za koje je potvrđen; prvi put ga potvrđuje administrator |
+| O6 (P6) | Zajednički kolegij ili kolegij sveučilišta | može biti bez sastavnice; pravila tada dolaze iz sastavnice studenta |
+| O7 (P7) | Dok su imena skrivena | nastavnik ne vidi da je student izabrao druga pravila |
+| O8 (P8) | Ustanova koje nema u imeniku | kolegij se može otvoriti, s oznakom „fakultet nije određen” i općim pravilima |
 
 ### Rad koji se sam popuni
 
