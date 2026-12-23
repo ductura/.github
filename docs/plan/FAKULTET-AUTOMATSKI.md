@@ -1,4 +1,4 @@
-# Fakultet se postavlja sam pri prijavi (FAK-1 do FAK-19)
+# Fakultet se postavlja sam pri prijavi (FAK-1 do FAK-24)
 
 **Odluka korisnika (23. 12. 2026.):** aplikacija sama prepoznaje fakultet iz AAI prijave i po njemu postavlja sve: pravila rada, citiranje, naslovnicu, provjere, logo, boje i tekstove. Administrator ne mora ništa odabrati. Vrijedi za sve uloge i sve fakultete.
 
@@ -83,6 +83,22 @@ Svaki SRV zadatak najprije mijenja ugovor, a web gradi na spojenom ugovoru. „K
 | FAK-18 | Kod odlaska i drugog AAI računa: jasan naziv ustanove u aplikaciji, „Prijavi se drugim AAI računom” i uvoz starog nacrta na novom fakultetu | uvezeni tekst označen je kao uvezen; nedovršena lokalna kopija prvog računa ostaje sačuvana i nevidljiva drugom | | FAK-17-SRV |
 | FAK-19 | Naziv fakulteta uz sveučilište svugdje gdje se bira ili ispisuje popis više ustanova | „Ekonomski fakultet” nikad ne stoji bez sveučilišta na takvom popisu | | FAK-1-SRV |
 
+### Rad koji se sam popuni
+
+Odluka korisnika (23. 12. 2026.): kad nastavnik zada rad, student u editoru odmah dobiva naslovnicu, sadržaj, dijelove rada, popis literature i izjave, i to s podacima koje aplikacija već zna. Najprije list za pisanje u aplikaciji, a preuzeta datoteka poslije.
+
+| ID | Zadatak | Gotovo kad | Krit. | Ovisi |
+|---|---|---|---|---|
+| FAK-20 | Naslovnica na listu iz Lektina predloška fakulteta za vrstu rada, s podacima iz `student.assignment-title-page.get` | fakultet, vrsta rada, mentor, ime i godina upisani su sami; piše odakle je raspored i što nedostaje; bez predloška vrijedi opća naslovnica | | |
+| FAK-21 | Prvo otvaranje rada odmah pokazuje naslovnicu, sadržaj i popis literature; danas naslovnicu treba uključiti u izborniku Prikaz | student ne traži ništa u izborniku; njegov kasniji izbor prikaza ostaje; na telefonu tekst ostaje čitljiv | | FAK-20 |
+| FAK-22-SRV | Početni dijelovi rada iz važećeg profila i vrste rada, i kad nastavnik nije odabrao predložak; uz njih tekst izjave fakulteta | predložak nastavnika ima prednost; nepotvrđen dio označen je; predani i započeti rad se ne mijenjaju | K | FAK-3-SRV |
+| FAK-22 | Novi, prazan rad otvara se s tim dijelovima i izjavom, bez izmišljenih fakulteta | jedan potez „Poništi” vraća prazan list; tekst izjave ne smatra se studentovim tekstom | | FAK-22-SRV, FAK-3 |
+| FAK-23-SRV | Osoba sama bira oblik „student” ili „studentica”, odnosno „mentor” ili „mentorica”; uz mentorstvo stoji odobreni naslov teme | oblik se nikad ne pogađa iz imena; bez izbora vrijedi neutralan zapis | K | |
+| FAK-23 | Izbor oblika u profilu; naslovnica i izjave koriste izabrani oblik i naslov koji je odobrio mentor | izbor se može promijeniti u svakom trenutku | | FAK-23-SRV, FAK-20 |
+| FAK-24-SRV | Preuzeti Word i PDF imaju istu naslovnicu, polje sadržaja, popis literature i izjave kao list | naslovnica u datoteci više nije prazna; Word sam osvježava sadržaj | K | FAK-20, FAK-22-SRV |
+
+Stanje predložaka: 198 naslovnica za 109 fakulteta (108 prema službenom izvoru, 90 izvedeno iz objavljenih radova) i 18 izjava. Fakultet bez predloška dobiva opću naslovnicu, a izjava se ne izmišlja.
+
 ### Provjera cjeline
 
 | ID | Zadatak | Gotovo kad |
@@ -131,6 +147,7 @@ Pitanje korisnika od 23. 12. 2026. Provjereno u propisima, na stranicama AAI@Edu
 4. FAK-9 do FAK-11.
 5. FAK-12 ide uz prvi web zadatak, a FAK-13 raste sa svakim korakom.
 6. FAK-16-SRV do FAK-19 nakon koraka 2.
+7. FAK-20 i FAK-21 mogu odmah, jer koriste postojeće ugovore. FAK-22 ide nakon FAK-3-SRV, a FAK-23 i FAK-24-SRV poslije toga.
 
 ## Granice
 
