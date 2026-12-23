@@ -1,4 +1,4 @@
-# Fakultet se postavlja sam pri prijavi (FAK-1 do FAK-24)
+# Fakultet se postavlja sam pri prijavi (FAK-1 do FAK-28)
 
 **Odluka korisnika (23. 12. 2026.):** aplikacija sama prepoznaje fakultet iz AAI prijave i po njemu postavlja sve: pravila rada, citiranje, naslovnicu, provjere, logo, boje i tekstove. Administrator ne mora ništa odabrati. Vrijedi za sve uloge i sve fakultete.
 
@@ -96,6 +96,16 @@ Odluka korisnika (23. 12. 2026.): kad nastavnik zada rad, student u editoru odma
 | FAK-23-SRV | Osoba sama bira oblik „student” ili „studentica”, odnosno „mentor” ili „mentorica”; uz mentorstvo stoji odobreni naslov teme | oblik se nikad ne pogađa iz imena; bez izbora vrijedi neutralan zapis | K | |
 | FAK-23 | Izbor oblika u profilu; naslovnica i izjave koriste izabrani oblik i naslov koji je odobrio mentor | izbor se može promijeniti u svakom trenutku | | FAK-23-SRV, FAK-20 |
 | FAK-24-SRV | Preuzeti Word i PDF imaju istu naslovnicu, polje sadržaja, popis literature i izjave kao list | naslovnica u datoteci više nije prazna; Word sam osvježava sadržaj | K | FAK-20, FAK-22-SRV |
+| FAK-25 | Uz prikazanu naslovnicu list nema vlastito zaglavlje (vrsta, naslov, fakultet, kolegij) ni poruku o slanju na poslužitelj; isto na računalu i mobitelu | iza naslovnice odmah dolazi sadržaj ili dio koji fakultet traži; stanje spremanja ostaje u oznaci u gornjoj traci | | FAK-21 |
+| FAK-26-SRV | Raspored početnih dijelova po fakultetu i vrsti rada: sažetak i ključne riječi (hrvatski, engleski ili oba), prije ili poslije sadržaja, s dopuštenom duljinom i brojem ključnih riječi | izvor svake vrijednosti je naveden; što fakultet ne propisuje, ne traži se i ne izmišlja | K | FAK-22-SRV |
+| FAK-26 | List prikazuje te dijelove na mjestu i s nazivima koje fakultet propisuje; uz njih broj riječi i ključnih riječi prema pravilu | fakultet koji sažetak ne traži nema ga na listu; dva fakulteta s različitim redom prikazana su u testu | | FAK-26-SRV, FAK-22 |
+| FAK-27-SRV | Prijevod sažetka i ključnih riječi, svrha `translation`, samo za rad čiji zadatak to dopušta | bez uključenog pomoćnika ustanove i dopuštene svrhe ništa se ne šalje; ime studenta i mentora ne ide pružatelju | K | FAK-26-SRV |
+| FAK-27 | Dok student piše hrvatski sažetak i ključne riječi, ispod se istodobno pojavljuje engleski | prijevod se osvježava u stanci pisanja; jednim potezom ulazi u rad; ručno ispravljen engleski tekst nikad se ne prepisuje, nego piše da je hrvatski u međuvremenu promijenjen; razlika u brojkama i nazivima je označena | | FAK-27-SRV, FAK-26 |
+| FAK-28 | Kad prijevod nije dopušten, prazan engleski dio s nazivima koje fakultet traži | student vidi zašto se ne prevodi i piše sam | | FAK-26 |
+
+**Sažetak na dva jezika.** Odluka korisnika (23. 12. 2026.): hrvatski sažetak i ključne riječi trebaju se sami pojaviti i na engleskom, ako to fakultet traži. Pritom vrijede dva prihvaćena pravila: student potvrđuje prijevod prije nego što uđe u rad (D-46), a u zapisu stoji da je iz AI pomoćnika, sa svrhom prijevod (`PRODUCT.md` §5, pravilo 8). Zato se engleski tekst pokazuje odmah, uživo, ali postaje dio rada tek jednim potezom studenta. Upis bez ikakve potvrde tražio bi novu odluku umjesto D-46.
+
+Stanje u Lekti (provjereno 23. 12. 2026.): od 500 profila njih 111, u 51 skupini fakulteta, navodi sažetak među obveznim dijelovima, a 67 navodi ključne riječi. Redoslijed prema sadržaju i dopuštena duljina uglavnom su samo u opisu, pa ih FAK-26-SRV mora prepisati iz pravilnika. Za ostale profile ne zna se traži li fakultet sažetak.
 
 Stanje predložaka: 198 naslovnica za 109 fakulteta (108 prema službenom izvoru, 90 izvedeno iz objavljenih radova) i 18 izjava. Fakultet bez predloška dobiva opću naslovnicu, a izjava se ne izmišlja.
 
@@ -147,7 +157,7 @@ Pitanje korisnika od 23. 12. 2026. Provjereno u propisima, na stranicama AAI@Edu
 4. FAK-9 do FAK-11.
 5. FAK-12 ide uz prvi web zadatak, a FAK-13 raste sa svakim korakom.
 6. FAK-16-SRV do FAK-19 nakon koraka 2.
-7. FAK-20 i FAK-21 mogu odmah, jer koriste postojeće ugovore. FAK-22 ide nakon FAK-3-SRV, a FAK-23 i FAK-24-SRV poslije toga.
+7. FAK-20 i FAK-21 mogu odmah, jer koriste postojeće ugovore. FAK-22 ide nakon FAK-3-SRV, a FAK-23 i FAK-24-SRV poslije toga. FAK-25 ide odmah nakon FAK-21. FAK-26 do FAK-28 idu nakon FAK-22.
 
 ## Granice
 
