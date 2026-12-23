@@ -40,6 +40,9 @@ export function stanjeCiOk(provjere) {
   return p.conclusion === "success" ? "zeleno" : "crveno";
 }
 
+/** Broj neriješenih niti; ccr/review_threads daje polje `resolved`. Nit bez toga polja broji se kao otvorena. */
+export const otvoreneNiti = (niti) => niti.filter((t) => t.resolved !== true).length;
+
 /** Razlozi zašto se PR ne smije spojiti; prazan popis znači da smije. */
 export function zapreke({ pr, provjere, niti, mainCi, presuda, kriticno, ugovor }) {
   const z = [];

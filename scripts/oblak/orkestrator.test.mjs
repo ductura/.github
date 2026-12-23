@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { kriticnost, presudaZaHead, stanjeCiOk, zapreke } from "./jezgra.mjs";
+import { kriticnost, otvoreneNiti, presudaZaHead, stanjeCiOk, zapreke } from "./jezgra.mjs";
 import { samoMain } from "./orkestrator.mjs";
 
 const H = "a".repeat(40);
@@ -63,4 +63,9 @@ test("an approval carries over only a clean merge of main", () => {
     g("checkout", "-b", "druga", odobren); upisi("e", "1"); g("checkout", "-B", "grana", odobren); g("merge", "--no-ff", "--no-edit", "druga");
     assert.match(samoMain(m, odobren, g("rev-parse", "HEAD"), "main"), /ne spaja main/);
   } finally { rmSync(m, { recursive: true, force: true }); }
+});
+
+test("riješena nit ne koči, a nit bez poznatog stanja koči", () => {
+  assert.equal(otvoreneNiti([{ resolved: true, outdated: true }, { resolved: true }]), 0);
+  assert.equal(otvoreneNiti([{ resolved: true }, { resolved: false }, {}]), 2);
 });
