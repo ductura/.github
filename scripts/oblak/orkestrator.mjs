@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 
-import { kriticnost, presudaZaHead, stanjeCiOk, zapreke } from "./jezgra.mjs";
+import { kriticnost, otvoreneNiti, presudaZaHead, stanjeCiOk, zapreke } from "./jezgra.mjs";
 
 const REPO = { web: "ductura/Institution_front_web_chrome", srv: "ductura/Institution_server" };
 const KANAL = "repos/danielrisavi77-create/Ductus/issues/2077/comments";
@@ -53,7 +53,7 @@ async function vrata(koji, n, { komentari, brzo = false, odobren } = {}) {
     provjere(r, pr.head.sha), provjere(r, "main"), gh(`repos/${r}/pulls/${n}/ccr/review_threads`), sve(`repos/${r}/pulls/${n}/files`), komentari ?? kanalOd(96),
   ]);
   if (!Array.isArray(niti)) throw new Error("niti pregleda nisu čitljive");
-  const otvorene = niti.filter((t) => (t.is_resolved ?? t.isResolved) !== true).length;
+  const otvorene = otvoreneNiti(niti);
   const kriticno = kriticnost(pr.body, datoteke.flatMap((d) => [d.filename, d.previous_filename ?? d.filename]));
   let presuda = presudaZaHead(k, pr.head.sha);
   // Odobrenje ranijeg heada vrijedi samo uz dokaz da je otad ušao jedino main bez sukoba.
