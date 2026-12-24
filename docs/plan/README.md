@@ -3,6 +3,7 @@
 **Kanonski plan: [PLAN.md](PLAN.md)** — cilj, vrata, kontrolne točke, redoslijed i odluke na jednoj stranici.
 
 - [Detaljni plan i pravila](PLAN-MIGRACIJE.md)
+- [Najbolja reprodukcija i najbolji editor: plan svega, uz istodobno pisanje (ZADATAK)](PLAN-REPRODUKCIJA-I-EDITOR.md)
 - [Stanje (generirano)](STANJE.md)
 - [Arhiva](PLAN-ARHIVA.md)
 - [Zadaci iz istraživanja repoa (ISTR-1 do ISTR-6)](ISTRAZIVANJE-2511.md)
