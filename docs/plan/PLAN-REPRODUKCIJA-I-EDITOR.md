@@ -6,8 +6,8 @@ Temelj: Danielov nalog od 24. 12. 2026. ([zapis](https://github.com/danielrisavi
 ## 1. Ukratko
 
 - Pregledano je **1907 ideja i zadataka** iz planova i istraživanja u ovom repozitoriju (popis u §8).
-- **1306 ulazi**, 526 je spojeno jer se ponavlja, 68 nije funkcija aplikacije (mjerenja, ugovori, obuka), 7 ne ulazi.
-- Od 1306 stavki **105 već postoji**, 489 postoji djelomično, 701 ne postoji, a 11 traži provjeru u pregledniku.
+- **1311 ulazi**, 526 je spojeno jer se ponavlja, 68 nije funkcija aplikacije (mjerenja, ugovori, obuka), 2 ne ulaze.
+- Od 1311 stavki **104 već postoje**, 489 postoji djelomično, 707 ne postoji, a 11 traži provjeru u pregledniku.
 - Stanje je utvrđeno čitanjem koda na `main` (WEB `5d6513013`, SRV `72afb3421`), bez pokretanja aplikacije. Prije svakog zadatka sesija ga provjerava ponovno.
 
 | Prilog | Sadržaj |
@@ -43,11 +43,11 @@ Temelj: Danielov nalog od 24. 12. 2026. ([zapis](https://github.com/danielrisavi
 | 4 | Svakodnevno pisanje | E2, E3, E4, E9 | 170 | 14 | 83 | 73 | Ono što svaki student koristi u svakom radu. |
 | 5 | Tablice, slike, formule, uvoz i verzije | E5, E6, E8, E11 | 136 | 16 | 56 | 64 | Ovisi o novom obliku dokumenta (v5) za sve radove. |
 | 6 | Reprodukcija, drugi dio | R5, R6, R7, R8, R11 | 59 | 5 | 33 | 21 | Izvori, mentor, obrana i provjera izvan aplikacije. |
-| 7 | Provjere, pomoć i predaja | E7, E10, E13, E14, E15, E16 | 257 | 25 | 120 | 112 | Pristupačnost se uz to provjerava u svakom PR-u od početka. |
-| 8 | Ocjenjivanje i grupa | N1, N2, N3, G2 | 263 | 22 | 93 | 148 | Veliki dio postoji na poslužitelju. |
+| 7 | Provjere, pomoć i predaja | E7, E10, E13, E14, E15, E16 | 256 | 24 | 120 | 112 | Pristupačnost se uz to provjerava u svakom PR-u od početka. |
+| 8 | Ocjenjivanje i grupa | N1, N2, N3, G2 | 269 | 22 | 93 | 154 | Veliki dio postoji na poslužitelju. |
 | 9 | Alati po struci | E12, T1, T2 | 168 | 1 | 17 | 150 | Red struka prema fakultetima koji prvi ulaze. |
 | 10 | Program i ostalo | N4, X | 131 | 6 | 25 | 100 | Zbirni podaci tek kad ispod njih postoje pravi radovi. |
-| | **Ukupno** | | **1306** | **105** | **500** | **701** | |
+| | **Ukupno** | | **1311** | **104** | **500** | **707** | |
 
 Koraci nisu strogo jedan za drugim. Usporedno mogu ići četiri linije koje ne diraju iste datoteke:
 
@@ -56,7 +56,7 @@ Koraci nisu strogo jedan za drugim. Usporedno mogu ići četiri linije koje ne d
 | Zapis i spremanje | koraci 1 i 2 | Samo jedan PR odjednom dira `evidence-session.ts`, lokalni dnevnik ili oblik dokumenta |
 | Editor | koraci 4, 5 i 7 | Promjene oblika dokumenta skupljaju se u jednu verziju, ne svaka zasebno |
 | Reprodukcija | koraci 3 i 6 | R10 čeka IP-13 |
-| Nastavnik i ocjenjivanje | korak 8 | N1 dijelom čeka pitanje 2 |
+| Nastavnik i ocjenjivanje | korak 8 | AI nastavniku zadnji, vidi §7 |
 
 Alati po struci (korak 9) mogu početi ranije za struku fakulteta koji prvi ulazi.
 
@@ -68,7 +68,7 @@ Ovo su nalazi pregleda koda koje nijedan stari plan nije imao. Daju najviše za 
 | --- | --- | --- | --- |
 | NOVO-1 | **Dvanaest gotovih mogućnosti nije spojeno ni na jedan zaslon.** U `packages/app/src/host/`: `editor/bibliography/existence` (povučen ili nepostojeći izvor), `editor/typography-live`, `editor/import-repair`, `editor/defense-cards`, `editor/sheet-stats`, `teacher/direct-edit/browser`, `teacher/similarity-categories`, `teacher/rubric-history`, `student/portable-record`, `student/conversations`, `student/statistical-analysis`, `student/qual-search`. Uz njih `CropDialog` (izrezivanje slike). | po dijelu | Za svaku piše: spojena na zaslon, zamijenjena novijom ili obrisana uz razlog |
 | NOVO-2 | **Poslužitelj ima oko 270 radnji za koje u aplikaciji nije nađen poziv.** Broj je gornja granica jer se neke zovu drugim putem ili nisu za preglednik. Primjeri: obavijesti na uređaj, bilješke na izvoru, bilješka sebi, zapis konzultacija, nacrti komentara. | ne | Popis razvrstan: treba zaslon, nije za preglednik, višak; prve idu u svoje skupine |
-| NOVO-3 | **Obavijest studentu i nastavnikov zaslon ne govore isto.** Obavijest kaže da se iz vremena ne računaju brzina ni ritam (`src/lib/i18n/messages.hr.ts:2225` i `:2866`), a zaslon „Rad” pokazuje riječi u minuti, pauzu i ritam (`teacher/n06/ProcessTimeline.tsx`). D-319 od 8. 12. dopušta opis bez presude; student te brojke mora vidjeti jednako (pravilo 5). Komentari u kodu navode D-317, a radi se o D-319. | da | Nakon odgovora na pitanje 1 obavijest, zaslon i studentov prikaz govore isto |
+| NOVO-3 | **Obavijest studentu i nastavnikov zaslon ne govore isto.** Obavijest kaže da se iz vremena ne računaju brzina ni ritam (`src/lib/i18n/messages.hr.ts:2225` i `:2866`), a zaslon „Rad” pokazuje riječi u minuti, pauzu i ritam (`teacher/n06/ProcessTimeline.tsx`). D-319 od 8. 12. dopušta opis bez presude; student te brojke mora vidjeti jednako (pravilo 5). Komentari u kodu navode D-317, a radi se o D-319. | da | Obavijest, zaslon i studentov prikaz govore isto |
 | NOVO-4 | **Traka i prozor predaje proturječe si** oko mjesta bez izvora: jedan kaže „blokira”, drugi da ne blokira. Ide uz ED-STUD-OBAVIJEST-OZNAKE i ED-STUD-PRIJE-PREDAJE. | da | Isti tekst i isto ponašanje na oba mjesta |
 | NOVO-5 | **Nastavnik ne može uključiti zajednički dokument**, a kartica doprinosa ugašena je za sve. Uvjet za korak 1; ide uz GR-01. | da | Nastavnik bira način rada tima; student i nastavnik vide istu karticu |
 | NOVO-6 | **FPZG je i dalje zadan svima** u stilu navođenja i dijelu tekstova (`citation-styles/catalog.ts`). Ide uz ED-POB-107 i njegov poslužiteljski dio. | ne | Fakultet bez vlastitog pravila ne dobiva FPZG |
@@ -119,7 +119,7 @@ Mali pokus na jednostavnom obliku rada: 392 od 400 nasumičnih sudara završila 
 | E14 · Pravila fakulteta i predlošci | Rad se otvori s naslovnicom, dijelovima, stilom i izjavama vlastitog fakulteta. | Za svaki fakultet piše izvor pravila i datum; gdje pravila nema, to piše, a ne podmeće se tuđe. |
 | E15 · AI pomoć i izjava | Pomoćnik pita i objašnjava kad zadatak dopušta, a izjava se složi iz stvarno korištenog. | Bez dopuštenja zadatka pomoćnika nema; nema bodova ni postotka. |
 | E16 · Predaja, potvrda i čuvanje | Jedan zaslon kaže je li rad spreman; predani rad ostaje točan i dostupan i poslije studija. | Tehnička greška ne sprječava predaju; raspon riječi samo upozorava (odluka od 18. 12.). |
-| N1 · Rubrika i ocjena | Rubrika od nacrta do objave, veza s mjestom u tekstu i povijest svake ocjene. | Ocjenu uvijek daje nastavnik. Dio o mjestu službene ocjene čeka odluku (pitanje 2). |
+| N1 · Rubrika i ocjena | Rubrika od nacrta do objave, veza s mjestom u tekstu i povijest svake ocjene. | Ocjenu uvijek daje nastavnik; službena se upisuje u Merlin ili ISVU (D-335). AI samo predlaže i može se isključiti (D-336). |
 | N2 · Povratna informacija i nastavnikov dan | Brži komentari, glas, banka komentara, kalendar i obavijesti; student vidi što dalje. | Student dobije obavijest o svakoj objavi i ispravku; nastavnik ne traži što ga čeka. |
 | N3 · Recenzija kolega, moderacija i žalba | Anonimna recenzija, drugo čitanje i žalba s rokom i zapisom. | Anonimnost se ne probija ni jednim odgovorom poslužitelja. |
 | G2 · Grupa, dogovor i sporovi | Grupa ima dogovor, podjelu posla, sastanke, zamjenu člana i miran put kad zapne. | Nastavnik i student vide isto o studentu; nema bodova ponašanja ni oznake. |
@@ -129,16 +129,18 @@ Mali pokus na jednostavnom obliku rada: 392 od 400 nasumičnih sudara završila 
 | N4 · Kolegij, program i ishodi | Pregled po ishodima, opterećenju i programu, samo zbirno. | Skupina premala za anonimnost se ne prikazuje. |
 | X · Šire od jednog rada | Dvije ideje koje se rade kad sve gore bude gotovo. | Zaseban dogovor. |
 
-## 7. Pitanja za Daniela
+## 7. Danielovi odgovori (24. 12. 2026.)
 
-Dok nema odgovora, na označenim stavkama se ne počinje. Ostalo ne čeka.
+Zapis: [Ductus#2077](https://github.com/danielrisavi77-create/Ductus/issues/2077#issuecomment-8032729952). Pitanja više nisu otvorena.
 
-| # | Pitanje | Preporuka | Čeka |
-| --- | --- | --- | --- |
-| 1 | Ostaju li nastavniku riječi u minuti, pauze i ritam? | Ostaju kao opis, uz rečenicu da ništa ne dokazuju, i student ih vidi jednako. Obavijest se ispravlja prije toga. | NOVO-3, R-124, R-172 |
-| 2 | Gdje je službena ocjena? NF-5 i PG-10 kažu Merlin, a aplikacija već ima rubriku i objavu ocjene. | Nastavnik ocjenjuje u Ducturi po rubrici, a službena ocjena se upisuje u Merlin ili ISVU. | dio N1, izvoz ocjena |
-| 3 | Smije li AI pomagati nastavniku (nacrt rubrike, sažetak komentara, prijedlog bodova)? | Ne. Pravilo 13 to zabranjuje, a ocjenjivanje AI-jem je visokorizično po Aktu o UI. | OC-92, OC-93, OC-96, EF-275 do EF-277 |
-| 4 | Smije li nastavnik vidjeti tko je u timu što napisao o kolegi, a student ne? | Student vidi sadržaj bez imena, a u obavijesti prije početka piše da nastavnik vidi imena. To je iznimka od pravila 5. | GR-11 |
+| Odluka | Odgovor | Stavke |
+| --- | --- | --- |
+| D-334 | Riječi u minuti, pauze i ritam ostaju nastavniku kao opis bez zaključka. Student vidi isto, a obavijest se ispravlja. | NOVO-3, R-124, R-172 |
+| D-335 | Nastavnik ocjenjuje u Ducturi po rubrici, a službenu ocjenu upisuje u Merlin ili ISVU. | N1 |
+| D-336 | AI pomaže i nastavniku, uz mogućnost isključivanja. Samo predlaže; ocjenu daje nastavnik. | OC-92, OC-93, OC-96, EF-275, EF-276, EF-277 |
+| D-337 | Procjenu kolega u timu student vidi bez imena, a nastavnik s imenima. Piše u obavijesti prije početka. | GR-11 |
+
+Redoslijed za AI nastavniku: prekidač i obavijest studentu (EF-276), nacrt rubrike (OC-92), sažetak i nacrt komentara (OC-93, EF-275), usporedba na uzorku (EF-277), prijedlog bodova (OC-96). Sve je zadano isključeno, a sa stvarnim studentima radi tek nakon pravnog mišljenja i procjene učinka.
 
 ## 8. Što je pregledano
 
