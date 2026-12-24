@@ -69,3 +69,15 @@ test("riješena nit ne koči, a nit bez poznatog stanja koči", () => {
   assert.equal(otvoreneNiti([{ resolved: true, outdated: true }, { resolved: true }]), 0);
   assert.equal(otvoreneNiti([{ resolved: true }, { resolved: false }, {}]), 2);
 });
+
+test("an unexpanded matrix left by a cancelled run is ignored only when its own jobs later passed", () => {
+  const ostatak = { id: 3, name: "Provjere (${{ matrix.leg }})", status: "completed", conclusion: "cancelled" };
+  const dio = (id, n, conclusion) => ({ id, name: `Provjere (${n})`, status: "completed", conclusion });
+  const s = (...p) => zapreke({ ...cisto, provjere: p }).length;
+  assert.equal(s(ok, ostatak, dio(4, "1/2", "success"), dio(5, "2/2", "success")), 0);
+  assert.equal(s(ok, ostatak) > 0, true);
+  assert.equal(s(ok, ostatak, dio(4, "1/2", "success"), dio(5, "2/2", "cancelled")) > 0, true);
+  assert.equal(s(ok, { ...ostatak, conclusion: "failure" }, dio(4, "1/2", "success")) > 0, true);
+  assert.equal(s(ok, ostatak, { id: 4, name: "Baza (1/1)", status: "completed", conclusion: "success" }) > 0, true);
+  assert.equal(s({ ...ok, conclusion: "failure" }, ostatak, dio(4, "1/2", "success")) > 0, true);
+});

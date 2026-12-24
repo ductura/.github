@@ -32,6 +32,18 @@ export function zadnjeProvjere(provjere) {
   return [...m.values()];
 }
 
+/**
+ * Otkazano pokretanje ostavlja matricu s neraspisanim imenom, npr. „Provjere (${{ matrix.leg }})”, koju novije
+ * pokretanje nikad ne zamijeni jer nosi druga imena. Zanemaruje se samo otkazana, i samo ako su raspisani poslovi
+ * iste matrice kasnije prošli.
+ */
+export function ostatakOtkazanog(p, provjere) {
+  const mjesto = p.name.indexOf("${{");
+  if (p.conclusion !== "cancelled" || mjesto < 1) return false;
+  const raspisane = zadnjeProvjere(provjere).filter((x) => x.name.startsWith(p.name.slice(0, mjesto)) && !x.name.includes("${{"));
+  return raspisane.length > 0 && raspisane.every((x) => x.conclusion === "success");
+}
+
 /** @returns {"zeleno"|"crveno"|"traje"|"nema"} */
 export function stanjeCiOk(provjere) {
   const p = zadnjeProvjere(provjere).find((x) => x.name === "ci-ok");
@@ -52,7 +64,9 @@ export function zapreke({ pr, provjere, niti, mainCi, presuda, kriticno, ugovor 
   if (pr.mergeable !== true) z.push(pr.mergeable === false ? "sukob s mainom" : "GitHub još računa spojivost");
   const ci = stanjeCiOk(provjere);
   if (ci !== "zeleno") z.push(`ci-ok: ${ci}`);
-  const pale = zadnjeProvjere(provjere).filter((p) => ["failure", "timed_out", "cancelled", "action_required"].includes(p.conclusion)).map((p) => p.name);
+  const pale = zadnjeProvjere(provjere)
+    .filter((p) => ["failure", "timed_out", "cancelled", "action_required"].includes(p.conclusion) && !(ci === "zeleno" && ostatakOtkazanog(p, provjere)))
+    .map((p) => p.name);
   if (pale.length > 0) z.push(`crvene provjere: ${pale.join(", ")}`);
   if (niti > 0) z.push(`neriješene niti: ${niti}`);
   // Pravila §4: ulaz zaustavlja crveni main; dok provjere traju, orkestrator to vidi kao napomenu.
