@@ -147,7 +147,7 @@ Dopuštene radnje (ne krše Rječnik):
 - „Izjava o autorstvu” samo kao naziv obrasca koji propisuje fakultet, uz oznaku „izjavljeno” (D-129, D-44);
 - „otvoreno mjesto za izvor” za oznaku u tekstu koju je student ostavio; ne miješa se s „prazninom u zapisu” (D-137).
 
-Tekst iz `config/faculties/**` provjerava se kao i ostali tekst sučelja; doslovni citat pravilnika izuzima se samo u izričito označenom polju za citat, nikad cijela datoteka.
+Tekst iz `config/faculties/**` provjerava se kao i ostali tekst sučelja; doslovni citat pravilnika izuzima se samo u izričito označenom polju za citat, nikad cijela datoteka. Isto vrijedi za zapis fakulteta u bazi (D-341): izraz s popisa smije stajati samo u doslovnom citatu službenog pravila fakulteta, vidljivo označenom kao citat, uz naziv dokumenta, članak ili točku i poveznicu. Bez izvora se takav tekst ne sprema. Iznimka ne vrijedi za naše tekstove, naslove, gumbe, poruke, sažetke ni prepričavanje pravila.
 
 ### Dodatni engleski popis (D-276, NQ12)
 
