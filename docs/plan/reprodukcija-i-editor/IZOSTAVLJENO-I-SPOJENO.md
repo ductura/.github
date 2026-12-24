@@ -2,17 +2,12 @@
 
 Prilog planu [PLAN-REPRODUKCIJA-I-EDITOR.md](../PLAN-REPRODUKCIJA-I-EDITOR.md).
 
-## Ne ulazi (7)
+## Ne ulazi (2)
 
 | Oznaka | Ideja | Razlog |
 | --- | --- | --- |
 | R-165 | Usporedba stila pisanja studenta | Krši pravila 1 i 13 (nema procjene autorstva ni AI analize); plan §11 to sam isključuje. |
-| EF-275 | AI prijedlog komentara nastavniku pri ocjenjivanju | krši pravilo 13 (AI postoji samo kao pomoćnik studentu) |
-| EF-276 | Studentu unaprijed objašnjeno AI ocjenjivanje | krši pravilo 13: nema AI ocjenjivanja koje bi se objašnjavalo |
-| EF-277 | Usklađivanje AI prijedloga ocjena na uzorku kolegija | krši pravilo 13 (AI samo pomoćnik studentu) |
-| OC-92 | AI nacrt rubrike iz ishoda učenja | krši pravilo 13: AI postoji samo kao pomoćnik studentu |
-| OC-93 | AI sažetak komentara grupe za nastavnika | krši pravilo 13: AI postoji samo kao pomoćnik studentu |
-| OC-96 | AI prijedlog bodova po kriteriju | krši pravilo 13 i ocjenu kao isključivo nastavnikovu odluku; čeka Danielovu odluku (pitanje 3) |
+| OC-221 | AI nastavniku ne predlaže bodove i to se ne može uključiti | vrijedilo do odluke D-336 od 24. 12. 2026.: AI smije predlagati nastavniku, uz mogućnost isključivanja |
 
 ## Nije funkcija aplikacije (68)
 
@@ -397,7 +392,7 @@ Ideja koja već postoji pod drugom oznakom. „Ne zaboraviti” je dio koji cilj
 | EF-272 | Skup podataka s opisom, licencom i oznakom | TEH-90 |  |
 | EF-273 | Izjava o dostupnosti podataka složena iz plana | TEH-248 |  |
 | EF-274 | Osjetljivi podaci ne idu vanjskom pomoćniku | OC-217 | pomoćnik zamjenjuje imena, e-poštu, OIB i JMBAG; dodaj: zabrana slanja za rad s osjetljivim podacima |
-| EF-279 | Prijedlog, odluka o njemu i ocjena zapisani odvojeno | R-97 | u obliku: prijedlozi ljudi (mentor, kolega), bez AI ocjene (pravilo 13) |
+| EF-279 | Prijedlog, odluka o njemu i ocjena zapisani odvojeno | R-97 | prijedlog (mentora, kolege ili AI-ja) i nastavnikova odluka zapisuju se odvojeno |
 | EF-280 | Arhivski paket predaje po priznatom arhivskom obliku | R-59 | dodaj: ustroj po OAIS |
 | EF-281 | Trajni PDF rada uz strukturirani izvor i zapis nastanka | R-59 | PDF/A postoji; dodaj: izvor i zapis u istom paketu |
 | EF-282 | Arhiva se povremeno provjerava da se ništa nije promijenilo | TEH-150 |  |

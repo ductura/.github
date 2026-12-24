@@ -95,9 +95,9 @@ Ukupno 9: ima 0, dio 6, nema 3, provjeriti 0.
 
 **Što se dobije:** Rubrika od nacrta do objave, veza s mjestom u tekstu i povijest svake ocjene.
 
-**Gotovo kad:** Ocjenu uvijek daje nastavnik. Dio o mjestu službene ocjene čeka odluku (pitanje 2).
+**Gotovo kad:** Ocjenu uvijek daje nastavnik; službena se upisuje u Merlin ili ISVU (D-335). AI samo predlaže i može se isključiti (D-336).
 
-Ukupno 110: ima 8, dio 26, nema 76, provjeriti 0.
+Ukupno 113: ima 8, dio 26, nema 79, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -151,66 +151,69 @@ Ukupno 110: ima 8, dio 26, nema 76, provjeriti 0.
 | 48 | OC-267 | Provjera čitljivosti opisa razina na mobitelu | nema |  |  |  |  |  |
 | 49 | OC-281 | Rubrika boduje obrazloženje izbora, ne jedan točan put | nema |  |  |  | u obliku: predložak kriterija | EF-213 |
 | 50 | OC-326 | Pitanje uz kriterij: što bi rad podiglo za jednu razinu | nema |  |  |  |  |  |
-| 51 | EF-233 | Pomoć nastavniku da složi rubriku iz ishoda | nema | da |  |  | u obliku: bez AI-ja za nastavnika (pravilo 13), predlošci i savjeti |  |
-| 52 | TEH-97 | Svaki student dobiva svoje ulazne vrijednosti zadatka | nema | da | da |  | u obliku: samo se vidi slaže li se vrijednost sa studentovom varijantom; bez oznake prepisivanja (PRODUCT §5.2 i rječnik) |  |
-| 53 | TEH-111 | Prilagodbe ocjenjivanja: uvećanje, čitač zaslona, dodatno vrijeme, razlog ne vide drugi | nema | da | da |  |  | GR-87, OC-80 |
-| 54 | GR-24 | Nastavnik unaprijed objavi kako se ocjenjuje grupa: zajednički, mješovito ili pojedinačno | nema | da | da |  | Ocjena danas ide uz jedan rad; nema modela ni pojedinačne ocjene. Aplikacija broj ne računa | GR-25, OC-73 |
-| 55 | GR-78 | Pitanja i odgovori s obrane pred drugom grupom vežu se uz odlomak | nema | da |  |  |  |  |
-| 56 | GR-99 | Drugi nastavnik provjeri uzorak ocjena grupa prije objave | nema | da | da |  |  |  |
-| 57 | GR-101 | Odvojene rubrike za proizvod i za suradnju | nema | da |  |  | u obliku: rubrika suradnje ocjenjuje dogovor i ponašanje, nikad iz prikaza uživo ili reprodukcije (§5 t.7) | OC-361 |
-| 58 | GR-102 | Primjeri ocijenjenih radova uz dopuštenje autora, za uvježbavanje prije rada | nema | da | da |  |  |  |
-| 59 | GR-145 | Dvije ustanove ocjenjuju isti grupni rad, svaka svoje studente | nema | da | da |  | traži odluku o radu preko dviju ustanova (C-23); u obliku: nakon GR-151 |  |
-| 60 | GR-170 | Unaprijed objavljen nasumični uzorak za usmenu obranu, s jednakom zamjenom | nema | da | da |  | u obliku: uzorak nasumičan, ne po oznaci sumnje |  |
-| 61 | OC-9 | Sustav sam zbraja bodove rubrike i računa postotak | nema | da | da |  | u obliku: zbroj je pomoć, ocjenu upisuje nastavnik; sukob s PG-10 (bez zbroja i računanja), traži Danielovu potvrdu |  |
-| 62 | OC-10 | Kriterij koji nije primjenjiv izuzima se po vidljivom pravilu, nikad tiha nula | nema | da |  |  |  |  |
-| 63 | OC-11 | Obavezni kriteriji i uvjeti prolaza prije objave ocjene | nema | da |  |  |  |  |
-| 64 | OC-31 | Gotovi hrvatski predlošci rubrika za seminar, esej, istraživački i završni rad | nema | da |  |  |  | EF-196, EF-198 |
-| 65 | OC-52 | Kriterij izvora pokazuje citate bez zapisa i zapise bez citata | nema | da |  |  | provjera navoda postoji izvan rubrike |  |
-| 66 | OC-58 | Ocjena obrane kao dio ocjene rada, težina vidljiva prije predaje | nema | da |  |  |  | EF-184 |
-| 67 | OC-95 | Prije izmjene rubrike vidi se na koje ocijenjene radove utječe | nema | da | da |  |  |  |
-| 68 | OC-129 | Ocjenjivanje 'ispunjeno' ili 'još nije' po unaprijed danim zahtjevima | nema | da |  |  |  |  |
-| 69 | OC-130 | Paketi zadataka koji vode do ocjene, objavljeni unaprijed | nema | da |  |  |  |  |
-| 70 | OC-131 | Ponovna predaja do praga uz ograničen broj pokušaja | nema | da |  |  | dorada postoji, bez praga i granice pokušaja |  |
-| 71 | OC-132 | Unaprijed zapisan dogovor o opsegu i razini rada za ocjenu | nema | da |  |  |  |  |
-| 72 | OC-135 | Student predlaže ocjenu s obrazloženjem, odlučuje nastavnik | nema | da |  |  |  |  |
-| 73 | OC-136 | Studenti predlažu kriterije prije zaključavanja rubrike | nema | da |  |  |  |  |
-| 74 | OC-137 | Student bira težine kriterija unutar nastavnikova raspona | nema | da |  |  |  |  |
-| 75 | OC-138 | Izborni kriteriji iz ponuđenog skupa | nema | da |  |  |  |  |
-| 76 | OC-140 | Ukupni dojam uz kriterije, razlika se mora obrazložiti | nema | da |  |  |  |  |
-| 77 | OC-141 | Prikaz po svakom standardu umjesto prosjeka | nema | da |  |  |  |  |
-| 78 | OC-142 | Pravilo najboljeg pokušaja umjesto prosjeka | nema | da |  |  |  |  |
-| 79 | OC-143 | Pravilo da noviji pokušaj vrijedi više, težine vidljive unaprijed | nema | da |  |  |  |  |
-| 80 | OC-144 | Način ocjenjivanja zaključan prije početka, promjena traži obavijest | nema | da |  |  |  |  |
-| 81 | OC-152 | Stručni pregled rubrike prije prve uporabe, zapisan uz inačicu | nema | da |  |  |  |  |
-| 82 | OC-154 | Oznaka graničnog rada za drugo čitanje po pravilu | nema | da |  |  |  | OC-381, OC-184 |
-| 83 | OC-156 | Nova rubrika isprobava se na oglednim radovima prije uporabe | nema | da | da |  | u obliku: samo anonimizirani radovi uz pravnu osnovu; u testovima nikad stvarni |  |
-| 84 | OC-157 | Provjera razumiju li studenti opise razina | nema | da |  |  | upitnici postoje, bez veze s rubrikom |  |
-| 85 | OC-167 | Predložak za prijevod, s usporednim izvornikom i prijevodom | nema | da |  |  | dodaj: usporedni prikaz; u obliku: predložak rubrike; dio skupa uz OC-31 |  |
-| 86 | OC-176 | Kriterij vezan na tehnički crtež i formulu s povijesti promjena | nema | da |  |  | tek kad uređivač to pouzdano podržava |  |
-| 87 | OC-235 | Rubrika se uvozi i izvozi u otvorenom obliku | nema | da |  |  | OC-30 pokriva uvoz i kopiranje; danas samo preuzimanje kriterija iz drugog zadatka |  |
-| 88 | OC-256 | Predlošci rubrika imaju vlasnika, odobrenje i datum revizije | nema | da |  |  | uz OC-31 |  |
-| 89 | OC-259 | Provjera preklapanja i praznina među susjednim razinama | nema | da |  |  |  |  |
-| 90 | OC-260 | Provjera da razine uspoređuju istu stvar kroz cijelu ljestvicu | nema | da |  |  |  |  |
-| 91 | OC-261 | Rječnik pojmova rubrike koji vide student i ocjenjivač | nema | da |  |  |  | OC-310 |
-| 92 | OC-264 | Broj razina po odluci nastavnika, uz upozorenje kad ih je previše | nema | da |  |  | Danas su točno tri razine (assignment-rubric.ts) |  |
-| 93 | OC-265 | Prikaz razmaka bodova među razinama prije objave | nema | da |  |  | Razine danas nemaju bodove; ovisi o OC-4 |  |
-| 94 | OC-266 | Vidljiv udio oblika i jezika u ukupnim bodovima prije zadatka | nema | da |  |  | ovisi o OC-4 | EF-299 |
-| 95 | OC-268 | Savjet o pristranom jeziku u opisima, konačno potvrđuje nastavnik | nema | da |  |  |  |  |
-| 96 | OC-270 | Prikaz što svaki kriterij odlučuje i koji je suvišan | nema | da |  |  |  |  |
-| 97 | OC-271 | Ocjenjivači probaju opise na graničnom oglednom radu prije objave | nema | da |  |  | uz OC-68 |  |
-| 98 | OC-274 | Zadatak nosi lokalni slučaj ili podatke koje rubrika boduje | nema | da |  |  | moguće danas samo slobodnim opisom zadatka | EF-212 |
-| 99 | OC-327 | Vježba: isti odlomak, dva kriterija, dvije razine | nema | da |  |  |  |  |
-| 100 | OC-335 | Student bira vidjeti ocjenu odmah ili nakon komentara | nema | da |  |  | uz OC-323 |  |
-| 101 | OC-348 | Student obrazlaže kvalitetu izvora i to se boduje | nema | da |  |  | u obliku: kriterij u rubrici |  |
-| 102 | V36 | Jedna stranica za povjerenstvo s ključnim podacima o radu | nema | da | da |  | u obliku: isto što vidi student, bez presude o procesu. Srodno IDE-U7. |  |
-| 103 | OC-6 | Student vidi istu rubriku kao nastavnik od početka zadatka | ima | da |  |  |  |  |
-| 104 | OC-12 | Nacrt ocjene student ne vidi dok je nastavnik ne objavi | ima | da | da |  |  |  |
-| 105 | OC-13 | Student vidi razine po kriteriju, obrazloženje i komentare | ima | da |  |  | prikaz na mobitelu nije provjeren u pregledniku; bodovi po kriteriju dolaze s OC-3 |  |
-| 106 | OC-33 | Rubrika uz uređivač dok student piše, sklopiva na mobitelu | ima |  |  |  | prekrivanje na uskom zaslonu nije provjereno |  |
-| 107 | OC-134 | Prolaz ili neprolaz bez pretvaranja u 1 do 5 | ima |  |  |  | 'Nije zadovoljio' i prolaz postoje u radnoj ocjeni |  |
-| 108 | OC-242 | Svaka promjena ocjene čuva autora, razlog, vrijeme i prijašnju vrijednost | ima |  | da |  | isto traži OC-16 |  |
-| 109 | OC-254 | Skupna objava ocjena traži potvrdu koliko i kome se šalje | ima |  | da |  | isto uz OC-27 |  |
-| 110 | OC-384 | Nema ocjenjivanja po krivulji ni kvote prolaza | ima |  |  |  | Takve postavke ne postoje; ljestvica ide po fiksnim bodovima |  |
+| 51 | EF-233 | Pomoć nastavniku da složi rubriku iz ishoda | nema | da |  |  | predlošci i savjeti koji rade i kad je AI isključen; AI nacrt je OC-92 |  |
+| 52 | EF-277 | Nastavnik na uzorku usporedi svoje bodove i prijedlog prije uključivanja | nema | da | da |  | D-336. Uvjet za OC-96. |  |
+| 53 | TEH-97 | Svaki student dobiva svoje ulazne vrijednosti zadatka | nema | da | da |  | u obliku: samo se vidi slaže li se vrijednost sa studentovom varijantom; bez oznake prepisivanja (PRODUCT §5.2 i rječnik) |  |
+| 54 | TEH-111 | Prilagodbe ocjenjivanja: uvećanje, čitač zaslona, dodatno vrijeme, razlog ne vide drugi | nema | da | da |  |  | GR-87, OC-80 |
+| 55 | GR-24 | Nastavnik unaprijed objavi kako se ocjenjuje grupa: zajednički, mješovito ili pojedinačno | nema | da | da |  | Ocjena danas ide uz jedan rad; nema modela ni pojedinačne ocjene. Aplikacija broj ne računa | GR-25, OC-73 |
+| 56 | GR-78 | Pitanja i odgovori s obrane pred drugom grupom vežu se uz odlomak | nema | da |  |  |  |  |
+| 57 | GR-99 | Drugi nastavnik provjeri uzorak ocjena grupa prije objave | nema | da | da |  |  |  |
+| 58 | GR-101 | Odvojene rubrike za proizvod i za suradnju | nema | da |  |  | u obliku: rubrika suradnje ocjenjuje dogovor i ponašanje, nikad iz prikaza uživo ili reprodukcije (§5 t.7) | OC-361 |
+| 59 | GR-102 | Primjeri ocijenjenih radova uz dopuštenje autora, za uvježbavanje prije rada | nema | da | da |  |  |  |
+| 60 | GR-145 | Dvije ustanove ocjenjuju isti grupni rad, svaka svoje studente | nema | da | da |  | traži odluku o radu preko dviju ustanova (C-23); u obliku: nakon GR-151 |  |
+| 61 | GR-170 | Unaprijed objavljen nasumični uzorak za usmenu obranu, s jednakom zamjenom | nema | da | da |  | u obliku: uzorak nasumičan, ne po oznaci sumnje |  |
+| 62 | OC-9 | Sustav sam zbraja bodove rubrike i računa postotak | nema | da | da |  | u obliku: zbroj je pomoć, ocjenu upisuje nastavnik; sukob s PG-10 (bez zbroja i računanja), traži Danielovu potvrdu |  |
+| 63 | OC-10 | Kriterij koji nije primjenjiv izuzima se po vidljivom pravilu, nikad tiha nula | nema | da |  |  |  |  |
+| 64 | OC-11 | Obavezni kriteriji i uvjeti prolaza prije objave ocjene | nema | da |  |  |  |  |
+| 65 | OC-31 | Gotovi hrvatski predlošci rubrika za seminar, esej, istraživački i završni rad | nema | da |  |  |  | EF-196, EF-198 |
+| 66 | OC-52 | Kriterij izvora pokazuje citate bez zapisa i zapise bez citata | nema | da |  |  | provjera navoda postoji izvan rubrike |  |
+| 67 | OC-58 | Ocjena obrane kao dio ocjene rada, težina vidljiva prije predaje | nema | da |  |  |  | EF-184 |
+| 68 | OC-92 | AI složi nacrt rubrike iz ishoda učenja, nastavnik ga uređuje i objavljuje | nema | da | da |  | D-336: samo prijedlog, nastavnik potvrđuje; ustanova i nastavnik ga mogu isključiti; sa stvarnim studentima tek nakon pravnog mišljenja (D-55) i DPIA. Ne koristi studentske podatke, pa ide prvi. |  |
+| 69 | OC-95 | Prije izmjene rubrike vidi se na koje ocijenjene radove utječe | nema | da | da |  |  |  |
+| 70 | OC-96 | AI predloži bodove po kriteriju uz mjesto u tekstu, nastavnik potvrđuje svaki kriterij | nema | da | da |  | D-336: samo prijedlog, nastavnik potvrđuje; ustanova i nastavnik ga mogu isključiti; sa stvarnim studentima tek nakon pravnog mišljenja (D-55) i DPIA. Zadnji od svih: ocjenjivanje je u Prilogu III. Akta o UI. Traži mjerenje pristranosti i ugovor. Ne koristi zapis pisanja. |  |
+| 71 | OC-129 | Ocjenjivanje 'ispunjeno' ili 'još nije' po unaprijed danim zahtjevima | nema | da |  |  |  |  |
+| 72 | OC-130 | Paketi zadataka koji vode do ocjene, objavljeni unaprijed | nema | da |  |  |  |  |
+| 73 | OC-131 | Ponovna predaja do praga uz ograničen broj pokušaja | nema | da |  |  | dorada postoji, bez praga i granice pokušaja |  |
+| 74 | OC-132 | Unaprijed zapisan dogovor o opsegu i razini rada za ocjenu | nema | da |  |  |  |  |
+| 75 | OC-135 | Student predlaže ocjenu s obrazloženjem, odlučuje nastavnik | nema | da |  |  |  |  |
+| 76 | OC-136 | Studenti predlažu kriterije prije zaključavanja rubrike | nema | da |  |  |  |  |
+| 77 | OC-137 | Student bira težine kriterija unutar nastavnikova raspona | nema | da |  |  |  |  |
+| 78 | OC-138 | Izborni kriteriji iz ponuđenog skupa | nema | da |  |  |  |  |
+| 79 | OC-140 | Ukupni dojam uz kriterije, razlika se mora obrazložiti | nema | da |  |  |  |  |
+| 80 | OC-141 | Prikaz po svakom standardu umjesto prosjeka | nema | da |  |  |  |  |
+| 81 | OC-142 | Pravilo najboljeg pokušaja umjesto prosjeka | nema | da |  |  |  |  |
+| 82 | OC-143 | Pravilo da noviji pokušaj vrijedi više, težine vidljive unaprijed | nema | da |  |  |  |  |
+| 83 | OC-144 | Način ocjenjivanja zaključan prije početka, promjena traži obavijest | nema | da |  |  |  |  |
+| 84 | OC-152 | Stručni pregled rubrike prije prve uporabe, zapisan uz inačicu | nema | da |  |  |  |  |
+| 85 | OC-154 | Oznaka graničnog rada za drugo čitanje po pravilu | nema | da |  |  |  | OC-381, OC-184 |
+| 86 | OC-156 | Nova rubrika isprobava se na oglednim radovima prije uporabe | nema | da | da |  | u obliku: samo anonimizirani radovi uz pravnu osnovu; u testovima nikad stvarni |  |
+| 87 | OC-157 | Provjera razumiju li studenti opise razina | nema | da |  |  | upitnici postoje, bez veze s rubrikom |  |
+| 88 | OC-167 | Predložak za prijevod, s usporednim izvornikom i prijevodom | nema | da |  |  | dodaj: usporedni prikaz; u obliku: predložak rubrike; dio skupa uz OC-31 |  |
+| 89 | OC-176 | Kriterij vezan na tehnički crtež i formulu s povijesti promjena | nema | da |  |  | tek kad uređivač to pouzdano podržava |  |
+| 90 | OC-235 | Rubrika se uvozi i izvozi u otvorenom obliku | nema | da |  |  | OC-30 pokriva uvoz i kopiranje; danas samo preuzimanje kriterija iz drugog zadatka |  |
+| 91 | OC-256 | Predlošci rubrika imaju vlasnika, odobrenje i datum revizije | nema | da |  |  | uz OC-31 |  |
+| 92 | OC-259 | Provjera preklapanja i praznina među susjednim razinama | nema | da |  |  |  |  |
+| 93 | OC-260 | Provjera da razine uspoređuju istu stvar kroz cijelu ljestvicu | nema | da |  |  |  |  |
+| 94 | OC-261 | Rječnik pojmova rubrike koji vide student i ocjenjivač | nema | da |  |  |  | OC-310 |
+| 95 | OC-264 | Broj razina po odluci nastavnika, uz upozorenje kad ih je previše | nema | da |  |  | Danas su točno tri razine (assignment-rubric.ts) |  |
+| 96 | OC-265 | Prikaz razmaka bodova među razinama prije objave | nema | da |  |  | Razine danas nemaju bodove; ovisi o OC-4 |  |
+| 97 | OC-266 | Vidljiv udio oblika i jezika u ukupnim bodovima prije zadatka | nema | da |  |  | ovisi o OC-4 | EF-299 |
+| 98 | OC-268 | Savjet o pristranom jeziku u opisima, konačno potvrđuje nastavnik | nema | da |  |  |  |  |
+| 99 | OC-270 | Prikaz što svaki kriterij odlučuje i koji je suvišan | nema | da |  |  |  |  |
+| 100 | OC-271 | Ocjenjivači probaju opise na graničnom oglednom radu prije objave | nema | da |  |  | uz OC-68 |  |
+| 101 | OC-274 | Zadatak nosi lokalni slučaj ili podatke koje rubrika boduje | nema | da |  |  | moguće danas samo slobodnim opisom zadatka | EF-212 |
+| 102 | OC-327 | Vježba: isti odlomak, dva kriterija, dvije razine | nema | da |  |  |  |  |
+| 103 | OC-335 | Student bira vidjeti ocjenu odmah ili nakon komentara | nema | da |  |  | uz OC-323 |  |
+| 104 | OC-348 | Student obrazlaže kvalitetu izvora i to se boduje | nema | da |  |  | u obliku: kriterij u rubrici |  |
+| 105 | V36 | Jedna stranica za povjerenstvo s ključnim podacima o radu | nema | da | da |  | u obliku: isto što vidi student, bez presude o procesu. Srodno IDE-U7. |  |
+| 106 | OC-6 | Student vidi istu rubriku kao nastavnik od početka zadatka | ima | da |  |  |  |  |
+| 107 | OC-12 | Nacrt ocjene student ne vidi dok je nastavnik ne objavi | ima | da | da |  |  |  |
+| 108 | OC-13 | Student vidi razine po kriteriju, obrazloženje i komentare | ima | da |  |  | prikaz na mobitelu nije provjeren u pregledniku; bodovi po kriteriju dolaze s OC-3 |  |
+| 109 | OC-33 | Rubrika uz uređivač dok student piše, sklopiva na mobitelu | ima |  |  |  | prekrivanje na uskom zaslonu nije provjereno |  |
+| 110 | OC-134 | Prolaz ili neprolaz bez pretvaranja u 1 do 5 | ima |  |  |  | 'Nije zadovoljio' i prolaz postoje u radnoj ocjeni |  |
+| 111 | OC-242 | Svaka promjena ocjene čuva autora, razlog, vrijeme i prijašnju vrijednost | ima |  | da |  | isto traži OC-16 |  |
+| 112 | OC-254 | Skupna objava ocjena traži potvrdu koliko i kome se šalje | ima |  | da |  | isto uz OC-27 |  |
+| 113 | OC-384 | Nema ocjenjivanja po krivulji ni kvote prolaza | ima |  |  |  | Takve postavke ne postoje; ljestvica ide po fiksnim bodovima |  |
 
 ## N2 · Povratna informacija i nastavnikov dan
 
@@ -218,7 +221,7 @@ Ukupno 110: ima 8, dio 26, nema 76, provjeriti 0.
 
 **Gotovo kad:** Student dobije obavijest o svakoj objavi i ispravku; nastavnik ne traži što ga čeka.
 
-Ukupno 86: ima 10, dio 44, nema 32, provjeriti 0.
+Ukupno 89: ima 10, dio 44, nema 35, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -270,44 +273,47 @@ Ukupno 86: ima 10, dio 44, nema 32, provjeriti 0.
 | 46 | OC-334 | Uz ocjenu vodič za primanje kritike i sljedeći korak | nema |  |  |  | uz OC-113 |  |
 | 47 | IDE-T2 | Brzi odgovor mentoru bez otvaranja cijelog uređivača | nema |  |  |  |  |  |
 | 48 | EF-128 | Student bira da povratnu informaciju vidi kasnije | nema | da |  |  | Ne smije sakriti ono što student mora vidjeti (rokovi, ocjena po pravilu). Srodno OC-335. |  |
-| 49 | TEH-99 | Ispitni način za tehnički rad s dopuštenim alatima i prilagodbama | nema | da | da |  | razlog prilagodbe vide samo ovlašteni; bez nadzora tipkanja |  |
-| 50 | TEH-105 | Nastavnik na satu crta i računa, primjer ulazi u rad označen kao nastavnikov | nema | da | da |  | uz zapis podrijetla (PRODUCT §5.8) |  |
-| 51 | TEH-109 | Riješeni primjer se otkriva nakon roka za usporedbu po koracima | nema | da | da |  |  |  |
-| 52 | TEH-112 | Na obrani nastavnik mijenja ulaz, student predviđa učinak i to se zapiše | nema | da |  |  |  |  |
-| 53 | TEH-174 | Odobrenje vanjskog mentora ili tvrtke po listu i prilogu | nema | da | da |  | pristup samo iz odnosa |  |
-| 54 | GR-103 | Privatna povratna informacija svakom članu i zajednička cijeloj grupi | nema | da | da |  | Kod zajedničkog rada povratna informacija je ista za sve članove; privatne po članu nema |  |
-| 55 | GR-169 | Nastavnik vidi prvo grupe koje trebaju pogledati, ostale samo po stanju | nema | da | da |  | u obliku: popis po razlozima, bez poretka i bez riječi upozorenje (§5); ne prikazuje se studentima, ali svaka činjenica o studentu vidljiva je i njemu |  |
-| 56 | GR-172 | Povratna informacija grupi nosi primjer iz njezina rada | nema | da |  |  | Banka komentara postoji; u obliku: podsjetnik nastavniku, ne blokada |  |
-| 57 | OC-20 | Pri odabiru razine nude se spremljeni komentari za taj kriterij | nema | da |  |  |  |  |
-| 58 | OC-28 | Obavijest studentu da je ocjena objavljena, bez ocjene u poruci | nema | da |  |  |  |  |
-| 59 | OC-42 | Jedan komentar cijeloj grupi o čestoj pogrešci, bez imena | nema | da |  |  | objave kolegija postoje, ali nisu povratna informacija na radove |  |
-| 60 | OC-91 | Ocjenjivanje bez mreže, sukobi se prikažu i ništa se tiho ne briše | nema | da | da |  |  |  |
-| 61 | OC-94 | Upozorenje kad komentar ne odgovara odabranoj razini | nema | da |  |  | u obliku: provjera jednostavnim pravilima bez AI-ja (pravilo 13) |  |
-| 62 | OC-113 | Student nakon ocjene piše plan po kriterijima | nema | da |  |  | postoji plan dorade tijekom rada, ne nakon ocjene |  |
-| 63 | OC-114 | Student po izboru prenosi cilj u sljedeći zadatak | nema | da |  |  |  | GR-188 |
-| 64 | OC-116 | Nastavnik potvrđuje je li raniji savjet primijenjen u novom radu | nema | da |  |  | u obliku: mjesto bira čovjek, bez AI procjene | EF-130 |
-| 65 | OC-122 | Uz kriterij nakon ocjene ponuditi primjer, vodič ili vježbu | nema | da |  |  |  |  |
-| 66 | OC-124 | Student prije nacrta bira dvije teme na koje želi povratnu informaciju | nema | da |  |  |  |  |
-| 67 | OC-126 | Kratko pitanje studentu je li povratna informacija razumljiva | nema | da |  |  | samo skupni prikaz | EF-152 |
-| 68 | OC-194 | Plan kapaciteta: radovi, rok, ocjenjivači i sati | nema | da |  |  |  | OC-303 |
-| 69 | OC-196 | Rok za povratnu informaciju s podsjetnikom prije kašnjenja | nema | da |  |  |  |  |
-| 70 | OC-197 | Ocjenjivanje jednog kriterija kroz sve radove | nema | da |  |  |  |  |
-| 71 | OC-199 | Podsjetnik da komentar bude konkretan, uz kriterij i sljedeći korak | nema | da |  |  | u obliku: jednostavan popis bez AI-ja (pravilo 13) |  |
-| 72 | OC-200 | Upozorenje na osobnu ili uvredljivu formulaciju komentara | nema | da |  |  | u obliku: popis izraza bez AI-ja; nastavnik odlučuje |  |
-| 73 | OC-205 | Zamjena ocjenjivača uz prijenos nacrta | nema | da | da |  | zamjene mentora postoje, ne za nacrte ocjena |  |
-| 74 | OC-323 | Povratna informacija stiže prije ocjene, ocjena se otvara kasnije | nema | da | da |  |  |  |
-| 75 | OC-324 | Student sažme povratnu informaciju svojim riječima prije ocjene | nema | da |  |  | ocjena se ne uvjetuje; uz OC-126 |  |
-| 76 | IDE-V11 | Mreža studenata i faza, bez rangiranja | nema | da |  |  | U obliku: samo faze i tko čeka, bez usporedbe ili poretka studenata. |  |
-| 77 | OC-18 | Predaje se dodjeljuju asistentima po grupama i svatko vidi samo svoje | ima | da | da |  | zabrana na poslužitelju nije provjerena testom |  |
-| 78 | OC-21 | Komentar na radu sprema se u banku bez ponovnog pisanja | ima | da |  |  |  |  |
-| 79 | OC-23 | Opći komentar na cijeli rad koji se sprema i student ga vidi | ima | da |  |  | tvrdnja iz dokumenta da tiho pada nije potvrđena u kodu |  |
-| 80 | OC-39 | Student šalje nacrt na povratnu informaciju i nastavlja pisati | ima | da |  |  | za mentorirane radove; provjeriti da radi i na kolegijskom zadatku | EF-26 |
-| 81 | OC-41 | Usporedba nacrta i završne verzije uz komentare | ima | da |  |  | samo između poslanih verzija (D-202) |  |
-| 82 | OC-46 | Produljenje roka pojedinom studentu s vrstom razloga | ima | da | da |  |  |  |
-| 83 | OC-47 | Rad se vraća na doradu s novim rokom, stara predaja ostaje | ima | da | da |  |  |  |
-| 84 | IDE-N6 | Prikaz samo onoga što se promijenilo od zadnjeg pregleda | ima |  |  |  | Izgrađeno. |  |
-| 85 | IDE-N8 | Termini konzultacija s bilješkom uz rad | ima |  |  |  | Izgrađeno (termini, zapisnik, kalendar). Povezivanje s vanjskim kalendarom ne postoji. NF-6: zapisnik piše samo mentor, student čita. |  |
-| 86 | IDE-N9 | Obavijest nastavniku samo za predaju i pitanje, ne za svako tipkanje | ima |  |  |  | Obavijesti nastaju samo za događaje (predaja, komentar, verzija), ne za tipkanje. |  |
+| 49 | EF-275 | AI predloži nacrt komentara, nastavnik ga uredi i pošalje | nema | da | da |  | D-336: samo prijedlog, nastavnik potvrđuje; ustanova i nastavnik ga mogu isključiti; sa stvarnim studentima tek nakon pravnog mišljenja (D-55) i DPIA. |  |
+| 50 | EF-276 | Student prije početka zna pomaže li AI nastavniku i u čemu | nema | da | da |  | D-336. Obavezan dio svake AI pomoći nastavniku: bez obavijesti se ne može uključiti. Ide s prvom od njih. |  |
+| 51 | TEH-99 | Ispitni način za tehnički rad s dopuštenim alatima i prilagodbama | nema | da | da |  | razlog prilagodbe vide samo ovlašteni; bez nadzora tipkanja |  |
+| 52 | TEH-105 | Nastavnik na satu crta i računa, primjer ulazi u rad označen kao nastavnikov | nema | da | da |  | uz zapis podrijetla (PRODUCT §5.8) |  |
+| 53 | TEH-109 | Riješeni primjer se otkriva nakon roka za usporedbu po koracima | nema | da | da |  |  |  |
+| 54 | TEH-112 | Na obrani nastavnik mijenja ulaz, student predviđa učinak i to se zapiše | nema | da |  |  |  |  |
+| 55 | TEH-174 | Odobrenje vanjskog mentora ili tvrtke po listu i prilogu | nema | da | da |  | pristup samo iz odnosa |  |
+| 56 | GR-103 | Privatna povratna informacija svakom članu i zajednička cijeloj grupi | nema | da | da |  | Kod zajedničkog rada povratna informacija je ista za sve članove; privatne po članu nema |  |
+| 57 | GR-169 | Nastavnik vidi prvo grupe koje trebaju pogledati, ostale samo po stanju | nema | da | da |  | u obliku: popis po razlozima, bez poretka i bez riječi upozorenje (§5); ne prikazuje se studentima, ali svaka činjenica o studentu vidljiva je i njemu |  |
+| 58 | GR-172 | Povratna informacija grupi nosi primjer iz njezina rada | nema | da |  |  | Banka komentara postoji; u obliku: podsjetnik nastavniku, ne blokada |  |
+| 59 | OC-20 | Pri odabiru razine nude se spremljeni komentari za taj kriterij | nema | da |  |  |  |  |
+| 60 | OC-28 | Obavijest studentu da je ocjena objavljena, bez ocjene u poruci | nema | da |  |  |  |  |
+| 61 | OC-42 | Jedan komentar cijeloj grupi o čestoj pogrešci, bez imena | nema | da |  |  | objave kolegija postoje, ali nisu povratna informacija na radove |  |
+| 62 | OC-91 | Ocjenjivanje bez mreže, sukobi se prikažu i ništa se tiho ne briše | nema | da | da |  |  |  |
+| 63 | OC-93 | AI sažme nastavnikove komentare grupe, bez bodova | nema | da | da |  | D-336: samo prijedlog, nastavnik potvrđuje; ustanova i nastavnik ga mogu isključiti; sa stvarnim studentima tek nakon pravnog mišljenja (D-55) i DPIA. |  |
+| 64 | OC-94 | Upozorenje kad komentar ne odgovara odabranoj razini | nema | da |  |  | provjera jednostavnim pravilima, radi i kad je AI isključen |  |
+| 65 | OC-113 | Student nakon ocjene piše plan po kriterijima | nema | da |  |  | postoji plan dorade tijekom rada, ne nakon ocjene |  |
+| 66 | OC-114 | Student po izboru prenosi cilj u sljedeći zadatak | nema | da |  |  |  | GR-188 |
+| 67 | OC-116 | Nastavnik potvrđuje je li raniji savjet primijenjen u novom radu | nema | da |  |  | u obliku: mjesto bira čovjek, bez AI procjene | EF-130 |
+| 68 | OC-122 | Uz kriterij nakon ocjene ponuditi primjer, vodič ili vježbu | nema | da |  |  |  |  |
+| 69 | OC-124 | Student prije nacrta bira dvije teme na koje želi povratnu informaciju | nema | da |  |  |  |  |
+| 70 | OC-126 | Kratko pitanje studentu je li povratna informacija razumljiva | nema | da |  |  | samo skupni prikaz | EF-152 |
+| 71 | OC-194 | Plan kapaciteta: radovi, rok, ocjenjivači i sati | nema | da |  |  |  | OC-303 |
+| 72 | OC-196 | Rok za povratnu informaciju s podsjetnikom prije kašnjenja | nema | da |  |  |  |  |
+| 73 | OC-197 | Ocjenjivanje jednog kriterija kroz sve radove | nema | da |  |  |  |  |
+| 74 | OC-199 | Podsjetnik da komentar bude konkretan, uz kriterij i sljedeći korak | nema | da |  |  | jednostavan popis, radi i kad je AI isključen |  |
+| 75 | OC-200 | Upozorenje na osobnu ili uvredljivu formulaciju komentara | nema | da |  |  | u obliku: popis izraza bez AI-ja; nastavnik odlučuje |  |
+| 76 | OC-205 | Zamjena ocjenjivača uz prijenos nacrta | nema | da | da |  | zamjene mentora postoje, ne za nacrte ocjena |  |
+| 77 | OC-323 | Povratna informacija stiže prije ocjene, ocjena se otvara kasnije | nema | da | da |  |  |  |
+| 78 | OC-324 | Student sažme povratnu informaciju svojim riječima prije ocjene | nema | da |  |  | ocjena se ne uvjetuje; uz OC-126 |  |
+| 79 | IDE-V11 | Mreža studenata i faza, bez rangiranja | nema | da |  |  | U obliku: samo faze i tko čeka, bez usporedbe ili poretka studenata. |  |
+| 80 | OC-18 | Predaje se dodjeljuju asistentima po grupama i svatko vidi samo svoje | ima | da | da |  | zabrana na poslužitelju nije provjerena testom |  |
+| 81 | OC-21 | Komentar na radu sprema se u banku bez ponovnog pisanja | ima | da |  |  |  |  |
+| 82 | OC-23 | Opći komentar na cijeli rad koji se sprema i student ga vidi | ima | da |  |  | tvrdnja iz dokumenta da tiho pada nije potvrđena u kodu |  |
+| 83 | OC-39 | Student šalje nacrt na povratnu informaciju i nastavlja pisati | ima | da |  |  | za mentorirane radove; provjeriti da radi i na kolegijskom zadatku | EF-26 |
+| 84 | OC-41 | Usporedba nacrta i završne verzije uz komentare | ima | da |  |  | samo između poslanih verzija (D-202) |  |
+| 85 | OC-46 | Produljenje roka pojedinom studentu s vrstom razloga | ima | da | da |  |  |  |
+| 86 | OC-47 | Rad se vraća na doradu s novim rokom, stara predaja ostaje | ima | da | da |  |  |  |
+| 87 | IDE-N6 | Prikaz samo onoga što se promijenilo od zadnjeg pregleda | ima |  |  |  | Izgrađeno. |  |
+| 88 | IDE-N8 | Termini konzultacija s bilješkom uz rad | ima |  |  |  | Izgrađeno (termini, zapisnik, kalendar). Povezivanje s vanjskim kalendarom ne postoji. NF-6: zapisnik piše samo mentor, student čita. |  |
+| 89 | IDE-N9 | Obavijest nastavniku samo za predaju i pitanje, ne za svako tipkanje | ima |  |  |  | Obavijesti nastaju samo za događaje (predaja, komentar, verzija), ne za tipkanje. |  |
 
 ## N3 · Recenzija kolega, moderacija i žalba
 

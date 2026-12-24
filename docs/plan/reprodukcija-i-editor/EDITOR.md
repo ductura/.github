@@ -730,7 +730,7 @@ Ukupno 51: ima 4, dio 22, nema 25, provjeriti 0.
 
 **Gotovo kad:** Bez dopuštenja zadatka pomoćnika nema; nema bodova ni postotka.
 
-Ukupno 29: ima 4, dio 13, nema 12, provjeriti 0.
+Ukupno 28: ima 3, dio 13, nema 12, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -762,7 +762,6 @@ Ukupno 29: ima 4, dio 13, nema 12, provjeriti 0.
 | 26 | EF-55 | Student vidi koliko mu je upita pomoćniku ostalo prije nego ga potroši | ima |  |  |  |  |  |
 | 27 | EF-278 | Uputa skrivena u radu ili izvoru ne upravlja pomoćnikom | ima | da | da |  | pravilo 16 |  |
 | 28 | OC-215 | Student koji ne koristi AI ima isti rok, rubriku i povratnu informaciju | ima |  |  |  | Sustav AI nigdje ne traži; ne smije se uvesti postavka koja bi ga tražila (pravilo 15) |  |
-| 29 | OC-221 | AI nastavniku ne predlaže bodove i to se ne može uključiti | ima |  | da |  | Takve postavke ni rute nema. Sukob: OC-96 predlaže AI bodove (krši i pravilo 13), OC-92/93 AI za nastavnika |  |
 
 ## E16 · Predaja, potvrda i čuvanje
 
