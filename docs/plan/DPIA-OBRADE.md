@@ -18,6 +18,7 @@ Odluka D7 (`PLAN-MIGRACIJE.md`, „Faze nakon V2”): pravno mišljenje i DPIA o
 | Studenti | AAI@EduHr (OIDC) | Glavna skupina. Pišu radove. Mogu biti maloljetni? **[PRAVNIK]** |
 | Nastavnici i mentori | AAI@EduHr | Postavljaju zadatke, čitaju radove, komentiraju. |
 | Osoblje ustanove (administrator ustanove) | AAI@EduHr | Potvrđuje uloge nastavnika, pravila fakulteta. |
+| Autori radova iz Hrčka i Dabra | čitanje javnih kataloga (O-17) | Nisu korisnici Ducture. U Dabru su i autori završnih i diplomskih radova. |
 | Administratori platforme Ductura | korisničko ime i lozinka na Aplication_serveru | Nisu osoblje ustanove (D-09, D-16). |
 
 ## Popis obrada
@@ -42,6 +43,7 @@ Stupac „Pravna osnova” je namjerno prazan. Bira je pravnik.
 | O-14 | Podaci o ustanovi | ustanove (nisu fizičke osobe); prvi administrator ustanove **[provjeriti]** | naziv, slug, `aai_home_org`, OIDC issuer | otvaranje instance ustanove | **[PRAVNIK]** | baza Aplication_servera (`institutions`) | otvoreno |
 | O-15 | Kopije baze i bucketa | kao O-1 do O-12 | sve klase iz baze i bucketa (29) | oporavak (DAN-889) | **[PRAVNIK]** | kod pružatelja hostinga; plan nije izabran | otvoreno; vlastiti rok po vrsti kopije (D-12) |
 | O-16 | Evaluacija pilota | studenti, nastavnici | ankete i razgovori, odvojeno od evidencije (8) | ocjena pilota | **[PRAVNIK]** | nije određeno | prijedlog „do kraja evaluacije”; planirano |
+| O-17 | Popis javnih zapisa Hrčka i Dabra | autori članaka, završnih i drugih radova (nisu korisnici Ducture) | ime i prezime uz naslov, godinu, časopis ili ustanovu, DOI ili URN; za isključene zapise oznaka zapisa, dan i razlog. O studentu koji pretražuje ništa. | pretraga literature, provjera postoji li izvor i provjera podudarnosti (D-260) | **[PRAVNIK]** | `ductus` (shema `catalogue`); vlastita kopija kod servisa za podudarnost; naslov i ime autora u izvještajima o podudarnosti. Planirano, isključeno do DPIA (D-340) | otvoreno; izvještaji imaju vlastiti rok |
 
 Pilot i proba: proba 22. 2. 2027. ide samo s izmišljenim podacima (D2, D7). Stvarni podaci tek u F5.
 
@@ -64,7 +66,8 @@ Dokumenti Ductusa (`docs/ductus/privacy/04`) predlagali su UpCloud, Scaleway i d
 
 ## Otvoreno za pravnika
 
-- Pravna osnova svake obrade O-1 do O-16.
+- Pravna osnova svake obrade O-1 do O-17.
+- Popis zapisa (O-17): kako se obavještavaju autori, i ostaju li naslov i ime autora u već izrađenim izvještajima kad se izvor isključi na zahtjev autora.
 - Rokovi čuvanja: odlučen je samo rok sesija (30 dana). Ostalo je D-30 PRIJEDLOG i Q-16.
 - Je li Ductura izvršitelj ustanove ili samostalni voditelj, po obradi.
 - Zapis pristupa nastavnika (klasa 25) i vrijeme po promjeni (klasa 22): razmjernost (D-55, D-142, D-143).

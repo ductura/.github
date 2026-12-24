@@ -189,6 +189,17 @@ Nijedan potpisan DPA, SCC ni dokaz DPF certifikacije nije u repou (SRV `docs/pri
 3. Prijenos odlomaka vanjskom pružatelju pretrage (podizvršitelj, prijenos u SAD, ugovor o obradi).
 4. Smije li se postotak podudarnosti prikazati studentu i nastavniku bez prava na prigovor, i što pravnik traži uz oznaku „nije dokaz autorstva”.
 
+*Čitanje kataloga Hrčka i Dabra* (samo metapodaci: naslov, autori, godina, licenca, poveznica). Isključeno je do ovog mišljenja.
+
+- **Hrčak:** puno čitanje je oko 3.200 zahtjeva (100 zapisa po odgovoru), najviše jednom mjesečno, uz najmanje 5 s razmaka, dakle najmanje oko 4,5 sata. Uz to čitanje promjena najviše jednom dnevno.
+- **Dabar:** katalog je 24. 12. 2026. javio 275.977 zapisa. Uz isti broj zapisa po odgovoru to je oko 2.800 zahtjeva, ali broj po odgovoru i razmak treba potvrditi prije uključivanja.
+- **Politike Hrčka:** metapodaci se smiju koristiti u bilo kojem mediju bez prethodne dozvole, uz poveznicu na stranicu ili izvorni zapis i uz naveden izvor „Hrčak - Portal hrvatskih znanstvenih i stručnih časopisa”. Za preuzimanje cijelih radova traže prethodnu obavijest s nazivom servisa, učestalošću, načinom korištenja i IP adresama ([politike](https://hrcak.srce.hr/politike), pročitano 24. 12. 2026.).
+
+*Pitanje pravniku:*
+5. Pokriva li ta odredba redovito čitanje cijelog kataloga ovog opsega i trajno čuvanje popisa u komercijalnoj usluzi, i s obzirom na pravo proizvođača baze podataka?
+6. Treba li za taj opseg prethodni dogovor s portalom?
+7. Na kojoj se osnovi obrađuju imena autora u popisu i kako se provodi njihov zahtjev za uklanjanje, i u već izrađenim izvještajima?
+
 *Odlučuje:* pravnik, Daniel, FPZG. *Što blokira:* val 2; pilot ne.
 
 ## 2. Sve što pravnik treba dobiti od vlasnika
