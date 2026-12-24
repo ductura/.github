@@ -9,7 +9,8 @@ import { promisify } from "node:util";
 import { kriticnost, otvoreneNiti, presudaZaHead, stanjeCiOk, zapreke } from "./jezgra.mjs";
 
 const REPO = { web: "ductura/Institution_front_web_chrome", srv: "ductura/Institution_server" };
-const KANAL = "repos/danielrisavi77-create/Ductus/issues/2077/comments";
+// Pun kanal ostaje za čitanje: presude na njemu vrijede za svoj head.
+const KANALI = [2077, 2083].map((n) => `repos/danielrisavi77-create/Ductus/issues/${n}/comments`);
 const pokreni = promisify(execFile);
 const gh = async (...a) => JSON.parse((await pokreni("gh", ["api", ...a], { maxBuffer: 256 << 20 })).stdout || "null");
 async function sve(putanja, uzmi = (x) => x) {
@@ -21,7 +22,7 @@ async function sve(putanja, uzmi = (x) => x) {
   }
 }
 const provjere = (r, sha) => sve(`repos/${r}/commits/${sha}/check-runs`, (x) => x.check_runs);
-const kanalOd = (sati) => sve(`${KANAL}?since=${new Date(Date.now() - sati * 36e5).toISOString()}`);
+const kanalOd = async (sati) => (await Promise.all(KANALI.map((k) => sve(`${k}?since=${new Date(Date.now() - sati * 36e5).toISOString()}`)))).flat();
 const klon = (koji) => process.env[`KLON_${koji.toUpperCase()}`] ?? `/home/user/${koji === "web" ? "Institution_front_web_chrome" : "Institution_server"}`;
 const git = (mapa, ...a) => execFileSync("git", ["-C", mapa, ...a], { maxBuffer: 256 << 20, stdio: ["ignore", "pipe", "pipe"] }).toString().trim();
 
