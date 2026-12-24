@@ -55,7 +55,7 @@ Web koji prihvaća nova polja ide prije poslužitelja koji ih šalje.
 
 ## 7. Uključivanje
 
-Funkcija se uključuje tek kad su ispunjena sva tri uvjeta: DPIA gotova, svi testovi iz plana napada prolaze, a slika zaslona ima Danielovo odobrenje. Do tada nema nijednog poziva prema Hrčku ni Dabru: ni iz servisa, ni iz radnika, ni s weba. Ako DPIA bude negativna, popis se briše cijeli.
+Funkcija se uključuje tek kad su ispunjena sva tri uvjeta: DPIA gotova, svi testovi iz plana napada prolaze, a slika zaslona ima Danielovo odobrenje. Do tada u produkciji nema nijednog poziva prema Hrčku ni Dabru: ni iz servisa, ni iz radnika, ni s weba. Ako DPIA bude negativna, popis se briše cijeli.
 
 ## 8. Pretpostavke koje treba potvrditi pri gradnji
 
