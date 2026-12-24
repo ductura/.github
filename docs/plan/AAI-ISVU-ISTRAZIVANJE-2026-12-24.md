@@ -8,7 +8,7 @@ Opseg: 158 numeriranih funkcija. Prvih 38 je izvorno istraživanje, funkcije 39 
 
 1. Ductura danas nema produkcijsku AAI@EduHr prijavu i nema dogovorenu ISVU integraciju.
 2. Staging koristi demo pružatelja identiteta s izmišljenim računima bez prave AAI lozinke. Gumb AAI@EduHr na stagingu nije dokaz prave integracije.
-3. Srce je 10.12.2026. održalo sastanak, a 17.12.2026. odgovorilo da korištenje njegovih usluga uređuju pravilnici i akti Srca. Nije bilo dogovora o AAI@EduHr, ISVU ni pilotu. Te razgovore ne prikazivati kao dogovor u tijeku.
+3. O AAI@EduHr, ISVU ni pilotu nema dogovora. Korištenje usluga Srca uređuju njegovi pravilnici i akti. Ništa ne prikazivati kao dogovor u tijeku.
 4. Tehnički put postoji i javno je dokumentiran. Glavna prepreka nije kod, nego status davatelja usluge, pravna osoba, suglasnosti fakulteta i odobrenje atributa i resursa.
 5. Za AAI@EduHr davatelj usluge mora biti matična ustanova ili partner AAI@EduHr federacije. Ductura kao fizička osoba bez d.o.o. to danas ne ispunjava sama. Za provjeru: može li pilotni fakultet biti nositelj resursa, ili Ductura d.o.o. mora prvo postati partner federacije.
 6. Za ISVU postoje dva puta. Prvi je vjerodajnica po visokom učilištu, koju učilište samo kreira u ISVU Admin Koordinatoru. Drugi je višeinstitucijski informacijski sustav, koji Centar potpore ISVU evidentira na temelju dokumentacije i suglasnosti, povijesno najmanje tri visoka učilišta, pa svako učilište posebno daje dozvolu. Za Ducturu je drugi put pravi cilj, prvi je brži pilotni most.
@@ -26,7 +26,7 @@ Opseg: 158 numeriranih funkcija. Prvih 38 je izvorno istraživanje, funkcije 39 
 - funkcije/zahtjev-dvostruka-verifikacija.md, odobreno 14.12.2026.: studenti samo AAI bez dodatne dvostruke verifikacije u Ducturi, administratori obavezna dvostruka verifikacija, nastavnici dodatna potvrda za izvoz evidencije, promjenu ocjene i brisanje. Kompromitirani AAI identiteti odbijaju se od 3.12.2026., uputa je promjena AAI lozinke pa ponovni pokušaj.
 - funkcije/plan-do-kraja-2026-12-23.md: AAI produkcija, veza računa prema fakultetu i ISVU po dogovoru sa Srcem u fazi sigurnosti i pravnog, veljača do travnja, nakon HZZ prijave i osnivanja d.o.o.
 - sastanci/dodatak-integracije-srce.md, 8. i 9.12.2026.: javno provjereni put registracije, OIDC kao protokol koji server danas oponaša lažnim pružateljem, minimalni atributi i ISVU samo čitanje.
-- Memorija projekta: staging demo identitet, Srce bez dogovora 17.12.2026., ERF interes za pilot u siječnju 2027. u nekom obliku, formalni pilot ljetni semestar 2027.
+- Memorija projekta: staging demo identitet, bez dogovora o integracijama, formalni pilot ljetni semestar 2027.
 
 ### 2.2 Javni izvori Srca, provjereni 24.12.2026.
 

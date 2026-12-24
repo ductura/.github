@@ -37,13 +37,13 @@ Temelj stanja: `funkcije/pregled-implementacije-2026-12-23.md` (sigurnost i priv
 
 - GDPR, DPIA, ugovori, čuvanje i brisanje s testom: nije napravljeno (pregled 23.12.).
 - Pen test i backup s testom povratka: nije napravljeno (pregled 23.12.).
-- Produkcijska AAI@EduHr integracija i veza AAI računa prema fakultetu: nije napravljeno, staging koristi demo identitet, Srce bez dogovora od 17.12. Prijava, AAI i ISVU su najslabije područje, 17 posto.
+- Produkcijska AAI@EduHr integracija i veza AAI računa prema fakultetu: nije napravljeno, staging koristi demo identitet, bez dogovora o integraciji. Prijava, AAI i ISVU su najslabije područje, 17 posto.
 - Javna stranica privatnosti: 404 na provjeri 18.12. i 23.12.
 - Popis podizvršitelja i mjesta obrade: nedostaje, mora se dovršiti prije ponude (nacrt DPIA, točka 9).
 - Regija Supabase projekta i regija Vercel funkcija: za provjeru. U dokumentima stoji "podaci u EU" kao namjera i plan, ne kao provjerena postavka. Supabase regija projekta ne može se promijeniti nakon odabira, selidba znači novi projekt i migraciju, pa se ovo provjerava odmah, ne prije pilota.
 - Ključ po fakultetu: specifikacija, nije dokazano gotovo.
 - DPA, uvjeti korištenja, politika privatnosti, ugovor s fakultetom: ne postoje u konačnoj verziji, pravni papiri nisu spremni za potpis.
-- Tvrtka ne postoji: d.o.o. se osniva tek nakon HZZ prijave, pa se ugovor koji pretpostavlja tvrtku ne potpisuje prije toga. Siječanjski ERF rad smije biti samo priprema bez pravih studentskih podataka.
+- Tvrtka ne postoji: d.o.o. se osniva tek nakon HZZ prijave, pa se ugovor koji pretpostavlja tvrtku ne potpisuje prije toga. Rad u siječnju smije biti samo priprema bez pravih studentskih podataka.
 
 ### 1.3 Što se smije i ne smije reći fakultetu
 
@@ -276,7 +276,7 @@ Paket dokumenata uz ponudu već je popisan u nacrtu dokumentacije za fakultet, 1
 
 ## 12. Faze i numerirane funkcije
 
-Faze prate plan do kraja od 23.12. i plan cilja gotova za pilot: faza 1 blokira ERF siječanj i prodaju, faza 2 sigurnost i pravno veljača do travnja, faza 3 proizvod za pilot do ljetnog semestra 2027. Siječanjski ERF rad ide bez pravih studentskih podataka dok faza 2 ne zatvori uvjete. Svaka funkcija ima jedinstveni broj SIG, status danas i dokaz završetka. Stavka je gotova tek kad radi na stagingu u pravom toku i Daniel je vidi, plan, kod i test sami nisu gotovo.
+Faze prate plan do kraja od 23.12. i plan cilja gotova za pilot: faza 1 blokira prodaju, faza 2 sigurnost i pravno veljača do travnja, faza 3 proizvod za pilot do ljetnog semestra 2027. Rad u siječnju ide bez pravih studentskih podataka dok faza 2 ne zatvori uvjete. Svaka funkcija ima jedinstveni broj SIG, status danas i dokaz završetka. Stavka je gotova tek kad radi na stagingu u pravom toku i Daniel je vidi, plan, kod i test sami nisu gotovo.
 
 ### Faza 0, odmah, prosinac 2026. i siječanj 2027., bez pravih podataka
 

@@ -1,16 +1,16 @@
 # Prezentacija i prodaja Ducture fakultetima, istraživanje
 
-Datum: 24.12.2026., prošireno istoga dana u krugovima. Izvori: ~/workspace/ductura/ (prezentacije v2 do v6, snimke-desktop-2026-12-18, samohodna prezentacija plan i scenarij 23.12., pregled implementacije 23.12., plan do kraja 23.12., cijene/, sastanci/, što još treba fakultetima 24.12.), evidencija stanja do 23.12.2026. i javni izvori navedeni na kraju. Ništa nije poslano fakultetima ovim dokumentom. FOI i MEF se ne kontaktiraju.
+Datum: 24.12.2026., prošireno istoga dana u krugovima. Izvori: interne bilješke vlasnika i javni izvori navedeni na kraju. Ništa nije poslano fakultetima ovim dokumentom. Uklonjeno 24. 12. 2026.: imena, stanje razgovora s fakultetima i cijene ne objavljuju se. Puni zapis čuva vlasnik izvan javnog repozitorija.
 
 Ukupno numeriranih funkcija i prodajnih sposobnosti: 142. Prvih 22 je iz prvog istraživanja, sljedećih 60 je u odjeljku 9, u 6 krugova po 10, numeracija 23 do 82. Sedmi krug pokušan je kao test zasićenja i stao je jer su se kandidati počeli ponavljati, objašnjenje je u odjeljku 10. Naknadno detaljnije istraživanje istoga dana pokazalo je da je zasićenje bilo ograničeno tadašnjim kutom gledanja: odjeljak 11 dodaje još 60 stavki, 83 do 142, u krugovima 8 do 13, svaka s naznačenom granicom prema najbližoj ranijoj stavci da se ne ponavlja.
 
 ## Kratak zaključak
 
 1. Prodajna priča je jasna i poštena u jezgri: student piše u aplikaciji, nastavnik vidi kako je rad nastao, bez AI detekcije, bez postotka i bez presude o plagijatu. Odluku donosi nastavnik.
-2. Prezentacija v6 (22 stranice, 18.12.) poslana je uz drugi val od 120 mailova. Snimke u njoj su doslovne snimke sa staginga s demo podacima, označene kao takve. To je ispravno i ne smije se mijenjati rekonstruiranim prikazima.
+2. Prezentacija v6 ima 22 stranice. Snimke u njoj su doslovne snimke sa staginga s demo podacima, označene kao takve. To je ispravno i ne smije se mijenjati rekonstruiranim prikazima.
 3. Samohodna prezentacija od 14 koraka odobrena je 23.12., scenarij i natpisi su gotovi, ali ništa nije izgrađeno. Sljedeći korak je prototip u Labu, pa Danielova provjera na mobitelu.
-4. Cijene u mapi cijene/ su izračunani modeli za planiranje i pregovore. Nisu javni cjenik i nisu odobrene ponude. Daniel je dekanu Krstiću 21.12. sam napisao da cijena još nije određena.
-5. Pilot još nije prodan ni potpisan. Najbliži je ERF u siječnju 2027. u nekom obliku, formalizacija kroz DigipiS za provjeru, kontakt s Marinom Olujić Tomazin 6.1.2027. Formalni prvi pilot planiran je za ljetni semestar 2027.
+4. Cijena još nije određena. Ponuda nastaje tek uz vlasnikovo odobrenje za pojedini fakultet.
+5. Pilot još nije prodan ni potpisan. Formalni prvi pilot planiran je za ljetni semestar 2027.
 6. Najveći prodajni rizik nije priča nego dokaz: pregled 23.12. broji 80 stavki, 4 radi, 42 djelomično, 18 samo plan, 16 nije napravljeno. Tvrdnje u prezentaciji moraju pratiti to stanje, inače prvi pravi tok na sastanku ruši povjerenje.
 7. Proširenje u krugovima dodalo je 60 novih stavki, 23 do 82, bez ponavljanja prvih 22: dokaz umjesto tvrdnje, sastanak i prikaz uživo, pilot kao prodajni proizvod, povjerenje i pristupačnost prezentacije, kanali širenja i mjerenje prodaje. Svaka ima fazu kada dolazi.
 8. Redoslijed se ne mijenja: prvo pravi tok bez greške i registar tvrdnji, onda samohodna prezentacija i sastanci u siječnju, pa formalizacija i pilot, tek nakon plaćenog pilota referenca, širenje i regionalni koraci. Nove stavke ne znače da je išta od toga izgrađeno ili prodano.
@@ -18,12 +18,11 @@ Ukupno numeriranih funkcija i prodajnih sposobnosti: 142. Prvih 22 je iz prvog i
 
 ## 1. Prezentacija danas, verzije i što je poslano
 
-- Prva prezentacija poslana je 9.12.2026. uz prvi val. Snimke na stranicama 7 do 14 zastarjele su do 17.12.: prošli rokovi, panel Udio rada s postocima, poruka o pogrešci u karti podrijetla, reprodukcija s 3 promjene i testnim tekstom, nedostupni prilozi. Popis zamjena: sastanci/prezentacija-snimke-za-zamjenu-2026-12-17.md.
+- Snimke na stranicama 7 do 14 zastarjele su do 17.12.: prošli rokovi, panel Udio rada s postocima, poruka o pogrešci u karti podrijetla, reprodukcija s 3 promjene i testnim tekstom, nedostupni prilozi. Popis zamjena: sastanci/prezentacija-snimke-za-zamjenu-2026-12-17.md.
 - v2 i konačna 17.12. ne šalju se. v3 (17.12. navečer) ublažila je tvrdnje: AAI@EduHr, ISVU i Merlin u pripremi, podaci u EU kao cilj.
 - v4 (18.12.) zamijenila je stranice 1 i 7 do 14 doslovnim desktop snimkama sa staginga. Slabe scene zapisane su pošteno: mentor prazan, zapis pristupa nedostupan.
 - v5 promijenila je samo stranicu 13: reprodukcija kao poseban ekran usred reprodukcije, promjena 49 / 143.
 - v6 promijenila je samo stranicu 13: mobilna snimka posebnog ekrana usred reprodukcije, 48 / 143. Sve ostale snimke su s računala, tekst identičan v5.
-- v6 je poslana 18.12. od 12:50 do 13:12 uz 120 mailova, ukupno 121 poruka jer je Ekonomski fakultet Split dobio mail dvaput nakon isteka odobrenja. Provjera neodgovorenih: 12.1.2027.
 - U mapi postoji samo PDF, nema uredivog izvora prezentacije. Svaka nova verzija zato traži ponovnu izradu stranica, što je razlog da se v4 do v6 radilo kao kopija s jednom izmjenom.
 
 ### Sadržaj v6, 22 stranice
@@ -40,7 +39,7 @@ Ukupno numeriranih funkcija i prodajnih sposobnosti: 142. Prvih 22 je iz prvog i
 17. Specifikacije: 6 točaka, vidi numerirane funkcije niže.
 18. Namjerno izvan proizvoda: bez postotka UI-ja, bez mjerenja brzine tipkanja, bez gledanja izvan editora, bez rangiranja studenata, bez treniranja na radovima.
 19. Zaštita podataka: radovi studenata ostaju njihovi, cilj EU, bez OIB-a, GDPR prije pilota.
-20. Gdje smo sada: aplikacija radi na demo podacima, sastanak sa Srcem održan, ljetni semestar 2027. prvi pilot.
+20. Gdje smo sada: aplikacija radi na demo podacima, ljetni semestar 2027. prvi pilot.
 21. Tko stoji iza: Daniel Rišavi, Ductura, Lekta, maturiraj.hr.
 22. Poziv na prikaz uživo, kontakt.
 
@@ -49,7 +48,7 @@ Ukupno numeriranih funkcija i prodajnih sposobnosti: 142. Prvih 22 je iz prvog i
 Ovo nije popis grešaka nego mjesta gdje prezentacija zvuči gotovije od pregleda implementacije 23.12.:
 
 1. Stranica 20, aplikacija radi. Točno za demo tok na stagingu, ali pravi tok (prijava, citat, komentar, predaja s blokadom, ocjena, odjava) 23.12. nije svježe prođen bez greške. Citiranje je u pravom toku bilo slomljeno, blokada predaje ispod minimuma nije napravljena na poslužitelju, rubrika je bila nedostupna. Prije sljedećeg slanja ili proći tok i dokazati ga, ili ublažiti u aplikacija se dovršava za pilot.
-2. Stranica 20, razgovor sa Srcem se nastavlja, bez dogovora o integracijama. Srce je 17.12. odgovorilo da korištenje usluga uređuju pravilnici i akti, bez dogovora o AAI@EduHr, ISVU ili pilotu, i Daniel je rekao da odgovor sada ne treba. Razgovor se nastavlja zvuči kao da su pregovori u tijeku. Poštenije: sastanak sa Srcem održan u prosincu, integracije ovise o odobrenju nadležnih.
+2. Stranica 20, razgovor sa Srcem se nastavlja, bez dogovora o integracijama. Razgovor se nastavlja zvuči kao da su pregovori u tijeku. Poštenije: integracije ovise o odobrenju nadležnih.
 3. Stranica 17, zapis bez praznina, bilježi od prve izmjene i bez interneta. Offline replay za v4 radove ima neriješeno upozorenje, mobilni klijent nije napravljen, responzivni paritet nije provjeren. Za provjeru u kodu i na stagingu prije ponavljanja tvrdnje.
 4. Stranica 17, provjerljiv zapis, otisci SHA-256 i potpisane potvrde, predaja prolazi samo ako se rad točno rekonstruira. Evidence chain i potpisana potvrda predaje u pregledu su djelomični, blokada predaje nije napravljena. Zadnja rečenica je najjača tvrdnja u prezentaciji i prva za provjeru.
 5. Stranica 15, brojke Lekte: 423 profila, 41 ustanova, 135 sastavnica, 340 izvora. Brojke moraju imati izvor i datum u evidenciji prije svakog slanja, jer se profili mijenjaju. U mapi ductura/ izvor tih brojki nije zapisan uz prezentaciju.
@@ -162,105 +161,33 @@ Status prema pregledu implementacije 23.12.2026. i usporedbi s Clarityjem 16.12.
 17. Nastava uživo unutar aplikacije. Nastavnik vidi radove studenata uživo u aplikaciji, ne cijele zaslone. Status: plan, dijeljenje zaslona tek nakon plaćenog pilota, desktop lockdown samo za ispite.
 18. Tehnički rad s verzijama. Vizualna formula s LaTeX-om iza nje, crtež povlačenjem čija se svaka promjena verzionira kao tekst. Status: plan od 22.12., objavljeno na Ductus 2077. CAD uređivanje nije napravljeno, DWG je samo verzionirani privitak. Tehnički fakulteti to traže, Clarity nema.
 19. Podaci u EU, bez treniranja na radovima, student vlasnik rada, brisanje s testom, izlaz s izvozom. Status: pozicija i nacrti ugovora, GDPR i DPIA nisu napravljeni, pravni papiri nisu potpisivi. U prezentaciji točno označeno kao cilj i prije pilota.
-20. AAI@EduHr prijava i ISVU kao hrvatski put. Status: nije napravljeno, staging demo identitet, Srce bez dogovora 17.12. Nikad ne tvrditi da je odobreno ili gotovo. Clarity taj put u Hrvatskoj nema, ali Ductura ga još nema ni u kodu do kraja.
+20. AAI@EduHr prijava i ISVU kao hrvatski put. Status: nije napravljeno, staging demo identitet, bez dogovora o integracijama. Nikad ne tvrditi da je odobreno ili gotovo. Clarity taj put u Hrvatskoj nema, ali Ductura ga još nema ni u kodu do kraja.
 21. Audit zadatka. Može li AI riješiti ovaj zadatak, ocjena ranjivosti i prijedlog preinake. Status: ideja iz analize 24.12., prodaje se i kao edukacija, otvara vrata bez nabave sustava.
 22. Pristupačnost i hrvatski jezik kao standard. Kontrast, tipkovnica, čitač ekrana. Status: djelomično, kontrast svih ekrana nije popravljen, a mora biti prije pilota.
 
 Što namjerno nije funkcija: AI detektor s postotkom, mjerenje brzine tipkanja, gledanje izvan editora, rangiranje studenata, treniranje modela na radovima, automatsko ocjenjivanje, opći LMS. To je prodajna prednost u Hrvatskoj, gdje sveučilišta javno kažu da detektor ne smije biti jedini dokaz.
 
-## 5. Prodaja fakultetima, stanje i lijevak
+## 5. Prodaja fakultetima, prigovori i odgovori
 
 Cilj: 400 fakulteta, prvo Sveučilište u Zagrebu, pa Hrvatska, regija, globalno. Istraživanje Isti AI, različita pravila, Rektorova nagrada 2025/26.: samo 10 od 34 zagrebačke sastavnice ima formalna AI pravila za cijelu sastavnicu, 74,8 posto situacija (458 od 612) nema jasan odgovor u javnim pravilima. Ductura se prodaje kao odgovor na tu rupu.
 
-Lijevak do 23.12.2026.:
-
-1. Prvi val 1.12.: 63 adrese, podsjetnici 9.12. FOI se ne kontaktira jer ima vlastiti sustav, MEF nije zainteresiran sada.
-2. Drugi val 18.12.: 120 nekontaktiranih primatelja u Hrvatskoj s prezentacijom v6, u stilu prvih zagrebačkih mailova. Bez prijedloga pilota, bez personalizacije po fakultetu, ni Ductura ni Lekta nisu imenovane u tekstu maila, samo aplikacija i alati za hrvatski pravopis, citiranje i bibliografiju. Otvaranje: generativni AI može napisati uvjerljiv seminarski, završni ili čak i doktorski rad bez razumijevanja sadržaja. Četiri primatelja zadržana.
-3. Odgovori do 23.12.: 7 od 120, 113 čeka. Provjera registra 12.1.2027.
-4. Sastanci u načelu: Petar Mijić (RGN) i Mario Periša (Sveučilište Sjever), javljanje početkom siječnja 2027., podsjetnik 4.1., nacrti za odobrenje.
-5. VERN': Rosa Gabelica proslijedila rektoru Mornaru, čeka se rektor, zahvala odbijena.
-6. Osijek GFOS: dekan Hrvoje Krstić tražio poslovne, pilot, tehničke i podatkovne detalje. Daniel sam odgovorio 21.12. da cijena još nije određena i da konkretne informacije dolaze nakon MZOM sastanka. Odgovor se čeka.
-7. Split EFST: Snježana Pivac 23.12., ideja u načelu vrlo dobra, ozbiljno razmatranje tek uz pravnu osobu, gotovu platformu i integracije, model financiranja i dokumentaciju o podacima i pravima na radove. Odgođeno do formalizacije.
-8. Odbijanja za sada: Jasminka Majdandžić (FERIT Osijek), kupnja nije prioritet. Snježana Čukljek, elektronička knjižica prakse. Ivo Andrijanić (Libertas) proslijedio jer više nije rektor. Ante Blaće (Zadar) pogledat će ponudu, odgovor nije poslan.
-9. ERF: Marina Olujić Tomazin i prodekan Luka Bonetti u načelu suglasni, pilot u nekom obliku već u siječnju 2027., moguća formalizacija kroz DigipiS. Marina bolesna od COVID-a, nije došla na online sastanak 22.12., kontakt 6.1.2027.
-10. FPZ: prodekan Ivan Grgurević želi Ducturu na oba svoja kolegija, Daniel poslao poveznicu na aplikaciju, odgovora nije bilo do provjere 18.12.
-11. EFZG: prof. Jakša Krišto sastao se s Danielom 17.12., ideja mu se svidjela, dao posjetnicu. Zahvalu šalje Daniel sam.
-12. FSB: demonstracija 17.12. s Goranom Đukićem i Tomislavom Stipančićem, ishod Daniel nije javio.
-13. Srce: sastanak 10.12., Daniel sam poslao poveznicu 14.12., Srce odgovorilo 17.12. bez dogovora o AAI@EduHr, ISVU ili pilotu. Ne prikazivati kao pregovore u tijeku.
-14. MZOM: sastanak 7.1.2027. odgođen 22.12. zbog bolovanja, novi termin će predložiti. Provjera ujutro 8.1.: ako nema termina, Danielu ide nacrt za Krstića, ništa se ne šalje bez njega.
-15. HKS: preusmjereno na tehf@unicath.hr, mail poslan 16.12. bez imenovanja Ducture, ishod provjere 23.12. nije u evidenciji. SSBM: nacrt podsjetnika Dariju Siliću stoji, ništa se ne šalje.
-
-Pravila prodajne komunikacije:
-
-1. Ništa se ne šalje bez Danielove riječi pošalji. Nacrti samo, odgovori u izvornoj niti.
-2. Bez šablona odgovora unaprijed. Svaki odgovor personaliziran prema tome kako je osoba pisala, pokazan Danielu s onim što je osoba stvarno rekla.
-3. Hrvatski, bez dugih crtica, kratko i konkretno, oslovljavanje po tituli, potpis S poštovanjem, Daniel Rišavi.
-4. Ponuda prikaza od 15 do 20 minuta u terminu koji njima odgovara.
-5. Demo poveznica samo onima koji su tražili, uz napomenu da su podaci izmišljeni i da se ne prosljeđuje.
-6. Prije ponavljanja da nešto čeka Daniela provjeriti Poslano, jer često šalje sam. Istek odobrenja nije dokaz da mail nije poslan.
-7. Kod izvještavanja o odgovorima navesti razdoblje stvarno provjereno.
+Uklonjeno 24. 12. 2026.: imena, stanje razgovora s fakultetima i cijene ne objavljuju se. Puni zapis čuva vlasnik izvan javnog repozitorija.
 
 Prigovori fakulteta i odgovori iz materijala:
 
 1. Turnitin već imamo preko Srca, besplatno uključen. Odgovor: Turnitin provjerava gotov tekst, Ductura pokazuje nastanak, pravila po kolegiju i hrvatski jezik. Ne natjecati se kopijom Turnitina.
 2. Nastavnik može tražiti međuverzije i usmenu obranu bez softvera. Najjači prigovor. Odgovor: Ductura međufaze bilježi sama, obrana se priprema iz procesa, nastavnik ne skuplja verzije ručno.
-3. Nema pravne osobe, gotove platforme, integracija ni dokumentacije. Točno danas, to je rekao Split. Odgovor nije uvjeravanje nego redoslijed: HZZ prijava, d.o.o., GDPR i DPIA, pa povratak s formalizacijom.
-4. Koliko košta. Odgovor danas: cijena još nije određena, konkretna ponuda nakon formalizacije i opsega pilota. Modeli niže nisu ponude.
+3. Nema pravne osobe, gotove platforme, integracija ni dokumentacije. Točno danas. Odgovor nije uvjeravanje nego redoslijed: HZZ prijava, d.o.o., GDPR i DPIA, pa povratak s formalizacijom.
+4. Koliko košta. Odgovor danas: cijena još nije određena, konkretna ponuda nakon formalizacije i opsega pilota. 
 5. Podaci studenata i prava na radove. Odgovor: radovi ostaju studentovi, bez treniranja, cilj EU, ugovor o obradi i DPIA prije pilota, student vidi isti zapis kao nastavnik.
 
-## 6. Cijene, modeli nisu odobrene ponude
+## 6. Cijene
 
-Sve brojke u mapi cijene/ izračunani su modeli koje je Daniel tražio 13. i 17./18.12.2026. za planiranje i pregovore. Nisu javni cjenik, nisu odobrene za citiranje fakultetu i ne smiju se slati kao ponuda bez Danielove odluke. Dokaz stanja: Daniel je Krstiću 21.12. napisao da cijena još nije određena.
-
-### Model po fakultetu, 17.12.
-
-1. Zajednička platforma, bez AI-ja: najviše od minimuma 19.900 EUR godišnje ili cijene po aktivnim studentima. Prvih 1.000 aktivnih 30 EUR po aktivnom godišnje, sljedećih 2.000 po 25 EUR, iznad 3.000 po 20 EUR. Sve bez PDV-a.
-2. Aktivan student piše najmanje jedan rad u akademskoj godini. Ne naplaćuje se po upisanom.
-3. Primjeri uz 65 posto aktivnih: fakultet 2.000 upisanih 37.500 EUR godišnje, 4.000 upisanih 70.000 EUR, 8.000 upisanih 124.000 EUR, EFZG primjer 10.137 upisanih oko 151.780 EUR.
-4. AI dodatak uvijek s limitom: razina 2 plus 5 EUR po aktivnom godišnje, razina 3 plus 12 EUR. AI bez limita ne prodaje se. Razine 0 i 1 bez dodatka.
-5. Odvojeni sustav po fakultetu plus 6.000 EUR godišnje i 2.500 EUR postavljanje, odvojena baza unutar platforme plus 900 EUR godišnje. Standard je zajednička platforma s jakom izolacijom u ćelijama od oko 8 fakulteta. Vlastiti serveri sada ne.
-6. Poštena granica modela: fiksni trošak platforme oko 180.000 EUR godišnje, profit na razini posla počinje s oko 7 do 10 prosječnih fakulteta. Prvi fakulteti i pilot su ulaganje u referencu.
-7. Nije u cijeni: naknade Srca, AAI@EduHr i ISVU jer nisu poznate, video, veliki privitci, provjera plagijata kad bude gotova.
-8. Nabava: godišnji ugovor za cijeli fakultet iznad 15.000 EUR ide složenijim postupkom jednostavne nabave i treba ući u plan nabave fakulteta.
-
-### Model za Ministarstvo, cijela Hrvatska, 17.12.
-
-1. Tražiti 3.200.000 EUR godišnje bez PDV-a, ne ići ispod 2.900.000 EUR, uvođenje prve godine oko 590.000 EUR jednokratno, ugovor najmanje 3 godine, usklađivanje s inflacijom.
-2. Oko 23,25 EUR po upisanom studentu godišnje, oko 35,77 EUR po aktivnom, prosječno oko 19.277 EUR po sastavnici. Polazište 166 sastavnica, oko 137.620 studenata, oko 89.453 aktivna uz 65 posto.
-3. Zbroj pojedinačnih cijena bio bi oko 4.978.400 EUR, jedan državni ugovor uklanja 166 prodaja i nabava, popust oko 36 posto.
-4. AI razina 2 za sve aktivne oko plus 447.000 EUR godišnje, razina 3 oko plus 1.073.000 EUR, uvijek s limitom. U praksi razinu bira kolegij, stvarni dodatak manji.
-5. Uvjeti bez kojih cijena ne vrijedi: najmanje 3 godine, plaćanje unaprijed, inflacija, granica opsega do oko 95.000 aktivnih, AI s limitom, AAI i ISVU ovise o odobrenju, odvojeni sustav samo kao plaćeni dodatak, razina podrške s granicama.
-6. Za provjeru prije ponude: točan broj studenata svih 166 sastavnica, aktivni u pilotu, stvarne cijene EU pružatelja, naknade Srca, AAI i ISVU, pravni oblik nabave, porezni tretman, trošak uvođenja izmjeren na prvim fakultetima.
-
-### Model pilota, 13.12.
-
-1. Preporuka model A: 14.900 EUR bez PDV-a za semestar, do 200 studenata, 3 kolegija, 15 mentora, redovita cijena paketa 19.900 EUR. Iznos je ispod praga 15.000 EUR jednostavne nabave, pravila konkretnog fakulteta za provjeru.
-2. Model B: 75 EUR po studentu za semestar, najmanje 9.900 EUR.
-3. Model C: pilot 9.900 EUR uz potpisan ugovor za sljedeću akademsku godinu, godišnja cijena zaključana na 19.900 EUR za do 500 aktivnih, polovica pilota priznaje se u prvoj godini.
-4. Donja granica 9.900 EUR samo uz manji opseg ili ugovor za sljedeću godinu. Ispod toga pilot se ne prodaje, nudi se kraći prikaz s izmišljenim podacima. Besplatan pilot se ne daje.
-5. Uključeno: postavljanje, pisanje, verzije, komentari, predaja, evidencija nastanka, lektoriranje na hrvatskom, radionica do 2 sata, upute studentima, podrška radnim danom, završno izvješće. Nije uključeno: neodobrene integracije, naknade trećih strana, prilagodbe po mjeri, dodatne radionice 600 EUR, korištenje nakon semestra, PDV.
-6. Popust se mijenja za nešto: imenovana osoba za pilot, odluka o nastavku do datuma, dopuštenje za referencu i studiju slučaja, zajednički ugovor više fakulteta, plaćanje unaprijed.
-7. Plaćanje u modelu: 50 posto pri potpisu, 50 posto na početku semestra, rok 30 dana.
-
-### ERF varijante uz DigipiS, neposlane
-
-1. Varijanta A: do 50 studenata, 1 kolegij, 5 mentora, semestar, 4.900 EUR bez PDV-a, oko 17 posto ukupnog DigipiS proračuna od 29.192 EUR do 30.9.2029.
-2. Varijanta B: do 100 studenata, 2 kolegija, 10 mentora, plus izvještaj i obuka, 9.900 EUR bez PDV-a, oko 34 posto DigipiS proračuna.
-3. Redoviti pilot 14.900 EUR bio bi oko 51 posto DigipiS proračuna i ne predlaže se kroz DigipiS. Koliko je DigipiS proračuna potrošeno nije javno, pitanje za Marinu.
-4. Obje varijante spremljene su neposlane. Ništa se ne šalje Marini bez izričitog odobrenja, ranija skica s cijenama za siječanj ne šalje se kako je napisana.
-
-### Tko plaća, iz analize 13.12.
-
-1. Pilot realno plaća fakultet iz vlastitog proračuna. Puni opseg realno plaća Ministarstvo kroz Srce po uzoru na Turnitin ili sveučilišta zajedničkim ugovorima. EU fondovi i državni programi plaćaju razvoj, ne redovnu licencu.
-2. Mjera od 8,8 milijuna EUR za integraciju UI-ja u obrazovni sustav je argument i prilika, otvoren poziv nije nađen. Za provjeru: nositelj mjere, kada se otvara poziv ili nabava, može li fakultet iz toga platiti softver.
-3. Pragovi nabave od 1.9.2026. u analizi: iznad 15.000 EUR modul jednostavne nabave EOJN RH, iznad 25.000 EUR obvezna javna objava, iznad 50.000 EUR puni postupak. Nabavu se ne smije cijepati radi praga. Za provjeru prije ponude.
+Uklonjeno 24. 12. 2026.: imena, stanje razgovora s fakultetima i cijene ne objavljuju se. Puni zapis čuva vlasnik izvan javnog repozitorija. Cijena nije određena i ne citira se bez odobrene ponude. Pragove nabave provjeriti prije svake ponude.
 
 ## 7. Pilot, faze i uvjeti
 
-Dva pilota u planovima, ne miješati ih:
-
-1. ERF siječanj 2027.: pilot u nekom obliku, moguća formalizacija kroz DigipiS. Siječanj je neplaćena priprema i suradnja. Ugovor i račun tek nakon HZZ prijave i osnivanja d.o.o.-a, bez antidatiranja i bez naplate prije osnivanja, provjera s knjigovođom prije potpisa. Aplikacija se ne prepravlja za DigipiS, varijante smanjuju opseg pilota, ne proizvod. Kontrast se popravlja prije pilota.
-2. Formalni prvi pilot ljetni semestar 2027.: cilj Ductura gotova za pilot, potpisan pilot i prvi kolegij spreman za studente.
+Formalni prvi pilot ljetni semestar 2027.: cilj Ductura gotova za pilot, potpisan pilot i prvi kolegij spreman za studente.
 
 Tihi pilot iz prodajnog materijala: jedan semestar, jedan ili dva kolegija, bilježi se sve, ne blokira se ništa, nitko se ne kažnjava na temelju tragova, studenti i nastavnici znaju da se bilježi. Na pravim sesijama kalibriraju se pragovi i provjerava je li izvješće nastavniku razumljivo u pola minute.
 
@@ -274,14 +201,14 @@ Uvjeti bez kojih se ne kreće sa studentima:
 
 Faze do kraja, plan 23.12.2026.:
 
-Faza 1, blokira ERF siječanj i prodaju, do kraja siječnja:
+Faza 1, blokira prodaju, do kraja siječnja:
 1. Pravi tok bez greške: demo prijava, pisanje, citat ostaje u popisu literature, komentar, predaja s deklaracijom, ocjena vidljiva studentu, odjava. Svaki korak dokazan na stagingu.
 2. Blokada predaje ispod minimuma na poslužitelju i rubrika dostupna nastavniku.
 3. Kontrast i čitljive kartice, ogledni rad identičan na mobitelu i računalu.
 4. Demo nastavnica s kolegijima i podacima, dnevnik pristupa i usporedba verzija rade.
 5. Javne stranice stanje, privatnost, kontakt, preuzimanja, bez 404.
 6. Samohodna prezentacija 14 koraka, prototip pa Danielov pregled na mobitelu.
-7. ERF formalizacija kroz DigipiS, kolegij, broj studenata i mentora, cijena tek kad se zna oblik.
+7. Priprema pilota: kolegij, broj studenata i mentora.
 
 Faza 2, sigurnost i pravno, veljača do travnja:
 8. HZZ prijava pa d.o.o., ugovori, GDPR i DPIA, čuvanje i brisanje s testom, prava na studentske radove.
@@ -302,14 +229,12 @@ Gotovost po područjima 23.12.: administracija 57 posto, verzije i dokaz nastank
 
 ## 8. Preporuke za sljedeće korake prodaje
 
-1. Prije siječanjskih sastanaka proći pravi tok bez greške i zapisati dokaz. To je uvjet za Mijića, Perišu, ERF i Krstića, ne nova prezentacija.
+1. Prije siječanjskih sastanaka proći pravi tok bez greške i zapisati dokaz. To je uvjet za svaki sastanak, ne nova prezentacija.
 2. Samohodnu prezentaciju graditi tek nakon toga, po scenariju od 14 koraka, prototip u Labu, Danielova provjera na mobitelu prije bilo koje poveznice fakultetu.
 3. Prezentaciju v7 raditi samo kad se mijenja sadržaj koji fakultet vidi: svježe doslovne snimke s budućim rokovima, demo nastavnica s podacima, mentorska scena koja nije prazna, ublažene tvrdnje sa stranica 17 i 20, brojke Lekte s izvorom i datumom.
-4. Cijenu ne citirati dok Daniel ne odobri ponudu za konkretan fakultet i opseg. Modeli ostaju interni, odgovor na pitanje o cijeni ostaje da cijena još nije određena i da ponuda dolazi uz formalizaciju i opseg.
-5. ERF: 6.1. kontakt s Marinom, pitanja su kolegij, broj studenata i mentora, voditelj pilota, oblik formalizacije kroz DigipiS i koliko proračuna ostaje. Cijena tek kad se zna oblik.
-6. Split i slični: ne uvjeravati, vratiti se kad postoje pravna osoba, gotova platforma, integracije, model financiranja i dokumentacija. To je popis za formalizaciju, ne odbijanje zauvijek.
-7. MZOM: čekati novi termin, provjera 8.1. za Krstićev nacrt. Pitanja za MZOM i Srce iz analize: nositelj mjere od 8,8 milijuna EUR, može li fakultet iz toga platiti softver, kako nova usluga ulazi u plan rada Srca, koliko košta Turnitin godišnje kao mjerilo.
-8. Svaki prodajni broj vezati uz izvor i datum: istraživanje pravila, brojke Lekte, testovi prototipova, cijene modela. Sintetički testovi označavaju se kao sintetički.
+4. Cijenu ne citirati dok Daniel ne odobri ponudu za konkretan fakultet i opseg. Odgovor na pitanje o cijeni ostaje da cijena još nije određena i da ponuda dolazi uz formalizaciju i opseg.
+5. Uklonjeno 24. 12. 2026.: imena, stanje razgovora s fakultetima i cijene ne objavljuju se. Puni zapis čuva vlasnik izvan javnog repozitorija.
+6. Svaki prodajni broj vezati uz izvor i datum: istraživanje pravila, brojke Lekte, testovi prototipova, cijene modela. Sintetički testovi označavaju se kao sintetički.
 
 ## 9. Proširenje u krugovima, funkcije i prodajne sposobnosti 23 do 82
 
@@ -325,14 +250,14 @@ Kako je rađeno: svaki krug tražio je samo ono čega nema u stavkama 1 do 22 i 
 28. Jedna stranica za internog zagovornika. Dekan, prodekan ili nastavnik koji želi proslijediti prijedlog kolegama dobiva jednu stranicu: problem, što Ductura pokazuje, što ne radi, što pilot traži od fakulteta i sljedeći korak. Bez cijene dok nije odobrena za taj fakultet. Faza 1.
 29. Odvojeni paket za pravnu službu i zaštitu podataka. Status GDPR-a i DPIA-e, uloge voditelja i izvršitelja obrade, čuvanje i brisanje, prava na radove, podizvođači i mjesto podataka, sve označeno što je gotovo, što je nacrt i što čeka pravnu osobu. Faza 2, prije pravih podataka studenata. Sadržaj je stavka 19, ovo je oblik u kojem ga fakultet može provjeriti.
 30. Usporedna tablica s konkurencijom s datumom provjere. Turnitin Clarity po službenim uputama bilježi izmjene, lijepljenje, aktivnost i snimke rada u tijeku i daje izvješće nastavniku nakon predaje, uz napomenu da nije nadzor uživo. Grammarly Authorship po vlastitoj stranici prati kako je tekst nastao u Wordu, Google Docsima ili Grammarly editoru i daje izvješće koje student dijeli. Srce javno navodi da u akademskoj godini 2025./2026. sva javna visoka učilišta mogu koristiti Turnitin za provjeru autentičnosti. Usporedba zato ne smije tvrditi da drugi nemaju proces, nego pokazati hrvatski jezik, pravila po kolegiju, mentorski tok i istu sliku za studenta. Izvori na kraju, provjera prije svakog slanja. Faza 1.
-31. Upitnik opsega pilota umjesto javnog cjenika. Fakultet odgovara na broj studenata, kolegija, mentora, semestar, razinu AI-ja i potrebu za integracijama, a ponuda nastaje tek iz opsega i Danielove odluke. Modeli iz odjeljka 6 ostaju interni. Faza 1 kao popis pitanja, Faza 2 kao obrazac uz pravnu osobu.
+31. Upitnik opsega pilota umjesto javnog cjenika. Fakultet odgovara na broj studenata, kolegija, mentora, semestar, razinu AI-ja i potrebu za integracijama, a ponuda nastaje tek iz opsega i Danielove odluke. Cijene ostaju interne. Faza 1 kao popis pitanja, Faza 2 kao obrazac uz pravnu osobu.
 32. Javna stranica stanja i promjena. Što radi, što je u pripremi, što nije obećano, s datumom zadnje promjene. Fakultet koji je dobio v6 u prosincu može u ožujku vidjeti što se stvarno promijenilo, bez novog maila. Faza 1 za sadržaj, objavu tek s Danielovim odobrenjem.
 
 ### Krug 2, sastanak i prikaz uživo, 33 do 42
 
 33. Scenarij prikaza od 15 do 20 minuta s vremenima i planom B. Minute za problem, studentski tok, nastavnički tok, granice i sljedeći korak, plus doslovne snimke ako staging zakaže na sastanku. Plan B nije rekonstruiran prikaz. Faza 1.
 34. Demo podaci po vrsti rada, ne po fakultetu. Ogledni seminarski, završni rad s citatima i tehnički rad s formulom kao tri označena izmišljena primjera. Ne obećava se prilagodba svakom fakultetu, pokazuje se vrsta rada koju nastavnik prepoznaje. Faza 1 za seminarski, Faza 3 za tehnički.
-35. Pitanja otkrivanja prije prikaza. Kako danas rješavaju AI pravila, tko odlučuje, koji kolegij bi bio pilot, što ih brine kod podataka, kada se odlučuje o nabavi. Odgovori određuju koji dio prikaza ide prvi. Faza 1, za Mijića, Perišu i ERF.
+35. Pitanja otkrivanja prije prikaza. Kako danas rješavaju AI pravila, tko odlučuje, koji kolegij bi bio pilot, što ih brine kod podataka, kada se odlučuje o nabavi. Odgovori određuju koji dio prikaza ide prvi. Faza 1.
 36. Zapis prigovora doslovnim riječima sugovornika. Svaki prigovor ulazi u evidenciju kako je rečen, s odgovorom koji je dan i što je ostalo otvoreno. Iz toga nastaje sljedeća verzija materijala, ne šablona odgovora unaprijed. Faza 1, stalno.
 37. Reset demo okoline jednim postupkom. Demo student, demo nastavnica s kolegijima i ogledni rad vraćaju se na početno stanje prije svakog sastanka, s provjerom da rokovi nisu prošli i da nema poruka o pogrešci. Faza 1.
 38. Vođeni prikaz u kojem sugovornik klika. Dekan ili nastavnik sam otvara verzije i reprodukciju na svom mobitelu ili računalu, Daniel samo vodi riječima. To je jači dokaz od Danielova klikanja i provjera je li sučelje razumljivo bez obuke. Faza 1 nakon pravog toka, Faza 3 kao standard.
@@ -343,7 +268,7 @@ Kako je rađeno: svaki krug tražio je samo ono čega nema u stavkama 1 do 22 i 
 
 ### Krug 3, pilot kao prodajni proizvod, 43 do 52
 
-43. Kriteriji ulaska i izlaska pilota potpisani prije početka. Kolegij, mentori, studenti, razina AI-ja, što se mjeri i što znači da pilot nije uspio. Bez toga svaki ishod može se proglasiti uspjehom i fakultet to zna. Faza 2 za ERF formalizaciju, Faza 3 za formalni pilot.
+43. Kriteriji ulaska i izlaska pilota potpisani prije početka. Kolegij, mentori, studenti, razina AI-ja, što se mjeri i što znači da pilot nije uspio. Bez toga svaki ishod može se proglasiti uspjehom i fakultet to zna. Faza 3 za formalni pilot.
 44. Mjerenje vremena nastavnika prije i poslije. Koliko je trajalo skupljanje međuverzija, komentiranje i priprema razgovora prije Ducture, koliko traje u pilotu, iz zapisa nastavnika, ne iz sintetičkih testova. Faza 3.
 45. Anonimna anketa studenata o pravednosti i jasnoći pravila. Znaju li što smiju, vide li isti zapis kao nastavnik, je li deklaracija razumljiva. Rezultati se pokazuju i kad nisu dobri. Faza 3.
 46. Tjedni izvještaj pilota na jednoj stranici. Aktivni studenti, predaje, komentari, incidenti, otvorena pitanja i odluke za sljedeći tjedan. Voditelj pilota na fakultetu ne mora ulaziti u aplikaciju da zna stanje. Faza 3.
@@ -375,16 +300,16 @@ Kako je rađeno: svaki krug tražio je samo ono čega nema u stavkama 1 do 22 i 
 66. Godišnje ažuriranje istraživanja pravila. Isti AI, različita pravila kao ponovljeno mjerenje na istim sastavnicama, s metodom i datumom, da fakultet vidi pomiče li se rupa iz 2025./2026. Istraživanje ostaje istraživanje, ne oglas. Faza 4.
 67. Preporuka nastavnik nastavniku tek nakon pilota. Nastavnik iz pilota, uz dopuštenje, govori kolegama što je radilo i što nije. Prije pilota nema preporuke i ne traži se. Faza 4.
 68. Prodaja na razini sveučilišta kao poseban put. Više sastavnica, jedan okvir, odvojena izolacija podataka po sastavnici i odluka na razini sveučilišta. Različito od modela za Ministarstvo iz odjeljka 6 i od prodaje jednom fakultetu. Faza 5.
-69. Praćenje planova nabave i modula jednostavne nabave. Od 1.9.2026. jednostavna nabava iznad 15.000 EUR provodi se kroz modul EOJN RH, a pozivi za robu i usluge iznad 25.000 EUR javno se objavljuju, prema javnim izvorima na kraju. Ductura mora biti spremna za EOJN RH i pratiti planove nabave ciljanih fakulteta, bez cijepanja nabave radi praga i bez kontakta s FOI-jem i MEF-om. Faza 2.
+69. Praćenje planova nabave i modula jednostavne nabave. Od 1.9.2026. jednostavna nabava iznad 15.000 EUR provodi se kroz modul EOJN RH, a pozivi za robu i usluge iznad 25.000 EUR javno se objavljuju, prema javnim izvorima na kraju. Ductura mora biti spremna za EOJN RH i pratiti planove nabave ciljanih fakulteta, bez cijepanja nabave radi praga. Faza 2.
 70. Paket sufinanciranja pilota. Kad fakultet ima projekt ili poziv koji može platiti pilot, Ductura daje opis opsega, troškovnik i mjerljive ishode za prijavu, a fakultet je nositelj. Ne obećava se da poziv postoji dok nije provjeren. Faza 2 i 3.
 71. Regionalni ulazak kroz jedan fakultet izvan Hrvatske. Jezik prezentacije, pravila citiranja i zaštita podataka provjeravaju se za tu državu prije kontakta, Lekta se ne obećava na jeziku na kojem ne radi. Faza 5, nakon plaćenog pilota u Hrvatskoj.
 72. Kontinuitet bez Daniela kao jedine osobe. Dokumentirani postupci podrške, pristupi po ulogama, zamjena za incident i plan što fakultet dobiva ako Ductura prestane raditi. Fakultet kupuje i rizik dobavljača, pa se rizik imenuje i smanjuje, ne skriva. Faza 2 kao plan, Faza 4 kao dokazana zamjena.
 
 ### Krug 6, mjerenje prodaje i učenje, 73 do 82
 
-73. Definicije faza lijevka u evidenciji. Kontaktiran, odgovorio, sastanak, prikaz, pilot u pripremi, pilot potpisan, nastavak. Svaki fakultet u jednoj fazi, s datumom ulaska, da 7 odgovora od 120 ne postane dojam nego broj s razdobljem provjere. Faza 1.
-74. Taksonomija razloga odbijanja i odgode. Pravna osoba, integracije, cijena, vrijeme, vlastiti sustav, nije prioritet, čeka se nadređeni. Razlog se upisuje riječima fakulteta, a zbroj razloga određuje što se popravlja prvo. FOI i MEF ostaju izvan kontakta i izvan ove statistike kao ciljevi. Faza 1.
-75. Granica zaključivanja iz malog uzorka. Na 7 odgovora ne radi se test naslova maila ni zaključak o tržištu. Bilježi se što je poslano, kome i kada, a usporedba valova radi se tek kad uzorak to nosi. Faza 1.
+73. Definicije faza lijevka u evidenciji. Kontaktiran, odgovorio, sastanak, prikaz, pilot u pripremi, pilot potpisan, nastavak. Svaki fakultet u jednoj fazi, s datumom ulaska, da odgovori ne postanu dojam nego broj s razdobljem provjere. Faza 1.
+74. Taksonomija razloga odbijanja i odgode. Pravna osoba, integracije, cijena, vrijeme, vlastiti sustav, nije prioritet, čeka se nadređeni. Razlog se upisuje riječima fakulteta, a zbroj razloga određuje što se popravlja prvo. Faza 1.
+75. Granica zaključivanja iz malog uzorka. Na nekoliko odgovora ne radi se test naslova maila ni zaključak o tržištu. Bilježi se što je poslano, kome i kada, a usporedba valova radi se tek kad uzorak to nosi. Faza 1.
 76. Kadenca podsjetnika s granicom. Koliko podsjetnika, u kojem razmaku i kada se prestaje, uz provjeru Poslanog prije svakog slanja i bez dvostrukog slanja. Granica štiti ugled kod dekana koji će se opet kontaktirati kad formalizacija bude gotova. Faza 1.
 77. Kvalifikacija prije ulaganja u prikaz. Ima li kolegij, mentora, semestar, osobu koja odlučuje i put nabave. Bez toga nudi se kratki materijal i kasniji kontakt, ne puni prikaz i prilagodbe. Faza 1.
 78. Bodovanje spremnosti fakulteta za pilot. Pravila AI-ja, voditelj pilota, IT kontakt, pravna provjera i proračunski put, svaki bod s dokazom iz razgovora. To je interno planiranje, ne rangiranje studenata i ne šalje se fakultetu kao ocjena. Faza 1.
@@ -397,9 +322,9 @@ Kako je rađeno: svaki krug tražio je samo ono čega nema u stavkama 1 do 22 i 
 
 Sedmi krug pokušan je istim pravilom: samo novo, bez ponavljanja stavki 1 do 82, bez odbijenih smjerova i bez općih savjeta. Kandidati su se svrstali u četiri skupine i nijedan nije prošao.
 
-1. Inačice postojećih stavki. Nova prezentacija v7 je stavke 23, 25 i 26. Video prikaz je samohodna prezentacija iz odjeljka 3 i stavke 54 i 79. Popust za rane fakultete je model pilota iz odjeljka 6. Besplatan pilot odbijen je u modelu pilota i ne vraća se. Kalkulator cijene na stranici je stavka 31 bez javnog cjenika. Studija slučaja, webinar, konferencija i preporuke već su stavke 50, 63, 64 i 67.
+1. Inačice postojećih stavki. Nova prezentacija v7 je stavke 23, 25 i 26. Video prikaz je samohodna prezentacija iz odjeljka 3 i stavke 54 i 79. Kalkulator cijene na stranici je stavka 31 bez javnog cjenika. Studija slučaja, webinar, konferencija i preporuke već su stavke 50, 63, 64 i 67.
 2. Funkcije proizvoda koje već imaju broj. Bolja provjera sličnosti je stavka 12, izmišljeni izvori 13, usmena obrana 14, grupni rad 16, tehnički rad 18, AAI@EduHr i ISVU 20. Novi naziv za istu funkciju nije nova stavka.
-3. Odbijeni ili zabranjeni smjerovi. AI detektor s postotkom, mjerenje brzine tipkanja, gledanje izvan editora, rangiranje studenata, treniranje na radovima i automatsko ocjenjivanje namjerno nisu funkcije. Kontakt s FOI-jem i MEF-om ne radi se. Šablone odgovora unaprijed Daniel je odbio 18.12. Rekonstruirane slike aplikacije zabranjene su od 17.12.
+3. Odbijeni ili zabranjeni smjerovi. AI detektor s postotkom, mjerenje brzine tipkanja, gledanje izvan editora, rangiranje studenata, treniranje na radovima i automatsko ocjenjivanje namjerno nisu funkcije. Šablone odgovora unaprijed Daniel je odbio 18.12. Rekonstruirane slike aplikacije zabranjene su od 17.12.
 4. Opći prodajni savjeti bez Ductura sadržaja. Budite uporni, gradite osobni brend, objavljujte na društvenim mrežama i slično ne mijenjaju što fakultet vidi ni što pilot dokazuje, pa nisu ušli. Kad takav savjet dobije konkretan oblik, već je pokriven krugovima 5 i 6.
 
 Zaključak zasićenja: lista je zasićena za sadašnje stanje, ne zauvijek. Novi krug ima smisla tek kad stigne novi dokaz koji mijenja prodaju: pravi tok bez greške na stagingu, izgrađena samohodna prezentacija, odgovori siječanjskih sastanaka, formalizacija pravne osobe i GDPR dokumentacije, potpisan pilot ili prva studija slučaja. Tada se numeracija nastavlja od 83, a stavke koje dokaz opovrgne brišu se iz materijala, ne brane se.
@@ -413,7 +338,7 @@ Redoslijed prvih koraka iz novih krugova, bez novih obećanja fakultetima:
 
 ## 11. Detaljnije istraživanje, krugovi 8 do 13, stavke 83 do 142
 
-Kako je rađeno: svaka stavka morala je proći tri provjere. Prvo, nije inačica stavki 1 do 82, granica prema najbližoj ranijoj stavci napisana je u samoj stavci. Drugo, mijenja nešto konkretno: što fakultet može provjeriti, koji odbor odlučuje, koji ugovor se može potpisati ili koji segment se može prodati. Treće, poštuje granice: cijene iz odjeljka 6 ostaju interni modeli i ne citiraju se, pilot nije prodan ni potpisan, slike aplikacije samo doslovne snimke, FOI i MEF se ne kontaktiraju, bez AI detekcije, postotka i presude. Status je pošten: ništa od 83 do 142 nije dokazano izgrađeno osim gdje piše drukčije. Faze su iste kao u odjeljku 9: Faza 1 do kraja siječnja 2027., Faza 2 veljača do travnja, Faza 3 ožujak do ljetnog semestra 2027., Faza 4 nakon prvog plaćenog pilota, Faza 5 širenje na više fakulteta, sveučilište ili regiju.
+Kako je rađeno: svaka stavka morala je proći tri provjere. Prvo, nije inačica stavki 1 do 82, granica prema najbližoj ranijoj stavci napisana je u samoj stavci. Drugo, mijenja nešto konkretno: što fakultet može provjeriti, koji odbor odlučuje, koji ugovor se može potpisati ili koji segment se može prodati. Treće, poštuje granice: cijene se ne citiraju, pilot nije prodan ni potpisan, slike aplikacije samo doslovne snimke, bez AI detekcije, postotka i presude. Status je pošten: ništa od 83 do 142 nije dokazano izgrađeno osim gdje piše drukčije. Faze su iste kao u odjeljku 9: Faza 1 do kraja siječnja 2027., Faza 2 veljača do travnja, Faza 3 ožujak do ljetnog semestra 2027., Faza 4 nakon prvog plaćenog pilota, Faza 5 širenje na više fakulteta, sveučilište ili regiju.
 
 ### Krug 8, interoperabilnost i suživot s postojećim sustavima, 83 do 92
 
@@ -425,7 +350,7 @@ Kako je rađeno: svaka stavka morala je proći tri provjere. Prvo, nije inačica
 88. Uvoz i izvoz referenci u otvorenim formatima. Zotero, BibTeX, RIS i CSL-JSON, DOI metapodaci iz Crossrefa gdje postoje, da student ne prepisuje literaturu i da popis literature iz Lekte nije zaključan u Ducturi. Granica: stavka 5 je citiranje unutar editora i stavka 13 provjera izmišljenih izvora, ovo je prenosivost knjižnice izvora koju student donosi i odnosi. Faza 3.
 89. ORCID i ROR povezivanje kao opcija, ne uvjet. Nastavnik i doktorand mogu povezati ORCID, ustanova ROR, za metapodatke repozitorija i publikacija. Student bez ORCID-a ne gubi ništa. Granica: stavka 20 je prijava, ovo su trajni identifikatori za izlazne metapodatke, ne identitet za ulaz. Faza 4.
 90. API, webhooks i rječnik podataka za informacijski sustav fakulteta. Dokumentirani događaji predaje, komentara i ocjene, ograničenja brzine, ključevi po fakultetu i rječnik svake tablice izvoza, da IT fakulteta može planirati bez čitanja koda. Granica: stavka 32 je javna stranica stanja, ovo je strojno sučelje i ugovorna obveza održavanja verzije. Faza 4, rječnik podataka Faza 2.
-91. Opća SSO prijava OIDC i SAML za privatna učilišta i vanjske mentore. VERN', Libertas i slični ne moraju čekati AAI@EduHr put, a vanjski mentor iz prakse, gostujući ispitivač i član povjerenstva dobivaju vremenski ograničen pristup samo svom radu. Granica: stavka 20 je hrvatski javni put, ovo je put za privatni sektor i vanjske uloge, bez tvrdnje da je AAI odobren. Faza 3.
+91. Opća SSO prijava OIDC i SAML za privatna učilišta i vanjske mentore. Privatna učilišta ne moraju čekati AAI@EduHr put, a vanjski mentor iz prakse, gostujući ispitivač i član povjerenstva dobivaju vremenski ograničen pristup samo svom radu. Granica: stavka 20 je hrvatski javni put, ovo je put za privatni sektor i vanjske uloge, bez tvrdnje da je AAI odobren. Faza 3.
 92. Uvoz postojećeg rada uz oznaku uvezeno, ne dokaz nastanka. Student koji je počeo u Wordu uvozi DOCX ili ODT, rad ulazi s datumom uvoza i jasnom oznakom da proces prije uvoza nije zabilježen. Nastavnik vidi granicu dokaza, ne lažnu povijest. Granica: stavka 34 su demo podaci po vrsti rada, ovo je pošten prijelaz pravih studenata usred semestra. Faza 3.
 
 ### Krug 9, upravljanje vrednovanjem i pravednost postupka, 93 do 102
@@ -460,7 +385,7 @@ Kako je rađeno: svaka stavka morala je proći tri provjere. Prvo, nije inačica
 114. Označavanje AI sadržaja razine 3 pri izvozu. Izvezeni rad nosi deklaraciju i strojno čitljivu oznaku da je dio nastao uz AI po pravilu kolegija, u skladu s obvezama transparentnosti za provjeru. Bez postotka i bez oznake na radovima razina 0 do 2. Granica: stavka 4 je deklaracija pri predaji unutar sustava, ovo je oznaka koja putuje s dokumentom izvan sustava. Faza 3, pravna provjera Faza 2.
 115. Izvješće o sukladnosti pristupačnosti za nabavu. ACR po predlošku VPAT, izdanje za EU prema EN 301 549, s opsegom, verzijom, datumom, metodom ispitivanja i poznatim nedostacima. Prazna mjesta označena su kao prazna. Granica: stavka 22 je pristupačnost u aplikaciji i stavka 53 u prezentaciji, ovo je dokument koji nabava traži. Faza 2.
 116. Knjižnica ponude za EOJN RH i ESPD. Pripremljeni ESPD podaci, CPV oznake za provjeru, dokazi sposobnosti, reference kad postoje, jamstva i rokovi, te odluka ide li se na natječaj ili ne, prije nego rok počne teći. Granica: stavka 69 je praćenje planova nabave, ovo je sposobnost predaje valjane ponude. Faza 2.
-117. eRačun, proračunska godina i usklađivanje aktivnih studenata. Račun kroz Finin servis eRačun za državu gdje je obvezan, plaćanje u proračunskoj godini fakulteta, godišnje usklađivanje broja aktivnih studenata s pravom provjere i unaprijed dogovorenom granicom odstupanja. Cijena se i dalje ne citira dok nije odobrena ponuda. Granica: odjeljak 6 su interni modeli cijena, ovo je mehanika naplate i provjere opsega. Faza 2.
+117. eRačun, proračunska godina i usklađivanje aktivnih studenata. Račun kroz Finin servis eRačun za državu gdje je obvezan, plaćanje u proračunskoj godini fakulteta, godišnje usklađivanje broja aktivnih studenata s pravom provjere i unaprijed dogovorenom granicom odstupanja. Cijena se i dalje ne citira dok nije odobrena ponuda. Granica: cijene ostaju interne, ovo je mehanika naplate i provjere opsega. Faza 2.
 118. Escrow izvornog koda i SaaS okoline kod neutralne treće strane. Depozit sadrži kod, upute za izgradnju, shemu baze, konfiguraciju i postupak povratka, s provjerom da se depozit može izgraditi i jasnim okidačima izdavanja, stečaj, prestanak podrške, gašenje proizvoda. Granica: stavka 72 je plan kontinuiteta bez Daniela, ovo je ugovorni mehanizam s trećom stranom. Faza 4, ponuda mehanizma Faza 2.
 119. Raspodjela ugovornog rizika napisana prije pregovora. Odgovornost i granica odgovornosti, osiguranje od profesionalne odgovornosti, odšteta za povredu intelektualnog vlasništva, obavijest o promjeni podizvođača i pravo prigovora, raskid i pomoć pri prijelazu. Granica: stavka 29 je paket za pravnu službu i podatke, ovo su komercijalne klauzule o kojima odlučuje uprava. Faza 2.
 120. Izvješće o okolišnom otisku AI razina i hostinga. Potrošnja AI poziva po razini, regija i energetski profil pružatelja gdje je poznat, bez izmišljenih brojki, za zelene kriterije nabave gdje ih fakultet primjenjuje. Granica: stavka 62 je transparentnost troška AI razina, ovo je okolišni kriterij nabave. Faza 4.
@@ -502,28 +427,6 @@ Redoslijed prvih koraka iz krugova 8 do 13, bez novih obećanja fakultetima:
 3. Faza 3, ožujak do ljetnog semestra: popis studenata 84, povrat ocjene 85, Dabar izvoz 87, paket povjerenstva 104, neovisna evaluacija 137, vježbe incidenta i opterećenja 140 i 141.
 4. Faza 4 i 5, nakon plaćenog pilota: dvostruko ocjenjivanje 95, doktorski paket 103, escrow 118, zajednica superkorisnika 131, usporedni pokazatelji 138, vježba izlaza 142.
 
-
-## Izvori u mapi
-
-- sastanci/Ductura prezentacija 2026-12-18 konacna v6.pdf i ranije verzije v2 do v5
-- sastanci/snimke-desktop-2026-12-18/, 11 snimki
-- sastanci/prezentacija-snimke-za-zamjenu-2026-12-17.md
-- sastanci/prezentacija-v4-desktop-snimke-zahtjev.md
-- funkcije/samohodna-prezentacija-plan-2026-12-23.md
-- funkcije/samohodna-prezentacija-scenarij-2026-12-23.md
-- funkcije/pregled-implementacije-2026-12-23.md
-- funkcije/plan-do-kraja-2026-12-23.md
-- funkcije/plan-cilja-gotova-za-pilot.md
-- funkcije/provjera-staging-toka-2026-12-23.md
-- funkcije/sto-jos-treba-fakultetima-2026-12-24.md
-- cijene/cijena-po-fakultetu-profit.md
-- cijene/cijena-ministarstvo-cijela-hrvatska.md
-- cijene/prijedlog-cijene-pilota.md
-- cijene/tko-placa-ducturu.md
-- cijene/usporedba-clarity-ductura.md
-- sastanci/erf-pilot-dvije-varijante-digipis.md
-- sastanci/prijedlog-pilota-erf-sijecanj-2027.md
-- sastanci/prodajni-materijal-zastita-plagijat.md
 
 ## Javni izvori provjereni 24.12.2026.
 
