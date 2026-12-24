@@ -115,7 +115,7 @@ Pojedinosti su u `sigurnosni-nalazi`. Ovdje je samo neutralan opis popravka.
 | ARH-E3 | Predana verzija | `submitted-version.get` | `submission-version.get` | Otvara ranije runde |
 | ARH-E4 | Izjava i predaja | `declaration-second`, `submit-second` | `declaration-third`, `submit-fourth` | v2 daje 503 iznad 500 AI prijenosa. Uskladiti s editor sesijom. |
 | ARH-E5 | Postavke D-298 | više spremišta | jedan put app → ustanova → kolegij → korisnik | Stil citiranja ima tri izvora. Pragovi v1 i v2. Razina ustanove nema ekran. |
-| ARH-E6 | Izravno uređivanje nastavnika | isključeno (`teacher/direct-edit/port.ts`) | `collaboration.suggestions.post` | Ispravak 22. 12. 2026.: D-34 traži jednog pisača dokumenta, pa je izravna izmjena prijedlog koji studentov klijent sam primijeni. `live.document.put` za nastavnika nije taj put. Primjenu u studentovu editoru radi vlasnik editora; do tada ostaje isključeno. |
+| ARH-E6 | Izravno uređivanje nastavnika | isključeno (`teacher/direct-edit/port.ts`) | `collaboration.suggestions.post` | Ispravak 22. 12. 2026.: D-34 traži jednog pisača dokumenta (u timskom radu pišu sadašnji članovi, D-333, ali nastavnik i dalje ne), pa je izravna izmjena prijedlog koji studentov klijent sam primijeni. `live.document.put` za nastavnika nije taj put. Primjenu u studentovu editoru radi vlasnik editora; do tada ostaje isključeno. |
 | ARH-E7 | Banka komentara | `feedback-snippets` i `comment-bank` | jedna ruta | Druga se u ugovoru označava kao zastarjela |
 | ARH-E8 | Dnevnik operatera | dvije stranice nad `ops.action-log.get` | jedna stranica | Ustanova dobiva pogled `institution.operator-actions.get` (D-199) |
 

@@ -117,8 +117,8 @@ Izvori: [prosemirror vodič, suradnja](https://prosemirror.net/docs/guide/#colla
 | D-24, D-96 | Odsječak do 30 s i do 2 MiB, bez vremena finijeg od minute | Bez promjene |
 | D-56, D-143, D-239 | Reprodukcija prikazuje redoslijed; vrijeme samo za brzinu prikaza | Bez promjene. Prisutnost i pokazivači se **ne** spremaju |
 | D-142, pravila 5 i 7 | Nastavnik i student vide isto | Bez promjene. Prikaz promjena po osobi mora biti isti članovima i nastavniku |
-| PRODUCT §3 | Student ne smije „vidjeti tuđe radove ili tuđu evidenciju” | Dopisati iznimku: sadašnji član vidi zajednički rad i njegov zapis (kod to već dopušta) |
-| Pravilo 6 i 14 | Student prije rada zna što se vidi | Obavijest danas kaže da članovi vide promjene. Dopisati prisutnost i pokazivače; tko je već potvrdio staru obavijest, taj se zadatak ne mijenja |
+| PRODUCT §3 | Student ne smije „vidjeti tuđe radove ili tuđu evidenciju” | Dopisati iznimku: sadašnji član vidi zajednički rad i cijeli njegov zapis kao vlasnik (D-342; poslužitelj se usklađuje) |
+| Pravilo 6 i 14 | Student prije rada zna što se vidi | Obavijest danas kaže da članovi vide promjene. Dopisati prisutnost i pokazivače te da svaki sadašnji član vidi cijelu reprodukciju zajedničkog rada, s ritmom pisanja i obrisanim tekstom, i dio prije svojeg ulaska (D-342, uz IP-14); tko je već potvrdio staru obavijest, taj se zadatak ne mijenja |
 | Pravilo 8 | Svaka promjena ima autora | Vrijedi. Autor danas nije u potpisanoj potvrdi, samo u bazi; to rješava IP-13 |
 | Pravilo 10 | Zapis bez mreže ostaje tako označen | Vrijedi i nakon premještanja, uz izvornu minutu |
 
