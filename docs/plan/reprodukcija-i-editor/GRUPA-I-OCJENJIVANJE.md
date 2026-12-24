@@ -151,7 +151,7 @@ Ukupno 113: ima 8, dio 26, nema 79, provjeriti 0.
 | 48 | OC-267 | Provjera čitljivosti opisa razina na mobitelu | nema |  |  |  |  |  |
 | 49 | OC-281 | Rubrika boduje obrazloženje izbora, ne jedan točan put | nema |  |  |  | u obliku: predložak kriterija | EF-213 |
 | 50 | OC-326 | Pitanje uz kriterij: što bi rad podiglo za jednu razinu | nema |  |  |  |  |  |
-| 51 | EF-233 | Pomoć nastavniku da složi rubriku iz ishoda | nema | da |  |  | u obliku: bez AI-ja za nastavnika (pravilo 13), predlošci i savjeti |  |
+| 51 | EF-233 | Pomoć nastavniku da složi rubriku iz ishoda | nema | da |  |  | predlošci i savjeti koji rade i kad je AI isključen; AI nacrt je OC-92 |  |
 | 52 | EF-277 | Nastavnik na uzorku usporedi svoje bodove i prijedlog prije uključivanja | nema | da | da |  | D-336. Uvjet za OC-96. |  |
 | 53 | TEH-97 | Svaki student dobiva svoje ulazne vrijednosti zadatka | nema | da | da |  | u obliku: samo se vidi slaže li se vrijednost sa studentovom varijantom; bez oznake prepisivanja (PRODUCT §5.2 i rječnik) |  |
 | 54 | TEH-111 | Prilagodbe ocjenjivanja: uvećanje, čitač zaslona, dodatno vrijeme, razlog ne vide drugi | nema | da | da |  |  | GR-87, OC-80 |
@@ -288,7 +288,7 @@ Ukupno 89: ima 10, dio 44, nema 35, provjeriti 0.
 | 61 | OC-42 | Jedan komentar cijeloj grupi o čestoj pogrešci, bez imena | nema | da |  |  | objave kolegija postoje, ali nisu povratna informacija na radove |  |
 | 62 | OC-91 | Ocjenjivanje bez mreže, sukobi se prikažu i ništa se tiho ne briše | nema | da | da |  |  |  |
 | 63 | OC-93 | AI sažme nastavnikove komentare grupe, bez bodova | nema | da | da |  | D-336: samo prijedlog, nastavnik potvrđuje; ustanova i nastavnik ga mogu isključiti; sa stvarnim studentima tek nakon pravnog mišljenja (D-55) i DPIA. |  |
-| 64 | OC-94 | Upozorenje kad komentar ne odgovara odabranoj razini | nema | da |  |  | u obliku: provjera jednostavnim pravilima bez AI-ja (pravilo 13) |  |
+| 64 | OC-94 | Upozorenje kad komentar ne odgovara odabranoj razini | nema | da |  |  | provjera jednostavnim pravilima, radi i kad je AI isključen |  |
 | 65 | OC-113 | Student nakon ocjene piše plan po kriterijima | nema | da |  |  | postoji plan dorade tijekom rada, ne nakon ocjene |  |
 | 66 | OC-114 | Student po izboru prenosi cilj u sljedeći zadatak | nema | da |  |  |  | GR-188 |
 | 67 | OC-116 | Nastavnik potvrđuje je li raniji savjet primijenjen u novom radu | nema | da |  |  | u obliku: mjesto bira čovjek, bez AI procjene | EF-130 |
@@ -298,7 +298,7 @@ Ukupno 89: ima 10, dio 44, nema 35, provjeriti 0.
 | 71 | OC-194 | Plan kapaciteta: radovi, rok, ocjenjivači i sati | nema | da |  |  |  | OC-303 |
 | 72 | OC-196 | Rok za povratnu informaciju s podsjetnikom prije kašnjenja | nema | da |  |  |  |  |
 | 73 | OC-197 | Ocjenjivanje jednog kriterija kroz sve radove | nema | da |  |  |  |  |
-| 74 | OC-199 | Podsjetnik da komentar bude konkretan, uz kriterij i sljedeći korak | nema | da |  |  | u obliku: jednostavan popis bez AI-ja (pravilo 13) |  |
+| 74 | OC-199 | Podsjetnik da komentar bude konkretan, uz kriterij i sljedeći korak | nema | da |  |  | jednostavan popis, radi i kad je AI isključen |  |
 | 75 | OC-200 | Upozorenje na osobnu ili uvredljivu formulaciju komentara | nema | da |  |  | u obliku: popis izraza bez AI-ja; nastavnik odlučuje |  |
 | 76 | OC-205 | Zamjena ocjenjivača uz prijenos nacrta | nema | da | da |  | zamjene mentora postoje, ne za nacrte ocjena |  |
 | 77 | OC-323 | Povratna informacija stiže prije ocjene, ocjena se otvara kasnije | nema | da | da |  |  |  |

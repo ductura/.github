@@ -6,6 +6,8 @@
 >
 > Namjena: evidencija za Srce i fakultete (Daniel, 10. 12. 2026.). Veza: politika privatnosti `docs/pravno/politika-privatnosti.md`, DPIA `docs/pravo/DPIA-OPENAI.md`.
 
+> **Zastarjelo od 24. 12. 2026. (D-336):** vlasnik je odlučio da AI pomaže i nastavniku (nacrt rubrike, komentari, prijedlog bodova). Ova bilješka opisuje samo studentova pomoćnika. Za pomoć nastavniku treba nova klasifikacija prije uključivanja sa stvarnim studentima, jer je vrednovanje ishoda učenja navedeno u Prilogu III. t. 3. **[PRAVNIK]**
+
 ## 1. Sažetak (radni zaključak)
 
 | Pitanje | Radni odgovor | Izvor |

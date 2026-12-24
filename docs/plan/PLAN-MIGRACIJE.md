@@ -3031,7 +3031,7 @@ Izvoz (M8.4, M8.5, M8.14) je u valu 1 (D-203 A3); uvozni opseg se ne mijenja.
 | M9.6 | Zaštita brojki i citata pri lekturi (D-46); poznato podrijetlo i podudaranje s odgovorom pomoćnika (D-58; oznaka podudaranja je uvjetna, U-4); oznaka ostaje isključena do M9.6-P04 nakon pilota, poznati prijenos i podrijetlo lijepljenja vrijede bez nje (D-268 O6) | B, F | M9.4 | DAN-413 |
 | M9.7 | Svrhe razine 2 nedostupne dok ih nastavnik ne uključi, uključujući „objašnjenje pojma” (D-268 O2); pomoćnik koji pita (D-64) | F, B | M9.4 | DAN-414 |
 
-**Ekrani:** S-16 panel Asistent. N-19 (AI pomoć nastavniku) je PRIJEDLOG i ne gradi se.
+**Ekrani:** S-16 panel Asistent. N-19 (AI pomoć nastavniku) odlučen je D-336 (24. 12. 2026.); gradi se po `docs/plan/PLAN-REPRODUKCIJA-I-EDITOR.md` §7.
 
 **Zatvaranje M9:**
 

@@ -392,7 +392,7 @@ Ideja koja već postoji pod drugom oznakom. „Ne zaboraviti” je dio koji cilj
 | EF-272 | Skup podataka s opisom, licencom i oznakom | TEH-90 |  |
 | EF-273 | Izjava o dostupnosti podataka složena iz plana | TEH-248 |  |
 | EF-274 | Osjetljivi podaci ne idu vanjskom pomoćniku | OC-217 | pomoćnik zamjenjuje imena, e-poštu, OIB i JMBAG; dodaj: zabrana slanja za rad s osjetljivim podacima |
-| EF-279 | Prijedlog, odluka o njemu i ocjena zapisani odvojeno | R-97 | u obliku: prijedlozi ljudi (mentor, kolega), bez AI ocjene (pravilo 13) |
+| EF-279 | Prijedlog, odluka o njemu i ocjena zapisani odvojeno | R-97 | prijedlog (mentora, kolege ili AI-ja) i nastavnikova odluka zapisuju se odvojeno |
 | EF-280 | Arhivski paket predaje po priznatom arhivskom obliku | R-59 | dodaj: ustroj po OAIS |
 | EF-281 | Trajni PDF rada uz strukturirani izvor i zapis nastanka | R-59 | PDF/A postoji; dodaj: izvor i zapis u istom paketu |
 | EF-282 | Arhiva se povremeno provjerava da se ništa nije promijenilo | TEH-150 |  |
