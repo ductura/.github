@@ -1,6 +1,6 @@
 # Pretraga Hrčka iz uređivača (stavka 6b, D-340)
 
-**Stanje 24. 12. 2026.: u gradnji.** HR-1 i HR-2 su spojeni. HR-3 čeka odobrenje [dopune plana napada](https://github.com/danielrisavi77-create/Ductus/issues/2085#issuecomment-8046110156). Risk: critical. Funkcija ostaje isključena dok DPIA nije gotova.
+**Stanje 24. 12. 2026.: u gradnji.** HR-1 i HR-2 su spojeni. HR-3 čeka odobrenje [dopune plana napada](https://github.com/danielrisavi77-create/Ductus/issues/2085#issuecomment-8046248831). Risk: critical. Funkcija ostaje isključena dok DPIA nije gotova.
 
 ## 1. Što student dobiva
 
@@ -55,7 +55,7 @@ Web koji prihvaća nova polja ide prije poslužitelja koji ih šalje.
 
 ## 7. Uključivanje
 
-Funkcija se uključuje tek kad su ispunjena sva tri uvjeta: DPIA gotova, svi testovi iz plana napada prolaze, a slika zaslona ima Danielovo odobrenje. Do tada u produkciji nema nijednog poziva prema Hrčku ni Dabru: ni iz servisa, ni iz radnika, ni s weba. Ako DPIA bude negativna, popis se briše cijeli.
+Funkcija se uključuje tek kad su ispunjena sva tri uvjeta: DPIA gotova, svi testovi iz plana napada prolaze, a slika zaslona ima Danielovo odobrenje. Do tada u produkciji nema nijednog poziva prema Hrčku ni Dabru: ni iz servisa, ni iz radnika, ni s weba. Ako DPIA bude negativna, popis se briše cijeli, zajedno s kopijom kod servisa za podudarnost.
 
 ## 8. Pretpostavke koje treba potvrditi pri gradnji
 
