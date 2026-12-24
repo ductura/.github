@@ -136,6 +136,7 @@ Zapis: [Ductus#2077](https://github.com/danielrisavi77-create/Ductus/issues/2077
 | Odluka | Odgovor | Stavke |
 | --- | --- | --- |
 | D-334 | Riječi u minuti, pauze i ritam ostaju nastavniku kao opis bez zaključka. Student vidi isto, a obavijest se ispravlja. | NOVO-3, R-124, R-172 |
+| D-338 | Ritam se čuva uz rad i briše zajedno s njim. Rok čuvanja određuje svaki fakultet. Ritam i brzinu fakultet može isključiti. | NOVO-3, R-124 |
 | D-335 | Nastavnik ocjenjuje u Ducturi po rubrici, a službenu ocjenu upisuje u Merlin ili ISVU. | N1 |
 | D-336 | AI pomaže i nastavniku, uz mogućnost isključivanja. Samo predlaže; ocjenu daje nastavnik. | OC-92, OC-93, OC-96, EF-275, EF-276, EF-277 |
 | D-337 | Procjenu kolega u timu student vidi bez imena, a nastavnik s imenima. Piše u obavijesti prije početka. | GR-11 |
