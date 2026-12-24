@@ -181,9 +181,9 @@ Ovo nije nalog za gradnju. Gradnju odobrava orkestrator. Stavke su pripremljene 
 
 Ispravak 22. 12. 2026.: ekran već imaju kalendar kao pretplata za studenta (WEB `host/settings/calendar/port.ts:54`; pretplata nastavnika je i dalje posao, NTE-KAL-1), anonimno ocjenjivanje (`host/teacher/anonymous-grading/port.ts:55,58`) i glasovni komentar (`host/studio-audio/`).
 
-## 4a. Stanje na mainu, 23. 12. 2026.
+## 4a. Stanje na mainu, 24. 12. 2026.
 
-Pregledano na: SRV `a2c1523b`, WEB `e0eed64c`. APS `9c7db17f`, APF `57595ee4` i Lab `f17205e` nisu ponovno čitani, pa za njih vrijedi pregled od 22. 12. Kod je samo čitan, a testovi za ovaj pregled nisu pokretani. „Spojeno” znači da je PR na mainu, ali da kod nije pregledan redak po redak. „Otvoreno” znači da stavka ili njezin navedeni dio nije na mainu. Putanje u WEB-u bez prefiksa su pod `packages/app/src/`.
+Pregledano na: SRV `f17b6758`, WEB `febb9cf4`. APS `9c7db17f`, APF `57595ee4` i Lab `f17205e` nisu ponovno čitani, pa za njih vrijedi pregled od 22. 12. Redci S8c, A3, D1, E5, R1, G2, G3, G5 i G6 osvježeni su 24. 12.; ostali vrijede od 23. 12. Kod je samo čitan, a testovi za ovaj pregled nisu pokretani. „Spojeno” znači da je PR na mainu, ali da kod nije pregledan redak po redak. „Otvoreno” znači da stavka ili njezin navedeni dio nije na mainu. Putanje u WEB-u bez prefiksa su pod `packages/app/src/`.
 
 | ID | Stanje | Dokaz ili što nedostaje |
 |---|---|---|
@@ -193,12 +193,12 @@ Pregledano na: SRV `a2c1523b`, WEB `e0eed64c`. APS `9c7db17f`, APF `57595ee4` i 
 | S7 | djelomično | Kod je spojen u SRV, APS i APF. Uvođenje u okruženju nije provjereno. |
 | S8a | spojeno | SRV #1906. Kod nije pregledan redak po redak. |
 | S8b, S8d, S8e | spojeno | SRV #1924 i #1938 (S8b), #1935 (S8d), #1926 (S8e) |
-| S8c | djelomično, otvoreno | Prva dva dijela su spojena (SRV #1942, #1946). Otvoreni su treći dio u SRV-u i dio u WEB-u. |
+| S8c | gotovo | SRV #1942, #1946, #1950, #1951, #1958 i WEB #2879. Uključivanje u sučelju odobrio je vlasnik (Ductus #2077, c.8032870177). Baza, poslužitelj i web uvode se u istom prozoru. |
 | S9a, S9b, S9c, S9d | spojeno | SRV #1926 (S9a), #1939 i #1945 (S9b), #1919 (S9c), #1934 i #1939 (S9d); WEB #2881 (S9d) |
 | S5h | spojeno | SRV #1926 |
 | W1 | spojeno | WEB #2844, ušao kroz #2886 |
 | W2, W3, W4 | spojeno | WEB #2894 (W2), #2881 (W3 i W4) |
-| A3 | djelomično, otvoreno | `institution.users.get` ima handler (SRV #1925) i poziv u webu (WEB `host/institution/users/users.ts:28`). Bez handlera su i dalje `student.work-profile.get/.patch` i `teacher.work-profile.get` (SRV `server/contracts/inventory.ts:3227-3232`, `CONTRACT_ONLY`). Pitanje je u popisu ispod. |
+| A3 | gotovo, dio predan | `institution.users.get` ima handler (SRV #1925) i poziv u webu (WEB `host/institution/users/users.ts`). Rute `work-profile` (SRV `CONTRACT_ONLY`) pripadaju zadatku ED-OGL-2 linije uređivača. |
 | B1 | gotovo | SRV `server/contracts/routes/profile.ts:134-135`, WEB `host/signin/unconfirmed.ts:5` |
 | B2 | gotovo | WEB `routes.ts:355` |
 | B3 | gotovo | WEB `host/shell/active-space/`, `host/SignedInHost.tsx:48,49,97,203` |
@@ -206,18 +206,18 @@ Pregledano na: SRV `a2c1523b`, WEB `e0eed64c`. APS `9c7db17f`, APF `57595ee4` i 
 | B5 | gotovo | SRV `20261226460000_institution_registry.sql`, `server/http/internal-institutions.ts:128`; APS #28 |
 | C1 | spojeno | Vraćanje na doradu, kriteriji, zaključak i ocjena primaju prikazanu predaju (SRV `server/contracts/routes/`: `return-for-revision.ts:31`, `teacher-working-criteria.ts:107`, `work-conclusion.ts:106`, `work-rubric.ts:126,527`). Dopune su u SRV #1926, a jedan ključ zahtjeva po pritisku u WEB #2913. |
 | C2 | gotovo | Vraćanje na doradu, bodovi i ocjena šalju prikazanu predaju (WEB `host/editor/work/review/ReviewHost.tsx`, `host/teacher/work/rubric/RubricMarks.tsx:92`, `WorkGrade.tsx:92`), #2913. |
-| D1 | djelomično, otvoreno | Imenovanje radi (WEB `host/institution/InstitutionPage.tsx:11,27`), a birač osoba je na mainu (`host/institution/appointments/PersonPicker.tsx:42`). Pretraga osoba na poslužitelju je spojena (SRV #1947), a otvoren je njezin dio u WEB-u. |
+| D1 | gotovo | Imenovanje i pretraga osoba: SRV #1947, WEB #2949 (`host/institution/appointments/PersonSearch.tsx`). |
 | D2 | gotovo | WEB `host/institution/deletion-requests/read.ts:7,9,10`, SRV `server/http/work-deletion/index.ts` |
 | D3 | gotovo | Prijedlog: WEB `host/institution/legal-addendum/read.ts:8,9`. Popis i odluka (D3g): `host/operator/legal-addendum-proposals/read.ts:6,7`, #2881. |
 | D4 | gotovo | WEB `host/institution/course-handover/handover.ts:48`. D4c je spojen, SRV #1926. |
 | E1 | gotovo | WEB `src/client/student-deadline-requests.ts:110,129`, `src/client/deadline-requests.ts:72,110` (od korijena) |
 | E2 | gotovo | WEB `src/client/mentorship-requests.ts:110-118` (od korijena) |
 | E3, E4 | spojeno | WEB #2872, `host/student/submission/declaration/DeclarationCorrection.tsx`, `host/student/submission/withdraw/` |
-| E5 | djelomično, otvoreno | Ekrani ustanove postoje (WEB `host/institution/institution-config/config.ts:6,7`, `rules.ts:3,4`, `user-defaults.ts`). Spojeni su SRV #1937, #1941, #1943, #1947 (stil citiranja u predlošku i zaključana tema) i WEB #2906. Otvoreni su zaključavanje teme u webu, stil citiranja na razini kolegija i jedan izvor za pragove porijekla. |
+| E5 | gotovo | SRV #1937, #1941, #1943, #1947, #1956; WEB #2906, #2949 (zaključana tema), #2964 (predani rad zadržava stil iz trenutka predaje, D-332), #2981 (pragovi za svih sedam vrsta podrijetla). Stil na razini kolegija ne treba, jer pravila citiranja pripadaju ustanovi (D-298). |
 | E6 | spojeno | WEB #2857, nastavnička strana `host/teacher/direct-edit/port.ts:8`. Samo automatsko prihvaćanje namjerno je isključeno (`TEACHER_SUGGESTION_AUTO_APPLY`). |
 | E7 | gotovo | WEB `host/teacher/comment-bank/port.ts:139` zove `teacher.comment-bank-use.post` nakon umetanja (`BankPicker.tsx:51`, `host/teacher/comments/TeacherCommentsPanel.tsx:386`); SRV #1880. |
 | E8 | gotovo | WEB `host/operator/operator-actions/read.ts:3`, `host/operator/operator-log/read.ts:4` |
-| R1 | djelomično, otvoreno | Predmemoriranje postoji. Dokaz da se prikaz otvara nakon prve stranice nije nađen, a test opsega i dalje se pokreće ručno (WEB `packages/app/e2e/replay-thesis-scale.stress.ts`). |
+| R1 | gotovo | WEB `host/teacher/n09/ReplayBeginning.tsx` s testom (prikaz počinje prvom stranicom), `src/client/replay-record/replay-scale.test.ts` i `packages/app/e2e/replay-scale.spec.ts`. |
 | R2 | gotovo | SRV `server/evidence/replay.ts:85-90,390-399` |
 | R3 | gotovo | Mrtvi fork motora više nije na mainu. |
 | R4 | gotovo | SRV #1867, WEB #2724, `packages/app/e2e/replay-parity.spec.ts` |
@@ -226,15 +226,15 @@ Pregledano na: SRV `a2c1523b`, WEB `e0eed64c`. APS `9c7db17f`, APF `57595ee4` i 
 | WEB #2625 | gotovo | WEB `packages/app/e2e/replay-quick.spec.ts:70` |
 | WEB #2624 | gotovo | Cilj „verzija” sada vrijedi i za nastavnika (WEB `host/teacher/n09/entry.ts:87`, `replayEntry`), a predana verzija otvara se parametrom `predano` (`entry.ts:77`), #2920. |
 | G1 | gotovo | Posao `contract-drift` je dio `ci-ok` (WEB `.github/workflows/ci.yml:921-944`). Strog je za izmjene ugovora i klijenta, za grane vlaka i izvan PR-a, a inače je savjetodavan. |
-| G2 | djelomično, otvoreno | Izvan testova ostalo je 10 pretvorbi oblika `as unknown as …Call`. |
-| G3 | djelomično, otvoreno | Zajednički kod je u WEB `host/shared/`, a granicu čuva `host/teacher-student-border.test.ts`. Popis `BASELINE` u tom testu smije imati još najviše 99 starih uvoza, a njih treba ukloniti. |
+| G2 | gotovo | WEB #2981. Novu pretvorbu ne pušta `host/no-direct-api.test.ts`; jedna iznimka je imenovana i obrazložena u testu. |
+| G3 | gotovo za dogovoreni dio | WEB #2997: `provenance`, `paragraph-origin` i `n09/entry` su u `host/shared/`. Granicu čuva `host/teacher-student-border.test.ts`; popis smije imati još najviše 60 starih uvoza i samo se smanjuje. |
 | G4 | gotovo | WEB `host/admin/` i `host/nastavnik/` više ne postoje. |
-| G5 | otvoreno | 82 iznimke u 47 datoteka u `src/client/no-direct-api.baseline.json` (od korijena). Čeka sesiju za editor. |
-| G6 | otvoreno | Četiri modula iz faze 7 još su na mainu, a uvoz iz drugog koda nije nađen: WEB `host/student/qual-search/`, `host/student/portable-record/`, `host/teacher/rubric-history/`, `host/teacher/similarity-categories/`. |
+| G5 | gotovo | WEB #2992 i #3018: stara aplikacija (`src/app`) i odložene stranice (`src/_cekanje`) su obrisane. Zamjene, testovi i tri svjesno izostavljena mjesta su u WEB `docs/nalazi/arh-g5-naslijede.md`. U `src/components` i `src/client` ostaje samo ono što nova aplikacija još uvozi. |
+| G6 | riješeno odlukom | Četiri modula ostaju jer svaki čeka svoj zadatak: WEB `docs/nalazi/arh-g6-mrtvi-moduli.md`. |
 
-**Odluke.** Provedene su O4 (B3), O5 (B1) i O8 (D4). O1 je provedena u kodu, a uvođenje prijave administratora nije provjereno (S7). Za O2 (S5) i O6 (S1) kod je spojen, bez pregleda redak po redak. O3 je djelomična zbog D1 (otvoren je dio u WEB-u). O7 je provedena: vrijedi vrijednost osobe, zatim ustanove, a zadano je `courses_and_mentors` (SRV `server/domain/settings/catalogue.ts:668`, `20261227375000_conversation_allow_from_default.sql`).
+**Odluke.** Provedene su O4 (B3), O5 (B1) i O8 (D4). O1 je provedena u kodu, a uvođenje prijave administratora nije provjereno (S7). Za O2 (S5) i O6 (S1) kod je spojen, bez pregleda redak po redak. O3 je provedena (D1). O7 je provedena: vrijedi vrijednost osobe, zatim ustanove, a zadano je `courses_and_mentors` (SRV `server/domain/settings/catalogue.ts:668`, `20261227375000_conversation_allow_from_default.sql`).
 
-**Nalazi iz §2.** Reprodukcija starijih predanih verzija je na mainu (WEB #2920), kao i oznaka viđene revizije (SRV #1931 kroz #1934, WEB #2908). Obrana je otvorena i u popisu je ispod.
+**Nalazi iz §2.** Reprodukcija starijih predanih verzija je na mainu (WEB #2920), kao i oznaka viđene revizije (SRV #1931 kroz #1934, WEB #2908). Obrana je zaseban zadatak OBRANA-RUTE-WEB, izvan ovog plana.
 
 ### Predaja liniji uređivača
 
@@ -243,9 +243,9 @@ Ove dijelove sesije ARH ne diraju:
 | Što | Mjesto (WEB) | Što treba |
 |---|---|---|
 | Reprodukcija starijih predanih verzija | `host/teacher/n06/VersionsDialog.tsx:45` | Ništa, spojeno je: gumb otvara odabranu predanu verziju (`pinReplay`, WEB #2920). |
-| Obrana | `host/defence.ts`, `host/teacher/n06/StudioDefence.tsx` | Otvoreno. Odlučiti hoće li obrana ići kroz `work.defence.*`. Danas ide kroz tekst komentara, a te rute nemaju poziv u webu. |
+| Obrana | `host/defence.ts`, `host/teacher/n06/StudioDefence.tsx` | Zaseban zadatak OBRANA-RUTE-WEB: obrana ide kroz rute `work.defence.*`, a prije koda dolazi prijedlog s pravilnicima fakulteta. |
 | Korištenje banke komentara | `host/teacher/comments/TeacherCommentsPanel.tsx:386`, `host/teacher/comment-bank/BankPicker.tsx:51` | Ništa, spojeno je: korištenje se bilježi nakon umetanja (E7). |
-| Rute `student.work-profile.get/.patch` i `teacher.work-profile.get` | SRV `CONTRACT_ONLY`, u webu nema poziva | Otvoreno. **Pitanje: graditi ili ukloniti?** |
+| Rute `student.work-profile.get/.patch` i `teacher.work-profile.get` | SRV `CONTRACT_ONLY`, u webu nema poziva | Zadatak ED-OGL-2. |
 
 ## 5. Što je dobro i ne treba dirati
 
@@ -259,4 +259,4 @@ Ove dijelove sesije ARH ne diraju:
 
 ## 6. Sljedeći korak
 
-Odluke su donesene. Preostale stavke iz §4a rade sesije iz rasporeda i javljaju svaki PR na #2077. Orkestrator mapira ID-eve `ARH-*` na `red.json`.
+Odluke su donesene. Iz §4a ostaju S7 (provjera uvođenja u okruženju) i R6 (od 1. 1. 2027.); PR-ovi se javljaju na Ductus #2083. Orkestrator mapira ID-eve `ARH-*` na `red.json`.

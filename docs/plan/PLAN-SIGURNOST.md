@@ -117,7 +117,7 @@ Mijenja R-124 i R-172 u planu reprodukcije i editora: smiju se graditi, ali posl
 | IST-1 | Dopuna procjene učinka i obavijesti: članovi vide tekst dok nastaje i tko ga piše | Obavijest se vidi prije ulaska u zajednički rad | dokument, kritično | SIG-15 |
 | IST-2 | Prisutnost samo za trenutačne članove, ne sprema se i ne pokazuje nastavniku | Bivši član i tuđi student ne dobivaju ništa; u bazi nema povijesti pokazivača | kod, kritično | IP-1 |
 | IST-3 | Izvoz osobnih podataka iz zajedničkog rada: moj doprinos i zajednički tekst, bez ritma, bilješki i razgovora drugih | Test s tri člana ne nalazi tuđe zapise | kod, kritično | SIG-20, SIG-108 |
-| IST-4 | Odlazak člana i brisanje: pristup prestaje odmah, doprinos ostaje pripisan | Pravilo je u obavijesti; predani rad ostaje cijel (isto GR-193) | kod i fakultet, kritično | SIG-19 |
+| IST-4 | Odlazak člana i brisanje: pristup daljnjem radu prestaje odmah, a zapisi nastali za članstva ostaju osobi (D-344); doprinos ostaje pripisan | Pravilo je u obavijesti; predani rad ostaje cijel (isto GR-193) | kod i fakultet, kritično | SIG-19 |
 | IST-5 | Ritam i tempo svakog člana vidi samo taj član i nastavnik, nikad ostali u timu | Test odbija čitanje kolege iz tima | kod, kritično | RIT-3 |
 | IST-6 | Proba tuđeg pristupa i opterećenja za vezu uživo | Uklonjenom članu veza se prekida, a predaja radi pod vršnim opterećenjem | kod, kritično | IP-1, IST-2 |
 
