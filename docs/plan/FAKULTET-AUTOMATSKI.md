@@ -35,7 +35,7 @@ FPZG vrijedi samo za FPZG. Nikad nije zamjena za drugi fakultet.
 | Boje fakulteta | ne postoje (ADM-ZNK-1) |
 | Tekst o uporabi alata | članak 8. FPZG-ovih smjernica, za sve |
 
-Jedan profil po ustanovi nije dovoljan: Lekta ima 365 parova sastavnice i vrste rada. U 311 parova profil je jedan pa se bira sam; u 54 ih je više, pa treba znati i studij.
+Jedan profil po ustanovi nije dovoljan: Lekta ima 365 parova sastavnice i vrste rada. U 311 parova profil je jedan, a u 54 ih je više, pa treba znati i studij. Ni jedini profil ne vrijedi uvijek za cijeli fakultet: neke su upute samo za jedan odsjek, zavod ili kolegij. Sam se zato bira samo profil kojem je pregledan izvor (ductura/Institution_server#2002).
 
 Od paketa s pravilom o citiranju, 103 imaju potvrđeno pravilo, a 63 nepotvrđeno. Ostali ga nemaju.
 
@@ -49,7 +49,7 @@ Svaki SRV zadatak najprije mijenja ugovor, a web gradi na spojenom ugovoru. „K
 |---|---|---|---|---|
 | FAK-1-SRV | Imenik fakulteta: domena → sastavnica, naziv, sveučilište. Domene se prepisuju iz javnog AAI popisa matičnih ustanova, uz datum i izvor | svaka od 132 sastavnice ima domenu ili je na popisu „bez domene”; domena koju dijeli više sastavnica označena je i ne pogađa se | K | |
 | FAK-2-SRV | Svi ispravni Lektini paketi dostupni su: popis profila izvodi se iz paketa umjesto ručnog popisa | `LEKTA_CATALOG_SKIPPED` je prazan ili svaki izostavljeni paket ima razlog | | |
-| FAK-3-SRV | Jedna funkcija koja za rad vraća važeći profil i odakle je (rad, ustanova, automatski, opća). Koriste je sva mjesta koja danas čitaju `lekta.profile`, i u bazi | ista pravila u editoru, izvozu, naslovnici i provjeri; pgTAP za četiri reda prednosti; ustanova bez ijedne postavke dobiva svoja pravila; bez određene sastavnice vrijede opća pravila uz napomenu, a u kolegiju koji izvodi samo sveučilište pravila iz sastavnice studenta (O3, O6) | K | FAK-1-SRV, FAK-2-SRV, FAK-15-SRV |
+| FAK-3-SRV | Jedna funkcija koja za rad vraća važeći profil i odakle je (rad, ustanova, automatski, opća). Koriste je sva mjesta koja danas čitaju `lekta.profile`, i u bazi | ista pravila u editoru, izvozu, naslovnici i provjeri; pgTAP za četiri reda prednosti; ustanova bez ijedne postavke dobiva svoja pravila; bez određene sastavnice vrijede opća pravila uz napomenu, a u kolegiju koji izvodi samo sveučilište opća pravila s vlastitim razlogom (O3, O6, D-349); esej i kratki rad: ponuđena pravila za seminarski rad, student bira (D-349) | K | FAK-1-SRV, FAK-2-SRV, FAK-15-SRV |
 | FAK-4-SRV | Stil citiranja iz važećeg profila; zadani `fpzg` se uklanja. Nepotvrđen stil primjenjuje se uz oznaku „nije potvrđeno”; bez pravila vrijedi opći stil | nijedan drugi fakultet ne dobiva `fpzg`; predani rad zadržava stil iz trenutka predaje (D-332) | K | FAK-3-SRV |
 | FAK-5-SRV | `profile.me.get` vraća sastavnicu iz imenika svakoj ulozi, i bez postavke administratora | student, nastavnik, administrator, mrežni inženjer i operater dobivaju svoju sastavnicu | | FAK-1-SRV |
 | FAK-6-SRV | Predlošci rada i konfiguracija ustanove primaju stil važećeg profila umjesto samo `fpzg` | stari predlošci se čitaju bez promjene | K | FAK-4-SRV |
@@ -94,7 +94,7 @@ Odluka korisnika od 23. 12. 2026. Prenio ju je orkestrator kao odgovore P1 do P8
 | O3 (P3) | Stari kolegiji i radovi na zajedničkoj domeni | sastavnicu određuje administrator; dotad vrijede opća pravila, uz jasnu napomenu |
 | O4 (P4) | Pogrešna sastavnica | ispravlja je nastavnik ili administrator do prve predaje; promjena se bilježi u revizijski trag |
 | O5 (P5) | Koje sastavnice nastavnik smije birati | samo one za koje je potvrđen; prvi put ga potvrđuje administrator |
-| O6 (P6) | Zajednički kolegij ili kolegij sveučilišta | nosi sastavnicu koja ga izvodi i njezina pravila, i za studenta druge sastavnice; bez sastavnice je samo kolegij koji izvodi samo sveučilište, a pravila tada dolaze iz sastavnice studenta (promijenjeno 24. 12. 2026., vidi niže) |
+| O6 (P6) | Zajednički kolegij ili kolegij sveučilišta | nosi sastavnicu koja ga izvodi i njezina pravila, i za studenta druge sastavnice; bez sastavnice je samo kolegij koji izvodi samo sveučilište, a tada vrijede opća pravila (D-349, 24. 12. 2026.); pravila iz sastavnice studenta odgođena su dok se ta sastavnica pouzdano ne zna |
 | O7 (P7) | Dok su imena skrivena | nastavnik ne vidi da je student izabrao druga pravila |
 | O8 (P8) | Ustanova koje nema u imeniku | kolegij se može otvoriti, s oznakom „fakultet nije određen” i općim pravilima |
 
