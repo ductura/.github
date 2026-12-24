@@ -213,7 +213,7 @@ Pregledano na: SRV `f17b6758`, WEB `febb9cf4`. APS `9c7db17f`, APF `57595ee4` i 
 | E1 | gotovo | WEB `src/client/student-deadline-requests.ts:110,129`, `src/client/deadline-requests.ts:72,110` (od korijena) |
 | E2 | gotovo | WEB `src/client/mentorship-requests.ts:110-118` (od korijena) |
 | E3, E4 | spojeno | WEB #2872, `host/student/submission/declaration/DeclarationCorrection.tsx`, `host/student/submission/withdraw/` |
-| E5 | gotovo | SRV #1937, #1941, #1943, #1947, #1956; WEB #2906, #2949 (zaključana tema), #2964 (predani rad zadržava stil iz trenutka predaje, D-332), #2981 (pragovi za svih sedam vrsta podrijetla). Stil na razini kolegija ne treba, jer pravila citiranja pripadaju ustanovi (D-298). |
+| E5 | gotovo | SRV #1937, #1941, #1943, #1947, #1956; WEB #2906, #2949 (zaključana tema), #2964 (predani rad zadržava stil iz trenutka predaje, D-332), #2981 (pragovi za vrste podrijetla; dva su ukinuta prema D-343 i D-345, WEB #3009). Stil na razini kolegija ne treba, jer pravila citiranja pripadaju ustanovi (D-298). |
 | E6 | spojeno | WEB #2857, nastavnička strana `host/teacher/direct-edit/port.ts:8`. Samo automatsko prihvaćanje namjerno je isključeno (`TEACHER_SUGGESTION_AUTO_APPLY`). |
 | E7 | gotovo | WEB `host/teacher/comment-bank/port.ts:139` zove `teacher.comment-bank-use.post` nakon umetanja (`BankPicker.tsx:51`, `host/teacher/comments/TeacherCommentsPanel.tsx:386`); SRV #1880. |
 | E8 | gotovo | WEB `host/operator/operator-actions/read.ts:3`, `host/operator/operator-log/read.ts:4` |
@@ -224,7 +224,7 @@ Pregledano na: SRV `f17b6758`, WEB `febb9cf4`. APS `9c7db17f`, APF `57595ee4` i 
 | R5 | riješeno odlukom | SRV `docs/contracts/replay-restores-v1.md:49` |
 | R6 | odgođeno | Lab #136 čeka 1. 1. 2027. |
 | WEB #2625 | gotovo | WEB `packages/app/e2e/replay-quick.spec.ts:70` |
-| WEB #2624 | gotovo | Cilj „verzija” sada vrijedi i za nastavnika (WEB `host/teacher/n09/entry.ts:87`, `replayEntry`), a predana verzija otvara se parametrom `predano` (`entry.ts:77`), #2920. |
+| WEB #2624 | gotovo | Cilj „verzija” sada vrijedi i za nastavnika (WEB `host/shared/replay-entry/entry.ts:87`, `replayEntry`), a predana verzija otvara se parametrom `predano` (`entry.ts:77`), #2920. |
 | G1 | gotovo | Posao `contract-drift` je dio `ci-ok` (WEB `.github/workflows/ci.yml:921-944`). Strog je za izmjene ugovora i klijenta, za grane vlaka i izvan PR-a, a inače je savjetodavan. |
 | G2 | gotovo | WEB #2981. Novu pretvorbu ne pušta `host/no-direct-api.test.ts`; jedna iznimka je imenovana i obrazložena u testu. |
 | G3 | gotovo za dogovoreni dio | WEB #2997: `provenance`, `paragraph-origin` i `n09/entry` su u `host/shared/`. Granicu čuva `host/teacher-student-border.test.ts`; popis smije imati još najviše 60 starih uvoza i samo se smanjuje. |
@@ -242,7 +242,7 @@ Ove dijelove sesije ARH ne diraju:
 
 | Što | Mjesto (WEB) | Što treba |
 |---|---|---|
-| Reprodukcija starijih predanih verzija | `host/teacher/n06/VersionsDialog.tsx:45` | Ništa, spojeno je: gumb otvara odabranu predanu verziju (`pinReplay`, WEB #2920). |
+| Reprodukcija starijih predanih verzija | `host/teacher/n06/VersionsDialog.tsx:48` | Ništa, spojeno je: gumb otvara odabranu predanu verziju (`pinReplay`, WEB #2920). |
 | Obrana | `host/defence.ts`, `host/teacher/n06/StudioDefence.tsx` | Zaseban zadatak OBRANA-RUTE-WEB: obrana ide kroz rute `work.defence.*`, a prije koda dolazi prijedlog s pravilnicima fakulteta. |
 | Korištenje banke komentara | `host/teacher/comments/TeacherCommentsPanel.tsx:386`, `host/teacher/comment-bank/BankPicker.tsx:51` | Ništa, spojeno je: korištenje se bilježi nakon umetanja (E7). |
 | Rute `student.work-profile.get/.patch` i `teacher.work-profile.get` | SRV `CONTRACT_ONLY`, u webu nema poziva | Zadatak ED-OGL-2. |
