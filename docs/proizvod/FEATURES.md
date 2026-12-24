@@ -19,7 +19,7 @@ Oznake ID-a odgovaraju tom dokumentu. Procjena je u večerima rada (oko 3 sata) 
 | S-09 | PDF izvori u bilježnici s isticanjem i citatom sa stranicom | 5 do 7 | 3 |
 | S-10 | Portfelj nakon studija | 1 | 3 |
 | S-11 | Uvodni vodič od dvije minute | 2 | 1 |
-| S-12 | Grupni radovi s pripisivanjem po autoru. **Početna želja za pilotom supersedirana je odlukom D-78; izvan pilota i bez određenog vala** | 4 (izmjena pisača) ili 8 do 12 (istodobno) | — | **Izvan pilota (D-78); budući opseg nije određen.**
+| S-12 | Grupni radovi s pripisivanjem po autoru. **Istodobno pisanje članova u istom timskom radu gradi se sada (D-333; zadaci IP-1 do IP-19 u `docs/plan/reprodukcija-i-editor/ISTODOBNO-PISANJE.md`). Početna želja za pilotom supersedirana je odlukom D-78** | 4 (izmjena pisača) ili 8 do 12 (istodobno) | — | **Izvan pilota (D-78) dok završna proba IP-19 ne prođe (D-333).**
 | N-01 | Obavijesti e-poštom i u aplikaciji (odmah ili dnevni sažetak) | 2 do 3 | 1 |
 | N-02 | Podsjetnici o roku | 1 | 1 |
 | N-03 | Banka komentara | 1 | 2 |

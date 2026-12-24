@@ -37,7 +37,7 @@ Dio plana backenda. Verzija, status i popis svih odjeljaka su u indeksu `docs/BA
 
 ### 4.11 Komentari uz odlomak (B-10, DAN-86)
 
-Ugovor prije koda (issue #177; vlasnikova odluka na #87, `issuecomment-6236582503`). Komentar je **zaseban zapis sa sidrom** koji klijent prikazuje kao dekoraciju. Nikad nije oznaka u dokumentu, nikad ne mijenja dokument, reviziju, segment, potvrdu ni hash; dokument ima jednog pisača (D-34). Napadi 1 do 12 iz #177 su kriterij prihvata.
+Ugovor prije koda (issue #177; vlasnikova odluka na #87, `issuecomment-6236582503`). Komentar je **zaseban zapis sa sidrom** koji klijent prikazuje kao dekoraciju. Nikad nije oznaka u dokumentu, nikad ne mijenja dokument, reviziju, segment, potvrdu ni hash; pojedinačni rad ima jednog pisača (D-34), a timski pišu sadašnji članovi (D-333). Napadi 1 do 12 iz #177 su kriterij prihvata.
 
 **Shema i vlasništvo.** Nova shema `collaboration` (vlasnik `ductus_migrator`); tablice i RPC-ovi su u vlasništvu `ductus_identity` (on već posjeduje `app.current_actor()` i `institution.actor_assignment_role()`). Komentar nije evidencija: `ductus_identity` ne dobiva nikakvo pravo na shemi `evidence` (provjera iz `040` ostaje). Vezu dokumenta čita jedna uska funkcija `collaboration.document_scope(p_document_id text) RETURNS (institution_id uuid, assignment_id uuid, principal_id uuid)` u vlasništvu `ductus_evidence`, `SECURITY DEFINER`, prazan `search_path`, `EXECUTE` samo za `ductus_identity`; `ductus_app` je ne izvršava. `ductus_evidence` dobiva `USAGE` i `CREATE` na shemi `collaboration` samo dok migracija stvara tu funkciju i gubi ih na kraju migracije. Nema stranog ključa prema `evidence.document`: brisanje dokumenta po pravilu čuvanja ne smije ovisiti o komentarima; postojanje se provjerava pri upisu.
 
@@ -222,7 +222,7 @@ Ugovor prije koda. **Odluka vlasnika (issue #87, komentari 6254642740 i 62547210
    - Poznata cijena: uz 15.000 riječi oko 130 KB po objavi (`docs/spikes/B0.2.md`), najviše jedna u sekundi po studentu koji piše; čitanje bez promjene je 304 bez tijela. Slanje razlika umjesto cijelog dokumenta je kasniji korak bez promjene RPC-ova.
    - Kanal guranja (npr. `LISTEN/NOTIFY` i SSE) može kasnije zamijeniti polling bez promjene tablice i RPC-ova. **Pitanje za vlasnika (nije blokirajuće):** treba li ga uvesti prije pilota; ovisi o hostingu (D-08, dio o dobavljačima).
 8. **Prekid veze.**
-   - Student bez mreže: editor i journal rade dalje neovisno o kanalu. Objavljivač čuva samo zadnje neposlano stanje (nema reda). Po povratku veze šalje ga sa zadnjim tokenom; na `conflict` preuzima vraćeni token i šalje ponovno (jedan pisač, D-34).
+   - Student bez mreže: editor i journal rade dalje neovisno o kanalu. Objavljivač čuva samo zadnje neposlano stanje (nema reda). Po povratku veze šalje ga sa zadnjim tokenom; na `conflict` preuzima vraćeni token i šalje ponovno (jedan pisač, D-34). Za timski rad vrijedi D-333; prikaz uživo iz zadnjeg prihvaćenog stanja donosi IP-15.
    - Mentor vidi zadnje stanje koje je stiglo. Nema zasebnog signala prisutnosti ni „student je izvan mreže”; čitač vidi samo je li se stanje promijenilo (točka 1).
    - Mentor bez mreže: stranica zadržava zadnji tekst i označava stanje **vlastite** veze; po povratku nastavlja s `If-None-Match`.
    - Odjava: objavljivač staje prije ograde odjave; redak ostaje.
