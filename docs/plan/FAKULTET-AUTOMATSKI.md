@@ -49,7 +49,7 @@ Svaki SRV zadatak najprije mijenja ugovor, a web gradi na spojenom ugovoru. „K
 |---|---|---|---|---|
 | FAK-1-SRV | Imenik fakulteta: domena → sastavnica, naziv, sveučilište. Domene se prepisuju iz javnog AAI popisa matičnih ustanova, uz datum i izvor | svaka od 132 sastavnice ima domenu ili je na popisu „bez domene”; domena koju dijeli više sastavnica označena je i ne pogađa se | K | |
 | FAK-2-SRV | Svi ispravni Lektini paketi dostupni su: popis profila izvodi se iz paketa umjesto ručnog popisa | `LEKTA_CATALOG_SKIPPED` je prazan ili svaki izostavljeni paket ima razlog | | |
-| FAK-3-SRV | Jedna funkcija koja za rad vraća važeći profil i odakle je (rad, ustanova, automatski, opća). Koriste je sva mjesta koja danas čitaju `lekta.profile`, i u bazi | ista pravila u editoru, izvozu, naslovnici i provjeri; pgTAP za četiri reda prednosti; ustanova bez ijedne postavke dobiva svoja pravila; bez određene sastavnice vrijede opća pravila uz napomenu, a u zajedničkom kolegiju pravila iz sastavnice studenta (O3, O6) | K | FAK-1-SRV, FAK-2-SRV, FAK-15-SRV |
+| FAK-3-SRV | Jedna funkcija koja za rad vraća važeći profil i odakle je (rad, ustanova, automatski, opća). Koriste je sva mjesta koja danas čitaju `lekta.profile`, i u bazi | ista pravila u editoru, izvozu, naslovnici i provjeri; pgTAP za četiri reda prednosti; ustanova bez ijedne postavke dobiva svoja pravila; bez određene sastavnice vrijede opća pravila uz napomenu, a u kolegiju koji izvodi samo sveučilište pravila iz sastavnice studenta (O3, O6) | K | FAK-1-SRV, FAK-2-SRV, FAK-15-SRV |
 | FAK-4-SRV | Stil citiranja iz važećeg profila; zadani `fpzg` se uklanja. Nepotvrđen stil primjenjuje se uz oznaku „nije potvrđeno”; bez pravila vrijedi opći stil | nijedan drugi fakultet ne dobiva `fpzg`; predani rad zadržava stil iz trenutka predaje (D-332) | K | FAK-3-SRV |
 | FAK-5-SRV | `profile.me.get` vraća sastavnicu iz imenika svakoj ulozi, i bez postavke administratora | student, nastavnik, administrator, mrežni inženjer i operater dobivaju svoju sastavnicu | | FAK-1-SRV |
 | FAK-6-SRV | Predlošci rada i konfiguracija ustanove primaju stil važećeg profila umjesto samo `fpzg` | stari predlošci se čitaju bez promjene | K | FAK-4-SRV |
@@ -94,9 +94,24 @@ Odluka korisnika od 23. 12. 2026. Prenio ju je orkestrator kao odgovore P1 do P8
 | O3 (P3) | Stari kolegiji i radovi na zajedničkoj domeni | sastavnicu određuje administrator; dotad vrijede opća pravila, uz jasnu napomenu |
 | O4 (P4) | Pogrešna sastavnica | ispravlja je nastavnik ili administrator do prve predaje; promjena se bilježi u revizijski trag |
 | O5 (P5) | Koje sastavnice nastavnik smije birati | samo one za koje je potvrđen; prvi put ga potvrđuje administrator |
-| O6 (P6) | Zajednički kolegij ili kolegij sveučilišta | može biti bez sastavnice; pravila tada dolaze iz sastavnice studenta |
+| O6 (P6) | Zajednički kolegij ili kolegij sveučilišta | nosi sastavnicu koja ga izvodi i njezina pravila, i za studenta druge sastavnice; bez sastavnice je samo kolegij koji izvodi samo sveučilište, a pravila tada dolaze iz sastavnice studenta (promijenjeno 24. 12. 2026., vidi niže) |
 | O7 (P7) | Dok su imena skrivena | nastavnik ne vidi da je student izabrao druga pravila |
 | O8 (P8) | Ustanova koje nema u imeniku | kolegij se može otvoriti, s oznakom „fakultet nije određen” i općim pravilima |
+
+**Zajednički kolegiji: što je provjereno (24. 12. 2026.)**
+
+Pravilo korisnika od 24. 12. 2026.: prije svakog zadatka istražuju se stvarna pravila hrvatskih fakulteta; ništa se ne gradi po pretpostavci. Korisnik je istoga dana prihvatio da u zajedničkom kolegiju vrijede pravila fakulteta koji ga izvodi.
+
+| Sveučilište | Nalaz | Izvor |
+|---|---|---|
+| Zagreb | nositelj sveučilišnog izbornog kolegija uvijek je sastavnica, sama ili s drugima; izvodi ih se „tek nekoliko” | [Smjernice Odbora za upravljanje kvalitetom, 2025.](https://www.unizg.hr/fileadmin/rektorat/Studiji_studiranje/Studiji/Kvaliteta/Kvaliteta1/Smjernice_OUK_sveucilisni_izborni_kolegiji.pdf) |
+| Rijeka | u ljetnom semestru 2025./2026. 146 zajedničkih kolegija; 129 izvode fakulteti, a 17 samo sveučilište (npr. Centar za napredne studije, Centar za sport) | [popis zajedničkih kolegija](https://uniri.hr/wp-content/uploads/2026/01/1-ZAJEDNICKI-IZBORNI-KOLEGIJI-u-2025_2026-3-LJETNI-20_1_2026.pdf) |
+| Pula | student bira i kolegije „vanjske izbornosti na razini Sveučilišta” | [izvedbeni plan Filozofskog fakulteta](https://ffpu.unipu.hr/_download/repository/IPN%20JIM%202025._2026.%20i%20sillabi.pdf) |
+| Osijek, Split, Zadar, Slavonski Brod, Dubrovnik, Sjever | nije nađeno pravilo o tome tko je nositelj | |
+
+- Kolegij bez sastavnice zato treba samo na zajedničkoj domeni sveučilišta. Na domeni jednog fakulteta kolegij uvijek nosi taj fakultet.
+- „Nije određeno” (čeka izbor, O3) i „izvodi sveučilište” nisu isto i moraju se razlikovati u bazi i na ekranu.
+- **Nije nađen propis** koji izričito kaže čije upute vrijede za seminarski rad studenta s drugog fakulteta. Najbliže je da student kolegij pohađa „prema uvjetima i rasporedu nastave odabranog kolegija” ([FMTU, 2026.](https://fthm.uniri.hr/wp-content/uploads/2026/03/Uputa-upis-izbornog-kolegija-na-UNIRI-2026.pdf)). Upute za pisanje fakulteti pišu za vlastite studente ([Pravni u Rijeci](https://pravri.uniri.hr/files/Dokumenti/Pravilnici/uputeradovi.pdf), [FOOZ u Puli](https://fooz.unipu.hr/_download/repository/Upute%20za%20pisanje%20seminarskih,%20zavr%C5%A1nih%20i%20diplomskih%20radova.pdf)). Zato je to zadana vrijednost, a ne propis: student je u „Zahtjevi rada” može promijeniti.
 
 ### Rad koji se sam popuni
 
