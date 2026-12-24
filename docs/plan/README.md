@@ -31,3 +31,4 @@ Kopije plana u drugim repozitorijima i kod orkestratora samo su snimke; uređuje
 - [Arhitektura po ulogama: pregled i plan bez editora (PRIJEDLOG)](ARHITEKTURA-ULOGA.md)
 - [Fakultet se postavlja sam pri prijavi: pravila, citiranje i izgled (ZADATAK)](FAKULTET-AUTOMATSKI.md)
 - [Nove funkcije, drugi krug: što ide u pilot (ODLUČENO 24. 12. 2026.)](NOVE-FUNKCIJE-2.md)
+- [Pretraga Hrčka iz uređivača (PLAN, isključeno do DPIA)](HRCAK-PRETRAGA.md)

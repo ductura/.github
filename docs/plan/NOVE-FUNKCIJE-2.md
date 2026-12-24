@@ -1,6 +1,6 @@
 # Nove funkcije, drugi krug: popis za odluku (ODLUČENO)
 
-**Odlučeno 24. 12. 2026.** Daniel: „Sve ide u pilot.” Upit Srcu o Hrčku nije potreban. Ovo je samo dokument: gradnja počinje kad orkestrator od stavke napravi zadatak, a vidljiva promjena ide prvo u prototip. Oblik stavke je iz [NOVE-FUNKCIJE.md](NOVE-FUNKCIJE.md).
+**Odlučeno 24. 12. 2026. (D-340).** Daniel: „Sve ide u pilot.” Upit Srcu o Hrčku nije potreban. Ovo je samo dokument: gradnja počinje kad orkestrator od stavke napravi zadatak, a vidljiva promjena ide prvo u prototip. Oblik stavke je iz [NOVE-FUNKCIJE.md](NOVE-FUNKCIJE.md).
 
 ## 1. Popis za odluku
 
@@ -116,7 +116,7 @@ Server danas ima tri provedbe: zabranjeno, djelomično dopušteno i potiče se. 
 - **Opis:** student može zatražiti, ali dopuštenje daje samo nastavnik ili mentor, uz razinu, svrhu i opseg. Gdje fakultet traži i katedru ili vijeće, mentor upisuje i njihovu odluku. Odobrenje ulazi u izjavu.
 - **Korist:** FOI i ERF ovo izričito propisuju za završne i diplomske radove.
 - **Veličina:** L. **Server:** da, kritično: nova ruta, prava i trag. **Prototip:** da, mentorstvo i izjava.
-- **Rizik:** visok. Pravilo 14 (PRODUCT §5) kaže da se potvrđena pravila zadatka ne proširuju, pa viša razina ide samo kao nova verzija (odluka 1). Prije gradnje treba uskladiti tekst pravila 14.
+- **Rizik:** visok. Pravilo 14 (PRODUCT §5) kaže da se potvrđena pravila zadatka ne proširuju, pa viša razina ide samo kao nova verzija (odluka 1). Pravilo 14 je usklađeno (D-340).
 
 ## 4. Dovršavanje postojećeg (2a, 2b, 2c)
 
@@ -187,7 +187,7 @@ Zajedničko: samo činjenica uz mjesto u radu, vidi je student, bez ocjene i bez
 Zato „pretraga preko službenog sučelja” znači da Ductura povremeno preuzme javne podatke o člancima i pretražuje vlastiti popis.
 
 - **6a. Upit Srcu: otpada.** Dozvola za podatke o člancima nije potrebna, a Daniel je odlučio da se upit ne šalje.
-- **6b. Pretraga iz uređivača: za pilot.** Student upiše temu, a rezultat vodi na zapis na Hrčku. Preuzimaju se samo naslov, autori, časopis, godina i poveznica, bez punog teksta. Studentov upit ne ide izvan Ducture.
+- **6b. Pretraga iz uređivača: za pilot.** Plan je u [HRCAK-PRETRAGA.md](HRCAK-PRETRAGA.md). Student upiše temu, a rezultat vodi na zapis na Hrčku. Preuzimaju se samo naslov, autori, časopis, godina i poveznica, bez punog teksta. Studentov upit ne ide izvan Ducture.
   - **Korist:** hrvatski izvori bez izlaska iz rada; danas uređivač samo otvara vanjsku pretragu.
   - **Veličina:** L. **Server:** da, kritično: preuzimanje, popis i ruta. **Prototip:** da, dodavanje izvora.
   - **Rizik:** srednji. Smije se graditi, ali ostaje isključena dok DPIA nije gotova (uvjet iz Danielova naloga).
