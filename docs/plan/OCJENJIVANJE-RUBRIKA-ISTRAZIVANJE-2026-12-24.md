@@ -43,7 +43,7 @@ Izvori: pregled-implementacije-2026-12-23.md, plan-do-kraja-2026-12-23.md, provj
 
 ### 1.4 Ocjena područja
 
-Predaja i ocjenjivanje ocijenjeni su s 21 posto, 7 stavki, u pregledu 2026-12-23. To je među najslabijim područjima. Plan do kraja stavlja rubriku dostupnu nastavniku i ocjenu vidljivu studentu u fazu 1, do kraja siječnja 2027., kao uvjet za ERF i prodaju. Ovaj dokument taj redoslijed zadržava i razrađuje.
+Predaja i ocjenjivanje ocijenjeni su s 21 posto, 7 stavki, u pregledu 2026-12-23. To je među najslabijim područjima. Plan do kraja stavlja rubriku dostupnu nastavniku i ocjenu vidljivu studentu u fazu 1, do kraja siječnja 2027., kao uvjet za prodaju. Ovaj dokument taj redoslijed zadržava i razrađuje.
 
 ### 1.5 Specifikacija koja već postoji
 
@@ -291,7 +291,7 @@ Krugovi 1 do 6 su u ovom odjeljku. Krugovi 7 do 16 nastavljaju numeraciju u odje
 
 Ljetni semestar počinje krajem veljače 2027. Pilot zato ne može čekati proljeće za jezgru. Jezgra mora raditi prije početka semestra, a funkcije tijekom pilota dolaze dok studenti pišu, ne dok nastavnik ocjenjuje prvi put.
 
-### F0, odmah do kraja siječnja 2027., blokira ERF i prodaju
+### F0, odmah do kraja siječnja 2027., blokira prodaju
 
 Funkcije: 1, 2, 3, 5, 6, 8, 9, 12, 13, 14, 15, 23, 44.
 Uvjet gotovo: cijeli tok na stagingu bez greške. Demo nastavnik s kolegijima, rubrika s kriterijima, student piše, predaje uz deklaraciju, blokada ispod minimuma radi, nastavnik boduje po rubrici, sprema nacrt, objavljuje, student vidi bodove po kriteriju i povratnu informaciju, odjava radi.

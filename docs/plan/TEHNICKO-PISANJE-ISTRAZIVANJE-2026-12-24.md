@@ -1,6 +1,6 @@
 # Tehničko pisanje za Ducturu, detaljno istraživanje, 24.12.2026.
 
-Formule vizualno s LaTeX-om iza, crteži verzionirani, tablice i grafovi vezani uz podatke, potrebe GFOS-a i tehničkih fakulteta općenito.
+Formule vizualno s LaTeX-om iza, crteži verzionirani, tablice i grafovi vezani uz podatke, potrebe građevine i tehničkih fakulteta općenito.
 
 Ukupno 260 funkcija: prvih 60 u poglavlju 11, 136 funkcija TEH-61 do TEH-196 u 8 produktivnih krugova proširenja u poglavlju 16 i 64 nove funkcije TEH-197 do TEH-260 u krugovima 10 do 13 u poglavlju 17. Deveti krug bio je zasićenje unutar kutova krugova 1 do 8, ne dokaz da novih kutova nema. Četrnaesti krug ponavlja test zasićenja nakon drugog proširenja i opet ne daje novu funkciju.
 
@@ -8,7 +8,7 @@ Ukupno 260 funkcija: prvih 60 u poglavlju 11, 136 funkcija TEH-61 do TEH-196 u 8
 
 - Za odluku danas: sažetak, stanje i faza 0 i 1.
 - Za gradnju: model elementa, pravila po vrsti elementa i uvjeti gotovo po fazama.
-- Za prodaju tehničkom fakultetu: poglavlje GFOS i matrica, bez tvrdnje da je sve gotovo.
+- Za prodaju tehničkom fakultetu: poglavlje o građevini i matrica, bez tvrdnje da je sve gotovo.
 - Za širinu nakon pilota: poglavlje 16, krugovi 1 do 8, svaka funkcija s fazom. Krug 9 objašnjava zasićenje unutar tih kutova i što se namjerno ne gradi.
 - Za drugo proširenje: poglavlje 17, krugovi 10 do 13, TEH-197 do TEH-260. Novi kutovi su namjera prije rezultata, zahtjevi i verifikacija, kvaliteta mjerenja i fizički uzorak, sustav i regulativa te strojna interoperabilnost i hrvatski javni podaci. Krug 14 je novi test zasićenja.
 
@@ -16,14 +16,14 @@ Granice: bez postotka AI i bez presude o plagijatu, student vidi isti zapis kao 
 
 ## 1. Sažetak i preporuka
 
-Tehničko pisanje nije dodatak editoru nego uvjet ulaska na tehničke fakultete. Dekan GFOS-a Hrvoje Krstić pitao je 18.12.2026. točno to: matematičke formule, tablice, grafikone i slike nacrta, uvoz i izvoz Word, PDF i LaTeX, podatke, AAI@EduHr i ISVU, cijenu i pilot. Daniel je 22.12.2026. odobrio smjer iz Scribe primjera: formula se piše vizualno kako izgleda, editor iza čuva LaTeX, a tehnički crtež pomiče se povlačenjem točke i svaka promjena ostaje obična verzionirana izmjena.
+Tehničko pisanje nije dodatak editoru nego uvjet ulaska na tehničke fakultete. Građevinski rad traži matematičke formule, tablice, grafikone i slike nacrta te uvoz i izvoz Word, PDF i LaTeX. Daniel je 22.12.2026. odobrio smjer iz Scribe primjera: formula se piše vizualno kako izgleda, editor iza čuva LaTeX, a tehnički crtež pomiče se povlačenjem točke i svaka promjena ostaje obična verzionirana izmjena.
 
 Preporuka u jednoj rečenici: svaki tehnički element, formula, tablica, graf, crtež i slika, postaje element s identitetom, izvorom, natpisom, oznakom za pozivanje, deklaracijom podrijetla i verzijama, a vizualno uređivanje uvijek piše natrag u izvor koji se može izvesti, usporediti i reproducirati.
 
 Redoslijed vrijednosti:
 
 1. Vizualna formula s LaTeX-om iza, numeriranje i pozivanje u tekstu. Najveća svakodnevna korist, zrela MIT biblioteka postoji.
-2. SVG nacrt oštar pri zumiranju, veće granice slika i uvoza, komentar mentora na točku nacrta, usporedba dvije verzije nacrta. To je GFOS prag.
+2. SVG nacrt oštar pri zumiranju, veće granice slika i uvoza, komentar mentora na točku nacrta, usporedba dvije verzije nacrta. To je prag za građevinu.
 3. Tablica iz Excela i CSV-a s vrijednostima i zapisom formule, graf vezan uz tablicu. Student računa u Excelu, Ductura ne mora postati Excel, ali mora pošteno nositi rezultat i formulu iza njega.
 4. Proračun kao niz koraka s jedinicama, provjera dimenzije kao pomoć, ne ocjena.
 5. Crtež povlačenjem točaka na vlastitoj SVG sceni s izvozom u TikZ i SVG. Ne počinjati kompiliranjem tuđeg TikZ koda na poslužitelju.
@@ -37,7 +37,7 @@ Drugo proširenje u poglavlju 17 također ne mijenja redoslijed faza 0 do 5. Naj
 
 ## 2. Stanje iz mape funkcije, što postoji i što je plan
 
-Izvori: sastanci/gfos-krstic-analiza-odgovor.md od 18.12.2026. s provjerom koda, funkcije/plan-gfos-do-ponedjeljka-2026-12-21.md, funkcije/scribe-formule-crtezi-2026-12-22.md, funkcije/editor-istrazivanje-2026-12-24.md, funkcije/plagijat-kod-formule-nalaz.md i plagijat-slike-tablice-podaci-nalaz.md od 17.12.2026. Ovo istraživanje nije svježa provjera koda ni staginga 24.12., stanje je kako je zapisano u tim dokumentima.
+Izvori: funkcije/scribe-formule-crtezi-2026-12-22.md, funkcije/editor-istrazivanje-2026-12-24.md, funkcije/plagijat-kod-formule-nalaz.md i plagijat-slike-tablice-podaci-nalaz.md od 17.12.2026. Ovo istraživanje nije svježa provjera koda ni staginga 24.12., stanje je kako je zapisano u tim dokumentima.
 
 | Element | Stanje zapisano | Granica |
 |---|---|---|
@@ -53,13 +53,13 @@ Izvori: sastanci/gfos-krstic-analiza-odgovor.md od 18.12.2026. s provjerom koda,
 
 Zaključak stanja: temelj postoji za tekstualni seminar i jednostavan proračun, ali tehnički rad puca na četiri mjesta: vizualni unos formule, oštar nacrt, veličina datoteka i izvoz koji nosi sve elemente. To su faza 0 i 1, ne kasniji ukras.
 
-## 3. GFOS potrebe, što tehnički rad stvarno sadrži
+## 3. Građevina, što tehnički rad stvarno sadrži
 
-### 3.1 Što je dekan tražio
+### 3.1 Teme koje tehnički fakultet pita
 
-Pet tema iz maila 18.12.2026.: tehnički rad s formulama, tablicama, grafikonima i slikama nacrta, uvoz i izvoz Word, PDF i LaTeX, pohrana i zaštita podataka i tko vidi rad, AAI@EduHr i ISVU, cijena, pilot i suradnja s drugim fakultetima. Daniel je 21.12.2026. sam odgovorio da cijena još nije određena i da konkretne informacije dolaze nakon sastanka s MZOM-om, odgovor se čeka. MZOM je sastanak odgodio zbog bolovanja i predložit će novi datum. Ništa u ovom dokumentu ne mijenja taj redoslijed i ništa se dekanu ne šalje bez Danielove odluke.
+Tehnički rad s formulama, tablicama, grafikonima i slikama nacrta, uvoz i izvoz Word, PDF i LaTeX, pohrana i zaštita podataka i tko vidi rad, AAI@EduHr i ISVU. Uklonjeno 24. 12. 2026.: imena, stanje razgovora s fakultetima i cijene ne objavljuju se. Puni zapis čuva vlasnik izvan javnog repozitorija.
 
-### 3.2 Kako izgleda pravi GFOS rad
+### 3.2 Kako izgleda pravi rad iz građevine
 
 Javni repozitorij GFOS-a pokazuje obrazac završnih i diplomskih radova građevine: proračun prema Eurokod normama, opterećenja snijega i vjetra, unutarnje sile, dimenzioniranje elemenata, granična stanja nosivosti i uporabljivosti, numerički model u programu kao što su Autodesk Robot Structural Analysis ili SCIA Engineer, crteži tlocrta, presjeka, pozicija i planova armature u AutoCAD-u, grafička dokumentacija uz tekst. Primjeri u izvorima: proračun čelične nadstrešnice, proračun drvenog krovišta s dijagramima unutarnjih sila, glavni projekt okvirne višekatne građevine s planovima armature. Datoteke gotovih radova u repozitoriju idu od oko 1,4 MB do 16,6 MB i 20,6 MB. To je gotov PDF, ne uvoz, ali pokazuje razmjer: granica uvoza od 2 MB i slike od 5 MB ne drži projektni rad s više nacrta.
 
@@ -321,7 +321,7 @@ Faza 1, siječanj 2027., vizualna formula: MathLive unos, paleta simbola, prebac
 
 Faza 2, siječanj do veljače, nacrt kao element: komentar na točku, usporedba verzija preklapanjem, verzionirani prilog DWG i DXF s prikazom, deklaracija nacrta, popis slika sam. Uvjet gotovo: dvije verzije tlocrta, razlika vidljiva, komentar na detalj spoja zatvoren novom verzijom, stara verzija dostupna.
 
-Faza 3, veljača do ožujka, proračun i podaci: lanac koraka s jedinicama i provjerom dimenzije, vezana vrijednost među koracima, citiranje norme, graf vezan uz tablicu s pogreškom mjerenja i opisom trenda, predlošci proračunskog, projektnog i laboratorijskog rada. Uvjet gotovo: cijeli GFOS tip rada, zadatak, opterećenja, koraci, tablica, graf, nacrt, provjera, zaključak, bez izlaska u Word, provjeren na pravom obliku rada, ne sintetičkom.
+Faza 3, veljača do ožujka, proračun i podaci: lanac koraka s jedinicama i provjerom dimenzije, vezana vrijednost među koracima, citiranje norme, graf vezan uz tablicu s pogreškom mjerenja i opisom trenda, predlošci proračunskog, projektnog i laboratorijskog rada. Uvjet gotovo: cijeli građevinski tip rada, zadatak, opterećenja, koraci, tablica, graf, nacrt, provjera, zaključak, bez izlaska u Word, provjeren na pravom obliku rada, ne sintetičkom.
 
 Faza 4, ožujak do travnja, crtež povlačenjem: vlastita SVG scena, točke, linije, strelice, oblici, tekst, mreža s hvatanjem, tehnički simboli struke, kote, slojevi, izvoz SVG, PNG i TikZ, replay crteža. Uvjet gotovo: statički sustav s osloncima, opterećenjem i kotama nacrtan povlačenjem na mobitelu i računalu, svaka promjena verzionirana, TikZ izvoz se kompilirana izvan Ducture bez greške.
 
@@ -337,21 +337,21 @@ Svaka faza: testovi, literalne slike zaslona iz aplikacije za prezentaciju, bez 
 2. SVG bez čišćenja je XSS rupa. Čišćenje na poslužitelju i siguran prikaz uvjet su faze 0, ne naknadni popravak.
 3. Licence: MathLive MIT, KaTeX MIT, SheetJS Apache 2.0, ExcelJS MIT, Vega-Lite BSD, ECharts Apache 2.0, Excalidraw MIT prolaze. tldraw, GeoGebra, Desmos, LibreDWG GPL, HyperFormula GPL ili komercijalna ne prolaze bez Danielove odluke i plaćene licence.
 4. Provjera dimenzije i zastarjela Excel formula su pomoć, ne ocjena. Sustav ne tvrdi da je proračun točan, mentor ocjenjuje.
-5. Vanjski programi Robot, SCIA i AutoCAD ostaju vani. Ductura nosi rezultate i odluke, ne solver i ne CAD. Reći to dekanu odmah, slabost bi bila otkriti na prvom prikazu.
+5. Vanjski programi Robot, SCIA i AutoCAD ostaju vani. Ductura nosi rezultate i odluke, ne solver i ne CAD. To reći odmah, slabost bi bila otkriti na prvom prikazu.
 6. AAI@EduHr i ISVU nisu odobreni ni gotovi, staging prijava je demo. Tehničko pisanje to ne mijenja.
-7. Cijena za GFOS nije određena i interne brojke modela nisu odobrene za citiranje. Ovaj dokument ne daje brojku za slanje.
+7. Cijena nije određena. Ovaj dokument ne daje brojku za slanje.
 8. Prototip provjere formula i tablica mjeren je na malom oglednom skupu istog autora. Pragovi se kalibriraju na pravim radovima istog kolegija u tihom pilotu, predložak zadatka i zadane formule obavezan su ulaz, inače pošteni radovi izgledaju prepisano.
 
 ## 15. Odluke za Daniela
 
 1. MathLive za vizualnu formulu i KaTeX za prikaz, vlastito numeriranje. Preporuka da, odluka Danielova.
 2. Vlastita SVG scena za crtež povlačenjem umjesto TikZ kompiliranja na poslužitelju i umjesto tldraw ili GeoGebra licence. Preporuka da.
-3. DWG samo verzionirani prilog s prikazom, uređivanje u CAD programu. Preporuka da, reći dekanu točno tako kad dođe red na odgovor.
+3. DWG samo verzionirani prilog s prikazom, uređivanje u CAD programu. Preporuka da.
 4. Živi Excel proračun ne graditi, vrijednost i zapis formule ulaze, zastarjela formula se označava. Preporuka da.
 5. Redoslijed faza 0 do 5 i što ulazi u pilot jezgru tehničkog rada, ostalo kasnije.
 6. Granice veličine slike i uvoza nakon mjerenja troška pohrane i brzine, brojku odlučuje Daniel.
 
-Poštena granica istraživanja: stanje je iz dokumenata mape funkcije i sastanci od 18. do 24.12.2026., tržište iz javnih izvora navedenih dolje, GFOS oblik rada iz javnog repozitorija i dekanovog maila kako je zapisan u analizi. Nije svježa provjera koda ni staginga danas i nije razgovor s GFOS nastavnicima. Sljedeći korak nije novi krug istraživanja nego faza 0 i test s pravim tehničkim radom.
+Poštena granica istraživanja: stanje je iz internih dokumenata do 24.12.2026., tržište iz javnih izvora navedenih dolje, oblik građevinskog rada iz javnog repozitorija. Nije svježa provjera koda ni staginga danas i nije razgovor s nastavnicima. Sljedeći korak nije novi krug istraživanja nego faza 0 i test s pravim tehničkim radom.
 
 ## 16. Proširenje u krugovima, funkcije 61 do 196
 
@@ -725,8 +725,6 @@ Okidač za novi krug nije mašta nego dokaz: fakultet u pilotu donese rad koji n
 
 Odluke za Daniela iz drugog proširenja, uz poglavlja 15 i 16: predregistracija namjere TEH-197 i zahtjev TEH-199 ulaze u pilot jezgru samo ako nastavnik pilota radi laboratorijski ili projektni rad, veraPDF i Pandoc ne ugrađuju se bez njegove i pravne odluke, LTI i repozitorijska pohrana čekaju ugovor, DWG i IFC ostaju samo prilog. Ništa od ovoga ne odgađa fazu 0 i 1.
 Interni:
-- sastanci/gfos-krstic-analiza-odgovor.md, 18.12.2026.
-- funkcije/plan-gfos-do-ponedjeljka-2026-12-21.md
 - funkcije/scribe-formule-crtezi-2026-12-22.md
 - funkcije/editor-istrazivanje-2026-12-24.md
 - funkcije/plagijat-kod-formule-nalaz.md, 17.12.2026.

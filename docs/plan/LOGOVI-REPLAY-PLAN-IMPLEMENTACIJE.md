@@ -44,7 +44,7 @@ Zaključak usporedbe: Verzije i dokaz nastanka najjače su područje aplikacije,
 ## 3. Kada, okvir
 
 - Sada do kraja 2026.: Daniel završava aplikaciju, pravi tok bez greške na stagingu. Ovaj plan se ne gradi preko pokvarenog toka.
-- Siječanj 2027.: ERF priprema i dogovor, neplaćena priprema, ugovor i račun tek nakon d.o.o. Logovi faza 1 i 2 mogu ići uz pripremu ako tok radi.
+- Siječanj 2027.: priprema pilota. Logovi faza 1 i 2 mogu ići uz pripremu ako tok radi.
 - Proljeće 2027.: faze 2 do 5, predregistrirani pilot, mjerenje praga znaka na pravim radovima uz ugovor.
 - Ljetni semestar 2027.: prvi formalni pilot. Pilot jezgra mora biti gotova prije, ne tijekom.
 - Nakon prvog plaćenog pilota: faza 6 proširenja, grupni i tehnički replay, agregati, standardi izvoza, arhiva.
@@ -68,7 +68,7 @@ Gotovo kad: prijava, pisanje, citat, komentar, predaja, ocjenjivanje, odjava pro
 
 ## 5. Faza 1, log i sesija, temelj evidencije
 
-Kada: siječanj 2027., uz ERF pripremu. Funkcije istraživanja s oznakom faza 1, popis u prilogu.
+Kada: siječanj 2027., uz pripremu pilota. Funkcije istraživanja s oznakom faza 1, popis u prilogu.
 
 Radi se:
 1. Vrste događaja iz detaljne razrade, 17 vrsta, u postojećem logu radnji. Događaj je nepromjenjiva činjenica: tko, što, kada, sesija, odlomak, verzija sheme.

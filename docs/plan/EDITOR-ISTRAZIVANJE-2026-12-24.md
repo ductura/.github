@@ -145,7 +145,7 @@ Faza 3, veljača do ožujka: pisanje. Kostur, bilješke i izvori, zapao sam, rev
 
 Faza 4, ožujak do travnja: znak i pravila. Validacija signala, proračun lažnih znakova, objašnjenje studenta, dvofazno zatvaranje, AI razine u sučelju.
 
-Faza 5, travanj do svibnja: pilot jezgra. ERF oblik, grupni doprinos spojen, Nastava uživo osnovna, pristupačnost provjerena, test s pravim profesorima i studentima.
+Faza 5, travanj do svibnja: pilot jezgra. Oblik prvog fakulteta, grupni doprinos spojen, Nastava uživo osnovna, pristupačnost provjerena, test s pravim profesorima i studentima.
 
 Faza 6, pilot i nakon plaćenog pilota: živo istodobno uređivanje, slijepo ocjenjivanje, moderacija, žalba, mobilni klijent, proširenja po fakultetima.
 
