@@ -13,7 +13,7 @@ Mijenja se samo kroz PR u ovom repozitoriju. U `main` ulazi tek na Danielov „S
 
 Pilot na fakultetu s probom stvarnog toka **22. 2. 2027.**: student piše u editoru Ducture → verzije se sinkroniziraju i potvrđuju na poslužitelju → predaja → nastavnik vidi predaju, komentira i daje povratnu informaciju; ocjena se upisuje u Merlinu (NF-5, PG-10). Samo izmišljeni podaci do pravnog mišljenja i DPIA.
 
-**Opseg pilota (Daniel 24. 11.: „sve što je sada u pilotu ostaje u pilotu”):** opseg se ne smanjuje. Mijenja se samo redoslijed (odjeljak 5). U pilot ne ulazi ništa novo; nove ideje idu na popis „nakon pilota” u [`PRIJEDLOZI-2411.md`](PRIJEDLOZI-2411.md).
+**Opseg pilota (Daniel 24. 11.: „sve što je sada u pilotu ostaje u pilotu”):** opseg se ne smanjuje. Mijenja se samo redoslijed (odjeljak 5). U pilot ne ulazi ništa novo; nove ideje idu na popis „nakon pilota” u [`PRIJEDLOZI-2411.md`](PRIJEDLOZI-2411.md). Iznimka (Daniel 24. 12. 2026.: „Sve ide u pilot”): stavke označene „za pilot” u [`NOVE-FUNKCIJE-2.md`](NOVE-FUNKCIJE-2.md); kontrolne točke iz odjeljka 4 ostaju iste.
 
 ## 2. Gdje živi kod
 

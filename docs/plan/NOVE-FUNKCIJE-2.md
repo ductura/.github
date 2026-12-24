@@ -1,28 +1,28 @@
-# Nove funkcije, drugi krug: popis za odluku (PRIJEDLOG)
+# Nove funkcije, drugi krug: popis za odluku (ODLUČENO)
 
-**Stanje 24. 12. 2026.** Danielov nalog od istog dana: provjeriti šest prijedloga i složiti popis za odluku. Ovo je samo dokument. Ništa se ne gradi dok Daniel ne označi stavku i dok orkestrator od nje ne napravi zadatak. Oblik stavke je iz [NOVE-FUNKCIJE.md](NOVE-FUNKCIJE.md).
+**Odlučeno 24. 12. 2026.** Daniel: „Sve ide u pilot.” Upit Srcu o Hrčku nije potreban. Ovo je samo dokument: gradnja počinje kad orkestrator od stavke napravi zadatak, a vidljiva promjena ide prvo u prototip. Oblik stavke je iz [NOVE-FUNKCIJE.md](NOVE-FUNKCIJE.md).
 
 ## 1. Popis za odluku
 
-Dovoljan je odgovor u jednom retku, na primjer: „1a, 3 za pilot; 2c ne; ostalo nakon pilota”.
+☒ je Danielova odluka. Stupac „Preporuka” ostaje kao zapis onoga što je bilo predloženo.
 
 | # | Stavka | Veličina | Server | Preporuka | Za pilot | Nakon pilota | Ne |
 |---|---|---|---|---|---|---|---|
-| 1a | Fakultet vidi samo svoje pravilo o AI-ju; bez pravila ne vidi FPZG-ovo | M | da | **za pilot** | ☐ | ☐ | ☐ |
-| 1b | Upis pravila za FOI, ERF, FESB i ostale iz odjeljka 3 | M | ne, samo podaci | nakon pilota | ☐ | ☐ | ☐ |
-| 1c | Nastavnik ili mentor odobrava višu razinu za jedan rad | L | da, kritično | nakon pilota | ☐ | ☐ | ☐ |
-| 2a | Provjera postojanja literature: spojiti | S | ne, ruta postoji | **za pilot**; prema #2083 već odobreno 24. 12. | ☐ | ☐ | ☐ |
-| 2b | Statistika u tablici: spojiti | M | ne | nakon pilota | ☐ | ☐ | ☐ |
-| 2c | Kartice za obranu: spojiti u postojeću „Pripremu za obranu” | S | ne | nakon pilota | ☐ | ☐ | ☐ |
-| 3 | Klik na citat otvara izvor i najbliže odlomke iz PDF-a | M | ne | nakon pilota | ☐ | ☐ | ☐ |
-| 4a | Prijavljena statistika: p-vrijednost i stupnjevi slobode | M | ne | nakon pilota | ☐ | ☐ | ☐ |
-| 4b | Zbrojevi u tablicama i tekstu | M | ne | nakon pilota | ☐ | ☐ | ☐ |
-| 4c | Hipoteze kroz rad, dopuna postojećeg | S | ne | nakon pilota | ☐ | ☐ | ☐ |
-| 5 | Citati i brojevi kojih u novoj verziji nema | M | citati: možda | nakon pilota | ☐ | ☐ | ☐ |
-| 6a | Hrčak: upit Srcu o uvjetima, bez koda | S | ne | **sada, ako odobriš slanje** | ☐ | ☐ | ☐ |
-| 6b | Hrčak: pretraga iz uređivača | L | da, kritično | nakon pilota, poslije DPIA | ☐ | ☐ | ☐ |
+| 1a | Fakultet vidi samo svoje pravilo o AI-ju; bez pravila ne vidi FPZG-ovo | M | da | **za pilot** | ☒ | ☐ | ☐ |
+| 1b | Upis pravila za FOI, ERF, FESB i ostale iz odjeljka 3 | M | ne, samo podaci | nakon pilota | ☒ | ☐ | ☐ |
+| 1c | Nastavnik ili mentor odobrava višu razinu za jedan rad | L | da, kritično | nakon pilota | ☒ | ☐ | ☐ |
+| 2a | Provjera postojanja literature: spojiti | S | ne, ruta postoji | **za pilot**; prema #2083 već odobreno 24. 12. | ☒ | ☐ | ☐ |
+| 2b | Statistika u tablici: spojiti | M | ne | nakon pilota | ☒ | ☐ | ☐ |
+| 2c | Kartice za obranu: spojiti u postojeću „Pripremu za obranu” | S | ne | nakon pilota | ☒ | ☐ | ☐ |
+| 3 | Klik na citat otvara izvor i najbliže odlomke iz PDF-a | M | ne | nakon pilota | ☒ | ☐ | ☐ |
+| 4a | Prijavljena statistika: p-vrijednost i stupnjevi slobode | M | ne | nakon pilota | ☒ | ☐ | ☐ |
+| 4b | Zbrojevi u tablicama i tekstu | M | ne | nakon pilota | ☒ | ☐ | ☐ |
+| 4c | Hipoteze kroz rad, dopuna postojećeg | S | ne | nakon pilota | ☒ | ☐ | ☐ |
+| 5 | Citati i brojevi kojih u novoj verziji nema | M | citati: možda | nakon pilota | ☒ | ☐ | ☐ |
+| 6a | Hrčak: upit Srcu o uvjetima, bez koda | S | ne | otpada: Hrčkova pravila već daju odgovor (odjeljak 8) | ☐ | ☐ | ☒ |
+| 6b | Hrčak: pretraga iz uređivača | L | da, kritično | nakon pilota, poslije DPIA | ☒ | ☐ | ☐ |
 
-**Zašto je gotovo sve „nakon pilota”:** [PLAN.md](PLAN.md) §1 kaže da u pilot ne ulazi ništa novo, a rok funkcija 15. 1. 2027. se ne pomiče. Oznaka „za pilot” na novoj stavki je iznimka od tog pravila. Stavka 1a nije nova: to su zadaci FAK-10-SRV i FAK-10, ovdje samo preciznije opisani.
+**Rokovi:** odluka je iznimka od pravila da u pilot ne ulazi ništa novo ([PLAN.md](PLAN.md) §1). Kontrolne točke iz PLAN.md §4 se ne mijenjaju. Što ne stigne do 22. 2. 2027., isporučuje se tijekom pilota, kao i ostale stavke. Redoslijed određuje orkestrator. Stavka 1a nije nova: to su zadaci FAK-10-SRV i FAK-10, ovdje samo preciznije opisani.
 
 **Samo zapisano, za poslije pilota:**
 
@@ -94,7 +94,7 @@ Jedan zapis po fakultetu, s verzijom i datumom od kojeg vrijedi:
 
 Svaki podatak bez članka, točke ili naslova poglavlja ostaje prazan. Prazno polje prikazuje se kao „fakultet to nije propisao”.
 
-Server danas ima tri provedbe: zabranjeno, djelomično dopušteno i potiče se. Prijedlog: 0 je zabranjeno, 1 do 3 djelomično dopušteno, 4 potiče se. Za 4 treba Danielova potvrda (pitanje 2), jer „integrirana uporaba” ne znači nužno da je fakultet potiče.
+Server danas ima tri provedbe: zabranjeno, djelomično dopušteno i potiče se. Prijedlog: 0 je zabranjeno, 1 do 3 djelomično dopušteno. I 4 je djelomično dopušteno dok fakultet sam ne odredi drukčije (odluka 2), jer „integrirana uporaba” ne znači nužno da je fakultet potiče.
 
 ### 1a. Fakultet vidi samo svoje pravilo
 
@@ -116,7 +116,7 @@ Server danas ima tri provedbe: zabranjeno, djelomično dopušteno i potiče se. 
 - **Opis:** student može zatražiti, ali dopuštenje daje samo nastavnik ili mentor, uz razinu, svrhu i opseg. Gdje fakultet traži i katedru ili vijeće, mentor upisuje i njihovu odluku. Odobrenje ulazi u izjavu.
 - **Korist:** FOI i ERF ovo izričito propisuju za završne i diplomske radove.
 - **Veličina:** L. **Server:** da, kritično: nova ruta, prava i trag. **Prototip:** da, mentorstvo i izjava.
-- **Rizik:** visok. Pravilo 14 (PRODUCT §5) kaže da se potvrđena pravila zadatka ne proširuju. Vidi pitanje 1.
+- **Rizik:** visok. Pravilo 14 (PRODUCT §5) kaže da se potvrđena pravila zadatka ne proširuju, pa viša razina ide samo kao nova verzija (odluka 1). Prije gradnje treba uskladiti tekst pravila 14.
 
 ## 4. Dovršavanje postojećeg (2a, 2b, 2c)
 
@@ -181,21 +181,22 @@ Zajedničko: samo činjenica uz mjesto u radu, vidi je student, bez ocjene i bez
 
 - `robots.txt` Hrčka svim programima zabranjuje `/pretraga`. Automatska pretraga preko te stranice zato otpada.
 - Službeno sučelje OAI-PMH (`https://hrcak.srce.hr/oai/`) radi, ali služi skupnom preuzimanju zapisa i nema pretragu po naslovu.
-- Uvjeti za automatizirani pristup nisu nađeni.
+- [Hrčkova pravila korištenja](https://hrcak.srce.hr/politike) dopuštaju korištenje metapodataka u bilo kojem mediju **bez prethodne dozvole**. Uvjeti su poveznica na zapis i izvor „Hrčak - Portal hrvatskih znanstvenih i stručnih časopisa”.
+- Za preuzimanje **cijelih radova** radi pretraživanja Hrčak traži prethodnu obavijest e-poštom. To ovdje nije potrebno jer se radovi ne preuzimaju.
 
 Zato „pretraga preko službenog sučelja” znači da Ductura povremeno preuzme javne podatke o člancima i pretražuje vlastiti popis.
 
-- **6a. Upit Srcu.** Jedno pismo: smije li se to, koliko često, uz koji navod izvora i nudi li Srce pretragu. To je dio stavke Z05. Veličina S, bez koda i bez utjecaja na prototip. Tekst šalje Daniel ili se šalje uz njegovo odobrenje. Rizik: nema.
-- **6b. Pretraga iz uređivača.** Student upiše temu, a rezultat vodi na zapis na Hrčku. Preuzimaju se samo naslov, autori, časopis, godina i poveznica, bez punog teksta. Studentov upit ne ide izvan Ducture.
+- **6a. Upit Srcu: otpada.** Dozvola za podatke o člancima nije potrebna, a Daniel je odlučio da se upit ne šalje.
+- **6b. Pretraga iz uređivača: za pilot.** Student upiše temu, a rezultat vodi na zapis na Hrčku. Preuzimaju se samo naslov, autori, časopis, godina i poveznica, bez punog teksta. Studentov upit ne ide izvan Ducture.
   - **Korist:** hrvatski izvori bez izlaska iz rada; danas uređivač samo otvara vanjsku pretragu.
   - **Veličina:** L. **Server:** da, kritično: preuzimanje, popis i ruta. **Prototip:** da, dodavanje izvora.
-  - **Rizik:** srednji. Uvjeti: odgovor Srca, zatim DPIA, tek onda uključivanje. Do tada je funkcija isključena.
+  - **Rizik:** srednji. Smije se graditi, ali ostaje isključena dok DPIA nije gotova (uvjet iz Danielova naloga).
 
-## 9. Pitanja za Daniela
+## 9. Danielove odluke od 24. 12. 2026.
 
-1. **Uz 1c:** smije li mentor povisiti razinu nakon što je student potvrdio pravila? Predlažem da smije, samo kao nova verzija koju student ponovno potvrdi i koja ne vrijedi unatrag.
-2. **Uz 1a:** je li razina 4 na serveru „potiče se” ili „djelomično dopušteno”? Predlažem „djelomično dopušteno” dok fakultet sam ne odredi drukčije.
-3. **Uz 6a:** smije li se upit poslati Srcu?
+1. **Uz 1c:** mentor smije povisiti razinu nakon što je student potvrdio pravila, ali samo kao novu verziju koju student ponovno potvrdi. Ne vrijedi unatrag.
+2. **Uz 1a:** razina 4 je na serveru „djelomično dopušteno” dok fakultet sam ne odredi drukčije.
+3. **Uz 6a:** upit Srcu se ne šalje.
 
 ## 10. Izvan prijedloga
 
