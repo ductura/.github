@@ -8,7 +8,7 @@ Ovaj repo nema vlastitih pravila rada. `AGENTS.md` i `CLAUDE.md` su tanki adapte
 
 ## CI
 
-`.github/workflows/ci.yml` poziva zajedničke workflowe iz [ductura/.github](https://github.com/ductura/.github) punim SHA-om. Obvezni status je `ci-ok`.
+`.github/workflows/ci.yml` poziva zajedničke workflowe iz [ductura/zajednicke-provjere](https://github.com/ductura/zajednicke-provjere) punim SHA-om. Obvezni status je `ci-ok`.
 
 ## Rizik
 

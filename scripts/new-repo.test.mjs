@@ -85,11 +85,11 @@ for (const [preset, expected] of [
     const uses = [...ci.matchAll(/uses: (\S+) # (\S+)/g)];
     assert.ok(uses.length >= 3);
     for (const [, ref, label] of uses) {
-      assert.match(ref, new RegExp(`^ductura/\\.github/\\.github/workflows/[a-z-]+\\.yml@${SHA}$`));
+      assert.match(ref, new RegExp(`^ductura/zajednicke-provjere/\\.github/workflows/[a-z-]+\\.yml@${SHA}$`));
       assert.equal(label, "ci-v1");
     }
     for (const [, ref] of uses)
-      assert.ok(readdirSync(join(ROOT, ".github/workflows")).includes(ref.split("/").pop().split("@")[0]), ref);
+      assert.ok(SHARED.includes(ref.split("/").pop().split("@")[0]), ref);
     const jobs = [...ci.matchAll(/^  ([a-z-]+):$/gm)].map((m) => m[1]);
     const ciOk = ci.slice(ci.indexOf("  ci-ok:"));
     assert.match(ciOk, /if: \$\{\{ always\(\) \}\}/);
@@ -103,15 +103,15 @@ for (const [preset, expected] of [
   });
 }
 
+// The workflows of ductura/zajednicke-provjere that a generated ci.yml may call.
+const SHARED = ["ci-node.yml", "ci-ok.yml", "dependency-review.yml", "secret-scan.yml"];
+
 test("node CI can read @ductura/* from GitHub Packages: caller grants packages: read, ci-node authenticates", () => {
   const ci = renderRepo(OPTS).get(".github/workflows/ci.yml");
   const nodeJob = ci.slice(ci.indexOf("  node:"), ci.indexOf("  secret-scan:"));
   assert.match(nodeJob, /permissions: \{ contents: read, packages: read \}/);
   assert.equal(renderRepo(OPTS).get(".npmrc"), "@ductura:registry=https://npm.pkg.github.com\n");
-  const ciNode = readFileSync(join(ROOT, ".github/workflows/ci-node.yml"), "utf8");
-  assert.match(ciNode, /^permissions:\n  contents: read\n  packages: read(?: #[^\n]*)?\n/m);
-  assert.match(ciNode, /registry-url: https:\/\/npm\.pkg\.github\.com\n\s+scope: "@ductura"/);
-  assert.match(ciNode, /pnpm install --frozen-lockfile\n\s+env:\n\s+NODE_AUTH_TOKEN: \$\{\{ github\.token \}\}/);
+  // What ci-node.yml itself must keep is tested beside it, in ductura/zajednicke-provjere.
   // A caller that grants less than ci-node asks for fails to start, so every caller here must grant it too.
   for (const file of readdirSync(join(ROOT, ".github/workflows"))) {
     const text = readFileSync(join(ROOT, ".github/workflows", file), "utf8");
