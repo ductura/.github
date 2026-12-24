@@ -101,7 +101,7 @@ Izvori: [prosemirror vodič, suradnja](https://prosemirror.net/docs/guide/#colla
 | Čitač zaslona | Dolazak i odlazak te „Ana mijenja ovaj odlomak” najavljuju se mirno, najviše jednom u 10 s i nikad sadržaj. Tuđa promjena ne pomiče fokus ni čitanje. Popis prisutnih dostupan je tipkovnicom |
 | Mobitel | Samo inicijali u traci i crta s imenom pri dodiru. Tuđi unos iznad ne smije pomaknuti redak koji pišem |
 | Nastavnik uživo | Vidi zadnje prihvaćeno stanje zajedničkog rada. Ne vidi tko je prisutan ni pokazivače |
-| Reprodukcija po osobi | Uz svaku promjenu ime člana i filtar „Prikaži promjene: svi / Ana / Ivo”. Trake abecedno, bez zbroja, postotka, trajanja i poretka |
+| Reprodukcija po osobi | Samo za nastavnika; član tima vidi popis promjena (D-342). Uz svaku promjenu ime člana i filtar „Prikaži promjene: svi / Ana / Ivo”. Trake abecedno, bez zbroja, postotka, trajanja i poretka |
 | Predaja za grupu | Prije klika: „Predaje se rad cijelog tima.” Ako netko još piše ili ima nepotvrđeno, predaja nabroji imena i ponudi „Pričekaj” ili „Predaj ono što je spremljeno”. Nakon predaje svima se zaključava, a tko nije stigao ima svoj tekst sačuvan. Tuđa nepotpunost ne sprječava predaju (pravilo 11) |
 
 ## 8. Odluke i pravila koja se diraju
@@ -116,8 +116,8 @@ Izvori: [prosemirror vodič, suradnja](https://prosemirror.net/docs/guide/#colla
 | `docs/ARCHITECTURE.md` (retci o D-34 i „Yjs i pisanje više autora”), `FEATURES.md` S-12, `PROGRAM.md` | Jedan pisač, izvan pilota | Uskladiti s odlukom |
 | D-24, D-96 | Odsječak do 30 s i do 2 MiB, bez vremena finijeg od minute | Bez promjene |
 | D-56, D-143, D-239 | Reprodukcija prikazuje redoslijed; vrijeme samo za brzinu prikaza | Bez promjene. Prisutnost i pokazivači se **ne** spremaju |
-| D-142, pravila 5 i 7 | Nastavnik i student vide isto | Bez promjene. Prikaz promjena po osobi mora biti isti članovima i nastavniku |
-| PRODUCT §3 | Student ne smije „vidjeti tuđe radove ili tuđu evidenciju” | Dopisati iznimku: sadašnji član vidi zajednički rad i njegov zapis (kod to već dopušta) |
+| D-142, pravila 5 i 7 | Nastavnik i student vide isto | **Iznimka D-342** za zajednički rad: reprodukciju vidi samo nastavnik. Popis promjena po osobi isti je članovima i nastavniku |
+| PRODUCT §3 | Student ne smije „vidjeti tuđe radove ili tuđu evidenciju” | Dopisati iznimku: sadašnji član vidi zajednički rad i popis promjena s autorom i minutom, bez reprodukcije, ritma i obrisanog teksta drugih (D-342) |
 | Pravilo 6 i 14 | Student prije rada zna što se vidi | Obavijest danas kaže da članovi vide promjene. Dopisati prisutnost i pokazivače; tko je već potvrdio staru obavijest, taj se zadatak ne mijenja |
 | Pravilo 8 | Svaka promjena ima autora | Vrijedi. Autor danas nije u potpisanoj potvrdi, samo u bazi; to rješava IP-13 |
 | Pravilo 10 | Zapis bez mreže ostaje tako označen | Vrijedi i nakon premještanja, uz izvornu minutu |
@@ -140,8 +140,8 @@ Oko 400 redaka po PR-u. „U” = mijenja ugovor, „M” = migracija.
 | **IP-10** | srv | Javljanje promjena bez stalnog ispitivanja: jedna otvorena veza s poslužitelja prema pregledniku, uz povratak na ispitivanje; radi s više instanci | IP-6 | kriticno | Promjena stiže do drugog člana unutar 2 s; uklonjenom članu veza se zatvara; za šestero pisaca ponovno izmjeren prag od 95 posto do 2 s; objava nove verzije ne gubi promjene. Razlog: 200 osoba s iste mreže uz jedno ispitivanje u sekundi doseže današnjih 12 000 zahtjeva u minuti (`institution-policy.ts:42, 71`) | da / da |
 | **IP-11** | srv, pa web | Prisutnost i pokazivači; kratkotrajni podaci | IP-10 | kriticno (srv), obicno (web) | Nestaju za 30 s; ne postoje u izvozu, evidenciji ni zapisima; nastavnik ih ne dobiva | da / da |
 | **IP-12** | web | Poništavanje samo svojih promjena, čitač zaslona, tipkovnica, mobitel | IP-8, IP-11 | obicno | Poništi nikad ne briše tuđi tekst; axe bez nalaza; provjera na 360 px i s jednim čitačem zaslona | ne / ne |
-| **IP-13** | srv | Autor uz svaku promjenu u reprodukciji i sesije po osobi; popis autora vezan otiskom uz predaju i izvoz | IP-6 | kriticno | Provjera bez mreže otkriva zamijenjenog autora; stare predaje i izvozi čitaju se kao prije | da / da |
-| **IP-14** | web | Reprodukcija s imenima i filtrom po osobi, isti prikaz nastavniku i članovima | IP-13 | obicno | Isti rad daje isti prikaz objema stranama; nema zbroja, postotka ni poretka | ne / ne |
+| **IP-13** | srv | Autor uz svaku promjenu u reprodukciji i sesije po osobi; član tima reprodukciju zajedničkog rada ne može dohvatiti (D-342); popis autora vezan otiskom uz predaju i izvoz | IP-6 | kriticno | Provjera bez mreže otkriva zamijenjenog autora; stare predaje i izvozi čitaju se kao prije | da / da |
+| **IP-14** | web | Reprodukcija s imenima i filtrom po osobi, samo za nastavnika (D-342) | IP-13 | obicno | Nastavnik vidi tko je što pisao, a član tima samo popis promjena; nema zbroja, postotka ni poretka | ne / ne |
 | **IP-15** | srv + web, dva PR-a | Nastavnikov prikaz uživo iz zadnjeg prihvaćenog stanja; član više ne šalje cijeli dokument svake sekunde | IP-6 | kriticno | Dva člana pišu, prikaz ne skače unatrag; nakon predaje pokazuje predano | da / da |
 | **IP-16** | srv + web, dva PR-a | Predaja dok drugi pišu: popis nespremnih, zaključavanje svima, sačuvan zakašnjeli tekst | IP-8, IP-11 | kriticno | Predani tekst je točno prikazana revizija; kasna promjena nije ni predana ni izgubljena | ne / da |
 | **IP-17** | srv | Granice za dug rad: lanac, izvoz, noćna provjera i čuvanje kopija revizija prema brojkama iz IP-1 | IP-1 | kriticno | Timski rad najveće izmjerene duljine se predaje, izvozi i provjerava unutar roka od 30 s | ovisi / ovisi |

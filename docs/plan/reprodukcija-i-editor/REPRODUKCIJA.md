@@ -209,7 +209,7 @@ Ukupno 26: ima 6, dio 19, nema 0, provjeriti 1.
 
 **Što se dobije:** Vidi se tko je što pisao, a formule, tablice i crteži grade se korak po korak.
 
-**Gotovo kad:** Ovisi o istodobnom pisanju (IP-13, IP-14); obje strane vide isti prikaz bez zbroja i poretka.
+**Gotovo kad:** Ovisi o istodobnom pisanju (IP-13, IP-14); reprodukciju grupnog rada vidi nastavnik, a član tima samo popis promjena (D-342); nema zbroja ni poretka.
 
 Ukupno 3: ima 0, dio 2, nema 1, provjeriti 0.
 
