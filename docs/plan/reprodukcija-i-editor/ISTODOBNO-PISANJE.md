@@ -9,7 +9,7 @@ Ostaje jedan rad i jedan lanac evidencije, a **poslužitelj određuje redoslijed
 
 ## 2. Kako danas radi
 
-**Tko smije pisati.** Nastavnik bira način `shared_document`; tim ima 2 do 6 članova (`MIG 20261223260000_work_team_document.sql:51-52, 130-135`). Dokument tima je rad člana koji ga je prvi započeo, „nositelja” (`MIG 20261223380000_team_document_evidence.sql:7-13, 118-131`). Piše samo sadašnji član; provjera je pod bravom pri svakom slanju (isto, 464-481) i još jednom okidačem (173-198). Bivši član dobiva odgovor kao za tuđi rad.
+**Tko smije pisati.** Nastavnik bira način `shared_document`; tim ima 2 do 6 članova (`MIG 20261223260000_work_team_document.sql:51-52, 130-135`). Dokument tima je rad člana koji ga je prvi započeo, „nositelja” (`MIG 20261223380000_team_document_evidence.sql:7-13, 118-131`). Piše samo sadašnji član; provjera je pod bravom pri svakom slanju (isto, 464-481) i još jednom okidačem (173-198). Bivši član dobiva odgovor kao za tuđi rad. Zapise nastale dok je bio član zadržava (D-344).
 
 **Zapis evidencije.**
 - Editor bilježi svaki korak. Događaj se zatvara nakon 400 ms tišine, odsječak pokriva najviše 30 s (`ED/editor/capture.ts:56-62`).
