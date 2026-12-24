@@ -131,7 +131,7 @@ Odgovori na pitanja:
 1. Ocjena ostaje u Merlinu: PG-10 smjer (a), Ductura ne bilježi ocjenu; pregled kaže „Ocjenu upisujete u Merlin”.
 2. Nastavnik studentovo objašnjenje čita uz nalaz, u istom prikazu kao student (prva ponuđena mogućnost; Danielov odgovor „Smije ovo prov” orkestrator čita kao „smije, ovo prvo”).
 3. Prije pilota otvara se zadatak na poslužitelju za pitanje nastavnika i odgovor studenta uz izjavu (declaration-v1; NF-3 PR-20, NF-4 NZ-15, NF-5 PG-6).
-4. Nastavnik smije vidjeti ritam pisanja po dijelu teksta, uz napomenu da je to zapis o unosu, ne o autorstvu; ritam se briše najkasnije 30 dana nakon predaje.
+4. Nastavnik smije vidjeti ritam pisanja po dijelu teksta, uz napomenu da je to zapis o unosu, ne o autorstvu; ritam se briše zajedno s radom, a rok čuvanja određuje svaki fakultet (D-338).
 5. Pregled s oznakama podrijetla i podudaranja smije se izvesti i ispisati, uz upozorenje da datoteka sadrži tekst rada i ime studenta i uz zapis izvoza u dnevnik pristupa.
 
 Tehnička pitanja (orkestrator provjerava na SRV, ne traže Danielovu odluku): raspon po odsječku za kartu u tekstu (PG-2), sesije u zapisu ili popis „važna mjesta” (PG-5, D-239), čitanje objašnjenja uz nalaz (PG-7), „student je vidio” (PG-9), PDF sažetka i karte (PG-11).
