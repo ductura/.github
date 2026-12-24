@@ -3,6 +3,9 @@
 **Kanonski plan: [PLAN.md](PLAN.md)** — cilj, vrata, kontrolne točke, redoslijed i odluke na jednoj stranici.
 
 - [Detaljni plan i pravila](PLAN-MIGRACIJE.md)
+- [Najbolja reprodukcija i najbolji editor: plan svega, uz istodobno pisanje (ZADATAK)](PLAN-REPRODUKCIJA-I-EDITOR.md)
+- [Prijava AAI@EduHr i podaci iz ISVU-a: plan (ZADATAK)](PLAN-PRIJAVA-ISVU.md)
+- [Sigurnost, zaštita podataka i AI: zadaci iz odluka od 24. 12. 2026. (ZADATAK)](PLAN-SIGURNOST.md)
 - [Stanje (generirano)](STANJE.md)
 - [Arhiva](PLAN-ARHIVA.md)
 - [Zadaci iz istraživanja repoa (ISTR-1 do ISTR-6)](ISTRAZIVANJE-2511.md)
@@ -27,3 +30,5 @@ Kopije plana u drugim repozitorijima i kod orkestratora samo su snimke; uređuje
 - [Verita, Numeris i Replikata: plan v2, tablica i stranica za orkestratora (PRIJEDLOG)](verita-numeris-replikata/README.md)
 - [Arhitektura po ulogama: pregled i plan bez editora (PRIJEDLOG)](ARHITEKTURA-ULOGA.md)
 - [Fakultet se postavlja sam pri prijavi: pravila, citiranje i izgled (ZADATAK)](FAKULTET-AUTOMATSKI.md)
+- [Nove funkcije, drugi krug: što ide u pilot (ODLUČENO 24. 12. 2026.)](NOVE-FUNKCIJE-2.md)
+- [Pretraga Hrčka iz uređivača (PLAN, isključeno do DPIA)](HRCAK-PRETRAGA.md)

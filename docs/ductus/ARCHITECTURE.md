@@ -67,7 +67,7 @@ Modularni monolit u dva procesa (web i worker) nad istom bazom. Svaki modul ima 
 | --- | --- | --- |
 | `document` | Kanonski model dokumenta, validacija, normalizacija | Preneseno |
 | `sync` | Automat stanja spremanja, drain, backoff, konflikti, oporavak | Preneseno |
-| `journal` | Lokalna trajna pohrana, jedan pisač po dokumentu (Web Locks) | Preneseno; mijenja se: logički vezan uz korisnika (BACKEND §4.3) |
+| `journal` | Lokalna trajna pohrana, jedan pisač po dokumentu na istom uređaju (Web Locks) | Preneseno; mijenja se: logički vezan uz korisnika (BACKEND §4.3) |
 | `commit` | CAS commit revizije s idempotencijom | Preneseno protokolom; RPC se prepisuje i spaja s `reserve` (§5) |
 | `identity` | OIDC klijent prema AAI@EduHr, sesije u bazi, `current_actor()`, `withActor` | Novo (BACKEND §4.3) |
 | `authz` | `can(actor, action, object)`, izvršni referentni model ovlasti Ductusa | Novo (BACKEND §4.4) |
@@ -233,7 +233,7 @@ Lokalna osnovica B0.2 (`docs/spikes/B0.2.md`) pokazala je da CPU i memorija nisu
 - **Pogled na rad u nastajanju (D-06):** nastavnik ili mentor dobiva trenutno spremljeno stanje dokumenta kroz RPC koji provjerava odnos. Klijent provjerava novo stanje pollingom svakih 30 do 60 s; obavijest o novoj reviziji nastaje najviše jednom po P-03 prozoru (i po D-39 samo na kraju sesije; D-39 je potvrđena, a odnos s D-06 otvoren je u Owner queue, do odluke vrijedi D-06). Tipkanje se ne prenosi uživo. [ODLUČENO D-74]
 - **Komentari:** vezani uz raspon teksta preko sidra (preneseno iz `collaboration/anchor` u `pisac-editor`). Ako se tekst ispod sidra promijeni toliko da se sidro ne može pouzdano pronaći, komentar se prikazuje kao "sidro nije pouzdano", nikad na krivom mjestu.
 - **Prijedlozi:** spremaju se odvojeno od dokumenta (`suggestion`), pa ne stvaraju sukob s pisanjem studenta. Kad ga student prihvati, koraci prijedloga primjenjuju se kao nova revizija s autorom "nastavnik (prihvaćeni prijedlog)".
-- **Izravne izmjene (D-21, [ODLUČENO D-34, 11. 10. 2026.]):** izravna izmjena je prijedlog koji studentov klijent automatski primjenjuje, pa dokument uvijek ima jednog pisača; student može vratiti način na prijedloge. Prijedlog sprema poslužitelj pod nastavnikovom sesijom; studentov zapis nosi izvor „primijenjeni prijedlog” i oznaku prijedloga; poslužitelj uspoređuje primijenjeno s pohranjenim prijedlogom, a razliku bilježi kao studentovu promjenu. Mjesto u formatu zapisa rezervira se jednom, prije prve stvarne evidencije (BACKEND §4.1).
+- **Izravne izmjene (D-21, [ODLUČENO D-34, 11. 10. 2026.]):** izravna izmjena je prijedlog koji studentov klijent automatski primjenjuje, pa pojedinačni rad uvijek ima jednog pisača; student može vratiti način na prijedloge. U timskom radu smiju istodobno pisati svi sadašnji članovi (D-333), a prijedlog tada automatski primjenjuje samo jedan uređaj (IP-18), da se ne primijeni više puta. Prijedlog sprema poslužitelj pod nastavnikovom sesijom; studentov zapis nosi izvor „primijenjeni prijedlog” i oznaku prijedloga; poslužitelj uspoređuje primijenjeno s pohranjenim prijedlogom, a razliku bilježi kao studentovu promjenu. Mjesto u formatu zapisa rezervira se jednom, prije prve stvarne evidencije (BACKEND §4.1).
 - **Zahtjev za doradu (D-45, val 2):** pri prihvaćanju se sprema hash sidrenog raspona; ako se raspon kasnije promijeni, projekcija prikazuje "promijenjeno nakon prihvaćanja". Deterministički, bez AI-ja.
 - **Pripisivanje:** autor je dio svakog odsječka evidencije i određuje ga poslužitelj iz sesije.
 
@@ -340,7 +340,6 @@ Dopunjeno tablicom iz BACKEND §2.
 | PowerSync | Kad postoji stvarno offline stanje osim dokumenta |
 | Regionalne ćelije | Prva ustanova izvan EU-a |
 | Merlin (LTI 1.3) | Srce pristane registrirati alat, ili više od 3 kolegija |
-| Yjs i pisanje više autora | Grupni zadaci |
 
 ## 12. Preneseno iz `pisac-editor`
 

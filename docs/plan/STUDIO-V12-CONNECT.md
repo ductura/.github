@@ -409,5 +409,5 @@ Dodatak za Windows i macOS koji prati samo izričito odabrane datoteke i šalje 
 
 ## 10. Vlasnička radnja izvan V12
 
-- Upaliti staging glavne aplikacije i poslati poveznicu Centru za e-učenje Srca (traženo na sastanku 10. 12. 2026.).
+- Upaliti staging glavne aplikacije i poslati poveznicu Centru za e-učenje Srca.
 - Ne ovisi ni o jednom paketu V12 i ne blokira razvoj.
