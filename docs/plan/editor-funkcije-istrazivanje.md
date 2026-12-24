@@ -103,7 +103,7 @@ Pretpostavka: ED-OGL-20 do 27 i 16 stavki iz karte su dovršeni.
 4. **Val 4: stranica i svjetski opseg.** #10 odjeljci, #6 RTL i pisma, #12 više jezika i brojevi, #22 pristupačan izvoz. Zajedno jer svi dira shemu i izvoz.
 5. **Val 5: humanistika i niše.** #13 krajnje bilješke, #14 kazalo, #16 glosiranje, #23 podslike, #18 dijagrami, #19 duge tablice, #24 predlošci izvješćivanja, #21 izmjene u tekstu, zatim C stavke prema potražnji fakulteta.
 
-Stanje 22. 12.: u `red.json` postoje samo zadaci ED-FAK-01 do 10, u valovima 1 do 4. Praznine #8, #15, #20, #22, #25 i #34 te cijeli val 5 još nemaju zadatak. ID-evi po praznini su u `editor-istrazivanje/F-plan-zadataka.md`, odjeljak 1.
+Stanje 22. 12.: u `red.json` postoje samo zadaci ED-FAK-01 do 10, u valovima 1 do 4. Praznine #8, #15, #20, #22, #25 i #34 te cijeli val 5 još nemaju zadatak. ID-evi po praznini su u `editor-istrazivanje/F-plan-zadataka.md`, odjeljak 1. Od 23. 12. zadatke imaju i #8, #14 do 16, #18 do 20, #22 do 25, #27 do 35 (isti dokument, odjeljak 10c).
 
 Pravila koja se ne mijenjaju: licence po CLAUDE.md §6, dakle dopustive (MIT, BSD, Apache, ISC i slične), a od 18. 12. i MPL-2.0 i LGPL ako je paket nepromijenjen, zaseban i nije naplatan (MathLive, VexFlow, abcjs su MIT, ali provjeriti verziju); vizual rade samo lokalne sesije; migracije i ugovori samo Poslužitelj; svaka nova funkcija u editoru mora biti kompaktna kao ogledni rad.
 

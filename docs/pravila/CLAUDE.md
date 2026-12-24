@@ -77,5 +77,4 @@ Kvar popravi u alatu, pa u pravilu, pa u memoriji. Zapiši u `_raspored/poboljsa
 ## 13. Izgled
 - Editor slijedi ogledni rad. Predani rad, reprodukcija i Studio za nastavnika moraju biti identični prototipovima u `ductura/.github`, `prototipovi/` (popis i odluke u README-u). Studio za studenta čeka Danielovu odluku. Ostalo slijedi `DIZAJN-PRAVILA.md` (`ductura/.github`). Bez kartica. Namjerno naše: papir kao u Wordu, ikone, logo, motor, spremanje i Word.
 - Mjeri, ne pretpostavljaj: uzor i naše jedno uz drugo, izračunati stilovi prije i poslije, na 1440, 1250, 1050 i 400 px, u obje teme, s klikovima, tipkovnicom i Esc. Tablica razlika i snimke idu u PR.
-- Zaslon koji ima prototip ne spaja se bez ispisa `pnpm uzor:usporedi` za točan head (Daniel, 22. 12. 2026.). Ispis ide u PR; svaka preostala razlika mora imati razlog, a „nije potpuno” ne vrijedi kao dokaz.
 - Popravak i nov izgled po uzoru, bez kartica, spajaju se bez Daniela. Sve drugo novo prvo vidi Daniel.

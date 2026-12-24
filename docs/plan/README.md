@@ -3,6 +3,7 @@
 **Kanonski plan: [PLAN.md](PLAN.md)** — cilj, vrata, kontrolne točke, redoslijed i odluke na jednoj stranici.
 
 - [Detaljni plan i pravila](PLAN-MIGRACIJE.md)
+- [Najbolja reprodukcija i najbolji editor: plan svega, uz istodobno pisanje (ZADATAK)](PLAN-REPRODUKCIJA-I-EDITOR.md)
 - [Stanje (generirano)](STANJE.md)
 - [Arhiva](PLAN-ARHIVA.md)
 - [Zadaci iz istraživanja repoa (ISTR-1 do ISTR-6)](ISTRAZIVANJE-2511.md)
@@ -26,3 +27,4 @@ Kopije plana u drugim repozitorijima i kod orkestratora samo su snimke; uređuje
 - [Provjera podudarnosti s izvorima: analiza tri dokumenta, provjera tvrdnji i prijedlog uz D-260 (PRIJEDLOG)](PROVJERA-PODUDARNOSTI-ISTR.md)
 - [Verita, Numeris i Replikata: plan v2, tablica i stranica za orkestratora (PRIJEDLOG)](verita-numeris-replikata/README.md)
 - [Arhitektura po ulogama: pregled i plan bez editora (PRIJEDLOG)](ARHITEKTURA-ULOGA.md)
+- [Fakultet se postavlja sam pri prijavi: pravila, citiranje i izgled (ZADATAK)](FAKULTET-AUTOMATSKI.md)
