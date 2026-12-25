@@ -7,8 +7,8 @@ Temelj: Danielov nalog od 24. 12. 2026. ([zapis](https://github.com/danielrisavi
 
 - Pregledano je **1907 ideja i zadataka** iz planova i istraživanja u ovom repozitoriju (popis u §8).
 - **1311 ulazi**, 526 je spojeno jer se ponavlja, 68 nije funkcija aplikacije (mjerenja, ugovori, obuka), 2 ne ulaze.
-- Od 1311 stavki **104 već postoje**, 489 postoji djelomično, 707 ne postoji, a 11 traži provjeru u pregledniku.
-- Stanje je utvrđeno čitanjem koda na `main` (WEB `5d6513013`, SRV `72afb3421`), bez pokretanja aplikacije. Prije svakog zadatka sesija ga provjerava ponovno.
+- Od 1311 stavki **107 već postoji**, 486 postoji djelomično, 707 ne postoji, a 11 traži provjeru u pregledniku.
+- Stanje je utvrđeno čitanjem koda na `main` (WEB `5d6513013`, SRV `72afb3421`), bez pokretanja aplikacije. Deset stavki reprodukcije usklađeno je 25. 12. sa spojenim radom ([popis](reprodukcija-i-editor/REPRODUKCIJA.md)). Prije svakog zadatka sesija ga provjerava ponovno.
 
 | Prilog | Sadržaj |
 | --- | --- |
@@ -38,8 +38,8 @@ Temelj: Danielov nalog od 24. 12. 2026. ([zapis](https://github.com/danielrisavi
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Istina i osnovni put | P0 | 14 | 3 | 5 | 6 | Prije svega ostalog, usporedno sa zaslonima po prototipu. |
 | 1 | Istodobno pisanje | G1, G3, R10 | 20 | 1 | 11 | 8 | Odluka od 24. 12. 2026.: sada. Zadaci IP-1 do IP-19. |
-| 2 | Temelj: siguran tekst i pouzdan zapis | E1, R9 | 53 | 10 | 36 | 7 | Sve ostalo stoji na ovome. |
-| 3 | Reprodukcija, prvi dio | R1, R2, R3, R4 | 35 | 2 | 21 | 12 | Ono što se svaki put gleda. |
+| 2 | Temelj: siguran tekst i pouzdan zapis | E1, R9 | 53 | 11 | 35 | 7 | Sve ostalo stoji na ovome. |
+| 3 | Reprodukcija, prvi dio | R1, R2, R3, R4 | 35 | 4 | 19 | 12 | Ono što se svaki put gleda. |
 | 4 | Svakodnevno pisanje | E2, E3, E4, E9 | 170 | 14 | 83 | 73 | Ono što svaki student koristi u svakom radu. |
 | 5 | Tablice, slike, formule, uvoz i verzije | E5, E6, E8, E11 | 136 | 16 | 56 | 64 | Ovisi o novom obliku dokumenta (v5) za sve radove. |
 | 6 | Reprodukcija, drugi dio | R5, R6, R7, R8, R11 | 59 | 5 | 33 | 21 | Izvori, mentor, obrana i provjera izvan aplikacije. |
@@ -47,7 +47,7 @@ Temelj: Danielov nalog od 24. 12. 2026. ([zapis](https://github.com/danielrisavi
 | 8 | Ocjenjivanje i grupa | N1, N2, N3, G2 | 269 | 22 | 93 | 154 | Veliki dio postoji na poslužitelju. |
 | 9 | Alati po struci | E12, T1, T2 | 168 | 1 | 17 | 150 | Red struka prema fakultetima koji prvi ulaze. |
 | 10 | Program i ostalo | N4, X | 131 | 6 | 25 | 100 | Zbirni podaci tek kad ispod njih postoje pravi radovi. |
-| | **Ukupno** | | **1311** | **104** | **500** | **707** | |
+| | **Ukupno** | | **1311** | **107** | **497** | **707** | |
 
 Koraci nisu strogo jedan za drugim. Usporedno mogu ići četiri linije koje ne diraju iste datoteke:
 
