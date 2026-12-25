@@ -28,4 +28,4 @@ Ime skilla je ime njegove mape. Isti ključ koriste resursi, `list_skills` i `ge
 
 ## Ovisnosti
 
-`requirements.txt` prikiva točnu verziju (`mcp==1.30.0`), a test `test_requirements_pin_exact_versions` to provjerava. Hash nije dodan. Uz `--require-hashes` pip traži hash za svaku tranzitivnu ovisnost, a ne samo za `mcp`, pa bi takva datoteka zahtijevala puni zaključani popis svih ovisnosti.
+`requirements.txt` prikiva `mcp` i sve njegove ovisnosti na točne verzije (na Windowsima pip uz njih dodaje `pywin32`, koji nije prikovan), a test `test_requirements_pin_exact_versions` to provjerava. Hashovi nisu dodani.

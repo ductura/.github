@@ -48,7 +48,7 @@ test("workflows, scripts, drift and docs/plan have their own rule", () => {
   for (const dir of ["/.github/", "/scripts/", "/drift/", "/docs/plan/"]) {
     assert.ok(patterns.includes(dir), `missing rule for ${dir}`);
   }
-  for (const path of [".github/workflows/ci-ok.yml", "scripts/gate/risk-floor.ts", "drift/expected.json", "docs/plan/PLAN.md"]) {
+  for (const path of [".github/workflows/self-test.yml", "scripts/drift.mjs", "drift/expected.json", "docs/plan/PLAN.md"]) {
     const hit = rules.filter((rule) => rule.pattern !== "*" && matches(rule.pattern, path));
     assert.ok(hit.length > 0, `${path} is covered only by the default rule`);
   }

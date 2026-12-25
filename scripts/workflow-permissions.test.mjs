@@ -63,24 +63,8 @@ export function undocumented(text) {
 // Permissions per workflow and job on main. Comments may be added; a
 // value, a key or a block may not change, appear or go.
 const MAIN = {
-  "ci-node.yml": [["", { contents: "read", packages: "read" }]],
-  "ci-ok.yml": [["", {}]],
-  "dependency-review.yml": [["", { contents: "read" }]],
   "drift-check.yml": [["", {}], ["scan", { contents: "read" }], ["report", { contents: "read" }], ["deliver", { contents: "read", issues: "write" }]],
-  "engineering-gate.yml": [["", {}], ["gate", { contents: "read", issues: "read", "pull-requests": "read", statuses: "write" }]],
-  "mutate.yml": [["", { contents: "read" }], ["mutate", { contents: "read" }]],
-  "osv-scan.yml": [["", { contents: "read" }]],
-  "production-pr-guard.yml": [["", {}], ["guard", {}]],
-  "promote-production.yml": [["", {}], ...["verify", "promote"].map((j) => [j, { contents: "read", checks: "read", actions: "read" }])],
-  "scorecard.yml": [["", {}], ["scorecard", { "security-events": "write", contents: "read", actions: "read" }]],
-  "secret-scan.yml": [["", { contents: "read" }]],
-  "self-test.yml": [
-    ["", { contents: "read" }],
-    ["engineering-gate", { contents: "read", issues: "read", "pull-requests": "read", statuses: "write" }],
-    ["tests-table", { contents: "read", "pull-requests": "read" }],
-    ...["node-ok", "node-ok-multiline", "node-fail", "lint-presets"].map((j) => [j, { contents: "read", packages: "read" }]),
-  ],
-  "tests-table.yml": [["", {}], ["tests-table", { contents: "read", "pull-requests": "read" }]],
+  "self-test.yml": [["", { contents: "read" }], ["lint-presets", { contents: "read", packages: "read" }]],
   "visual-tools.yml": [["", { contents: "read" }]],
 };
 
