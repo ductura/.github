@@ -106,14 +106,14 @@ let S={v:'obrana',o:{i:0,a:['','','',''],r:[0,0,0,0],open:0,p:0,diff:0,end:0},
 k:{ord:[0,1,2,3,4,5],sel:[3,1],txt:CH.map(c=>c[1].map(p=>p[2])),t:7},
 p:{i:0,c:0,g:R.map(()=>[0,0,0,0]),kom:R.map(()=>[]),par:0,ok:R.map(()=>0),end:0}};
 let playing=0,raf=0,back=null,tt=0;
-const V={obrana,karta,pregled};
+const V=new Map(Object.entries({obrana,karta,pregled}));
 const stop=()=>{playing=0;cancelAnimationFrame(raf);clearInterval(raf)};
 const wc=s=>(s.trim().match(/\S+/g)||[]).length;
 const od=n=>n===1?'odlomak':n<5?'odlomka':'odlomaka';
 
 function draw(){const id=document.activeElement?.id;
  $('nav').innerHTML=[['obrana','Proba obrane','Obrana'],['karta','Karta rada','Karta'],['pregled','Brzo pregledavanje','Pregledavanje']].map(([k,l,s])=>`<button id="n-${k}" data-do="v" data-x="${k}" ${S.v===k?'aria-current="page"':''}><span class="l">${l}</span><span class="s">${s}</span></button>`).join('');
- $('main').innerHTML=V[S.v]();
+ const view=V.get(S.v);if(typeof view==='function')$('main').innerHTML=view();
  if(id){const e=document.getElementById(id);e&&!e.disabled&&e.focus({preventScroll:true})}
 }
 function say(m,undo){back=undo||null;const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${undo?'<button id="undo" data-do="undo">Poništi</button>':''}`;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
@@ -175,7 +175,8 @@ const A={v:x=>{stop();S.v=x;$('#toast').hidden=true;try{history.replaceState(nul
  oi:x=>{stop();Object.assign(S.o,{i:+x,open:0,p:0,diff:0,end:0});draw()},oopen:()=>{S.o.open=1;S.o.p=0;oplay();$('#o-p')?.focus({preventScroll:true})},oplay,odiff:()=>{stop();S.o.diff^=1;draw()},ook:()=>onext(1),olat:()=>onext(2),ore:()=>{Object.assign(S.o,{i:0,r:[0,0,0,0],end:0});draw()},
  kplay,ksel:x=>{stop();S.k.t=7;S.k.sel=x.split(',').map(Number);draw();if(innerWidth<=860)$('#view').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})},kmv:x=>{stop();const[c,d]=x.split(',').map(Number),n=S.k.ord.filter(y=>y!==c);n.splice(S.k.ord.indexOf(c)+d,0,c);reorder(n,c)},
  pi:x=>{Object.assign(S.p,{i:+x,c:0,par:0,end:0});draw()},par:x=>{S.p.par=+x;draw()},pc:x=>{S.p.c=+x;draw()},pg:x=>grade(...x.split(',').map(Number)),kom:x=>addK(CC[x][1]),komx:x=>{const l=S.p.kom[S.p.i],k=l.splice(+x,1)[0];draw();say('Komentar je uklonjen.',()=>{l.splice(+x,0,k);draw()})},pn:pnext,pre:()=>{Object.assign(S.p,{i:0,c:0,par:0,end:0,g:R.map(()=>[0,0,0,0]),kom:R.map(()=>[]),ok:R.map(()=>0)});draw()}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');b&&A[b.dataset.do](b.dataset.x)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');b&&run(b.dataset.do,b.dataset.x)});
+function run(k,x){const f=new Map(Object.entries(A)).get(k);if(typeof f==='function')f(x)}
 document.addEventListener('submit',e=>{e.preventDefault();const f=$('#own'),v=f.value.trim();if(v){f.value='';f.blur();addK(v)}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='ans')S.o.a[S.o.i]=t.value;
  if(t.id==='o-r'){if(playing){stop();$('#o-p').innerHTML=ic('play')}S.o.p=t.value/1000;if(S.o.diff){S.o.diff=0;$('#o-d').textContent='Prikaži što je promijenjeno'}ot()}
