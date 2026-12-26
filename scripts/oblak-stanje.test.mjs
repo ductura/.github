@@ -11,6 +11,7 @@ test("a ready PR is merged only when nothing stands in the way", () => {
   assert.equal(decide({ ...ready, draft: true }), "NACRT");
   assert.equal(decide({ ...ready, mergeable: "dirty" }), "SUKOB");
   assert.equal(decide({ ...ready, mergeable: "unknown" }), "ČEKA GITHUB");
+  assert.equal(decide({ ...ready, mergeable: "unknown", ci: "crven" }), "ČEKA GITHUB");
   assert.equal(decide({ ...ready, ci: "crven" }), "CI CRVEN");
   assert.equal(decide({ ...ready, ci: "nema" }), "ČEKA CI");
   assert.equal(decide({ ...ready, verdict: "TRAŽI IZMJENE" }), "TRAŽI IZMJENE");
@@ -45,6 +46,10 @@ test("only the newest ci-ok decides", () => {
   assert.equal(ciState([c(1, "completed", "success"), c(2, "in_progress", null)]), "traje");
   assert.equal(ciState([c(1, "completed", "skipped")]), "crven");
   assert.equal(ciState([]), "nema");
+  // A cancelled run leaves a red ci-ok while its replacement is still queued.
+  const queued = { id: 1, name: "changes", status: "queued", conclusion: null };
+  assert.equal(ciState([c(2, "completed", "failure"), queued]), "traje");
+  assert.equal(ciState([c(2, "completed", "success"), queued]), "zelen");
 });
 
 test("nothing is said when nothing changed", () => {

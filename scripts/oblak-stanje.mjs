@@ -57,7 +57,9 @@ export function ciState(checkRuns) {
     .sort((a, b) => b.id - a.id)[0];
   if (!last) return "nema";
   if (last.status !== "completed") return "traje";
-  return last.conclusion === "success" ? "zelen" : "crven";
+  if (last.conclusion === "success") return "zelen";
+  // `ci-ok` završava zadnji: ako još nešto čeka, crven je od otkazanog pokretanja, a novo tek kreće.
+  return checkRuns.some((c) => c.status !== "completed") ? "traje" : "crven";
 }
 
 export function riskOf(body) {
@@ -79,9 +81,10 @@ export function decide({ draft, mergeable, ci, risk, verdict }) {
   if (mergeable === "dirty") return "SUKOB";
   if (verdict === "TRAŽI IZMJENE") return "TRAŽI IZMJENE";
   if (draft) return "NACRT";
+  // GitHub stanje spajanja računa naknadno; dok nije poznato, ništa se ne tvrdi.
+  if (mergeable === "unknown") return "ČEKA GITHUB";
   if (ci === "crven") return "CI CRVEN";
   if (ci !== "zelen") return "ČEKA CI";
-  // GitHub stanje spajanja računa naknadno; dok nije poznato, ne tvrdi se da je spremno.
   if (!["clean", "unstable"].includes(mergeable)) return "ČEKA GITHUB";
   if (risk === "critical" && verdict !== "ODOBRENO") return "TREBA PREGLED";
   return "SPOJI";
@@ -161,6 +164,9 @@ export function needsDecision(before, now) {
   );
 }
 
+/** Javke koje ne traže odluku pa zbog njih model ne treba buditi. */
+const QUIET = /·\s*(POČETAK|PREUZETO)\b/;
+
 /** Prvi redak svake nove javke zadanih uloga (`ULOGA · RIJEČ`), bez ostatka komentara. */
 export function reports(comments, roles, lastId) {
   return comments
@@ -224,7 +230,7 @@ async function main() {
       failures = 0;
       seen = channel.seen;
       said.push(...channel.lines);
-      if (!opts.cekaj || said.length || needsDecision(before, now) || Date.now() >= until) {
+      if (!opts.cekaj || said.some((l) => !QUIET.test(l)) || needsDecision(before, now) || Date.now() >= until) {
         const lines = [...changes(before, now, opts.sve), ...said];
         writeFileSync(file, JSON.stringify({ pr: now, kanal: seen }));
         if (lines.length) console.log(lines.join("\n"));
