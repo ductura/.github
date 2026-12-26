@@ -33,7 +33,7 @@ Linija u obliku „X + DS” znači da X radi logiku i ugovor, a Design Studio i
 | NTE-PLO-1 | `/nastavnik/zbirni-pregled` | „Što danas”: radovi za ocjenu (najstariji prvi), produljenja, mentorstva, pitanja, sve s izravnom radnjom; rok za povratnu i broj radova koji kasne | NAS + DS | | NTE-PLO-1-SRV (sažetak „na čekanju”) |
 | NTE-PRD-1 | `zadatak/[id]/predaje` | Filtri (predano, kasni, nije predano, ocijenjeno), poredak po vremenu; „Podsjeti sve koji nisu predali” | NAS + DS | | NTE-PRD-1-SRV (obavijest) |
 | NTE-PRG-1 | `rad/[id]/pregled` | Banka komentara u pregledu (najčešći prvi); ocjenjivanje po rubrici uz rad; „Sljedeći rad” s brojačem „12 od 30” | LE | | – |
-| NTE-ZDK-1 | `zadatak/novi`, `zadatak/[id]/uredi` | Predlošci zadataka (vlastiti i fakultetski); rubrika iz banke s težinama; pregled „kako vidi student” | NAS + DS | | NTE-ZDK-1-SRV (predlošci, banka rubrika) |
+| NTE-ZDK-1 | `zadatak/novi`, `zadatak/[id]/uredi` | Predlošci zadataka (vlastiti i fakultetski); rubrika iz banke s težinama; pregled „kako vidi student”, prema ekranu [Zadatak očima studenta](interaktivni-ekrani/README.md) | NAS + DS | | NTE-ZDK-1-SRV (predlošci, banka rubrika) |
 | NTE-BAN-1 | `/nastavnik/banka-komentara` | Kategorije komentara: struktura, citiranje, jezik, sadržaj | NAS + DS | | – |
 | NTE-KOD-1 | `/nastavnik/kolegiji-i-kodovi` | Novi kod, opoziv starog, rok valjanosti | NAS + DS | | NTE-KOD-1-SRV |
 | NTE-KLG-1 | `moji-kolegiji/[id]/popis-studenata` | Stupci (zadnja aktivnost, predano, ocijenjeno), filtri, izvoz CSV-a | NAS + DS | | – |

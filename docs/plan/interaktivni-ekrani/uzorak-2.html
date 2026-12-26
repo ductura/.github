@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="hr"><head><meta charset="utf-8"><title>Još četiri interaktivna ekrana</title>
+<meta name="claude:search" content="Drugi uzorak na klik za Ducturu, aplikaciju za pisanje i pregled studentskih radova. Četiri ekrana: dorada po komentarima mentora, vježba na primjeru, pregled cijele grupe sa zajedničkim komentarom i zadatak očima studenta. Tamni grafitni izgled. Klikabilni prototip, mockup.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#191a1a;--line:#393a38;--line2:#555652;--t:#f4f2ec;--t2:#c4c1b9;--t3:#a3a098;--gold:#e3c285;--on:#1d1c1a;--field:#101211;--good:#8fc3a4;--ui:"Instrument Sans",system-ui,sans-serif;--se:Newsreader,Georgia,serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--t);font:400 15px/1.5 var(--ui);font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;text-align:left}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+header{border-bottom:1px solid var(--line)}
+.in{max-width:1240px;margin:auto;padding:0 32px}
+header .in{display:flex;align-items:stretch;gap:36px;min-height:64px}
+.logo{font:500 24px/64px var(--se)}
+nav{display:flex;gap:28px}nav button{color:var(--t3);font-weight:500}nav button[aria-current]{color:var(--t);box-shadow:inset 0 -2px 0 var(--gold)}
+.note{margin-left:auto;align-self:center;color:var(--t3);font-size:13px}
+main{padding-top:36px!important;padding-bottom:72px!important}
+.who{color:var(--t3);font-size:14px;margin-bottom:8px}
+h1{font:500 36px/1.12 var(--se);letter-spacing:-.012em;text-wrap:balance}
+.lead{color:var(--t2);margin-top:8px;max-width:64ch}
+h2{font:500 22px/1.25 var(--se)}
+.sub{color:var(--t3);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--gold);color:var(--on);font-weight:600;transition:transform 180ms var(--ease)}.btn:active{transform:scale(.98)}
+.txt{font-weight:550;color:var(--t);display:inline-flex;align-items:center;gap:8px}.txt svg{color:var(--gold)}.txt.q{color:var(--t2)}
+button:disabled{opacity:.35;cursor:default}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+textarea,input[type=text]{width:100%;background:var(--field);color:var(--t);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;font:400 16px/1.5 var(--ui)}textarea{min-height:132px;resize:vertical;display:block}::placeholder{color:var(--t3)}
+input[type=range]{accent-color:var(--gold);width:100%;height:44px;margin:0;cursor:pointer}
+.paper{background:#fdfcf8;color:#26241f;border-radius:2px;font:400 17px/1.7 var(--se);padding:40px 48px}
+.paper h3{font:600 19px/1.3 var(--se);margin-bottom:12px}
+mark{background:#f0dca9;color:inherit}ins{background:#d9e6f7;text-decoration:none}del{background:#f8dcd5;color:#8d3a26}
+.cur{border-right:2px solid #8a6a1f;margin-right:-2px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0d0f0e;border:1px solid var(--line2);border-radius:10px;padding:2px 18px;display:flex;align-items:center;gap:20px;width:max-content;max-width:calc(100vw - 32px);z-index:9;min-height:48px}#toast[hidden]{display:none}#toast button{color:var(--gold);font-weight:600}
+.s{display:none}
+@media(max-width:860px){.in{padding:0 18px}header .in{flex-wrap:wrap;gap:0 24px}.logo{line-height:48px;font-size:21px}nav{width:100%;justify-content:space-between;gap:12px}.l{display:none}.s{display:inline}main{padding-top:22px!important}h1{font-size:29px}}
+.two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:26px 56px;margin-top:30px;align-items:start}
+.steps{display:flex;gap:18px;color:var(--t3)}.steps button{min-width:28px;text-align:center;font-weight:500}.steps .on{color:var(--t);box-shadow:inset 0 -2px 0 var(--gold)}.steps .ok{color:var(--good)}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}.row .end{margin-left:auto}.sec{margin-top:28px}
+.done li{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:start}.done b{font:500 19px/1.3 var(--se)}.done p{color:var(--t2);max-width:68ch;overflow-wrap:anywhere;grid-column:1}.done li button{grid-row:1/3;grid-column:2}.done+.btn{margin-top:12px}
+.done ins{background:none;color:var(--good)}.done del{background:none;color:var(--t3);text-decoration:line-through}
+.big{font:500 25px/1.28 var(--se);text-wrap:balance}
+/* dorada */
+.ed{outline:0;background:#f5e8c6;border-radius:2px;white-space:pre-wrap;overflow-wrap:anywhere;padding:2px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ed:focus{background:#fdfcf8;box-shadow:0 2px 0 #b98d33}
+/* vježba */
+.sn{cursor:pointer;border-radius:2px;padding:2px 0;transition:background 160ms}.sn:hover{background:#f1ede1}.sn.no{background:#ece8dc}.sn.hit{background:#f0dca9}.sn.fix{background:#d9e6f7;cursor:default}
+.opt button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);color:var(--t2);padding:9px 0}.opt button:hover,.opt .on{color:var(--t)}.opt .on{font-weight:550}
+.fb{color:var(--t2);max-width:56ch;margin-top:14px;min-height:46px}.fb b{color:var(--good);font-weight:600}
+/* grupa */
+.gr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:30px 56px;margin-top:26px;align-items:start}
+.wall{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.sh{position:relative;aspect-ratio:3/4;min-height:0;background:#fdfcf8;border-radius:2px;padding:12% 13%;display:flex;flex-direction:column;gap:7%;transition:opacity 220ms}
+.sh i{flex:1;border-radius:1px;background:repeating-linear-gradient(#d0cbbd 0 2px,transparent 2px 5px);transition:background 220ms}.sh.off{opacity:.3}.sh i.m{background:repeating-linear-gradient(#a87a1c 0 2px,#f0dca9 2px 5px)}.sh.sent i.m{background:repeating-linear-gradient(#3f7d59 0 2px,#cfe6d8 2px 5px)}.sh.on{outline:2px solid var(--gold);outline-offset:3px}
+.er{display:flex;width:100%;align-items:center;gap:16px;border-bottom:1px solid var(--line);color:var(--t2)}.er span:first-child{flex:1;text-align:left}.er{padding:6px 0;line-height:1.45}.er.on{color:var(--t);font-weight:550}.er.on .n{box-shadow:0 2px 0 var(--gold)}.er .ok{color:var(--good);font-weight:500}
+.kom{font:500 14px/1.45 var(--ui);color:#5d4715;margin-top:12px}
+/* zadatak */
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:8px 0 4px;border-bottom:1px solid var(--line)}.st b{font-weight:550}.st input{grid-column:1/3}
+.parts{display:flex;flex-wrap:wrap;gap:0 22px}.parts button{color:var(--t3);font-weight:500;display:flex;gap:8px;align-items:center}.parts [aria-pressed=true]{color:var(--t)}.parts svg{color:var(--gold);width:16px}
+.wb{display:flex;height:48px;position:relative;margin-top:12px;touch-action:none;user-select:none}.wb>span{display:grid;place-items:center;font-weight:600;color:#26241f;overflow:hidden}.wb>span:first-child{border-radius:4px 0 0 4px}.wb>span:last-of-type{border-radius:0 4px 4px 0}
+.hd{position:absolute;top:-4px;width:44px;height:56px;margin-left:-22px;min-height:0;cursor:ew-resize;touch-action:none;padding:0}.hd::after{content:"";position:absolute;left:19px;top:0;bottom:0;width:6px;border-radius:3px;background:var(--bg);border:1px solid var(--t2)}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:12px;color:var(--t2)}.wl li{display:flex;align-items:center;gap:9px}.wl i{width:12px;height:12px;border-radius:3px;flex:none}.wl b{margin-left:auto;color:var(--t);font-weight:550}
+.sv{position:sticky;top:20px}.sv .paper{padding:32px 40px;margin-top:10px;font-size:16px;line-height:1.55}.sv h4{font:600 14px/1.4 var(--ui);margin:20px 0 6px}
+.pb{display:grid;grid-template-columns:128px minmax(0,1fr) 78px;gap:12px;align-items:center;font:400 14px/1.75 var(--ui)}.pb i{height:8px;border-radius:2px;background:#cbb175;transition:width 260ms var(--ease)}.pb span:last-child{text-align:right}
+.wk{font:400 14px/1.5 var(--ui)}.wk li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:3px 0}.wk b{font-weight:600}
+@media(max-width:860px){.two,.gr{display:flex;flex-direction:column;align-items:stretch;gap:24px;margin-top:20px}.wall{grid-template-columns:repeat(6,1fr);gap:9px}.big{font-size:22px}.paper{padding:24px 22px}.sv{position:static}.sv .paper{padding:24px 20px}.done li{display:flex;flex-direction:column}.done p{order:1}.done li button{order:2}.pb{grid-template-columns:112px minmax(0,1fr) 74px}.wl{grid-template-columns:1fr}.swap{display:contents}.swap>*{order:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="in"><span class="logo">Ductura</span><nav aria-label="Ekrani"></nav><span class="note">Uzorak s izmišljenim radovima</span></div></header>
+<main class="in"></main><div id="toast" role="status" hidden></div>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${{ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',plus:'<path d="M12 6v12M6 12h12"/>'}[n]}</svg>`;
+
+/* Podaci: svi radovi, imena i izvori su izmišljeni */
+const D=[
+{c:'Uvod',pre:'Mladi o gradskoj upravi govore rijetko. ',old:'U ovom radu bavit ćemo se mladima i politikom.',post:' Podaci su prikupljeni upitnikom na dva fakulteta.',k:'Ovo je preširoko. Što točno pitate?',t:'Napišite pitanje na koje rad odgovara.'},
+{c:'Teorijski okvir',pre:'Povjerenje se u ovom radu mjeri na razini grada. ',old:'Poznato je da mladi manje vjeruju institucijama.',post:' Zato je važno razlikovati povjerenje u ljude od povjerenja u ustanove.',k:'Kome je to poznato? Potrebna je potvrda.',t:'Dodajte izvor ili recite da je to pretpostavka.'},
+{c:'Metodologija',pre:'Upitnik je ispunilo 128 studenata. ',old:'Uzorak dobro predstavlja mlade u gradu.',post:' Prikupljanje je trajalo dva tjedna.',k:'Studenti nisu svi mladi. Navedite ograničenje.',t:'Recite koga uzorak ne obuhvaća.'},
+{c:'Zaključak',pre:'Sudionici savjetovanja češće izražavaju povjerenje. ',old:'Savjetovanja dakle stvaraju povjerenje.',post:' Iduće bi istraživanje trebalo pratiti iste ispitanike.',k:'Podaci pokazuju povezanost. Vidite li ovdje uzrok?',t:'Odvojite ono što ste izmjerili od onoga što pretpostavljate.'}];
+
+const N=[
+['Ovaj odlomak ispituje tko dolazi na zborove građana u jednoj zagrebačkoj četvrti.','Ova rečenica samo najavljuje temu, i to jasno.'],
+['Sudjelovanje je vrlo važno i o njemu se puno govori u različitim kontekstima.','Ovdje je problem drugi: rečenica ne kaže ništa što bi se moglo provjeriti.'],
+['Odaziv na zborove posljednjih se godina u cijeloj Hrvatskoj prepolovio.','Ovdje je problem drugi: podatak je određen, ali ne znamo odakle dolazi.'],
+['Horvatić (2023) navodi da na zborove češće dolaze stariji stanovnici.','Ova rečenica kaže tko to tvrdi, pa je čitatelj može provjeriti.'],
+['Na četiri zbora prebrojili smo 96 sudionika, od kojih je 11 bilo mlađe od 30 godina.','Ova rečenica donosi vlastite podatke i kaže kako su nastali.'],
+['To dokazuje da mlade lokalna politika ne zanima.','Ovdje je problem drugi: rečenica tvrdi više nego što brojke pokazuju.'],
+['Razlog može biti i vrijeme održavanja, jer su sva četiri zbora bila radnim danom prijepodne.','Ova rečenica nudi moguće objašnjenje i jasno kaže da nije sigurno.']];
+const T=[
+{q:'Kojoj rečenici treba izvor?',s:2,y:'Čitatelj će odmah pitati odakle taj podatak.',o:[['Dodati riječ „vjerojatno”','I dalje se ne zna odakle podatak dolazi.'],['Navesti istraživanje i razdoblje','Sada se vidi tko je to izmjerio, gdje i kada.'],['Izostaviti „u cijeloj Hrvatskoj”','Tvrdnja je uža, ali i dalje nema potvrdu.']],r:1,n:'Prema Perkoviću (2024), odaziv na zborove u pet zagrebačkih četvrti prepolovio se od 2019. do 2023.',m:'Podaci bez izvora'},
+{q:'Koja rečenica zaključuje više nego što podaci pokazuju?',s:5,y:'Prebrojani su ljudi u dvorani. O njihovu interesu nitko nije pitan.',o:[['Reći samo što brojke pokazuju','Zaključak sada stoji na onome što je prebrojeno.'],['Zamijeniti „dokazuje” s „jasno pokazuje”','Riječ je druga, ali tvrdnja je ostala ista.'],['Dodati još jedan broj','Broj ne pomaže ako ne govori o interesu mladih.']],r:0,n:'Mladi su dakle na tim zborovima bili u manjini.',m:'Zaključci koji idu dalje od podataka'},
+{q:'Koja rečenica ne kaže ništa određeno?',s:1,y:'Mogla bi stajati u bilo kojem radu, o bilo kojoj temi.',o:[['Pojačati je riječju „iznimno”','Naglašena je, ali i dalje ne govori ništa određeno.'],['Prebaciti je u zaključak','Na drugom mjestu ima isti problem.'],['Reći što sudjelovanje znači u ovom radu','Čitatelj sada zna što se u radu točno promatra.']],r:2,n:'Sudjelovanje u ovom radu znači dolazak na barem jedan zbor građana tijekom 2025. godine.',m:'Rečenice koje bi mogle stajati u bilo kojem radu'}];
+
+const IM=['Ana Kovač','Luka Barić','Mia Jurić','Ivan Perić','Petra Šarić','Filip Novak','Lea Matić','Josip Vuković','Nika Babić','Marko Grgić','Ema Pavić','Karlo Božić','Sara Lovrić','Toni Marić','Iva Knežević','Dino Horvat','Lana Blažević','Roko Tomić','Tea Petrović','Jan Radić','Dora Šimić','Noa Filipović','Vita Jukić','Leon Bašić'];
+const E=[
+{n:'Tvrdnja bez izvora',w:{0:1,2:1,3:2,7:1,9:3,12:1,15:2,18:1,21:1},k:'Uz ovu tvrdnju navedite izvor. Ako je Vaša pretpostavka, recite to izravno.',s:['Poznato je da mladi manje vjeruju institucijama.','Većina građana ne zna tko im vodi četvrt.','Odaziv na izbore svake je godine sve manji.']},
+{n:'Zaključak ide dalje od podataka',w:{1:3,4:3,8:3,10:3,16:3,22:3},k:'Usporedite zaključak s rezultatima i zadržite samo ono što ste izmjerili.',s:['Savjetovanja dakle stvaraju povjerenje.','Time je dokazano da mediji odlučuju izbore.','Mlade, dakle, politika ne zanima.']},
+{n:'Nejasno istraživačko pitanje',w:{5:0,11:0,13:0,19:0},k:'Napišite jedno pitanje na koje rad odgovara, najbolje na kraju uvoda.',s:['U ovom radu bavit ćemo se mladima i politikom.','Tema rada je lokalna samouprava.','Rad govori o medijima u društvu.']},
+{n:'Nije opisano kako su podaci prikupljeni',w:{2:2,6:2,14:2,17:2,20:2},k:'Dopišite koga ste pitali, kada i na koji način.',s:['Proveli smo istraživanje među građanima.','Analizirani su članci s portala.','Podaci su prikupljeni upitnikom.']}];
+
+const PA=[['Uvod',10],['Teorijski okvir',25],['Metodologija',15],['Rezultati',20],['Rasprava',20],['Zaključak',10]];
+const KR=[['Argumentacija','#e3c285'],['Korištenje izvora','#a9c3dc'],['Struktura rada','#b5cfae'],['Jezik i stil','#d9b3a2']];
+const MJ=['siječnja','veljače','ožujka','travnja'];
+
+let S={v:'dorada',
+d:{i:0,txt:D.map(x=>x.old),ex:D.map(()=>''),open:0,cmp:0,ok:[0,0,0,0],end:0,sent:0},
+z:{i:0,hit:0,no:-1,o:-1,end:0,fix:[]},
+g:{e:0,on:0,k:E.map(x=>x.k),sent:[0,0,0,0]},
+a:{w:2500,s:8,t:6,p:[1,1,1,1,1,1],c:[30,30,25,15]}};
+let back=null,tt=0;
+const V=new Map(Object.entries({dorada,vjezba,grupa,zadatak}));
+const lead=(w,h,p)=>`<p class="who">${w}</p><h1>${h}</h1><p class="lead">${p}</p>`;
+const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+
+function draw(){const id=document.activeElement?.id;
+ $('nav').innerHTML=[['dorada','Dorada po komentarima','Dorada'],['vjezba','Vježba na primjeru','Vježba'],['grupa','Cijela grupa','Grupa'],['zadatak','Zadatak očima studenta','Zadatak']].map(([k,l,s])=>`<button id="n-${k}" data-do="v" data-x="${k}" ${S.v===k?'aria-current="page"':''}><span class="l">${l}</span><span class="s">${s}</span></button>`).join('');
+ const view=V.get(S.v);if(typeof view==='function')$('main').innerHTML=view();
+ if(id){const e=document.getElementById(id);e&&!e.disabled&&e.focus({preventScroll:true})}}
+function say(m,undo){back=undo||null;const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${undo?'<button id="undo" data-do="undo">Poništi</button>':''}`;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
+
+/* Dorada po komentarima */
+function diff(a,b){a=a.split(/\s+/).filter(Boolean);b=b.split(/\s+/).filter(Boolean);const L=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+ for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const r=[];let i=0,j=0;const p=(t,w)=>{const l=r[r.length-1];l&&l[0]===t?l[1].push(w):r.push([t,[w]])};
+ while(i<a.length||j<b.length){if(i<a.length&&j<b.length&&a[i]===b[j]){p('',a[i]);i++;j++}else if(i<a.length&&(j>=b.length||L[i+1][j]>=L[i][j+1]))p('del',a[i++]);else p('ins',b[j++])}
+ return r.map(([t,w])=>t?`<${t}>${esc(w.join(' '))}</${t}>`:esc(w.join(' '))).join(' ')}
+const chg=i=>S.d.txt[i].trim()!==D[i].old,rdy=i=>chg(i)||S.d.ex[i].trim();
+function dorada(){const d=S.d,x=D[d.i],left=d.ok.filter(o=>!o).length;
+ if(d.end)return lead('Za studenta',d.sent?'Dorada je poslana':'Svi su komentari riješeni',d.sent?'Mentor uz svaki komentar vidi što ste promijenili.':'Ovako će mentor vidjeti Vašu doradu, komentar po komentar.')+`<ul class="done sec">${D.map((y,i)=>`<li><b>${y.k}</b>${d.sent?'':`<button class="txt q" id="b${i}" data-do="di" data-x="${i}">Uredi</button>`}<p>${chg(i)?diff(y.old,d.txt[i]):''}${d.ex[i].trim()?`${chg(i)?'<br>':''}Vaše objašnjenje: ${esc(d.ex[i])}`:''}</p></li>`).join('')}</ul><button class="btn" id="d-s" data-do="${d.sent?'dre':'dsend'}">${d.sent?'Kreni ispočetka':'Pošalji mentoru'}</button>`;
+ return lead('Za studenta','Dorada po komentarima',`Komentari idu jedan po jedan. ${left===1?'Ostao je još jedan':`Ostalo ih je još ${left}`}.`)+`<div class="two"><section><div class="steps" aria-label="Komentari">${D.map((_,i)=>`<button id="s${i}" data-do="di" data-x="${i}" class="${i===d.i?'on':d.ok[i]?'ok':''}" aria-label="Komentar ${i+1}${d.ok[i]?', riješen':''}">${i+1}</button>`).join('')}</div>
+ <p class="sub" style="margin:18px 0 4px">Mentor je napisao</p><p class="big">${x.k}</p><p class="lead" style="margin-top:10px">${x.t}</p>
+ ${d.open?`<div class="sec"><label for="ex" style="font-weight:550">Objašnjenje za mentora</label><textarea id="ex" style="margin-top:10px;min-height:96px" placeholder="Zašto ostavljate rečenicu kakva jest?">${esc(d.ex[d.i])}</textarea></div>`:''}
+ <div class="row sec"><button class="btn" id="d-ok" data-do="dok" ${rdy(d.i)?'':'disabled'}>${left===1&&!d.ok[d.i]?'Riješeno, završi':'Riješeno, idući'}</button>${d.open?'':'<button class="txt q" id="d-ex" data-do="dex">Ostavi kako jest i objasni</button>'}</div></section>
+ <section><div class="row"><span class="sub">${x.c}, kliknite označenu rečenicu i popravite je</span></div><div class="paper" style="margin-top:8px"><h3>${x.c}</h3>${x.pre}${d.cmp?diff(x.old,d.txt[d.i]):`<span class="ed" id="ed" contenteditable="true" role="textbox" aria-label="Rečenica za doradu">${esc(d.txt[d.i])}</span>`}${x.post}</div>
+ <div class="row" style="margin-top:6px"><button class="txt q" id="d-c" data-do="dcmp" ${chg(d.i)?'':'disabled'} aria-pressed="${!!d.cmp}">${d.cmp?'Nastavi uređivati':'Prikaži što je promijenjeno'}</button><button class="txt q" id="d-v" data-do="dvr" ${chg(d.i)?'':'disabled'}>Vrati prvu verziju</button></div></section></div>`}
+function dupd(){$('#d-ok').disabled=!rdy(S.d.i);$('#d-c').disabled=$('#d-v').disabled=!chg(S.d.i)}
+
+/* Vježba na primjeru */
+function vjezba(){const z=S.z,x=T[z.i];
+ const list=`<div class="paper"><h3>Tko dolazi na zborove građana</h3>${N.map((n,i)=>{const f=z.fix.includes(i),t=T.find(y=>y.s===i);return f?`<span class="sn fix">${t.n}</span>`:z.end?n[0]:`<span class="sn ${z.hit&&x.s===i?'hit':z.no===i?'no':''}" id="sn${i}" role="button" tabindex="0" data-do="zs" data-x="${i}">${n[0]}</span>`}).join(' ')}</div>`;
+ if(z.end)return lead('Za studenta','Sada isto potražite u svom radu','Popravljene rečenice označene su plavo.')+`<div class="two"><section>${list}</section><section><h2>Na što paziti dok čitate svoj rad</h2><ul class="done" style="margin-top:12px">${T.map(y=>`<li style="display:block"><b>${y.m}</b><p>${y.y}</p></li>`).join('')}</ul><div class="row"><button class="btn" id="z-m" data-do="zm">Otvori moj rad</button><button class="txt q" id="z-r" data-do="zr">Ponovi vježbu</button></div></section></div>`;
+ const solved=z.o===x.r;
+ return lead('Za studenta','Vježba na primjeru','U ovom su odlomku tri rečenice koje treba popraviti. Pronađite ih prije nego što krenete u svoj rad.')+`<div class="two"><section><p class="sub" style="margin-bottom:8px">Primjer za vježbu, pripremio nastavnik</p>${list}</section>
+ <section aria-live="polite"><p class="sub">${z.i+1}. od 3</p><h2 class="big" style="margin-top:4px">${x.q}</h2>
+ ${z.hit?`<p class="fb" style="min-height:0"><b>Našli ste je.</b> ${x.y}</p><h2 class="sec" style="margin-bottom:4px">Kako biste je popravili?</h2><div class="opt">${x.o.map((o,i)=>`<button id="zo${i}" data-do="zo" data-x="${i}" class="${z.o===i?'on':''}" ${solved?'disabled style="opacity:'+(i===x.r?1:.45)+'"':''}><span>${o[0]}</span>${solved&&i===x.r?ic('ok'):''}</button>`).join('')}</div><p class="fb">${z.o<0?'':x.o[z.o][1]}</p>${solved?`<button class="btn" id="z-n" data-do="zn">${z.i<2?'Idući primjer':'Završi vježbu'}</button>`:''}`
+ :`<p class="fb">${z.no<0?'Kliknite rečenicu u tekstu.':N[z.no][1]+' Potražite dalje.'}</p><button class="txt q" id="z-h" data-do="zh">Pokaži mi je</button>`}</section></div>`}
+
+/* Cijela grupa */
+const cnt=i=>Object.keys(E[i].w).length,sen=(e,i)=>E[e].s[Object.keys(E[e].w).indexOf(String(i))%3];
+function grupa(){const g=S.g,e=E[g.e],n=cnt(g.e),sent=g.sent[g.e],h=e.w[g.on]!==undefined;
+ return lead('Za nastavnika','Gdje grupa zapinje','Svaki je list jedan rad. Odaberite što ste u komentarima najčešće isticali i odgovorite svima odjednom.')+`<div class="gr"><section><div class="wall">${IM.map((m,i)=>{const p=e.w[i];return `<button class="sh ${p===undefined?'off':''} ${sent?'sent':''} ${g.on===i&&h?'on':''}" id="h${i}" data-do="gs" data-x="${i}" title="${m}" aria-label="${m}${p===undefined?', nema ovog komentara':''}">${[0,1,2,3].map(j=>`<i class="${p===j?'m':''}"></i>`).join('')}</button>`}).join('')}</div>
+ <div class="sec">${E.map((x,i)=>`<button class="er ${i===g.e?'on':''}" id="e${i}" data-do="ge" data-x="${i}" aria-pressed="${i===g.e}"><span><span class="n">${x.n}</span></span>${g.sent[i]?'<span class="ok">Poslano</span>':''}<span>${cnt(i)} od 24</span></button>`).join('')}</div></section>
+ <section><label for="gk"><h2>Jedan komentar za ${n} ${pl(n,'rad','rada','radova')}</h2></label><p class="sub" style="margin:2px 0 10px">Svaki student vidi samo svoju rečenicu, bez tuđih imena.</p><textarea id="gk" style="min-height:104px" ${sent?'readonly':''}>${esc(g.k[g.e])}</textarea>
+ <p class="sub" style="margin:22px 0 8px">Ovako to vidi ${IM[g.on]}</p><div class="paper" style="padding:24px 28px"><mark>${h?sen(g.e,g.on):''}</mark><p class="kom" id="gp">${esc(g.k[g.e])}</p></div>
+ <button class="btn sec" id="g-s" data-do="gsend" ${sent||!g.k[g.e].trim()?'disabled':''}>${sent?'Komentar je poslan':`Pošalji u ${n} ${pl(n,'rad','rada','radova')}`}</button></section></div>`}
+
+/* Zadatak očima studenta */
+function dat(){const d=new Date(2027,0,11+S.a.t*7);return `${d.getDate()}. ${MJ[d.getMonth()]} ${d.getFullYear()}.`}
+function calc(){const a=S.a,on=PA.map((p,i)=>[...p,i]).filter(p=>a.p[p[2]]),sum=on.reduce((s,p)=>s+p[1],0),parts=on.map(p=>[p[0],Math.max(50,Math.round(a.w*p[1]/sum/50)*50)]);
+ const izv=pl(a.s,'izvor','izvora','izvora'),mid=a.t-2,wk=[['1. tjedan',`Pronađite ${a.s} ${izv} i složite plan`]];
+ if(mid<=parts.length)for(let i=0,k=0;i<mid;i++){const q=Math.ceil((parts.length-k)/(mid-i));wk.push([`${i+2}. tjedan`,parts.slice(k,k+=q).map(p=>p[0]).join(', ')])}
+ else{let k=2;parts.forEach((p,i)=>{const q=Math.floor(mid/parts.length)+(i<mid%parts.length?1:0);wk.push([q>1?`${k}. i ${k+1}. tj.`:`${k}. tjedan`,p[0]]);k+=q})}
+ wk.push([`${a.t}. tjedan`,'Doradite rad i predajte ga']);return{parts,wk,per:Math.round(a.w/Math.max(1,mid)/50)*50}}
+function sview(){const a=S.a,{parts,wk}=calc(),mx=Math.max(...parts.map(p=>p[1]));
+ return `<h3>Seminarski rad iz lokalne politike</h3><p>Napišite rad od oko ${a.w.toLocaleString('hr-HR')} riječi i oslonite se na najmanje ${a.s} ${pl(a.s,'izvor','izvora','izvora')}. Rok je ${dat()}</p><h4>Dijelovi rada</h4>${parts.map(p=>`<div class="pb"><span>${p[0]}</span><i style="width:${p[1]/mx*100}%"></i><span>${p[1].toLocaleString('hr-HR')} riječi</span></div>`).join('')}<h4>Mogući raspored</h4><ul class="wk">${wk.map(w=>`<li><b>${w[0]}</b><span>${w[1]}</span></li>`).join('')}</ul><h4>Što najviše vrijedi</h4><ul class="wk">${KR.map((k,i)=>[k[0],a.c[i]]).sort((x,y)=>y[1]-x[1]).map(k=>`<li style="grid-template-columns:44px minmax(0,1fr)"><b>${k[1]} %</b><span>${k[0]}</span></li>`).join('')}</ul>`}
+const per=()=>`Student bi pisao oko ${calc().per.toLocaleString('hr-HR')} riječi tjedno.`;
+function wbar(){const c=S.a.c;let x=0;return KR.map((k,i)=>`<span style="width:${c[i]}%;background:${k[1]}">${c[i]>=10?c[i]:''}</span>`).join('')+[0,1,2].map(i=>{x+=c[i];return `<button class="hd" id="w${i}" data-h="${i}" style="left:${x}%" role="slider" aria-valuemin="5" aria-valuemax="85" aria-valuenow="${c[i]}" aria-label="Granica: ${KR[i][0]} i ${KR[i+1][0]}"></button>`}).join('')}
+const wleg=()=>KR.map((k,i)=>`<li><i style="background:${k[1]}"></i>${k[0]}<b>${S.a.c[i]} %</b></li>`).join('');
+function zadatak(){const a=S.a,sl=(id,n,v,mn,mx,st,t)=>`<div class="st"><label for="${id}">${n}</label><b id="${id}t">${t}</b><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}" value="${v}"></div>`;
+ return lead('Za nastavnika','Zadatak očima studenta','Dok slažete zadatak, desno odmah vidite što će student pročitati.').replace('desno odmah','<span class="l">desno odmah</span><span class="s">ispod odmah</span>')+`<div class="two"><section>${sl('aw','Duljina rada',a.w,1000,6000,250,lab('aw'))}${sl('as','Najmanje izvora',a.s,3,20,1,lab('as'))}${sl('at','Vrijeme za pisanje',a.t,3,12,1,lab('at'))}<p class="fb" id="per" style="min-height:0">${per()}</p>
+ <h2 class="sec">Dijelovi rada</h2><div class="parts">${PA.map((p,i)=>`<button id="p${i}" data-do="ap" data-x="${i}" aria-pressed="${!!a.p[i]}">${ic(a.p[i]?'ok':'plus')}${p[0]}</button>`).join('')}</div>
+ <h2 class="sec">Koliko što vrijedi</h2><p class="sub">Povucite granice između kriterija</p><div class="wb" id="wb">${wbar()}</div><ul class="wl" id="wl">${wleg()}</ul>
+ <button class="btn sec" id="a-s" data-do="asend">Zadaj studentima</button></section><section class="sv"><p class="sub">Ovo vidi student</p><div class="paper" id="sv">${sview()}</div></section></div>`}
+function lab(id){const a=S.a;return id==='aw'?a.w.toLocaleString('hr-HR')+' riječi':id==='as'?String(a.s):`${a.t} ${pl(a.t,'tjedan','tjedna','tjedana')}, do ${dat()}`}
+function aupd(){$('#sv').innerHTML=sview();$('#per').textContent=per();for(const i of['aw','as','at'])$(`#${i}t`).textContent=lab(i)}
+function wset(i,v){const c=S.a.c,s=c[i]+c[i+1];v=Math.max(5,Math.min(s-5,Math.round(v/5)*5));if(v===c[i])return;c[i]=v;c[i+1]=s-v;let x=0;$$('#wb>span').forEach((e,j)=>{e.style.width=c[j]+'%';e.textContent=c[j]>=10?c[j]:''});$$('.hd').forEach((e,j)=>{x+=c[j];e.style.left=x+'%';e.setAttribute('aria-valuenow',c[j])});$('#wl').innerHTML=wleg();$('#sv').innerHTML=sview()}
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;e.preventDefault();h.focus();h.setPointerCapture(e.pointerId);const i=+h.dataset.h,r=$('#wb').getBoundingClientRect(),b=S.a.c.slice(0,i).reduce((s,x)=>s+x,0);
+ h.onpointermove=m=>wset(i,(m.clientX-r.left)/r.width*100-b);h.onpointerup=h.onpointercancel=()=>h.onpointermove=null});
+
+const go=x=>{S.v=x;$('#toast').hidden=true;try{history.replaceState(null,'','#'+x)}catch{}draw();scrollTo(0,0)};
+const A={v:go,undo:()=>{const f=back;$('#toast').hidden=true;f&&f()},
+ di:x=>{Object.assign(S.d,{i:+x,cmp:0,end:0,open:S.d.ex[x]?1:0});draw()},dex:()=>{S.d.open=1;draw();$('#ex').focus()},dcmp:()=>{S.d.cmp^=1;draw()},
+ dvr:()=>{const i=S.d.i,w=S.d.txt[i];S.d.txt[i]=D[i].old;S.d.cmp=0;draw();say('Vraćena je prva verzija.',()=>{S.d.txt[i]=w;draw()})},
+ dok:()=>{const d=S.d;d.ok[d.i]=1;const n=[1,2,3].map(k=>(d.i+k)%4).find(i=>!d.ok[i]);d.cmp=0;if(n===undefined)d.end=1;else{d.i=n;d.open=d.ex[n]?1:0}draw();scrollTo(0,0)},
+ dsend:()=>{S.d.sent=1;draw();scrollTo(0,0);say('Dorada je poslana mentoru.',()=>{S.d.sent=0;draw()})},dre:()=>{S.d={i:0,txt:D.map(x=>x.old),ex:D.map(()=>''),open:0,cmp:0,ok:[0,0,0,0],end:0,sent:0};draw();scrollTo(0,0)},
+ zs:x=>{const z=S.z;if(z.hit)return;if(+x===T[z.i].s){z.hit=1;z.no=-1}else z.no=+x;draw()},zh:()=>{S.z.hit=1;S.z.no=-1;draw()},
+ zo:x=>{const z=S.z;z.o=+x;if(z.o===T[z.i].r)z.fix.push(T[z.i].s);draw()},zn:()=>{const z=S.z;z.hit=0;z.o=z.no=-1;if(z.i<2)z.i++;else z.end=1;draw();scrollTo(0,0)},zr:()=>{S.z={i:0,hit:0,no:-1,o:-1,end:0,fix:[]};draw();scrollTo(0,0)},zm:()=>say('U aplikaciji se ovdje otvara Vaš rad.'),
+ ge:x=>{S.g.e=+x;S.g.on=+Object.keys(E[x].w)[0];draw()},gs:x=>{if(E[S.g.e].w[x]===undefined)return say(`${IM[x]}: u ovom radu to niste istaknuli.`);S.g.on=+x;draw()},
+ gsend:()=>{const i=S.g.e,n=cnt(i);S.g.sent[i]=1;draw();say(`Komentar je poslan u ${n} ${pl(n,'rad','rada','radova')}.`,()=>{S.g.sent[i]=0;draw()})},
+ ap:x=>{const p=S.a.p;if(p[x]&&p.filter(Boolean).length<3)return say('Rad treba imati barem dva dijela.');p[x]^=1;draw()},asend:()=>say('Zadatak je zadan. Studenti ga sada vide.',()=>say('Zadatak je povučen.'))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');b&&!b.disabled&&run(b.dataset.do,b.dataset.x)});
+function run(k,x){const f=new Map(Object.entries(A)).get(k);if(typeof f==='function')f(x)}
+document.addEventListener('input',e=>{const t=e.target,a=S.a;
+ if(t.id==='ed'){S.d.txt[S.d.i]=t.innerText.replace(/\s+/g,' ').trim();dupd()}
+ if(t.id==='ex'){S.d.ex[S.d.i]=t.value;dupd()}
+ if(t.id==='gk'){S.g.k[S.g.e]=t.value;$('#gp').textContent=t.value;$('#g-s').disabled=!t.value.trim()}
+ const k={aw:'w',as:'s',at:'t'}[t.id];if(k){a[k]=+t.value;aupd()}});
+document.addEventListener('paste',e=>{if(e.target.closest?.('#ed')){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}});
+document.addEventListener('keydown',e=>{const t=e.target;if(t.id==='ed'&&e.key==='Enter')e.preventDefault();
+ if(t.classList?.contains('sn')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click()}
+ if(t.dataset?.h&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();wset(+t.dataset.h,S.a.c[t.dataset.h]+(e.key==='ArrowRight'?5:-5))}});
+const route=()=>{const h=location.hash.slice(1);if(V[h]&&h!==S.v)go(h)};addEventListener('hashchange',route);
+const start=d=>{if(d&&d.d&&d.z&&d.g&&d.a)S=d;const h=location.hash.slice(1);if(V[h])S.v=h;draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>

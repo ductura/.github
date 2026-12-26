@@ -62,7 +62,7 @@ Pojedini zadaci i njihovo stanje su u `STANJE.md`; ovdje je samo red prioriteta.
 
 **Izmjena istog dana (Daniel):** editor za pisanje i reprodukcija sa svim funkcijama idu prvi, s više sesija usporedno, a „izgled se doslovno može raditi na kraju svega”. Iznimka od 26. 12. (Daniel): izgled reprodukcije usklađuje se sada, prema [izgled-a](izgled-a/README.md#reprodukcija-rada). Zatim dolaze dodatne vrijednosti za studente i nastavnike. Započeti PR-ovi izgleda se dovršavaju, novi se ne otvaraju. Donji red čeka, osim cjeline 1 i započetih PR-ova iz 2 i 5. Podjela po linijama je u [PLAN-REPRODUKCIJA-I-EDITOR](PLAN-REPRODUKCIJA-I-EDITOR.md) §3a.
 
-**Interaktivni ekrani (Daniel, 26. 12. 2026.: „sva tri ekrana u plan”):** Proba obrane, Karta rada i Pregled radova rade se prema [odobrenom uzorku](interaktivni-ekrani/README.md), nakon osnovnih funkcija uređivača i reprodukcije.
+**Interaktivni ekrani (Daniel, 26. 12. 2026.: „sva tri ekrana u plan” i „Sva četiri u plan”):** Proba obrane, Karta rada, Pregled radova, Dorada po komentarima, Vježba na primjeru, Gdje grupa zapinje i Zadatak očima studenta rade se prema [odobrenim uzorcima](interaktivni-ekrani/README.md), nakon osnovnih funkcija uređivača i reprodukcije.
 
 Prvotno je vrijedilo dok Codex radi editor i reprodukciju, koji imaju prednost. Gdje se zadaci dodiruju, usklađuju se s njim. Oznake su u [EKRANI-ZADACI](EKRANI-ZADACI.md), [ULOGE-ZADACI](ULOGE-ZADACI.md) i [PLAN-PRIJAVA-ISVU](PLAN-PRIJAVA-ISVU.md).
 
