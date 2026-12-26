@@ -547,7 +547,7 @@ Ukupno 22: ima 4, dio 13, nema 5, provjeriti 0.
 | 13 | IDE-N12 | Povijest jednog odlomka kroz sve runde | dio | da | da |  | Postoji povijest podrijetla odlomka i reprodukcija; prikaz po rundama nije potvrđen. Bez postotaka i oznaka sumnje. |  |
 | 14 | ED-POB-58-SRV | Poslužitelj upisuje prave Word komentare na mjesto | nema | da | da | ED-FAK-01-SRV |  |  |
 | 15 | ED-POB-58 | Komentari u Wordu po izboru i ispis s marginama | nema | da | da | ED-POB-57, ED-POB-58-SRV | Zadano isključeno; predajna datoteka ih nikad nema. | IDE-N11 |
-| 16 | ED-POB-169 | Komentari mentora iz Worda postaju zadaci koje student rješava | nema | da | da | ED-POB-62 | Pri uvozu se komentari samo broje i izostavljaju. Preklapa se s ED-POB-36 (uvoz komentara). |  |
+| 16 | ED-POB-169 | Komentari mentora iz Worda postaju zadaci koje student rješava | nema | da | da | ED-POB-62 | Pri uvozu se komentari samo broje i izostavljaju. Preklapa se s ED-POB-36 (uvoz komentara). Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Dorada po komentarima. |  |
 | 17 | TEH-41 | Komentar na ćeliju ili redak i usporedba tablice po ćelijama | nema | da | da |  | usporedbu po ćelijama pomaže ED-POB-55; komentar na blok ED-POB-57, ali ne na ćeliju |  |
 | 18 | TEH-260 | Izvoz mentorovih komentara u otvoren standard čitljiv izvan aplikacije | nema | da | da |  | povjerljivi komentari samo ovlaštenima |  |
 | 19 | EF-205 | Pitanje mentoru uz tekst, bez ikakve posljedice po studenta | ima | da |  |  |  |  |
@@ -751,7 +751,7 @@ Ukupno 28: ima 3, dio 13, nema 12, provjeriti 0.
 | 15 | FAK-27 | Engleski sažetak pojavljuje se uz hrvatski i ulazi u rad kad ga student potvrdi | nema | da | da |  |  | EF-178, EF-290 |
 | 16 | EF-204 | Primjer izjave o uporabi pomoćnika za svaku dopuštenu razinu | nema |  |  |  |  |  |
 | 17 | EF-35 | Kad student zapne, pomoćnik postavlja pitanja umjesto da piše | nema | da |  |  | Samo kad zadatak dopušta AI (t. 13). Pomoćnik i smjernice postoje, ovaj način ne. |  |
-| 18 | EF-36 | Vježba s protuprimjerom umjesto gotovog teksta | nema | da |  |  | Samo kad zadatak dopušta AI. Srodno GR-155 (grupna provjera). |  |
+| 18 | EF-36 | Vježba s protuprimjerom umjesto gotovog teksta | nema | da |  |  | Samo kad zadatak dopušta AI. Srodno GR-155 (grupna provjera). Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Vježba na primjeru. |  |
 | 19 | EF-126 | Student prvo sam kaže što ne valja, pa tek onda dobiva prijedlog pomoćnika | nema | da |  |  | Samo kad zadatak dopušta AI. |  |
 | 20 | GR-96 | Zajednički upit AI pomoćniku: tko je pitao, što je grupa uzela i zašto | nema | da | da |  | u granicama razine zadatka (§5 t.13); bez postotka i bez procjene člana | GR-155, GR-160 |
 | 21 | GR-156 | AI sažetak sastanka samo uz pristanak svih, član ga ispravi prije spremanja | nema | da | da |  | traži GR-61; u obliku: samo kad zadatak dopušta AI |  |

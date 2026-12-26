@@ -118,7 +118,7 @@ Ukupno 113: ima 8, dio 26, nema 79, provjeriti 0.
 | 15 | OC-8 | Bodovanje kriterij po kriterij uz vidljiv opis razine | dio | da |  |  | ima označavanje razine i privatnu bilješku; nedostaje 'nije primjenjivo' s obrazloženjem i obveza popunjavanja |  |
 | 16 | OC-16 | Ispravak ocjene uz obavezan razlog, povijest i obavijest studentu | dio | da | da |  | razlog i povijest postoje; nedostaje obavijest studentu |  |
 | 17 | OC-30 | Preuzimanje rubrike iz datoteke ili s prošlog zadatka | dio | da |  |  | kopiranje iz drugog zadatka postoji; nedostaje uvoz iz datoteke i potvrda rokova i AI razine |  |
-| 18 | OC-38 | Ogledni rad s bilješkama po rubrici, primjer dobre i slabe razine | dio | da |  |  | primjeri po kriteriju postoje samo na poslužitelju i za nastavnika; nema studentskog prikaza ni cijelog oglednog rada | EF-25, EF-220 |
+| 18 | OC-38 | Ogledni rad s bilješkama po rubrici, primjer dobre i slabe razine | dio | da |  |  | primjeri po kriteriju postoje samo na poslužitelju i za nastavnika; nema studentskog prikaza ni cijelog oglednog rada. Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Vježba na primjeru. | EF-25, EF-220 |
 | 19 | OC-45 | Kasna predaja po unaprijed objavljenom pravilu, bez skrivene kazne | dio | da |  |  | kasna predaja se označi; nema pravila o oduzimanju bodova |  |
 | 20 | OC-53 | Izjava o AI-ju vidljiva uz ocjenjivanje, ista rubrika za sve | dio | da |  |  | izjava se vidi nastavniku i ne nosi bodove; nije potvrđen prikaz razine uz rubriku | OC-212, OC-214 |
 | 21 | OC-133 | Opisna ocjena bez brojke, s autorom | dio | da |  |  | obrazloženje se može objaviti bez ocjene; nema strukture po opisnim kriterijima |  |
@@ -249,15 +249,15 @@ Ukupno 89: ima 10, dio 44, nema 35, provjeriti 0.
 | 22 | OC-19 | Banka komentara: osobna, kolegijska i fakultetska | dio | da |  |  | ima osobnu i dijeljenu s kolegijem; nedostaje fakultetska | IDE-N4, OC-328 |
 | 23 | OC-22 | Komentar vezan na odlomak i na kriterij | dio | da |  |  | vezanje na odlomak postoji; nedostaje veza na kriterij | IDE-N7 |
 | 24 | OC-24 | Glasovna povratna informacija uz odlomak, s prijepisom | dio | da |  |  | snimanje i dijeljenje postoje (najviše 5 snimki); nedostaje prijepis | V45, IDE-N3 |
-| 25 | OC-25 | Ocjenjivanje samo tipkovnicom: sljedeći rad, razina, komentar, spremi | dio | da |  |  | ima prečace za kriterije i ocjenu; nedostaju prečaci za sljedeći rad i spremanje Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Pregled radova. | IDE-N5 |
+| 25 | OC-25 | Ocjenjivanje samo tipkovnicom: sljedeći rad, razina, komentar, spremi | dio | da |  |  | ima prečace za kriterije i ocjenu; nedostaju prečaci za sljedeći rad i spremanje. Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Pregled radova. | IDE-N5 |
 | 26 | OC-26 | Nacrt ocjene sam se sprema i nastavlja gdje je stao | dio | da |  |  | oznake razina spremaju se odmah; ocjena i obrazloženje u pisanju ne spremaju se sami | OC-198 |
 | 27 | OC-27 | Skupna objava ocjena cijeloj grupi, uz zapis tko i kada | dio | da | da |  | skupno se objavljuju razine i komentari; nedostaje skupna objava brojčanih ocjena |  |
-| 28 | OC-40 | Komentar na nacrtu otvoren ili riješen, s odgovorom studenta | dio | da |  |  | stanja i odgovori postoje; nije potvrđeno da rješavanje traži izmjenu ili obrazloženje |  |
+| 28 | OC-40 | Komentar na nacrtu otvoren ili riješen, s odgovorom studenta | dio | da |  |  | stanja i odgovori postoje; nije potvrđeno da rješavanje traži izmjenu ili obrazloženje. Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Dorada po komentarima. |  |
 | 29 | OC-51 | Uz komentar se vidi što je student poslije promijenio | dio | da |  |  | ima pregled promjena od zadnjeg pregleda; nedostaje veza po komentaru |  |
 | 30 | OC-115 | Student odgovara: razumijem, ne razumijem, trebam primjer | dio | da |  |  | student može odgovoriti na komentar tekstom; nema gotovih odgovora ni odgovora na ocjenu | OC-329 |
 | 31 | OC-121 | Komentar se može svrstati: cilj, stanje, sljedeći korak | dio | da |  |  | ima vrste komentara (obavezno, prijedlog, pitanje, pohvala) |  |
 | 32 | OC-123 | Konzultacije vezane uz kriterij, dogovor vide oboje | dio | da | da |  | zapisi dogovora i radni kriteriji postoje; dogovor se ne veže na pojedini kriterij | V28 |
-| 33 | OC-125 | Najviše tri glavna komentara jasno istaknuta | dio | da |  |  | postoji vrsta 'obavezno'; nema ograničenja ni isticanja tri glavna | EF-129 |
+| 33 | OC-125 | Najviše tri glavna komentara jasno istaknuta | dio | da |  |  | postoji vrsta 'obavezno'; nema ograničenja ni isticanja tri glavna. Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Dorada po komentarima. | EF-129 |
 | 34 | OC-127 | Student pretražuje sve ranije povratne informacije po kriteriju | dio | da |  |  | povijest postoji po radu; nema pretrage preko radova |  |
 | 35 | OC-187 | Odgoda predaje zbog okolnosti, bez osjetljivih detalja | dio | da | da |  | zahtjevi za produljenje i kasnu predaju postoje; razlog vidi nastavnik koji odlučuje |  |
 | 36 | OC-195 | Raspodjela radova ocjenjivačima po opterećenju i stručnosti | dio | da | da |  | podjela studenata po grupama postoji; nema raspodjele po opterećenju |  |
@@ -285,7 +285,7 @@ Ukupno 89: ima 10, dio 44, nema 35, provjeriti 0.
 | 58 | GR-172 | Povratna informacija grupi nosi primjer iz njezina rada | nema | da |  |  | Banka komentara postoji; u obliku: podsjetnik nastavniku, ne blokada |  |
 | 59 | OC-20 | Pri odabiru razine nude se spremljeni komentari za taj kriterij | nema | da |  |  |  |  |
 | 60 | OC-28 | Obavijest studentu da je ocjena objavljena, bez ocjene u poruci | nema | da |  |  |  |  |
-| 61 | OC-42 | Jedan komentar cijeloj grupi o čestoj pogrešci, bez imena | nema | da |  |  | objave kolegija postoje, ali nisu povratna informacija na radove |  |
+| 61 | OC-42 | Jedan komentar cijeloj grupi o čestoj pogrešci, bez imena | nema | da |  |  | objave kolegija postoje, ali nisu povratna informacija na radove. Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Gdje grupa zapinje. |  |
 | 62 | OC-91 | Ocjenjivanje bez mreže, sukobi se prikažu i ništa se tiho ne briše | nema | da | da |  |  |  |
 | 63 | OC-93 | AI sažme nastavnikove komentare grupe, bez bodova | nema | da | da |  | D-336: samo prijedlog, nastavnik potvrđuje; ustanova i nastavnik ga mogu isključiti; sa stvarnim studentima tek nakon pravnog mišljenja (D-55) i DPIA. |  |
 | 64 | OC-94 | Upozorenje kad komentar ne odgovara odabranoj razini | nema | da |  |  | provjera jednostavnim pravilima, radi i kad je AI isključen |  |
@@ -490,7 +490,7 @@ Ukupno 129: ima 6, dio 25, nema 98, provjeriti 0.
 | 122 | V21 | Student vidi kad kasniji rad citira njegov | nema | da | da |  | Uz pristanak; bez rangiranja. |  |
 | 123 | FAK-15-SRV | Kolegij i rad znaju svoj fakultet i na zajedničkoj domeni sveučilišta | nema | da | da |  |  |  |
 | 124 | EF-189 | Zbirni pregled kolegija bez imena studenata | ima | da | da |  | postoji samo po stanju rada, s pragom za male skupine |  |
-| 125 | OC-81 | Nastavnik vidi na kojem kriteriju grupa najviše zapinje | ima | da |  |  |  |  |
+| 125 | OC-81 | Nastavnik vidi na kojem kriteriju grupa najviše zapinje | ima | da |  |  | Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Gdje grupa zapinje. |  |
 | 126 | OC-250 | Zbirni prikaz skriva skupine premale za anonimnost | ima |  | da |  | vrijedi za zbirni pregled kolegija; isti prag treba svakom novom zbirnom izvještaju |  |
 | 127 | OC-301 | Student vidi rokove svih kolegija na jednom mjestu i u svom kalendaru | ima |  | da |  |  | EF-102 |
 | 128 | IDE-U5 | Prijenos mentorstva uz trag odobrenja, komentari ostaju | ima |  | da |  | Izgrađeno. |  |

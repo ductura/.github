@@ -109,7 +109,7 @@ Ukupno 9: ima 2, dio 4, nema 3, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | R-10 | Komentar mentora, dorada prije i poslije i zatvaranje kao nit u reprodukciji | dio | da |  |  | Od komentara, i na predanom radu (web#3057), otvara se nastanak odlomka i vraća na komentar; komentari nisu na traci reprodukcije. U obliku: bez mjerenja vremena do dorade. | EF-63, R-197 |
+| 1 | R-10 | Komentar mentora, dorada prije i poslije i zatvaranje kao nit u reprodukciji | dio | da |  |  | Od komentara, i na predanom radu (web#3057), otvara se nastanak odlomka i vraća na komentar; komentari nisu na traci reprodukcije. U obliku: bez mjerenja vremena do dorade. Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Dorada po komentarima. | EF-63, R-197 |
 | 2 | R-30 | Mentor složi popis trenutaka za razgovor, a student ga vidi unaprijed | dio | da | da |  | Oznake postoje samo dok je stranica otvorena i ne spremaju se. | EF-24, R-99 |
 | 3 | R-22 | Nastavnik prati pisanje uživo, student to vidi, a poslije se reproducira | dio | da | da |  | Praćenje i reprodukcija postoje; nije nađena oznaka studentu da ga netko upravo gleda. | EF-28 |
 | 4 | OC-50 | Od kriterija do odlomka i njegove povijesti | dio | da |  |  | odlomci po kriteriju samo na poslužitelju; nema zaslona ni povijesti odlomka |  |
