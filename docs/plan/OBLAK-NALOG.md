@@ -8,7 +8,7 @@ Orkestrator sesiji šalje samo ulogu, zadatke, datoteke i granu. Sve ostalo je o
 3. Bez podagenata. CI ne čekaj petljom u kojoj sudjeluje model: pokreni čekanje kao pozadinsku naredbu.
 4. Zadatke iz plana editora i reprodukcije čitaj skriptom: `node scripts/plan-zadaci.mjs --paketi E2,E3 --iduci 8`, a puni tekst s `--id <ID>`. Priloge i `registar.jsonl` ne otvaraj cijele. Srodne male zadatke spoji u jedan PR od oko 400 redaka.
 5. Model bira orkestrator po zadatku: Opus 5.6 za kritično (zapis, predaja, prava, prijava, migracije, ugovor, sigurnost, `.github/`) i njegov pregled, Sonnet 5.6 za ostali kod, testove i zaslone. Naiđeš li na zadatak iz druge skupine, ne radi ga, nego ga navedi u predaji.
-6. Orkestratoru se javljaj samo za odluku, zapreku, hitno, kritičnu glavu na pregled, TRAŽI IZMJENE i PREDAJU. Stanje PR-ova čita skripta `scripts/oblak-stanje.mjs`, a svaka poruka budi model.
+6. Orkestratoru se javljaj samo za odluku, zapreku, hitno, TRAŽI IZMJENE i PREDAJU. Gotov PR ne javljaj: izvadi ga iz nacrta, a u opis stavi `Risk:` i putanju snimki. Vidi ga skripta `scripts/straza.mjs`, a svaka poruka budi model. Više vijesti spoji u jednu poruku na kraju poteza.
 7. Kad kontekst prijeđe oko 200 tisuća tokena, dovrši otvoreno, napiši PREDAJU i stani; nastavlja svježa sesija.
 8. Opis PR-a najviše 25 redaka, javka na kanal najviše 8.
 

@@ -20,7 +20,7 @@ import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 
 const run = promisify(execFile);
-const ghApi = async (path) =>
+export const ghApi = async (path) =>
   JSON.parse((await run("gh", ["api", path], { maxBuffer: 64 * 1024 * 1024 })).stdout);
 
 export function parseArgs(argv) {
@@ -78,9 +78,10 @@ export function verdictFor(comments, head) {
 }
 
 export function decide({ draft, mergeable, ci, risk, verdict }) {
-  if (mergeable === "dirty") return "SUKOB";
   if (verdict === "TRAŽI IZMJENE") return "TRAŽI IZMJENE";
+  // Nacrt je u rukama pisca, pa ni njegov sukob ne traži odluku.
   if (draft) return "NACRT";
+  if (mergeable === "dirty") return "SUKOB";
   // GitHub stanje spajanja računa naknadno; dok nije poznato, ništa se ne tvrdi.
   if (mergeable === "unknown") return "ČEKA GITHUB";
   if (ci === "crven") return "CI CRVEN";
@@ -156,7 +157,7 @@ export async function collect(api, { repo, grane, pr }) {
 }
 
 /** Stanja zbog kojih se model budi; ostala samo čekaju. */
-const DECISIONS = ["SPOJI", "CI CRVEN", "SUKOB", "TREBA PREGLED", "TRAŽI IZMJENE"];
+export const DECISIONS = ["SPOJI", "CI CRVEN", "SUKOB", "TREBA PREGLED", "TRAŽI IZMJENE"];
 
 export function needsDecision(before, now) {
   return Object.entries(now).some(
@@ -187,9 +188,10 @@ async function readChannel(api, { kanal, uloge }, seen) {
   };
 }
 
-/** Spaja samo ono što je sada spremno, i to točno glavu koja je provjerena. */
-export async function merge(api, put, repo, number) {
+/** Spaja samo ono što je sada spremno, i to točno glavu koja je provjerena; `head` traži baš tu glavu. */
+export async function merge(api, put, repo, number, head = "") {
   const pr = await readPr(api, repo, number);
+  if (head && pr.head !== head) return `#${number} NIJE SPOJEN: nova glava`;
   if (pr.state !== "SPOJI") return `#${number} NIJE SPOJEN: ${pr.state}`;
   const threads = await api(`repos/${repo}/pulls/${number}/ccr/review_threads`);
   // Oblik odgovora nije zajamčen: bez jasnog popisa niti ne spaja se.
@@ -200,7 +202,7 @@ export async function merge(api, put, repo, number) {
   return done.merged ? `#${number} SPOJEN ${done.sha.slice(0, 8)}` : `#${number} NIJE SPOJEN: ${done.message}`;
 }
 
-const ghPut = async (path, fields) =>
+export const ghPut = async (path, fields) =>
   JSON.parse(
     (await run("gh", ["api", "-X", "PUT", path, ...Object.entries(fields).flatMap(([k, v]) => ["-f", `${k}=${v}`])]))
       .stdout,
