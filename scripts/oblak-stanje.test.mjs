@@ -111,9 +111,10 @@ test("merging takes the checked head and stops at an open or unreadable thread",
   const sent = [];
   const put = async (path, fields) => (sent.push(fields), { merged: true, sha: "c".repeat(40) });
   assert.match(await merge(api([{ isResolved: false }]), put, "a/b", 5), /otvorene niti/);
+  assert.match(await merge(api([{ resolved: true }, { resolved: false }]), put, "a/b", 5), /otvorene niti/);
   assert.match(await merge(api({}), put, "a/b", 5), /ne mogu pročitati/);
   assert.match(await merge(api([], "dirty"), put, "a/b", 5), /SUKOB/);
   assert.equal(sent.length, 0);
-  assert.match(await merge(api([]), put, "a/b", 5), /SPOJEN cccccccc/);
+  assert.match(await merge(api([{ resolved: true }]), put, "a/b", 5), /SPOJEN cccccccc/);
   assert.deepEqual(sent, [{ merge_method: "squash", sha: HEAD }]);
 });

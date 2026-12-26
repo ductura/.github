@@ -195,7 +195,7 @@ export async function merge(api, put, repo, number) {
   // Oblik odgovora nije zajamčen: bez jasnog popisa niti ne spaja se.
   const list = Array.isArray(threads) ? threads : threads?.review_threads ?? threads?.threads;
   if (!Array.isArray(list)) return `#${number} NIJE SPOJEN: niti se ne mogu pročitati`;
-  if (list.some((t) => (t.isResolved ?? t.is_resolved) !== true)) return `#${number} NIJE SPOJEN: otvorene niti`;
+  if (list.some((t) => (t.resolved ?? t.isResolved ?? t.is_resolved) !== true)) return `#${number} NIJE SPOJEN: otvorene niti`;
   const done = await put(`repos/${repo}/pulls/${number}/merge`, { merge_method: "squash", sha: pr.head });
   return done.merged ? `#${number} SPOJEN ${done.sha.slice(0, 8)}` : `#${number} NIJE SPOJEN: ${done.message}`;
 }
