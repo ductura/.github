@@ -65,6 +65,7 @@ export function undocumented(text) {
 const MAIN = {
   "drift-check.yml": [["", {}], ["scan", { contents: "read" }], ["report", { contents: "read" }], ["deliver", { contents: "read", issues: "write" }]],
   "self-test.yml": [["", { contents: "read" }], ["lint-presets", { contents: "read", packages: "read" }]],
+  "stanje.yml": [["", {}], ["objavi", { contents: "write", "pull-requests": "read" }]],
   "visual-tools.yml": [["", { contents: "read" }]],
 };
 
