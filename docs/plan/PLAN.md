@@ -56,6 +56,21 @@ Pojedini zadaci i njihovo stanje su u `STANJE.md`; ovdje je samo red prioriteta.
 6. VIZ dorada po prototipu (V3).
 7. F4 (grana → `main`) nakon kontrolne točke 30. 11. i Danielova „Spoji n”, zatim proba i objava po odjeljku „Faze nakon V2” u `PLAN-MIGRACIJE.md`.
 
+### 5a. Red za sesije u oblaku (Daniel, 26. 12. 2026.: „Može da”)
+
+Vrijedi dok Codex radi editor i reprodukciju, koji imaju prednost. Gdje se zadaci dodiruju, usklađuju se s njim. Oznake su u [EKRANI-ZADACI](EKRANI-ZADACI.md), [ULOGE-ZADACI](ULOGE-ZADACI.md) i [PLAN-PRIJAVA-ISVU](PLAN-PRIJAVA-ISVU.md).
+
+| Red | Cjelina | Zadaci |
+|---|---|---|
+| 1 | Završiti započeto: studentski ekrani, Što danas, Predaje, produljenja, izgled A | STE-ZAD-1/2, STE-TJE-2, STE-RAZ-1, STE-KAL-1, STE-KOD-2, STE-UPI-1, NTE-PLO-1, NTE-PRD-1, NTE-PRO-1 |
+| 2 | Mentorstvo: potvrda studija kao rezerva za ISVU, slobodna mjesta, izbor do tri mentora | IDN-1-SRV, IDN-1, PAR-MEN-SRV, STE-MEN-1 |
+| 3 | Tijek rada za studenta i mentora | STU-TIJEK-RADA, NTE-TIJ-1 |
+| 4 | Nastavnikova svakodnevica: podsjetnik za nepredane, predlošci zadataka, banka rubrika | NTE-PRD-1, NTE-ZDK-1 |
+| 5 | Prijava i uloge | IDN-4, IDN-7 (ADM-PRI-1, ADM-ODL-1, ADM-IST-1), IDN-17 |
+| 6 | Jedan prolaz cijelog puta, od otvaranja kolegija do ocjene, početkom veljače | – |
+
+Cjeline 2, 3 i 4 idu redom, jer trebaju poslužitelj. Cjelina 5 može usporedno. Za kasnije ostaju STE-RAD-2, STE-UPS-2, NTE-NOV-4, AI-2 do AI-9, PLT-* i većina OPR-*.
+
 ## 6. Odluke (orkestrator po Danielovu „ti odluči”, 22. 11. 2026.)
 
 1. Kanonski plan je ovaj dokument u `ductura/.github`; `red.json` je samo izvršni red.
