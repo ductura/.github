@@ -64,6 +64,8 @@ Pojedini zadaci i njihovo stanje su u `STANJE.md`; ovdje je samo red prioriteta.
 
 **Interaktivni ekrani (Daniel, 26. 12. 2026.: „sva tri ekrana u plan” i „Sva četiri u plan”):** Proba obrane, Karta rada, Pregled radova, Dorada po komentarima, Vježba na primjeru, Gdje grupa zapinje i Zadatak očima studenta rade se prema [odobrenim uzorcima](interaktivni-ekrani/README.md), nakon osnovnih funkcija uređivača i reprodukcije.
 
+**Učenje iz odluka (Daniel, 26. 12. 2026.: „Može da”):** RAZ-9, učenje iz prihvaćenih i odbijenih prijedloga bez teksta rada, prema [RAZUMIJEVANJE-RADA-ML](RAZUMIJEVANJE-RADA-ML.md) §6.7, nakon osnovnih funkcija uređivača i reprodukcije. Dobrovoljni pristanak za učenje na radovima je pitanje C2 u [popisu za pravnika](../pravno/popis-za-pravnika.md), a ne odobren zadatak.
+
 Prvotno je vrijedilo dok Codex radi editor i reprodukciju, koji imaju prednost. Gdje se zadaci dodiruju, usklađuju se s njim. Oznake su u [EKRANI-ZADACI](EKRANI-ZADACI.md), [ULOGE-ZADACI](ULOGE-ZADACI.md) i [PLAN-PRIJAVA-ISVU](PLAN-PRIJAVA-ISVU.md).
 
 | Red | Cjelina | Zadaci |
