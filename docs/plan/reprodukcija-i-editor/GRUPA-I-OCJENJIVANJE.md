@@ -249,7 +249,7 @@ Ukupno 89: ima 10, dio 44, nema 35, provjeriti 0.
 | 22 | OC-19 | Banka komentara: osobna, kolegijska i fakultetska | dio | da |  |  | ima osobnu i dijeljenu s kolegijem; nedostaje fakultetska | IDE-N4, OC-328 |
 | 23 | OC-22 | Komentar vezan na odlomak i na kriterij | dio | da |  |  | vezanje na odlomak postoji; nedostaje veza na kriterij | IDE-N7 |
 | 24 | OC-24 | Glasovna povratna informacija uz odlomak, s prijepisom | dio | da |  |  | snimanje i dijeljenje postoje (najviše 5 snimki); nedostaje prijepis | V45, IDE-N3 |
-| 25 | OC-25 | Ocjenjivanje samo tipkovnicom: sljedeći rad, razina, komentar, spremi | dio | da |  |  | ima prečace za kriterije i ocjenu; nedostaju prečaci za sljedeći rad i spremanje | IDE-N5 |
+| 25 | OC-25 | Ocjenjivanje samo tipkovnicom: sljedeći rad, razina, komentar, spremi | dio | da |  |  | ima prečace za kriterije i ocjenu; nedostaju prečaci za sljedeći rad i spremanje Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Pregled radova. | IDE-N5 |
 | 26 | OC-26 | Nacrt ocjene sam se sprema i nastavlja gdje je stao | dio | da |  |  | oznake razina spremaju se odmah; ocjena i obrazloženje u pisanju ne spremaju se sami | OC-198 |
 | 27 | OC-27 | Skupna objava ocjena cijeloj grupi, uz zapis tko i kada | dio | da | da |  | skupno se objavljuju razine i komentari; nedostaje skupna objava brojčanih ocjena |  |
 | 28 | OC-40 | Komentar na nacrtu otvoren ili riješen, s odgovorom studenta | dio | da |  |  | stanja i odgovori postoje; nije potvrđeno da rješavanje traži izmjenu ili obrazloženje |  |

@@ -459,12 +459,12 @@ Ukupno 33: ima 1, dio 17, nema 15, provjeriti 0.
 | 20 | ED-FAK-08 | Jednadžbe i teoremi broje se sami, i po poglavlju, a upućivanje prati broj | dio | da |  |  | Upućivanje na formulu postoji; brojanja po poglavlju nema. Povezano s TEH-3 i TEH-137. |  |
 | 21 | TEH-137 | Numeriranje po radu ili poglavlju, prilozi vlastitim oznakama, natpis na traženoj strani | dio | da |  |  | prilozi ED-POB-130; numeriranje po poglavlju i mjesto natpisa iz profila nedostaju |  |
 | 22 | TEH-146 | PDF s klikabilnim popisima i provjera slomljenih poveznica prije predaje | dio | da |  |  | slomljena uputa vidi se u izvozu; klikabilnost PDF-a nije provjerena; nema provjere vanjskih poveznica |  |
-| 23 | ED-POB-13 | Povlačenje poglavlja i blokova mišem ili tipkama | nema |  | da |  | Tipke Alt+Shift+strelice za poglavlja već rade. |  |
+| 23 | ED-POB-13 | Povlačenje poglavlja i blokova mišem ili tipkama | nema |  | da |  | Tipke Alt+Shift+strelice za poglavlja već rade. Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Karta rada. |  |
 | 24 | ED-POB-38-SRV | Word izvoz fusnota s oblikovanjem i navodima | ima | da | da | ED-FAK-01-SRV, ED-POB-26-SRV |  |  |
 | 25 | ED-POB-38 | Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti | nema |  | da | ED-FAK-07-PSEUDOKOD, ED-FAK-08-NUMERACIJA, ED-FAK-10-RTL-JEZICI, ED-POB-29, ED-POB-38-SRV | Poslužitelj to već prima (FootnoteNodeV4.content); nedostaje web. |  |
 | 26 | ED-POB-135 | Sortiranje odlomaka i stavki popisa | nema |  | da | ED-POB-76 |  |  |
 | 27 | TEH-7 | Popis oznaka nastaje sam iz formula i pazi na dosljednost oznaka | nema |  |  |  |  |  |
-| 28 | IDE-V8 | Umanjena karta dugog rada sa strane | nema |  |  |  | Nisko prioritetno. |  |
+| 28 | IDE-V8 | Umanjena karta dugog rada sa strane | nema |  |  |  | Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Karta rada: zaseban ekran, a ne traka sa strane. Odobrio Daniel 26. 12. 2026. Vrijedi naziv stavke; izvorni tekst govori o literaturi i nije dio ovog ekrana. |  |
 | 29 | ED-POB-74-SRV | Uvoz i izvoz krajnjih bilješki u Wordu | nema | da | da | ED-POB-38-SRV |  |  |
 | 30 | ED-POB-74 | Krajnje bilješke i brojanje fusnota po poglavlju | nema | da | da | ED-POB-38, ED-POB-74-SRV | Samo gdje fakultet traži; uskladiti s Lektom. |  |
 | 31 | ED-POB-130-SRV | Prilog kao vrsta poglavlja u spremanju i izvozu | nema | da | da | ED-POB-64-SRV | Poslužiteljski dio za ED-POB-130. |  |

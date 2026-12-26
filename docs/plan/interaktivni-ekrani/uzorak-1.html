@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="hr"><head><meta charset="utf-8"><title>Tri interaktivna ekrana</title>
+<meta name="claude:search" content="Uzorak na klik za Ducturu, aplikaciju za pisanje i pregled studentskih radova. Tri ekrana: proba obrane s pitanjima iz rada i reprodukcijom trenutka, karta rada s poglavljima koja se pune i premještaju, te brzo pregledavanje radova tipkovnicom. Tamni grafitni izgled, bijeli list, zlatni naglasak. Klikabilni prototip, mockup.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#191a1a;--line:#393a38;--line2:#555652;--t:#f4f2ec;--t2:#c4c1b9;--t3:#a3a098;--gold:#e3c285;--on:#1d1c1a;--field:#101211;--good:#8fc3a4;--ui:"Instrument Sans",system-ui,sans-serif;--se:Newsreader,Georgia,serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--t);font:400 15px/1.5 var(--ui);font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;text-align:left}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+header{border-bottom:1px solid var(--line)}
+.in{max-width:1240px;margin:auto;padding:0 32px}
+header .in{display:flex;align-items:stretch;gap:36px;min-height:64px}
+.logo{font:500 24px/64px var(--se)}
+nav{display:flex;gap:28px}nav button{color:var(--t3);font-weight:500}nav button[aria-current]{color:var(--t);box-shadow:inset 0 -2px 0 var(--gold)}
+.note{margin-left:auto;align-self:center;color:var(--t3);font-size:13px}
+main{padding-top:36px!important;padding-bottom:72px!important}
+.who{color:var(--t3);font-size:14px;margin-bottom:8px}
+h1{font:500 36px/1.12 var(--se);letter-spacing:-.012em;text-wrap:balance}
+.lead{color:var(--t2);margin-top:8px;max-width:64ch}
+h2{font:500 22px/1.25 var(--se)}
+.sub{color:var(--t3);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--gold);color:var(--on);font-weight:600;transition:transform 180ms var(--ease)}.btn:active{transform:scale(.98)}
+.txt{font-weight:550;color:var(--t);display:inline-flex;align-items:center;gap:8px}.txt svg{color:var(--gold)}.txt.q{color:var(--t2)}
+button:disabled{opacity:.35;cursor:default}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+textarea,input[type=text]{width:100%;background:var(--field);color:var(--t);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;font:400 16px/1.5 var(--ui)}textarea{min-height:132px;resize:vertical;display:block}::placeholder{color:var(--t3)}
+input[type=range]{accent-color:var(--gold);width:100%;height:44px;margin:0;cursor:pointer}
+.paper{background:#fdfcf8;color:#26241f;border-radius:2px;font:400 17px/1.7 var(--se);padding:40px 48px}
+.paper h3{font:600 19px/1.3 var(--se);margin-bottom:12px}
+mark{background:#f0dca9;color:inherit}ins{background:#d9e6f7;text-decoration:none}del{background:#f8dcd5;color:#8d3a26}
+.cur{border-right:2px solid #8a6a1f;margin-right:-2px}
+/* obrana */
+.ob{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;gap:26px 56px;margin-top:34px}
+.ob .p{grid-column:2;grid-row:1/3}.ob h2{font-size:30px;line-height:1.18;margin:6px 0 10px;text-wrap:balance}
+.steps{display:flex;gap:18px;color:var(--t3);margin-bottom:18px}.steps button{min-width:28px;text-align:center;font-weight:500}.steps .on{color:var(--t);box-shadow:inset 0 -2px 0 var(--gold)}.steps .ok{color:var(--good)}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}.row .end{margin-left:auto}
+.pl{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:10px}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
+.done li{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:start}.done b{font:500 19px/1.3 var(--se)}.done p{color:var(--t2);max-width:68ch;white-space:pre-wrap;overflow-wrap:anywhere}
+/* karta */
+.ka{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:52px;margin-top:22px;align-items:start}
+.grow{display:grid;grid-template-columns:44px minmax(0,1fr) 92px;gap:16px;align-items:center;border-block:1px solid var(--line);padding:6px 0;margin-top:26px}
+.ch{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:0 8px;padding:10px 0 14px;border-bottom:1px solid var(--line);background:var(--bg);position:relative}
+.ch.drag{z-index:3;box-shadow:0 14px 34px #000a}
+.grip{color:var(--t3);touch-action:none;cursor:grab;display:grid;place-items:center;width:36px}.ch .nm{align-self:center;font:500 18px/1.25 var(--se)}.mv{display:flex}.mv button{width:44px;display:grid;place-items:center;color:var(--t3)}
+.cells{grid-column:2/4;display:flex;gap:4px;height:46px}
+.cells button{position:relative;height:46px;min-height:0;border-radius:3px;border:1px dashed var(--line2);overflow:hidden}
+.cells i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(#e9e5da 0 5px,#c9c4b6 5px 7px);transition:width 280ms var(--ease)}
+.cells .full{border:0}.cells .on{outline:2px solid var(--gold);outline-offset:2px}
+.view{position:sticky;top:20px}.view .paper{min-height:270px;margin-top:10px}.ed{outline:0;min-height:150px;white-space:pre-wrap;overflow-wrap:anywhere}.ed:empty::before{content:"Ovdje još nema teksta. Počnite pisati i blok će se puniti.";color:#6b6860}.ed:focus{box-shadow:0 2px 0 #d9bd84}
+/* pregled */
+.bar{display:flex;gap:6px;margin:24px 0 26px}.bar button{flex:1;position:relative;border-radius:3px}.bar button::after{content:"";position:absolute;inset:19px 0;border-radius:3px;background:var(--line2)}.bar .ok::after{background:var(--good)}.bar .on::after{background:var(--gold)}
+.pr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:52px;align-items:start}
+.pr .paper p{margin:0 -14px;padding:7px 14px;cursor:pointer;border-radius:3px}.pr .paper p.on{background:#f5e8c6}
+.kom{font:500 14px/1.45 var(--ui);color:#5d4715;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 0 14px;margin-bottom:4px}.kom button{width:44px;display:grid;place-items:center;color:#6b6860}
+.kr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:4px 0}.kr.on .n{color:var(--t);box-shadow:0 2px 0 var(--gold)}.kr .n{color:var(--t2);font-weight:550;justify-self:start;min-height:0;padding:3px 0}
+.oc{display:flex}.oc button{width:44px;text-align:center;color:var(--t3);font-weight:550;border-radius:8px}.oc .on{background:var(--t);color:var(--on)}
+.cc button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);color:var(--t2)}.cc button:hover{color:var(--t)}
+kbd{font:500 13px/1 var(--ui);color:var(--t2);border:1px solid var(--line2);border-radius:5px;padding:5px 8px}.btn kbd{color:inherit;border-color:#1d1c1a66}
+.sec{margin-top:26px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0d0f0e;border:1px solid var(--line2);border-radius:10px;padding:2px 18px;display:flex;align-items:center;gap:20px;width:max-content;max-width:calc(100vw - 32px);z-index:9;min-height:48px}#toast[hidden]{display:none}#toast button{color:var(--gold);font-weight:600}
+.s{display:none}
+@media(max-width:860px){.in{padding:0 18px}header .in{flex-wrap:wrap;gap:0 24px}.logo{line-height:48px;font-size:21px}.note{font-size:13px}nav{width:100%;justify-content:space-between;gap:12px}.l{display:none}.s{display:inline}main{padding-top:22px!important}h1{font-size:29px}
+.ob,.ka,.pr{display:flex;flex-direction:column;gap:24px;align-items:stretch}.ob{margin-top:20px}.ob h2{font-size:25px}.paper{padding:24px 22px}.ob .a{order:3}.view{position:static}.view .paper{min-height:0}kbd{display:none}.steps{margin-bottom:10px}.done li{grid-template-columns:minmax(0,1fr)}.done p{order:1}.done li button{order:2;justify-self:start}.grow{grid-template-columns:44px minmax(0,1fr) 92px;gap:12px}.ka{gap:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="in"><span class="logo">Ductura</span><nav aria-label="Ekrani"></nav><span class="note">Uzorak s izmišljenim radovima</span></div></header>
+<main class="in"></main><div id="toast" role="status" hidden></div>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const I={play:'<path d="M7 5l11 7-11 7z"/>',pause:'<path d="M8 5v14M16 5v14"/>',up:'<path d="M6 15l6-6 6 6"/>',dn:'<path d="M6 9l6 6 6-6"/>',grip:'<path d="M5 9h14M5 15h14"/>',x:'<path d="M7 7l10 10M17 7L7 17"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const Q=[
+{q:'Zašto ste promijenili ovaj zaključak?',w:'Zaključak ste 14. studenoga napisali iznova, tri dana nakon što ste dodali tablicu s odgovorima.',d:'14. studenoga',h:18,m:42,len:9,c:'Zaključak',pre:'Odgovori pokazuju da ',old:'mladi ne vjeruju gradskoj upravi i zato ne izlaze na lokalne izbore.',neu:'povjerenje raste kod onih koji su barem jednom sudjelovali u savjetovanju, dok samo nepovjerenje ne objašnjava izlaznost.',post:' Zato bi iduće istraživanje trebalo pratiti iste ispitanike kroz dulje razdoblje.',t:'Sjetite se što ste vidjeli u tablici prije ove izmjene.'},
+{q:'Koga Vaš uzorak ne obuhvaća?',w:'Ograničenje uzorka dodali ste naknadno, kad je metodologija već bila gotova.',d:'6. studenoga',h:21,m:5,len:6,c:'Metodologija',pre:'Upitnik je ispunilo 128 studenata s dva zagrebačka fakulteta. ',old:'Uzorak dobro predstavlja mlade u gradu.',neu:'Uzorak ne obuhvaća mlade koji rade ili ne studiraju, pa se nalazi ne mogu prenijeti na sve mlade u gradu.',post:' Prikupljanje je trajalo dva tjedna.',t:'Recite tko nedostaje i kako bi to moglo promijeniti nalaz.'},
+{q:'Zašto ovog odlomka više nema?',w:'Odlomak o izbornim kampanjama stajao je u radu devet dana, a zatim ste ga izbrisali.',d:'11. studenoga',h:16,m:20,len:3,c:'Teorijski okvir',pre:'Povjerenje se u literaturi najčešće mjeri kao očekivanje da će ustanova postupati pošteno. ',old:'Kampanje na društvenim mrežama posebno privlače mlade i mijenjaju način na koji prate politiku.',neu:'',post:' U ovom se radu mjeri na razini grada, a ne države.',t:'Povežite brisanje s istraživačkim pitanjem.'},
+{q:'Što ovaj izvor potvrđuje, a što ne?',w:'Tvrdnju ste ublažili nakon što ste ponovno otvorili izvor.',d:'9. studenoga',h:19,m:33,len:5,c:'Rasprava',pre:'Ranije istraživanje ',old:'dokazuje da savjetovanja povećavaju povjerenje',neu:'pokazuje da su sudionici savjetovanja češće izražavali povjerenje, ali ne i što je bilo prije',post:' (Horvatić, 2023). Isti obrazac vidi se i u našim odgovorima.',t:'Razlikujte povezanost od uzroka.'}];
+const KP=['1. listopada','8. listopada','15. listopada','22. listopada','29. listopada','5. studenoga','12. studenoga','danas'];
+// odlomak: [ključ, planirane riječi, tjedan u kojem je napisan, tekst]
+const CH=[
+['Uvod',[[22,1,'Lokalna je vlast građanima najbliža, a ipak o njoj znamo manje nego o državnoj. Mladi o njoj govore rijetko i uglavnom posredno.'],[24,1,'Ovaj rad pita što mlade potiče da vjeruju gradskoj upravi i ima li u tome ulogu vlastito iskustvo sudjelovanja u javnom savjetovanju.'],[18,6,'Rad najprije određuje pojam povjerenja, zatim opisuje upitnik i na kraju raspravlja o nalazima.']]],
+['Teorijski okvir',[[24,2,'Povjerenje se u literaturi najčešće mjeri kao očekivanje da će ustanova postupati pošteno. U ovom se radu mjeri na razini grada.'],[26,2,'Dio autora povjerenje objašnjava učinkom uprave, a dio odgojem i društvenim vezama. Ta dva objašnjenja ne isključuju jedno drugo.'],[22,3,'Sudjelovanje se ovdje shvaća usko: kao prisutnost na barem jednom savjetovanju ili zboru građana u posljednje dvije godine.'],[24,4,'Iz toga slijedi očekivanje da će iskustvo sudjelovanja biti povezano s većim povjerenjem.']]],
+['Metodologija',[[22,3,'Upitnik je ispunilo 128 studenata s dva zagrebačka fakulteta. Prikupljanje je trajalo dva tjedna.'],[24,5,'Uzorak ne obuhvaća mlade koji rade ili ne studiraju, pa se nalazi ne mogu prenijeti na sve mlade u gradu.'],[18,5,'Povjerenje je mjereno s četiri tvrdnje na ljestvici od jedan do pet.']]],
+['Rezultati',[[24,5,'Ispitanici koji su sudjelovali u savjetovanju češće izražavaju povjerenje od onih koji nisu. Razlika je vidljiva u sve četiri tvrdnje.'],[24,6,'Izlaznost na izbore ne prati isti obrazac.'],[24,9,''],[20,9,'']]],
+['Rasprava',[[26,6,'Ranije istraživanje pokazuje da su sudionici savjetovanja češće izražavali povjerenje, ali ne i što je bilo prije. Isti obrazac vidi se i u našim odgovorima.'],[24,9,''],[24,9,'']]],
+['Zaključak',[[26,6,'Povjerenje raste kod onih koji su barem jednom sudjelovali u savjetovanju, dok samo nepovjerenje ne objašnjava izlaznost.'],[18,9,'']]]];
+const R=[
+['Ana Kovač','Mladi i gradska uprava',['Mladi o gradskoj upravi govore rijetko. Ovaj rad pita mijenja li se to kada sami sudjeluju u odlučivanju.','Upitnik je ispunilo 128 studenata. Oni koji su bili na savjetovanju češće izražavaju povjerenje.','Povezanost je jasna, ali rad ne može pokazati što je bilo prije: sudjelovanje ili povjerenje.']],
+['Luka Barić','Participativni proračun u malim gradovima',['Participativni proračun građanima prepušta odluku o dijelu novca. U malim je gradovima taj dio obično malen.','Usporedili smo tri grada. U sva tri prijedloge uglavnom daju isti ljudi.','Zaključno, participativni proračun jača demokraciju.']],
+['Mia Jurić','Tko dolazi na zborove građana',['Zborovi građana otvoreni su svima, no dvorane su često poluprazne.','Prema zapisnicima s dvanaest zborova, najčešće teme su promet i parkiranje.','Teme koje se tiču mladih pojavljuju se samo dvaput.']],
+['Ivan Perić','Lokalni mediji i izbori',['Lokalni portali prije izbora objavljuju više vijesti o kandidatima nego o programima.','Pregledano je šezdeset članaka u četiri tjedna. Program spominje svaki peti.','To ne znači da birači o programima ne znaju ništa, ali im je do njih teže doći.']],
+['Petra Šarić','Gradske četvrti kao razina odlučivanja',['Vijeća gradskih četvrti imaju ovlasti o kojima se malo zna.','U razgovorima je pet vijećnika opisalo svoj posao kao posredovanje.','Rad predlaže da se odluke vijeća objavljuju na jednom mjestu.']],
+['Filip Novak','Volontiranje i politički interes',['Volonteri se često opisuju kao aktivni građani.','Od 74 ispitana volontera, politiku redovito prati nešto manje od polovice.','Volontiranje i politički interes zato treba promatrati odvojeno.']],
+['Lea Matić','Peticije na internetu',['Peticiju je danas lako pokrenuti, a teže je dobiti odgovor.','Od dvadeset promatranih peticija službeni odgovor dobilo ih je šest.','Razlog može biti i to što peticije nisu upućene nadležnom tijelu.']]];
+const KR=['Argumentacija','Korištenje izvora','Struktura i jezik','Zaključna ocjena'];
+const CC=[['A','Potkrijepite ovu tvrdnju izvorom.'],['S','Objasnite kako ste došli do ovoga.'],['D','Dobro ste odredili ograničenje.'],['F','Zaključak ide dalje od podataka.']];
+
+CH.forEach((c,i)=>c[1].forEach((p,j)=>{const n=(p[2].match(/\S+/g)||[]).length;if(n&&!(i===3&&j===1))p[0]=n}));
+let S={v:'obrana',o:{i:0,a:['','','',''],r:[0,0,0,0],open:0,p:0,diff:0,end:0},
+k:{ord:[0,1,2,3,4,5],sel:[3,1],txt:CH.map(c=>c[1].map(p=>p[2])),t:7},
+p:{i:0,c:0,g:R.map(()=>[0,0,0,0]),kom:R.map(()=>[]),par:0,ok:R.map(()=>0),end:0}};
+let playing=0,raf=0,back=null,tt=0;
+const V=new Map(Object.entries({obrana,karta,pregled}));
+const stop=()=>{playing=0;cancelAnimationFrame(raf);clearInterval(raf)};
+const wc=s=>(s.trim().match(/\S+/g)||[]).length;
+const od=n=>n===1?'odlomak':n<5?'odlomka':'odlomaka';
+
+function draw(){const id=document.activeElement?.id;
+ $('nav').innerHTML=[['obrana','Proba obrane','Obrana'],['karta','Karta rada','Karta'],['pregled','Brzo pregledavanje','Pregledavanje']].map(([k,l,s])=>`<button id="n-${k}" data-do="v" data-x="${k}" ${S.v===k?'aria-current="page"':''}><span class="l">${l}</span><span class="s">${s}</span></button>`).join('');
+ const view=V.get(S.v);if(typeof view==='function')$('main').innerHTML=view();
+ if(id){const e=document.getElementById(id);e&&!e.disabled&&e.focus({preventScroll:true})}
+}
+function say(m,undo){back=undo||null;const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${undo?'<button id="undo" data-do="undo">Poništi</button>':''}`;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
+
+/* Proba obrane */
+function moment(){const o=S.o,x=Q[o.i];
+ if(!o.open)return esc(x.pre)+(x.neu?`<mark>${esc(x.neu)}</mark>`:'<mark>&nbsp;…&nbsp;</mark>')+esc(x.post);
+ if(o.diff)return esc(x.pre)+`<del>${esc(x.old)}</del> <ins>${esc(x.neu)}</ins>`+esc(x.post);
+ const L=x.old.length,cut=x.neu?.4:.85,a=Math.max(0,1-o.p/cut),b=Math.max(0,(o.p-cut)/(1-cut));
+ return esc(x.pre)+esc(x.old.slice(0,Math.round(L*a)))+(x.neu?`<ins>${esc(x.neu.slice(0,Math.round(x.neu.length*b)))}</ins>`:'')+'<span class="cur"></span>'+esc(x.post)}
+function clock(){const x=Q[S.o.i],m=x.h*60+x.m+Math.round(x.len*S.o.p);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}
+function obrana(){const o=S.o,x=Q[o.i];
+ const top=`<p class="who">Za studenta</p><h1>Proba obrane</h1><p class="lead">Pitanja dolaze iz povijesti Vašeg rada. Odgovori ostaju samo Vama.</p>`;
+ if(o.end){const n=o.r.filter(r=>r===2).length;return top+`<div style="margin-top:34px"><h2>${n?'Još jednom prođite ono što ste označili':'Prošli ste sva pitanja'}</h2><ul class="done" style="margin-top:16px">${Q.map((y,i)=>`<li><b>${y.q}</b><button class="txt" id="b${i}" data-do="oi" data-x="${i}">${o.r[i]===2?'Ponovi pitanje':'Otvori'}</button><p>${o.a[i].trim()?esc(o.a[i]):'<span class="sub">Bez zapisanog odgovora</span>'}</p></li>`).join('')}</ul><button class="btn" id="o-re" data-do="ore">Kreni ispočetka</button></div>`}
+ return top+`<div class="ob"><section><div class="steps" aria-label="Pitanja">${Q.map((_,i)=>`<button id="s${i}" data-do="oi" data-x="${i}" class="${i===o.i?'on':o.r[i]===1?'ok':''}" aria-label="Pitanje ${i+1}">${i+1}</button>`).join('')}</div><h2>${x.q}</h2><p class="lead">${x.w}</p></section>
+ <section class="p"><div class="row"><span class="sub">${x.c}, ${x.d}</span>${o.open?`<button class="txt q end" id="o-d" data-do="odiff" aria-pressed="${!!o.diff}">${o.diff?'Prikaži pisanje':'Prikaži što je promijenjeno'}</button>`:''}</div>
+ <div class="paper" style="margin-top:8px"><h3>${x.c}</h3><div id="mom">${moment()}</div></div>
+ ${o.open?`<div class="pl"><button class="round" id="o-p" data-do="oplay" aria-label="${playing?'Zaustavi':'Pokreni'}">${ic(playing?'pause':'play')}</button><input type="range" id="o-r" min="0" max="1000" value="${o.p*1000}" aria-label="Trenutak pisanja"><span id="o-t" class="sub">${clock()}</span></div>`:`<div class="row" style="margin-top:10px"><button class="txt" id="o-o" data-do="oopen">${ic('play')}Pogledaj trenutak kad ste to pisali</button></div>`}</section>
+ <section class="a"><label for="ans" style="font-weight:550">Vaš odgovor</label><p class="sub" style="margin:2px 0 10px">${x.t}</p><textarea id="ans" placeholder="Zapišite odgovor ili samo natuknice za govor">${esc(o.a[o.i])}</textarea>
+ <div class="row" style="margin-top:14px"><button class="btn" id="o-ok" data-do="ook">Spreman sam na ovo</button><button class="txt q" id="o-l" data-do="olat">Vratit ću se na ovo</button></div></section></div>`}
+function oplay(){const o=S.o;if(playing){stop();return draw()}o.diff=0;if(o.p>=1)o.p=0;if(calm){o.p=1;return draw()}
+ playing=1;draw();let last=performance.now();const f=n=>{o.p=Math.min(1,o.p+(n-last)/6500);last=n;ot();if(o.p<1)raf=requestAnimationFrame(f);else{playing=0;draw()}};raf=requestAnimationFrame(f)}
+function ot(){const m=$('#mom');if(!m)return;m.innerHTML=moment();$('#o-r').value=S.o.p*1000;$('#o-t').textContent=clock()}
+function onext(r){stop();const o=S.o;o.r[o.i]=r;const n=[1,2,3].map(d=>(o.i+d)%4).find(i=>!o.r[i]);o.open=o.p=o.diff=0;if(n===undefined)o.end=1;else o.i=n;draw();scrollTo(0,0)}
+
+/* Karta rada */
+const has=(c,p)=>CH[c][1][p][1]<=S.k.t||S.k.txt[c][p]!==CH[c][1][p][2]&&S.k.t===7;
+const fill=(c,p)=>has(c,p)?Math.min(1,wc(S.k.txt[c][p])/CH[c][1][p][0]):0;
+function mapInfo(){let a=0,b=0;CH.forEach((c,i)=>c[1].forEach((_,j)=>{b++;fill(i,j)>.9&&a++}));return[a,b]}
+function karta(){const k=S.k,[c,p]=k.sel,[a,b]=mapInfo(),mx=Math.max(...CH.map(x=>x[1].reduce((s,q)=>s+q[0],0)));
+ return `<p class="who">Za studenta</p><h1>Karta rada</h1><p class="lead">Svaki je blok jedan odlomak. Kliknite ga da dođete do teksta, a poglavlje povucite za ručku da mu promijenite mjesto.</p>
+ <div class="grow"><button class="round" id="k-p" data-do="kplay" aria-label="${playing?'Zaustavi':'Pokaži kako je rad rastao'}">${ic(playing?'pause':'play')}</button><input type="range" id="k-r" min="0" max="7" value="${k.t}" aria-label="Kako je rad rastao"><span class="sub" id="k-d">${KP[k.t]}</span></div>
+ <div class="ka"><section><p class="sub" id="k-n" style="margin-bottom:6px">Napisano ${a} od ${b} odlomaka</p><div id="list">${k.ord.map((ci,i)=>{const x=CH[ci];return `<div class="ch" data-c="${ci}"><span class="grip" title="Povucite">${ic('grip')}</span><span class="nm">${i+1}. ${x[0]}</span><span class="mv"><button id="u${ci}" data-do="kmv" data-x="${ci},-1" ${i?'':'disabled'} aria-label="${x[0]}: pomakni gore">${ic('up')}</button><button id="d${ci}" data-do="kmv" data-x="${ci},1" ${i<5?'':'disabled'} aria-label="${x[0]}: pomakni dolje">${ic('dn')}</button></span><div class="cells" style="width:${x[1].reduce((s,q)=>s+q[0],0)/mx*100}%">${x[1].map((q,j)=>{const f=fill(ci,j);return `<button id="c${ci}-${j}" data-do="ksel" data-x="${ci},${j}" style="flex:${q[0]}" class="${f>.9?'full':''} ${c===ci&&p===j?'on':''}" aria-label="${x[0]}, odlomak ${j+1}, ${f>.9?'napisan':f?'započet':'prazan'}"><i style="width:${f*100}%"></i></button>`}).join('')}</div></div>`}).join('')}</div></section>
+ <section class="view" id="view"><span class="sub">${k.ord.indexOf(c)+1}. poglavlje, ${p+1}. odlomak</span><div class="paper"><h3>${k.ord.indexOf(c)+1}. ${CH[c][0]}</h3><div class="ed" id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Tekst odlomka">${esc(k.txt[c][p])}</div></div></section></div>`}
+function kt(){$$('.cells button').forEach(e=>{const[c,p]=e.dataset.x.split(',').map(Number),f=fill(c,p);e.firstChild.style.width=f*100+'%';e.classList.toggle('full',f>.9)});const[a,b]=mapInfo();$('#k-n').textContent=`Napisano ${a} od ${b} odlomaka`;$('#k-d').textContent=KP[S.k.t];$('#k-r').value=S.k.t}
+function kplay(){if(playing){stop();return draw()}playing=1;S.k.t=0;draw();raf=setInterval(()=>{S.k.t++;kt();if(S.k.t>=7){stop();draw()}},620)}
+function reorder(n,c){const old=S.k.ord,was=new Map($$('.ch').map(e=>[e.dataset.c,e.getBoundingClientRect().top]));if(n.join()===old.join())return draw();S.k.ord=n;draw();
+ if(!calm)$$('.ch').forEach(e=>{const d=was.get(e.dataset.c)-e.getBoundingClientRect().top;d&&e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:240,easing:'cubic-bezier(.22,1,.36,1)'})});
+ say(`${CH[c][0]} je sada ${n.indexOf(c)+1}. poglavlje.`,()=>{S.k.ord=old;draw()})}
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g)return;e.preventDefault();stop();const el=g.closest('.ch'),c=+el.dataset.c,all=$$('.ch'),mid=all.map(x=>{const r=x.getBoundingClientRect();return r.top+scrollY+r.height/2}),h=el.offsetHeight,from=all.indexOf(el),y0=e.pageY;let to=from;el.classList.add('drag');g.setPointerCapture(e.pointerId);
+ g.onpointermove=m=>{const d=m.pageY-y0;el.style.transform=`translateY(${d}px)`;const y=mid[from]+d;to=mid.filter((v,i)=>i!==from&&v<y).length;all.forEach((x,i)=>{if(x!==el){x.style.transition='transform 180ms';x.style.transform=`translateY(${i>from&&i<=to?-h:i<from&&i>=to?h:0}px)`}})};
+ const end=ok=>{g.onpointermove=g.onpointerup=g.onpointercancel=null;const n=S.k.ord.filter(x=>x!==c);n.splice(ok?to:from,0,c);reorder(n,c)};g.onpointerup=()=>end(1);g.onpointercancel=()=>end(0)});
+
+/* Brzo pregledavanje */
+function pregled(){const s=S.p,left=s.ok.filter(x=>!x).length,top=`<p class="who">Za nastavnika</p><h1>${left?`Ostalo još ${left}`:'Svi su radovi pregledani'}</h1><p class="lead">${left?'Seminar iz lokalne politike. Studenti ocjene vide tek kad ih objavite.':'Ocjene su spremljene kao nacrt. Studenti ih vide tek kad ih objavite.'}</p>`;
+ const bar=`<div class="bar">${R.map((r,i)=>`<button id="r${i}" data-do="pi" data-x="${i}" class="${!s.end&&i===s.i?'on':s.ok[i]?'ok':''}" aria-label="${r[0]}${s.ok[i]?', pregledano':''}"></button>`).join('')}</div>`;
+ if(s.end)return top+bar+`<ul class="done">${R.map((r,i)=>`<li><b>${r[0]}</b><button class="txt" id="b${i}" data-do="pi" data-x="${i}">Ocjena ${s.g[i][3]}, otvori</button><p>${r[1]}</p></li>`).join('')}</ul><button class="btn" id="p-re" data-do="pre">Kreni ispočetka</button>`;
+ const r=R[s.i],g=s.g[s.i];
+ return top+bar+`<div class="pr"><section><div class="row" style="margin-bottom:8px"><span style="font-weight:550">${r[0]}</span><span class="sub">${s.i+1}. od ${R.length}</span></div><div class="paper"><h3>${r[1]}</h3>${r[2].map((t,j)=>`<p id="p${j}" tabindex="0" role="button" aria-pressed="${s.par===j}" class="${s.par===j?'on':''}" data-do="par" data-x="${j}">${t}</p>${s.kom[s.i].map((k,n)=>k[0]===j?`<div class="kom"><span>${esc(k[1])}</span><button id="kx${n}" data-do="komx" data-x="${n}" aria-label="Ukloni komentar">${ic('x')}</button></div>`:'').join('')}`).join('')}</div></section>
+ <section><h2>Ocjena</h2><div style="margin-top:6px">${KR.map((n,i)=>`<div class="kr ${s.c===i?'on':''}"><button class="n" id="k${i}" data-do="pc" data-x="${i}">${n}</button><span class="oc" role="group" aria-label="${n}">${[1,2,3,4,5].map(v=>`<button id="g${i}-${v}" data-do="pg" data-x="${i},${v}" aria-pressed="${g[i]===v}" class="${g[i]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}</div>
+ <div class="sec"><h2>Česti komentari</h2><p class="sub">Dodaju se uz označeni odlomak</p><div class="cc">${CC.map(([k,t],i)=>`<button id="q${i}" data-do="kom" data-x="${i}"><span>${t}</span><kbd>${k}</kbd></button>`).join('')}</div><form id="kf" style="margin-top:12px"><input type="text" id="own" aria-label="Vlastiti komentar" placeholder="Vlastiti komentar" autocomplete="off" enterkeyhint="done"></form></div>
+ <div class="row sec"><button class="btn" id="p-n" data-do="pn">${s.ok.filter((x,i)=>!x&&i!==s.i).length?'Spremi i otvori idući':'Spremi i završi'} <kbd>Enter</kbd></button><span class="sub l">Tipke 1 do 5 ocjenjuju, strelice biraju odlomak</span></div></section></div>`}
+function grade(i,v){const s=S.p;s.g[s.i][i]=v;s.c=Math.min(3,i+1);draw()}
+function addK(t){const s=S.p,i=s.i,k=[s.par,t];s.kom[i].push(k);draw();say('Komentar je dodan.',()=>{s.kom[i]=s.kom[i].filter(x=>x!==k);draw()})}
+function pnext(){const s=S.p,i=s.i,miss=s.g[i].findIndex(x=>!x);if(miss>=0){s.c=miss;draw();return say(`Još nedostaje: ${KR[miss].toLowerCase()}.`)}
+ const was=s.ok[i];s.ok[i]=1;const n=R.map((_,d)=>(i+d)%R.length).find(j=>!s.ok[j]);s.c=s.par=0;if(n===undefined)s.end=1;else s.i=n;draw();scrollTo({top:0,behavior:'instant'});say(`Spremljeno: ${R[i][0]}, ocjena ${s.g[i][3]}.`,()=>{s.ok[i]=was;s.i=i;s.end=0;draw()})}
+
+const A={v:x=>{stop();S.v=x;$('#toast').hidden=true;try{history.replaceState(null,'','#'+x)}catch{}draw();scrollTo(0,0)},undo:()=>{const f=back;$('#toast').hidden=true;f&&f()},
+ oi:x=>{stop();Object.assign(S.o,{i:+x,open:0,p:0,diff:0,end:0});draw()},oopen:()=>{S.o.open=1;S.o.p=0;oplay();$('#o-p')?.focus({preventScroll:true})},oplay,odiff:()=>{stop();S.o.diff^=1;draw()},ook:()=>onext(1),olat:()=>onext(2),ore:()=>{Object.assign(S.o,{i:0,r:[0,0,0,0],end:0});draw()},
+ kplay,ksel:x=>{stop();S.k.t=7;S.k.sel=x.split(',').map(Number);draw();if(innerWidth<=860)$('#view').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})},kmv:x=>{stop();const[c,d]=x.split(',').map(Number),n=S.k.ord.filter(y=>y!==c);n.splice(S.k.ord.indexOf(c)+d,0,c);reorder(n,c)},
+ pi:x=>{Object.assign(S.p,{i:+x,c:0,par:0,end:0});draw()},par:x=>{S.p.par=+x;draw()},pc:x=>{S.p.c=+x;draw()},pg:x=>grade(...x.split(',').map(Number)),kom:x=>addK(CC[x][1]),komx:x=>{const l=S.p.kom[S.p.i],k=l.splice(+x,1)[0];draw();say('Komentar je uklonjen.',()=>{l.splice(+x,0,k);draw()})},pn:pnext,pre:()=>{Object.assign(S.p,{i:0,c:0,par:0,end:0,g:R.map(()=>[0,0,0,0]),kom:R.map(()=>[]),ok:R.map(()=>0)});draw()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');b&&run(b.dataset.do,b.dataset.x)});
+function run(k,x){const f=new Map(Object.entries(A)).get(k);if(typeof f==='function')f(x)}
+document.addEventListener('submit',e=>{e.preventDefault();const f=$('#own'),v=f.value.trim();if(v){f.value='';f.blur();addK(v)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='ans')S.o.a[S.o.i]=t.value;
+ if(t.id==='o-r'){if(playing){stop();$('#o-p').innerHTML=ic('play')}S.o.p=t.value/1000;if(S.o.diff){S.o.diff=0;$('#o-d').textContent='Prikaži što je promijenjeno'}ot()}
+ if(t.id==='k-r'){if(playing){stop();$('#k-p').innerHTML=ic('play')}S.k.t=+t.value;kt()}
+ if(t.id==='ed'){const[c,p]=S.k.sel;S.k.t=7;S.k.txt[c][p]=t.innerText.trim();if(!t.innerText.trim())t.textContent='';kt()}});
+document.addEventListener('paste',e=>{if(e.target.closest?.('#ed')){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}});
+document.addEventListener('keydown',e=>{if(S.v!=='pregled'||S.p.end||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const s=S.p,k=e.key;if(/^([1-5asdf]|Arrow(Up|Down))$/i.test(k))document.activeElement?.blur();
+ if(/^[1-5]$/.test(k))grade(s.c,+k);
+ else if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();s.par=Math.max(0,Math.min(2,s.par+(k==='ArrowDown'?1:-1)));draw()}
+ else if(k==='Enter'){if(e.target.dataset?.do&&e.target.id!=='p-n'&&!/^g\d/.test(e.target.id)){if(e.target.tagName==='P')e.target.click();return}e.preventDefault();pnext()}
+ else{const i=CC.findIndex(c=>c[0]===k.toUpperCase());if(i>=0)addK(CC[i][1])}});
+const route=()=>{const h=location.hash.slice(1);if(V[h]&&h!==S.v)A.v(h)};addEventListener('hashchange',route);
+const start=d=>{if(d&&d.o&&d.k&&d.p)S=d;const h=location.hash.slice(1);if(V[h])S.v=h;draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>
