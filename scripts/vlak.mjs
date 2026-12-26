@@ -11,7 +11,8 @@
 //          njezino spajanje u spojeni vlak ne mijenja ništa (sadržaj je dokazano u mainu).
 //
 // Vlak s kritičnim članom i sam je critical, pa u main ne ide bez presude na svojoj glavi.
-// Spaja ga straža, pod istim uvjetima kao svaki PR.
+// Spaja ga straža, pod istim uvjetima kao svaki PR, i samo dok nijedan član nema TRAŽI IZMJENE,
+// otvorenu nit ni zatvoren PR.
 import { execFile } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -50,14 +51,41 @@ export function refusal({ pr, checks, comments, threads }) {
   if (pr.head.repo?.full_name !== pr.base.repo.full_name) return "grana nije iz ovog repozitorija";
   if (verdict === "TRAŽI IZMJENE") return "TRAŽI IZMJENE";
   if (riskOf(pr.body) === "critical" && verdict !== "ODOBRENO") return "critical bez ODOBRENO na ovoj glavi";
-  // Nacrt nikad nema zelen ci-ok, pa se gleda sve osim njega. Od istog posla vrijedi zadnje pokretanje.
+  // Od istog posla vrijedi zadnje pokretanje. Nacrt nikad nema zelen ci-ok, pa mu se boja ne gleda,
+  // ali mora biti završen: on ide zadnji, pa bez njega poslovi možda još nisu ni krenuli.
   const last = new Map();
-  for (const c of [...checks].sort((a, b) => a.id - b.id)) if (c.name !== "ci-ok") last.set(c.name, c);
-  const failed = [...last.values()].filter((c) => c.status === "completed" && !["success", "skipped", "neutral"].includes(c.conclusion));
+  for (const c of [...checks].sort((a, b) => a.id - b.id)) last.set(c.name, c);
+  if (!last.has("ci-ok") || [...last.values()].some((c) => c.status !== "completed")) return "provjera još teče";
+  const failed = [...last.values()].filter((c) => c.name !== "ci-ok" && !["success", "skipped", "neutral"].includes(c.conclusion));
   if (failed.length) return `pada: ${failed.slice(0, 3).map((c) => c.name).join(", ")}`;
   if (last.get("changes")?.conclusion !== "success") return "brza provjera nije zelena";
+  return threadsRefusal(threads);
+}
+
+function threadsRefusal(threads) {
   if (!Array.isArray(threads)) return "niti se ne mogu pročitati";
-  if (threads.some((t) => (t.resolved ?? t.isResolved ?? t.is_resolved) !== true)) return "otvorene niti";
+  return threads.some((t) => (t.resolved ?? t.isResolved ?? t.is_resolved) !== true) ? "otvorene niti" : "";
+}
+
+const readThreads = async (api, repo, number) => {
+  const raw = await api(`repos/${repo}/pulls/${number}/ccr/review_threads`);
+  return Array.isArray(raw) ? raw : raw?.review_threads ?? raw?.threads;
+};
+
+/** Prigovor članu nakon slaganja zaustavlja cijeli vlak; prazno znači da ga nema. */
+export async function objection(api, repo, number) {
+  const members = membersOf((await api(`repos/${repo}/pulls/${number}`)).body);
+  if (!members.length) return "vlak nema popis članova";
+  for (const m of members) {
+    const pr = await api(`repos/${repo}/pulls/${m.number}`);
+    if (pr.merged) continue;
+    if (pr.state !== "open") return `#${m.number} je zatvoren`;
+    const comments = await pages(api, `repos/${repo}/issues/${m.number}/comments`);
+    // Nalaz na novijoj glavi vrijedi i za onu u vlaku dok se ne dokaže suprotno.
+    if ([m.head, pr.head.sha].some((head) => verdictFor(comments, head) === "TRAŽI IZMJENE")) return `#${m.number} TRAŽI IZMJENE`;
+    const why = threadsRefusal(await readThreads(api, repo, m.number));
+    if (why) return `#${m.number} ${why}`;
+  }
   return "";
 }
 
@@ -122,12 +150,11 @@ const write = async (method, path, fields = {}) =>
 
 async function readMember(repo, number) {
   const pr = await ghApi(`repos/${repo}/pulls/${number}`);
-  const [checks, comments, raw] = await Promise.all([
+  const [checks, comments, threads] = await Promise.all([
     pages(ghApi, `repos/${repo}/commits/${pr.head.sha}/check-runs`, "check_runs"),
     pages(ghApi, `repos/${repo}/issues/${number}/comments`),
-    ghApi(`repos/${repo}/pulls/${number}/ccr/review_threads`),
+    readThreads(ghApi, repo, number),
   ]);
-  const threads = Array.isArray(raw) ? raw : raw?.review_threads ?? raw?.threads;
   return { number, head: pr.head.sha, title: pr.title, risk: riskOf(pr.body), why: refusal({ pr, checks, comments, threads }) };
 }
 
@@ -156,7 +183,7 @@ async function close({ repo, pr: [number], mapa }) {
   const git = gitIn(mapa);
   const train = await ghApi(`repos/${repo}/pulls/${number}`);
   if (!train.head.ref.startsWith("vlak/")) throw new Error(`#${number} nije vlak`);
-  if (!train.merged) throw new Error(`vlak #${number} nije spojen`);
+  if (!train.merged || train.base.ref !== "main") throw new Error(`vlak #${number} nije spojen u main`);
   const merged = train.merge_commit_sha;
   await git("fetch", "-q", "origin", merged);
   for (const m of membersOf(train.body)) {

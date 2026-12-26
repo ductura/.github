@@ -29,6 +29,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { collect, DECISIONS, ghApi, ghPut, merge } from "./oblak-stanje.mjs";
+import { objection } from "./vlak.mjs";
 
 const EVERY_MS = 120_000;
 const MAX_FAILURES = 5;
@@ -89,7 +90,7 @@ export function action(key, pr, { smije, zna }) {
 
 /** Nacrti koji sada smiju u puni prolaz, redom s popisa i najviše do slobodnih mjesta. */
 export function release(repo, now, { pusti, prolaza }) {
-  const free = prolaza - Object.values(now).filter((pr) => pr.state === "ČEKA CI").length;
+  const free = prolaza - Object.values(now).filter((pr) => pr.running).length;
   return pusti
     .map((q) => ({ ...q, number: q.pr.slice(repo.length + 1), mine: q.pr.startsWith(`${repo}#`) }))
     .filter((q) => q.mine && now[q.number]?.state === "NACRT" && now[q.number].head.startsWith(q.glava))
@@ -123,6 +124,11 @@ export async function round(api, put, list, ready = ghReady) {
       if (main.state !== "ZELEN" && !rule.popravak) continue;
       try {
         if (!(await mergedAll(api, repo, rule.nakon ?? []))) continue;
+        const why = pr.ref?.startsWith("vlak/") ? await objection(api, repo, Number(n)) : "";
+        if (why) {
+          decide[key] = `${key} VLAK STOJI: ${why}`;
+          continue;
+        }
         const said = await merge(api, put, repo, Number(n), pr.head);
         if (said.includes("NIJE")) decide[key] = `${repo}${said}`;
         else done.push(`${repo}${said} | ${pr.title.slice(0, 70)}`);
@@ -135,7 +141,9 @@ export async function round(api, put, list, ready = ghReady) {
     if (main.state !== "ZELEN") continue;
     for (const n of release(repo, now, list)) {
       try {
-        await ready(repo, n);
+        // Između čitanja i ovoga su spajanja, pa je pisac mogao gurnuti novu glavu.
+        const pr = await api(`repos/${repo}/pulls/${n}`);
+        if (pr.draft && pr.head.sha === now[n].head) await ready(repo, n);
       } catch (e) {
         decide[`${repo}#${n}`] = `${repo}#${n} NIJE IZVAĐEN IZ NACRTA: ${String(e.message).split("\n")[0].slice(0, 120)}`;
       }

@@ -39,7 +39,7 @@ test("a critical change needs the approval of exactly this head", () => {
 test("a red or missing quick check, an open thread and a foreign branch stay out", () => {
   const checks = member().checks;
   assert.match(refusal(member({ checks: [...checks, { id: 3, name: "app (1/16)", status: "completed", conclusion: "failure" }] })), /app \(1\/16\)/);
-  assert.match(refusal(member({ checks: [] })), /brza provjera/);
+  assert.match(refusal(member({ checks: checks.slice(1) })), /brza provjera/);
   assert.equal(refusal(member({ threads: [{ resolved: false }] })), "otvorene niti");
   assert.match(refusal(member({ threads: null })), /niti se ne mogu/);
   const foreign = member();
@@ -51,8 +51,22 @@ test("the last run of a job counts", () => {
   const checks = [
     { id: 1, name: "changes", status: "completed", conclusion: "failure" },
     { id: 9, name: "changes", status: "completed", conclusion: "success" },
+    { id: 10, name: "ci-ok", status: "completed", conclusion: "failure" },
   ];
   assert.equal(refusal(member({ checks })), "");
+});
+
+test("a quick check that still runs keeps the member out", () => {
+  const checks = member().checks;
+  const lint = (id, status, conclusion = null) => ({ id, name: "ui (checks)", status, conclusion });
+  for (const bad of [
+    [],
+    checks.slice(0, 1),
+    [...checks, lint(3, "in_progress")],
+    [...checks, lint(3, "completed", "failure"), lint(4, "queued")],
+    [...checks, { id: 5, name: "ci-ok", status: "queued", conclusion: null }],
+  ]) assert.match(refusal(member({ checks: bad })), /još teče/);
+  assert.equal(refusal(member({ checks: [...checks, lint(3, "completed", "success")] })), "");
 });
 
 test("the body keeps the members and their heads", () => {
