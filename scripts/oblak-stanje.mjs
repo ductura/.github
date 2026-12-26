@@ -124,7 +124,9 @@ async function readPr(api, repo, number) {
     state === "CI CRVEN"
       ? [...new Set(checks.filter((c) => c.conclusion === "failure" && c.name !== "ci-ok").map((c) => c.name))]
       : [];
-  return { state, head, title: pr.title, failed };
+  // Neovisno o stanju: dok GitHub računa spajanje, puni prolaz i dalje zauzima strojeve. PR u sukobu ga ne dobiva.
+  const running = !pr.draft && (ci === "traje" || (ci === "nema" && pr.mergeable_state !== "dirty"));
+  return { state, head, title: pr.title, failed, running, ref: pr.head.ref };
 }
 
 /** Čita sve stranice; `gh --paginate` se ovdje može tiho zaustaviti nakon prve. */

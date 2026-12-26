@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { action, mainState, parseList, round } from "./straza.mjs";
+import { action, mainState, parseList, release, round } from "./straza.mjs";
 
 const HEAD = "a".repeat(40);
 const KEY = "a/b#5";
-const list = (extra = {}) => ({ repo: { "a/b": ["claude/"] }, smije: {}, zna: [], main: {}, ...extra });
+const list = (extra = {}) => ({ repo: { "a/b": ["claude/"] }, smije: {}, zna: [], main: {}, pusti: [], prolaza: 2, ...extra });
 const allow = (extra = {}) => ({ smije: { [KEY]: { glava: HEAD.slice(0, 8), ...extra } } });
 
 /** Lažni GitHub s jednim otvorenim PR-om #5. */
@@ -132,4 +132,83 @@ test("a typo in the list stops it instead of opening a gate", () => {
   assert.throws(() => parseList(text({}, { smje: {} })), /nepoznat ključ smje/);
   assert.throws(() => parseList(text({}, { zna: [KEY] })), /zna/);
   assert.deepEqual(parseList(text({ nakon: [21] })).smije[KEY].nakon, [21]);
+});
+
+test("drafts are released in order, on their exact head and only into free places", () => {
+  const draft = { state: "NACRT", head: HEAD };
+  // GitHub nakon pomaka maina ponovno računa spajanje, a prolaz i dalje teče.
+  const running = { state: "ČEKA GITHUB", head: HEAD, running: true };
+  const pusti = [7, 5, 6].map((n) => ({ pr: `a/b#${n}`, glava: HEAD.slice(0, 8) }));
+  const opts = { pusti, prolaza: 2 };
+  assert.deepEqual(release("a/b", { 5: draft, 6: draft, 7: draft }, opts), [7, 5]);
+  assert.deepEqual(release("a/b", { 5: draft, 6: draft, 7: draft, 8: running }, opts), [7]);
+  assert.deepEqual(release("a/b", { 5: draft, 8: running, 9: running, 10: running }, opts), []);
+  assert.deepEqual(release("a/b", { 5: { ...draft, head: "b".repeat(40) } }, opts), []);
+  assert.deepEqual(release("a/bc", { 5: draft }, opts), []);
+});
+
+test("the queue of drafts is checked when it is read", () => {
+  const text = (extra) => JSON.stringify({ repo: { "a/b": ["claude/"] }, ...extra });
+  assert.deepEqual(parseList(text({ pusti: [{ pr: KEY, glava: HEAD }] })).prolaza, 2);
+  for (const bad of [{ pusti: [{ pr: KEY }] }, { pusti: [{ pr: "5", glava: HEAD }] }, { pusti: {} }, { prolaza: 0 }]) assert.throws(() => parseList(text(bad)));
+});
+
+test("a draft with a new head stays a draft", async () => {
+  const sent = [];
+  const f = fake({ later: "e".repeat(40) });
+  const api = async (path) => (/\/pulls\/5$/.test(path) ? { ...(await f.api(path)), draft: true } : f.api(path));
+  await round(api, f.put, list({ pusti: [{ pr: KEY, glava: HEAD.slice(0, 8) }] }), async (repo, n) => sent.push(n));
+  assert.deepEqual(sent, []);
+});
+
+test("an objection to a member stops the train", async () => {
+  const other = "b".repeat(40);
+  const go = async ({ body = `Risk: low\n- #7 ${HEAD} x`, member = {}, comments = [], threads = [] } = {}) => {
+    const f = fake({ body });
+    const api = async (path) => {
+      if (/\/pulls\?/.test(path)) return [{ number: 5, head: { ref: "vlak/1" } }];
+      if (/\/pulls\/5$/.test(path)) {
+        const pr = await f.api(path);
+        return { ...pr, head: { ...pr.head, ref: "vlak/1" } };
+      }
+      if (/\/pulls\/7$/.test(path)) return { state: "open", merged: false, head: { sha: other }, ...member };
+      if (path.includes("/issues/7/comments")) return comments;
+      if (path.includes("/pulls/7/ccr")) return threads;
+      return f.api(path);
+    };
+    const r = await round(api, f.put, { ...list(allow()), repo: { "a/b": ["vlak/"] } });
+    return { puts: f.puts.length, said: r.decide[KEY] ?? "" };
+  };
+  const no = (head) => [{ author_association: "MEMBER", body: `PRESUDA: TRAŽI IZMJENE\n${head}` }];
+  assert.equal((await go()).puts, 1);
+  assert.equal((await go({ member: { state: "closed", merged: true } })).puts, 1);
+  for (const [bad, why] of [
+    [{ comments: no(HEAD) }, /#7 TRAŽI IZMJENE/],
+    [{ comments: no(other) }, /#7 TRAŽI IZMJENE/],
+    [{ threads: [{ resolved: false }] }, /#7 otvorene niti/],
+    [{ threads: null }, /#7 niti se ne mogu/],
+    [{ member: { state: "closed" } }, /#7 je zatvoren/],
+    [{ body: "Risk: low" }, /nema popis/],
+  ]) {
+    const r = await go(bad);
+    assert.equal(r.puts, 0);
+    assert.match(r.said, why);
+  }
+});
+
+test("a red main releases nothing", async () => {
+  const sent = [];
+  const gh = fake();
+  const api = async (path) => {
+    const said = await gh.api(path);
+    return /\/pulls\/5$/.test(path) ? { ...said, draft: true } : said;
+  };
+  const pusti = [{ pr: KEY, glava: HEAD.slice(0, 8) }];
+  const ready = async (repo, n) => sent.push(`${repo}#${n}`);
+  await round(api, gh.put, list({ pusti }), ready);
+  assert.deepEqual(sent, [KEY]);
+  const red = fake({ main: ["failure"] });
+  const redApi = async (path) => (/\/pulls\/5$/.test(path) ? { ...(await red.api(path)), draft: true } : red.api(path));
+  await round(redApi, red.put, list({ pusti }), ready);
+  assert.deepEqual(sent, [KEY]);
 });
