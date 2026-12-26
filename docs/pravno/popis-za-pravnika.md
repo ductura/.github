@@ -25,6 +25,7 @@ Zadatak: PRAV-SOURCE-LOOKUP (`prav-source-lookup`). Stanje činjenica: Instituti
 | B2 | Učitavanje cijelog izvora (PDF), varijante a, b, c | B | (a) u kodu; (b), (c) ne | koju varijantu smijemo graditi |
 | B3 | Pohrana završnih radova u repozitorij ustanove | B | nije građeno | tko je voditelj i na kojoj osnovi |
 | C1 | Provjera podudarnosti (D-260) | C | nije građena | autorsko pravo i korpus drugih radova |
+| C2 | Učenje modela: odluke korisnika i dobrovoljni pristanak za radove | C | nije građeno; učenje na radovima zabranjeno (C-38, D-260) | je li pristanak studenta valjana osnova |
 
 ## A. Blokira prve stvarne studente
 
@@ -201,6 +202,25 @@ Nijedan potpisan DPA, SCC ni dokaz DPF certifikacije nije u repou (SRV `docs/pri
 7. Na kojoj se osnovi obrađuju imena autora u popisu i kako se provodi njihov zahtjev za uklanjanje, i u već izrađenim izvještajima?
 
 *Odlučuje:* pravnik, Daniel, FPZG. *Što blokira:* val 2; pilot ne.
+
+### C2. Učenje modela iz odluka korisnika i, uz pristanak, iz radova
+
+*Činjenice.*
+- **Danas:** modeli se ne uče na studentskim radovima (C-38, D-260). Prvi vlastiti model učio je samo na javnim radovima s licencom CC BY i na izmišljenim primjerima i nije pušten.
+- **Nacrt ugovora:** točka 2.1 [priloga pilot-ugovoru](prilog-pilot-ugovoru-tocke.md) zabranjuje korištenje radova i evidencije nastanka za učenje, i kad su podaci anonimizirani ili agregirani. Točka 2.2 dopušta iznimku samo uz prethodnu pisanu suglasnost fakulteta za opisanu svrhu, opseg i trajanje.
+- **Prijedlog 1, učenje iz odluka (RAZ-9):** bilježi se samo oznaka predloška ili pravila, inačica i ishod (prihvaćeno, izmijenjeno, odbačeno), bez teksta rada i bez osobe.
+- **Prijedlog 2, učenje na radovima (RAZ-8):** samo uz zaseban, dobrovoljan pristanak studenta, isključen dok ga student sam ne uključi, bez utjecaja na ocjenu i bez znanja nastavnika o izboru. Nije odlučeno; čeka ovo mišljenje, DPIA i Danielov „da”. Opis je u [RAZUMIJEVANJE-RADA-ML](../plan/RAZUMIJEVANJE-RADA-ML.md) §6.
+
+*Pitanje pravniku:*
+1. Jesu li zapisi iz prijedloga 1 anonimni ili osobni podaci, osobito u maloj grupi ili kod jednog mentora? Ako su osobni, koja je osnova i tko je voditelj obrade?
+2. Spadaju li ti zapisi pod zabranu iz točke 2.1 nacrta priloga? Ako da, kako točku izmijeniti, a da zaštita radova ostane ista?
+3. Može li pristanak studenta za prijedlog 2 biti slobodan (čl. 4. t. 11. i čl. 7. GDPR-a) uz odnos studenta i fakulteta? Koji uvjeti to osiguravaju i treba li uz pristanak i suglasnost fakulteta?
+4. Tko je voditelj obrade za učenje modela, fakultet ili Ductura, i smije li izvršitelj obrade podatke koristiti za poboljšanje vlastitog proizvoda (čl. 28. GDPR-a)?
+5. Što znači povlačenje pristanka nakon što je model naučen: je li dovoljno izbaciti rad iz skupa i iz sljedećeg učenja, ili treba ponovno učiti model? Može li se sam model smatrati osobnim podatkom?
+6. Koju licencu student daje na tekst (uz A6) i kako se postupa s tuđim navodima, podacima ispitanika (uz A4), komentarima mentora i grupnim radom u kojem ne pristanu svi autori?
+7. Koje obveze iz Uredbe (EU) 2024/1689 (AI Act) vrijede za model koji predlaže pitanja i ne ulazi u ocjenu? Mijenja li ih učenje na studentskim radovima?
+
+*Odlučuje:* pravnik, fakultet (DPIA i suglasnost), Daniel. *Što blokira:* RAZ-8 u cijelosti i RAZ-9 na stvarnim podacima; pilot ne.
 
 ## 2. Sve što pravnik treba dobiti od vlasnika
 
