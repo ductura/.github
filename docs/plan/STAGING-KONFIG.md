@@ -96,7 +96,7 @@ Na stagingu ostaje isključen (`ai_disabled`). Pružatelj je OpenAI (Q-10, D-316
 
 ## Što radi Daniel (D3)
 
-Za staging je napravljeno, osim testne registracije AAI@EduHr, koja čeka matičnu ustanovu.
+Za staging je napravljeno, osim testne registracije AAI@EduHr, koja čeka da Srce izda testni klijent (STG-AAI).
 
 1. Otvara račune: Render, Vercel, pružatelj S3, testna registracija AAI@EduHr.
 2. Bira `<STAGING_ORIGIN>` i postavlja DNS.

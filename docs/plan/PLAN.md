@@ -116,7 +116,7 @@ Iz analize naloga 24. 11. (`_analiza/nalog-2411/`, prijedlozi u [`PRIJEDLOZI-241
 | Pregled na laptopu (Daniel 23. 11.: „Može, postavi 25. 11.”) | Trajni stog s izmišljenim podacima na laptopu za Danielovo klikanje, ne prije 25. 11. 09:48 (LOK-PREGLED-LAPTOP, graditelj). Vide se samo promjene spojene u migracijske baze. Staging i dalje samo na Danielovu riječ. |
 | Bilježenje sadržaja tipki (K-1, Ustav v1.9 / P-3, Daniel 21. 11.) | Samo u polju za pisanje u editoru, kao zasebna klasa podataka koja se briše nakon izračuna oznake, najkasnije 30 dana nakon predaje; nikad se ne prikazuje kao zapis tipki. Sa stvarnim studentima tek nakon pravnog mišljenja i DPIA. **Ne ide u red pisaca prije pilota** (detalj u `PLAN-MIGRACIJE.md`, K-1). |
 | Dopune Ustava P-1–P-4 | **P-1 je potvrđen** (26. 11. 2026.; konačni tekst `P-1.md`, uneseno u Ustav v1.11) i u pilotu je (C13). P-2, P-3 i P-4 ostaju za kasnije: nacrt-PR-ovi #49, #50 i #63 (i #48 za P-1) zatvoreni su 22. 12. 2026. bez spajanja po Danielovoj odluci, a grane su sačuvane (zadatak ISPIT-PRAVILA-P1-P4). Do potvrde teksta (i pravnog mišljenja za P-3 i P-4) mjerodavne su odluke u ovom planu i `PLAN-MIGRACIJE.md`; ispitni način se ne gradi. |
-| Stanje reda | `STANJE.md` je snimka od 25. 11. 2026. (DAN-1528) iz GitHub REST-a i ne vrijedi kao trenutačno stanje. Brojke zadataka po statusu ovise o `_raspored/red.json`, koji oblak ne vidi; u tom izdanju nisu navedene. |
+| Stanje reda | Snimka od 25. 11. 2026. (DAN-1528) iz GitHub REST-a zastarjela je i ne vrijedi kao trenutačno stanje; novije, kad je objavljeno, navodi `STANJE.md`. Brojke zadataka po statusu ovise o `_raspored/red.json`, koji oblak ne vidi; u tom izdanju nisu navedene. |
 
 ## 6c. Lekta kao izvor pravila (Daniel 26. 11. 2026.)
 
