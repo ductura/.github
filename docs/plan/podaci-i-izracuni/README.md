@@ -44,9 +44,11 @@ Daniel, 26. 12. 2026.: „da li se može recimo uvesti podaci preko CSV, recimo 
 
 Povezana Google tablica koristi [Google Sheets API, koji se ne naplaćuje](https://developers.google.com/workspace/sheets/api/limits), i dopuštenje [`drive.file`](https://developers.google.com/workspace/sheets/api/scopes), samo za datoteku koju student odabere. Prije izrade treba riješiti Googleovu provjeru aplikacije, DPIA i isprobati da preglednik čita tablicu izravno, bez našeg poslužitelja. Javna poveznica na tablicu ne nudi se, jer bi odgovori ispitanika bili dostupni svakome tko je ima.
 
-## Prijedlozi za dopunu
+## Dopune
 
-Nisu odobreni. Odabrani dobivaju uzorak prije izrade.
+Svih osam odobrio je Daniel 26. 12. 2026.: „Može sve”. Sve su u [uzorku](uzorak.html). Rade se nakon prve verzije, istim redom.
+
+Slike: čišćenje podataka ([1440](student-ciscenje-1440.png), [390](student-ciscenje-390.png)), hipoteze ([1440](student-hipoteze-1440.png), [390](student-hipoteze-390.png)), primjer za nastavu ([1440](nastavnik-primjer-1440.png), [390](nastavnik-primjer-390.png)).
 
 1. **Čišćenje podataka:** dvostruki i prazni odgovori te nemoguće vrijednosti (npr. 250 sati tjedno). Student odlučuje, a svaka izmjena ostaje zapisana.
 2. **Pomoć pri odabiru postupka:** student kaže što želi usporediti, a aplikacija ponudi postupak, objasni zašto i upozori kad uvjeti nisu ispunjeni.
@@ -69,6 +71,7 @@ Svaki korak dobiva vlastiti uzorak i odobrenje.
 
 - Vezanje brojke uz podatke mijenja dokument, a prilaganje podataka mijenja predaju. Oboje je kritično i traži neovisni pregled.
 - Nastavnikova provjera traži da student podatke priloži. Prije toga treba odgovor iz DPIA-e o podacima ispitanika, rok čuvanja i uklanjanje imena i drugih osobnih podataka.
+- Nastavnik u primjeru za nastavu vidi studente abecedno, bez poretka i ocjene. Student ne vidi rezultate drugih.
 - Podaci promijenjeni nakon predaje ne mijenjaju predani rad.
-- Svaki postupak ima test prema neovisno izračunatim vrijednostima. U uzorku se Welchov t-test i hi-kvadrat na oglednim podacima podudaraju sa SciPyjem.
+- Svaki postupak ima test prema neovisno izračunatim vrijednostima. U uzorku se Welchov t-test i hi-kvadrat na oglednim podacima podudaraju sa SciPyjem, a Cronbachov alfa s NumPyjem.
 - Za kasnije korake otvorena je licenca: Pyodide je pod MPL-om, koji sadašnje pravilo o licencama ne propušta. Izvođenje koda traži i izmjenu CSP-a za WebAssembly. Oboje se rješava prije izrade.
