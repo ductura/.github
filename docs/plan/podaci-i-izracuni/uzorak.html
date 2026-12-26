@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="hr"><head><meta charset="utf-8"><title>Podaci i izračuni</title>
+<meta name="claude:search" content="Uzorak ekrana za Ducturu: student iz ankete izračuna rezultat i umetne tablicu, grafikon i brojke u rad, a nastavnik jednim klikom ponovi izračun. Izmišljeni podaci, stvarni izračun u pregledniku. Klikabilni prototip.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#191a1a;--line:#393a38;--line2:#555652;--t:#f4f2ec;--t2:#c4c1b9;--t3:#a3a098;--gold:#e3c285;--on:#1d1c1a;--field:#101211;--good:#8fc3a4;--ui:"Instrument Sans",system-ui,sans-serif;--se:Newsreader,Georgia,serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--t);font:400 15px/1.5 var(--ui);font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;text-align:left}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+header{border-bottom:1px solid var(--line)}
+.in{max-width:1240px;margin:auto;padding:0 32px}
+header .in{display:flex;align-items:stretch;gap:36px;min-height:64px}
+.logo{font:500 24px/64px var(--se)}
+nav{display:flex;gap:28px}nav button{color:var(--t3);font-weight:500}nav button[aria-current]{color:var(--t);box-shadow:inset 0 -2px 0 var(--gold)}
+.note{margin-left:auto;align-self:center;color:var(--t3);font-size:13px}
+main{padding-top:36px!important;padding-bottom:72px!important}
+.who{color:var(--t3);font-size:14px;margin-bottom:8px}
+h1{font:500 36px/1.12 var(--se);letter-spacing:-.012em;text-wrap:balance}
+.lead{color:var(--t2);margin-top:8px;max-width:64ch}
+h2{font:500 22px/1.25 var(--se)}
+.sub{color:var(--t3);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--gold);color:var(--on);font-weight:600;transition:transform 180ms var(--ease)}.btn:active{transform:scale(.98)}
+.txt{font-weight:550;color:var(--t);display:inline-flex;align-items:center;gap:8px}.txt svg{color:var(--gold)}.txt.q{color:var(--t2)}
+button:disabled{opacity:.35;cursor:default}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+textarea,input[type=text]{width:100%;background:var(--field);color:var(--t);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;font:400 16px/1.5 var(--ui)}textarea{min-height:132px;resize:vertical;display:block}::placeholder{color:var(--t3)}
+input[type=range]{accent-color:var(--gold);width:100%;height:44px;margin:0;cursor:pointer}
+.paper{background:#fdfcf8;color:#26241f;border-radius:2px;font:400 17px/1.7 var(--se);padding:40px 48px}
+.paper h3{font:600 19px/1.3 var(--se);margin-bottom:12px}
+mark{background:#f0dca9;color:inherit}ins{background:#d9e6f7;text-decoration:none}del{background:#f8dcd5;color:#8d3a26}
+.cur{border-right:2px solid #8a6a1f;margin-right:-2px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0d0f0e;border:1px solid var(--line2);border-radius:10px;padding:2px 18px;display:flex;align-items:center;gap:20px;width:max-content;max-width:calc(100vw - 32px);z-index:9;min-height:48px}#toast[hidden]{display:none}#toast button{color:var(--gold);font-weight:600}
+.s{display:none}
+@media(max-width:860px){.in{padding:0 18px}header .in{flex-wrap:wrap;gap:0 24px}.logo{line-height:48px;font-size:21px}nav{width:100%;justify-content:space-between;gap:12px}.l{display:none}.s{display:inline}main{padding-top:22px!important}h1{font-size:29px}}
+.two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:26px 56px;margin-top:30px;align-items:start}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}.row .end{margin-left:auto}.sec{margin-top:28px}
+.big{font:500 25px/1.28 var(--se);text-wrap:balance}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:22px}.tabs button{color:var(--t3);font-weight:500}.tabs button[aria-selected=true]{color:var(--t);box-shadow:inset 0 -2px 0 var(--gold)}
+.opt button{display:flex;width:100%;align-items:center;gap:14px;border-bottom:1px solid var(--line);color:var(--t2);padding:9px 0}.opt button:hover,.opt [aria-pressed=true]{color:var(--t)}.opt [aria-pressed=true]{font-weight:600}
+.opt svg{color:var(--gold);visibility:hidden}.opt [aria-pressed=true] svg{visibility:visible}
+.pick{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:18px}.pick label{flex:1 1 190px;color:var(--t3);font-size:14px}
+select,.num{display:block;width:100%;min-height:44px;margin-top:4px;background:var(--field);color:var(--t);border:1px solid var(--line2);border-radius:8px;padding:0 12px;font:400 16px/1.4 var(--ui)}
+.res{margin-top:28px;border-top:1px solid var(--line2);padding-top:22px}
+.ch{width:100%;height:auto;display:block;margin:14px 0 6px;fill:currentColor;stroke:none;color:var(--t2)}.ch text{font:500 13px var(--ui)}.ch .g{stroke:var(--line);stroke-width:1}.ch .d{fill:var(--gold);stroke:var(--bg);stroke-width:1.5}.ch .m{stroke:var(--t);stroke-width:2}.ch .v{fill:var(--t);font-weight:600}
+.paper .ch{color:#5f5a4d}.paper .ch .g{stroke:#dcd7c8}.paper .ch .d{fill:#8a6a1f;stroke:#fdfcf8}.paper .ch .m{stroke:#26241f}.paper .ch .v{fill:#26241f}
+.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th,.tb td{text-align:right;padding:8px 0 8px 12px;border-bottom:1px solid var(--line);font-weight:400}.tb th{color:var(--t3);font-size:14px}.tb th:first-child,.tb td:first-child{text-align:left;padding-left:0}
+.paper .tb{font:400 15px/1.4 var(--se);margin:6px 0 4px}.paper .tb th,.paper .tb td{border-color:#dcd7c8}.paper .tb th{color:#5f5a4d}.paper .tb tr:first-child th{border-top:1.5px solid #26241f;border-bottom-color:#26241f}.paper .tb tr:last-child td{border-bottom:1.5px solid #26241f}
+.fact{font:500 19px/1.45 var(--se);margin-top:18px;overflow-wrap:anywhere}.ex{color:var(--t2);margin-top:10px;max-width:60ch}.ex b{color:var(--t);font-weight:600}
+.chk{display:flex;flex-wrap:wrap;gap:0 24px;margin:16px 0 12px}.chk label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--gold);margin:0}
+.paper p+p,.paper .blk{margin-top:16px}.paper .cap{font-size:15px;line-height:1.45}.paper .mine{color:#6b6555;font-style:italic}
+.n{display:inline;min-height:0;font:inherit;color:inherit;background:#f5e8c6;border-radius:2px;padding:3px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-align:inherit}.n:hover,.n.on{background:#edd392}.n.ok{background:#d6eadc}.n.di{background:#f8dcd5}
+.old{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font:500 14px/1.45 var(--ui);color:#5d4715}.old button{font-weight:700;color:#26241f;text-decoration:underline;text-underline-offset:3px}
+.how{margin-top:22px;border-top:1px solid var(--line2);padding-top:16px}.how dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px}.how dt{color:var(--t3)}.how dd{margin:0;color:var(--t2);overflow-wrap:anywhere}
+.ask{margin-bottom:18px;color:var(--t2)}.ask b{color:var(--t);font-weight:600}
+.data{max-height:470px;overflow:auto;overscroll-behavior:contain}.data .tb td{padding:4px 0 4px 10px}.data .tb th{position:sticky;top:0;background:var(--bg);z-index:1}.data .num{width:72px;margin:0 0 0 auto;text-align:right;padding:0 10px}.data tr.q td{color:var(--gold)}.data tr.q .num{border-color:var(--gold)}
+.cmp li{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px}.cmp b{font-weight:550}.cmp .st{color:var(--t3)}.cmp .ok .st{color:var(--good)}.cmp .di .st{color:var(--gold);font-weight:600}.cmp p{grid-column:1/3;color:var(--t2)}.cmp li{transition:opacity 200ms}.cmp .w{opacity:.45}
+.stack{margin-top:20px}.stack>*+*{margin-top:12px}
+@media(max-width:860px){.paper{padding:26px 20px;font-size:16px}.note{display:none}nav{justify-content:flex-start;gap:28px}.two{gap:34px}.fact{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.ch{max-width:470px}.ch .d{stroke-width:1}.paper .cap,.paper .sub{color:#5f5a4d}.data{padding-right:5px}
+</style></head><body><header><div class="in"><span class="logo">Ductura</span><nav aria-label="Prikaz"><button id="v-student">Student</button><button id="v-nastavnik">Nastavnik</button></nav><span class="note">Uzorak, izmišljeni podaci</span></div></header><main class="in"></main><div id="toast" role="status" hidden></div>
+<script>const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=(x,d=1)=>x.toFixed(d).replace('.',','),pf=p=>p<.001?'p < 0,001':'p = '+f(p,3);
+/* statistika: isti postupak kao u Ductura packages/app/src/host/editor/sheet-stats */
+const LZ=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7],EPS=1e-15,TINY=1e-300;
+function lg(x){if(x<.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lg(1-x);const z=x-1,t=z+7.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(LZ.reduce((a,c,i)=>a+c/(z+i+1),.99999999999980993))}
+const gd=v=>Math.abs(v)<TINY?TINY:v;
+function bf(a,b,x){let c=1,d=1/gd(1-(a+b)*x/(a+1)),r=d;for(let m=1;m<=1e4;m++){const e=m*(b-m)*x/((a+2*m-1)*(a+2*m));d=1/gd(1+e*d);c=gd(1+e/c);r*=d*c;const o=-(a+m)*(a+b+m)*x/((a+2*m)*(a+2*m+1));d=1/gd(1+o*d);c=gd(1+o/c);r*=d*c;if(Math.abs(d*c-1)<EPS)break}return r}
+function ib(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const q=Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?q*bf(a,b,x)/a:1-q*bf(b,a,1-x)/b}
+const tp=(t,v)=>ib(v/2,.5,v/(v+t*t));
+function chiP(s,df){if(s<=0)return 1;const a=df/2,x=s/2,q=Math.exp(a*Math.log(x)-x-lg(a));if(x<a+1){let t=1/a,u=t;for(let n=1;n<=1e4&&Math.abs(t)>Math.abs(u)*EPS;n++){t*=x/(a+n);u+=t}return 1-q*u}let b=x+1-a,c=1/TINY,d=1/b,r=d;for(let n=1;n<=1e4;n++){const an=-n*(n-a);b+=2;d=1/gd(an*d+b);c=gd(b+an/c);r*=d*c;if(Math.abs(d*c-1)<EPS)break}return q*r}
+/* podaci */
+const RAW=[{"posao":"Radi","stan":"Samostalno","sati":5,"put":15},{"posao":"Ne radi","stan":"S roditeljima","sati":14,"put":40},{"posao":"Ne radi","stan":"Samostalno","sati":13,"put":25},{"posao":"Ne radi","stan":"S roditeljima","sati":24,"put":45},{"posao":"Radi","stan":"Samostalno","sati":19,"put":10},{"posao":"Ne radi","stan":"Samostalno","sati":34,"put":25},{"posao":"Ne radi","stan":"S roditeljima","sati":18,"put":35},{"posao":"Radi","stan":"Samostalno","sati":14,"put":25},{"posao":"Radi","stan":"Samostalno","sati":null,"put":30},{"posao":"Ne radi","stan":"S roditeljima","sati":11,"put":50},{"posao":"Ne radi","stan":"S roditeljima","sati":17,"put":30},{"posao":"Ne radi","stan":"S roditeljima","sati":16,"put":45},{"posao":"Radi","stan":"S roditeljima","sati":26,"put":40},{"posao":"Ne radi","stan":"S roditeljima","sati":19,"put":50},{"posao":"Radi","stan":"Samostalno","sati":24,"put":35},{"posao":"Radi","stan":"Samostalno","sati":19,"put":15},{"posao":"Radi","stan":"S roditeljima","sati":62,"put":40},{"posao":"Ne radi","stan":"Samostalno","sati":25,"put":20},{"posao":"Ne radi","stan":"S roditeljima","sati":19,"put":45},{"posao":"Ne radi","stan":"S roditeljima","sati":21,"put":30},{"posao":"Radi","stan":"Samostalno","sati":9,"put":55},{"posao":"Ne radi","stan":"S roditeljima","sati":23,"put":50},{"posao":"Ne radi","stan":"Samostalno","sati":29,"put":35},{"posao":"Radi","stan":"Samostalno","sati":11,"put":20},{"posao":"Ne radi","stan":"Samostalno","sati":20,"put":20},{"posao":"Ne radi","stan":"S roditeljima","sati":25,"put":50},{"posao":"Ne radi","stan":"Samostalno","sati":19,"put":60},{"posao":"Radi","stan":"S roditeljima","sati":12,"put":65},{"posao":"Ne radi","stan":"Samostalno","sati":12,"put":45},{"posao":"Ne radi","stan":"S roditeljima","sati":33,"put":65},{"posao":"Radi","stan":"Samostalno","sati":16,"put":50},{"posao":"Ne radi","stan":"Samostalno","sati":20,"put":30},{"posao":"Radi","stan":"Samostalno","sati":13,"put":20},{"posao":"Radi","stan":"Samostalno","sati":null,"put":35},{"posao":"Radi","stan":"S roditeljima","sati":9,"put":45},{"posao":"Ne radi","stan":"S roditeljima","sati":22,"put":50},{"posao":"Radi","stan":"S roditeljima","sati":18,"put":30},{"posao":"Radi","stan":"Samostalno","sati":15,"put":5},{"posao":"Radi","stan":"Samostalno","sati":26,"put":20},{"posao":"Ne radi","stan":"S roditeljima","sati":18,"put":45},{"posao":"Radi","stan":"Samostalno","sati":20,"put":25},{"posao":"Radi","stan":"S roditeljima","sati":16,"put":65},{"posao":"Radi","stan":"Samostalno","sati":15,"put":35},{"posao":"Ne radi","stan":"S roditeljima","sati":24,"put":45},{"posao":"Ne radi","stan":"S roditeljima","sati":25,"put":25},{"posao":"Ne radi","stan":"Samostalno","sati":24,"put":25},{"posao":"Radi","stan":"Samostalno","sati":15,"put":40},{"posao":"Ne radi","stan":"Samostalno","sati":23,"put":40}];
+const NM={posao:'Posao uz studij',stan:'Stanovanje',sati:'Sati učenja tjedno',put:'Put do fakulteta (min)'},ORD={posao:['Ne radi','Radi'],stan:['S roditeljima','Samostalno']};
+let D=RAW.map(r=>({...r}));const OK=RAW.map(r=>({...r}));OK[16].sati=26;
+function calc(q,d){const n=d.length;
+ if(q.k==='cest'){const g=ORD[q.a].map(l=>({l,n:d.filter(r=>r[q.a]===l).length}));return{q,n,mis:0,g,main:g.map(x=>x.n).join()}}
+ if(q.k==='razlika'){const v=d.filter(r=>r[q.b]!=null),g=ORD[q.a].map(l=>{const x=v.filter(r=>r[q.a]===l).map(r=>r[q.b]),m=x.reduce((a,b)=>a+b,0)/x.length,s2=x.reduce((a,b)=>a+(b-m)**2,0)/(x.length-1);return{l,x,n:x.length,m,s2,sd:Math.sqrt(s2)}});
+  const[a,b]=g,va=a.s2/a.n,vb=b.s2/b.n,t=(a.m-b.m)/Math.sqrt(va+vb),df=(va+vb)**2/(va*va/(a.n-1)+vb*vb/(b.n-1));return{q,n:v.length,mis:n-v.length,g,t,df,p:tp(t,df),main:[t,df].join()}}
+ const o=ORD[q.a].map(a=>ORD[q.b].map(b=>d.filter(r=>r[q.a]===a&&r[q.b]===b).length)),R=o.map(l=>l[0]+l[1]),C=[0,1].map(i=>o[0][i]+o[1][i]);let s=0,sm=0;o.forEach((l,i)=>l.forEach((x,j)=>{const e=R[i]*C[j]/n;s+=(x-e)**2/e;if(e<5)sm++}));
+ return{q,n,mis:0,o,R,s,df:1,p:chiP(s,1),sm,main:o.join()}}
+const KN={cest:'Učestalost odgovora',razlika:'Welchov t-test za dvije nezavisne skupine',veza:'Hi-kvadrat test povezanosti'};
+const title=q=>q.k==='cest'?NM[q.a]:q.k==='razlika'?`${NM[q.b]} prema odgovoru: ${NM[q.a].toLowerCase()}`:`${NM[q.b]} i ${NM[q.a].toLowerCase()}`;
+/* rečenica: popis brojki, svaka se može otvoriti */
+function facts(r){const q=r.q;if(q.k==='cest')return r.g.map((g,i)=>[`${g.l}: `,`${g.n} od ${r.n} (${f(100*g.n/r.n)} %)`,i<r.g.length-1?'; ':'.']);
+ if(q.k==='razlika')return[...r.g.map(g=>[`${g.l}: `,`M = ${f(g.m)}; SD = ${f(g.sd)}; n = ${g.n}`,'. ']),['Razlika: ',`t(${f(r.df)}) = ${f(r.t,2)}; ${pf(r.p)}`,'.']];
+ return[...ORD[q.a].map((l,i)=>[`${l}: `,`${r.o[i][1]} od ${r.R[i]} ${ORD[q.b][1].toLowerCase()} (${f(100*r.o[i][1]/r.R[i])} %)`,'. ']),['Povezanost: ',`χ²(1, N = ${r.n}) = ${f(r.s,2)}; ${pf(r.p)}`,'.']]}
+function times(p){return p<.001?'rjeđe nego jednom u tisuću takvih anketa':p<.1?`u oko ${Math.max(1,Math.round(p*1000))} od 1000 takvih anketa`:`u oko ${Math.round(p*100)} od 100 takvih anketa`}
+function expl(r){if(r.q.k==='cest')return'Prebrojeni su odgovori i podijeljeni s brojem svih ispitanika.';
+ return(r.q.k==='razlika'?`Uspoređeni su prosjeci dviju skupina. Kad među skupinama ne bi bilo razlike, ovoliku ili veću dobili biste ${times(r.p)}.`:`Uspoređeno je koliko je odgovora dobiveno i koliko bi ih bilo da veze nema. Kad veze ne bi bilo, ovoliko ili veće odstupanje dobili biste ${times(r.p)}.`)+(r.sm?' Neke su skupine male, pa rezultat uzmite s oprezom.':'')}
+function table(r){const q=r.q,H=(...h)=>'<tr>'+h.map(x=>`<th scope="col">${x}</th>`).join('')+'</tr>',T=(...h)=>'<tr>'+h.map(x=>`<td>${x}</td>`).join('')+'</tr>';
+ return'<table class="tb">'+(q.k==='cest'?H(NM[q.a],'Broj','Udio')+r.g.map(g=>T(g.l,g.n,f(100*g.n/r.n)+' %')).join(''):q.k==='razlika'?H(NM[q.a],'n','M','SD')+r.g.map(g=>T(g.l,g.n,f(g.m),f(g.sd))).join(''):H(NM[q.a],...ORD[q.b],'Ukupno')+ORD[q.a].map((l,i)=>T(l,...r.o[i],r.R[i])).join(''))+'</table>'}
+function chart(r){const W=340,L=88;let s='';
+ if(r.q.k!=='razlika'){const b=r.q.k==='cest'?r.g.map(g=>[g.l,100*g.n/r.n]):ORD[r.q.a].map((l,i)=>[l,100*r.o[i][1]/r.R[i]]),w=W-L-60;
+  s=b.map(([l,v],i)=>{const y=14+i*42,x=w*v/100;return`<text x="0" y="${y+15}">${l}</text><path class="d" stroke="none" d="M${L} ${y}h${Math.max(0,x-4)}q4 0 4 4v14q0 4 -4 4h${-Math.max(0,x-4)}z"/><text class="v" x="${L+x+8}" y="${y+16}">${f(v)} %</text>`}).join('')+`<path class="g" d="M${L} 4V94"/>`;
+  return`<svg class="ch" viewBox="0 0 ${W} 100" role="img" aria-label="${esc(b.map(x=>x[0]+' '+f(x[1])+' %').join(', '))}">${s}</svg>`+(r.q.k==='veza'?`<p class="sub cap">Udio odgovora „${ORD[r.q.b][1]}” u svakoj skupini</p>`:'')}
+ const all=r.g.flatMap(g=>g.x),mx=Math.ceil(Math.max(...all)/10)*10,st=mx>60?20:10,X=v=>L+8+(W-L-20)*v/mx,bin=Math.max(1,Math.ceil(7*mx/(W-L-20)));let y=0;
+ const rows=r.g.map(g=>{const c={};g.x.forEach(v=>{const b=Math.round(v/bin)*bin;c[b]=(c[b]||0)+1});const h=Math.max(...Object.values(c))*7+38;y+=h;const base=y;
+  return`<path class="g" d="M${L} ${base}H${W}"/><text x="0" y="${base-6}">${g.l}</text>`+Object.entries(c).flatMap(([v,k])=>Array.from({length:k},(_,i)=>`<circle class="d" cx="${X(+v)}" cy="${base-5-i*7}" r="3.6"/>`)).join('')+`<path class="m" d="M${X(g.m)} ${base-h+28}V${base}"/><text class="v" x="${X(g.m)}" y="${base-h+23}" text-anchor="middle">prosjek ${f(g.m)}</text>`}).join('');
+ for(let v=0;v<=mx;v+=st)s+=`<text x="${X(v)}" y="${y+18}" text-anchor="middle">${v}</text>`;
+ return`<svg class="ch" viewBox="0 0 ${W} ${y+24}" role="img" aria-label="${esc(r.g.map(g=>g.l+', prosjek '+f(g.m)).join('; '))}">${rows}${s}</svg><p class="sub cap">${NM[r.q.b]}, svaka točka je jedan ispitanik</p>`}
+const I={ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'};
+/* stanje */
+let view='student',tab='izracun',Q={k:'razlika',a:'posao',b:'sati'},put={t:1,g:1,r:1},ins=[],open=null,fixed=false,T=null,ask='',sent=false,to;
+const qk=q=>[q.k,q.a,q.b].join();
+function toast(m,b,fn){clearTimeout(to);const t=$('#toast');t.hidden=false;t.innerHTML=`<span>${m}</span>`+(b?`<button id="t-b">${b}</button>`:'');if(b)$('#t-b').onclick=()=>{t.hidden=true;fn()};to=setTimeout(()=>t.hidden=true,5000)}
+const sel=(id,lab,o,v)=>`<label for="${id}">${lab}<select id="${id}">${o.map(x=>`<option value="${x}"${x===v?' selected':''}>${NM[x]}</option>`).join('')}</select></label>`;
+function how(r,extra=''){return`<div class="how" id="how"><h2>Kako je nastala ova brojka</h2><dl><dt>Podaci</dt><dd>anketa-ucenje.csv, ${r.n} od ${r.n+r.mis} odgovora</dd>${r.mis?`<dt>Izostavljeno</dt><dd>${r.mis} bez odgovora na pitanje „${NM[r.q.b]}”</dd>`:''}<dt>Stupci</dt><dd>${NM[r.q.a]}${r.q.b?', '+NM[r.q.b]:''}</dd><dt>Postupak</dt><dd>${KN[r.q.k]}</dd>${extra}</dl></div>`}
+function student(){const r=calc(Q,D),qs=[['razlika','Razlikuju li se dvije skupine?'],['veza','Jesu li dva odgovora povezana?'],['cest','Koliko je koji odgovor čest?']];
+ let L;if(tab==='izracun'){L=`<h2>Što želite saznati?</h2><div class="opt" style="margin-top:8px">${qs.map(([k,l])=>`<button id="q-${k}" aria-pressed="${Q.k===k}">${I.ok}<span>${l}</span></button>`).join('')}</div>
+ <div class="pick">${Q.k==='razlika'?sel('s-a','Skupine',['posao','stan'],Q.a)+sel('s-b','Što uspoređujem',['sati','put'],Q.b):Q.k==='cest'?sel('s-a','Pitanje iz ankete',['posao','stan'],Q.a):`<p class="sub">Stanovanje i posao uz studij</p>`}</div>
+ <section class="res" aria-live="polite"><h2>${title(Q)}</h2>${chart(r)}${table(r)}<p class="fact">${facts(r).map(x=>x.join('')).join('')}</p><p class="ex">${expl(r)}${Q.k==='cest'?'':' <b>Što to znači za vaše istraživačko pitanje, pišete vi.</b>'}</p>
+ <div class="chk">${[['t','Tablica'],['g','Grafikon'],['r','Brojke u rečenici']].map(([k,l])=>`<label for="c-${k}"><input type="checkbox" id="c-${k}"${put[k]?' checked':''}>${l}</label>`).join('')}</div>
+ <button class="btn" id="ins"${put.t||put.g||put.r?'':' disabled'}>${ins.some(x=>qk(x.r.q)===qk(Q))?'Zamijeni u radu':'Umetni u rad'}</button></section>`}
+ else L=`${fixed?'':`<div class="ask"><b>U retku 17 piše 62 sata učenja tjedno.</b> Je li to točno? Ako je pogreška u upisu, ispravite je u tablici.<br><button class="txt" id="fix" style="color:var(--gold)">Otvori redak 17</button></div>`}
+ <div class="data" id="data" tabindex="0" aria-label="Odgovori iz ankete"><table class="tb"><tr><th scope="col">Br.</th><th scope="col">Posao</th><th scope="col">Stanovanje</th><th scope="col">Sati</th></tr>${D.map((x,i)=>`<tr id="r${i}"${i===16&&!fixed?' class="q"':''}><td>${i+1}</td><td>${x.posao}</td><td>${x.stan}</td><td><input class="num" id="n${i}" inputmode="numeric" aria-label="Sati učenja, redak ${i+1}" value="${x.sati??''}"></td></tr>`).join('')}</table></div>`;
+ const old=x=>calc(x.r.q,D).main!==x.r.main;let no=0,gn=0;
+ const P=`<h3>4. Rezultati</h3><p>Anketu je ispunilo 48 studenata. U nastavku se uspoređuju njihove navike učenja.</p>${ins.length?ins.map((x,i)=>`<div class="blk">${old(x)?`<div class="old"><span>Podaci su se promijenili nakon ovog izračuna.</span><button id="up${i}">Obnovi</button></div>`:''}${x.t?`<p class="cap"><b>Tablica ${++no}.</b> ${title(x.r.q)}</p>${table(x.r)}`:''}${x.g?`${chart(x.r)}<p class="cap"><b>Slika ${++gn}.</b> ${title(x.r.q)}</p>`:''}${x.s?`<p>${facts(x.r).map((p,j)=>`${p[0]}<button class="n${open===i+'.'+j?' on':''}" id="b${i}-${j}">${p[1]}</button>${p[2]}`).join('')}</p>`:''}</div>`).join('')+'<p class="mine">Ovdje pišete svoje tumačenje.</p>':'<p class="mine">Ovdje dolazi ono što umetnete.</p>'}`;
+ const o=open&&ins[+open.split('.')[0]];
+ return`<p class="who">Student, uređivač rada</p><h1>Podaci i izračuni</h1><p class="lead">Datoteka anketa-ucenje.csv, 48 odgovora. Računa se na vašem uređaju i podaci ga ne napuštaju.</p>
+ <div class="two"><div><div class="tabs" role="tablist"><button role="tab" id="t-izracun" aria-selected="${tab==='izracun'}">Izračun</button><button role="tab" id="t-podaci" aria-selected="${tab==='podaci'}">Podaci</button></div>${L}</div>
+ <div id="rad"><article class="paper" aria-label="Rad">${P}</article>${o?how(o.r,'<dt>Na redu</dt><dd>'+(old(o)?'Podaci su se promijenili, obnovite izračun':'Izračun odgovara sadašnjim podacima')+'</dd>'):ins.some(x=>x.s)?'<p class="sub" style="margin-top:14px">Dodirnite označenu brojku i vidjet ćete kako je nastala.</p>':''}</div></div>`}
+/* nastavnik */
+const TR=calc({k:'razlika',a:'posao',b:'sati'},OK),TC=calc({k:'cest',a:'posao'},OK);
+const mk=(lab,rad,r,novo,det)=>({lab,rad,r,novo,det});
+const TN=[mk('Broj odgovora','48',TC,String(TC.n),'Prebrojeni redci u priloženim podacima.'),mk('Udio studenata koji rade','55 %',TC,f(100*TC.g[1].n/TC.n)+' %','Broj u radu upisan je rukom i nije vezan uz podatke.'),mk('Prosjek, ne rade',f(TR.g[0].m),TR,f(TR.g[0].m),'Umetnuto iz izračuna.'),mk('Prosjek, rade',f(TR.g[1].m),TR,f(TR.g[1].m),'Umetnuto iz izračuna.'),mk('Razlika između skupina',`t(${f(TR.df)}) = ${f(TR.t,2)}; ${pf(TR.p)}`,TR,`t(${f(TR.df)}) = ${f(TR.t,2)}; ${pf(TR.p)}`,'Umetnuto iz izračuna.')];
+let done=-1,topen=null;
+function nast(){const c=i=>done>i?(TN[i].rad===TN[i].novo?' ok':' di'):'',b=i=>`<button class="n${c(i)}${topen===i?' on':''}" id="k${i}">${TN[i].rad}</button>`,fin=done>=TN.length;
+ return`<p class="who">Nastavnik, pregled predanog rada</p><h1>${fin?'Četiri brojke se podudaraju, jedna se razlikuje':'Provjera brojki u radu'}</h1><p class="lead">Student je uz rad priložio podatke i zapis izračuna. Jednim klikom sve se računa ponovno, na vašem uređaju.</p>
+ <div class="two"><div id="rad"><article class="paper" aria-label="Rad studenta"><h3>4. Rezultati</h3><p>Anketu je ispunilo ${b(0)} studenata, a ${b(1)} njih radi uz studij.</p><div class="blk"><p class="cap"><b>Tablica 1.</b> ${title(TR.q)}</p>${table(TR)}</div><p>Studenti koji ne rade uče prosječno ${b(2)} sati tjedno, a oni koji rade ${b(3)} sati. Razlika je provjerena t-testom: ${b(4)}.</p></article></div>
+ <div>${done<0?`<h2>Pet brojki ima podatke iza sebe</h2><p class="ex">Svaka se računa iz priložene ankete i uspoređuje s onim što piše u radu. Rezultat je podatak za razgovor, ne ocjena.</p><button class="btn" id="run" style="margin-top:18px">Ponovi izračun</button>`:
+ `<ul class="cmp" aria-live="polite">${TN.map((n,i)=>`<li class="${done>i?c(i).trim():'w'}"><b>${n.lab}</b><span class="st">${done>i?(n.rad===n.novo?'Podudara se':'Razlikuje se'):'Računam'}</span>${done>i&&n.rad!==n.novo?`<p>U radu piše ${n.rad}, iz podataka izlazi ${n.novo}. ${n.det}</p>`:''}</li>`).join('')}</ul>${fin?`<div class="stack">${sent?`<p class="ex"><b>Pitanje je poslano studentu.</b> Stoji uz brojku u radu.</p>`:`<label for="ask" class="sub" style="display:block">Pitanje studentu uz brojku 55 %</label><textarea id="ask" style="min-height:88px">${esc(ask)}</textarea><button class="btn" id="send">Pošalji pitanje</button>`}</div>`:''}`}
+ ${topen!=null?how(TN[topen].r,`<dt>U radu</dt><dd>${TN[topen].rad}. ${TN[topen].det}</dd>`):''}</div></div>`}
+function draw(){const st=$('#data')?.scrollTop,id=document.activeElement?.id;$('main').innerHTML=view==='student'?student():nast();['student','nastavnik'].forEach(v=>v===view?$('#v-'+v).setAttribute('aria-current','page'):$('#v-'+v).removeAttribute('aria-current'));bind();if(st&&$('#data'))$('#data').scrollTop=st;if(id)document.getElementById(id)?.focus({preventScroll:true})}
+const on=(s,fn)=>{const e=$(s);if(e)e.onclick=fn},smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',show=s=>$(s)?.scrollIntoView({behavior:smooth(),block:'nearest'});
+function run(){done=0;topen=null;ask=`U radu piše 55 %, a iz priloženih podataka izlazi ${TN[1].novo}. Kako ste došli do svoje brojke?`;draw();const s=()=>{done++;draw();if(done<TN.length)T=setTimeout(s,320)};T=setTimeout(s,320)}
+function bind(){for(const k of['razlika','veza','cest'])on('#q-'+k,()=>{Q=k==='razlika'?{k,a:'posao',b:'sati'}:k==='veza'?{k,a:'stan',b:'posao'}:{k,a:'posao'};draw()});
+ for(const k of['a','b']){const e=$('#s-'+k);if(e)e.onchange=()=>{Q={...Q,[k]:e.value};draw()}}for(const k of['t','g','r']){const e=$('#c-'+k);if(e)e.onchange=()=>{put[k]=e.checked;draw()}}
+ for(const k of['izracun','podaci'])on('#t-'+k,()=>{tab=k;draw()});
+ on('#ins',()=>{const r=calc(Q,D),x={r,t:put.t,g:put.g,s:put.r},i=ins.findIndex(y=>qk(y.r.q)===qk(Q));i<0?ins.push(x):ins[i]=x;open=null;draw();innerWidth<=860?toast('Umetnuto u rad','Pogledaj',()=>$('#rad').scrollIntoView({behavior:smooth()})):toast('Umetnuto u rad')});
+ ins.forEach((x,i)=>{on('#up'+i,()=>{x.r=calc(x.r.q,D);draw();toast('Tablica, grafikon i brojke su obnovljeni')});facts(x.r).forEach((_,j)=>on(`#b${i}-${j}`,()=>{const k=i+'.'+j;open=open===k?null:k;draw();show('#how')}))});
+ on('#fix',()=>{const e=$('#n16'),d=$('#data');d.scrollTop=$('#r16').offsetTop-140;e.focus({preventScroll:true});e.select();show('#data')});
+ D.forEach((x,i)=>{const e=$('#n'+i);if(e)e.onchange=()=>{const v=e.value.trim().replace(',','.');if(v!==''&&(isNaN(+v)||+v<0||+v>168)){e.value=x.sati??'';toast('Upišite broj sati od 0 do 168');return}x.sati=v===''?null:+v;if(i===16)fixed=true;const s=ins.some(y=>calc(y.r.q,D).main!==y.r.main);draw();s?toast('Podatak je promijenjen, izračun u radu treba obnoviti','Pogledaj',()=>$('#rad').scrollIntoView({behavior:smooth()})):toast('Podatak je promijenjen')}});
+ on('#run',run);on('#send',()=>{sent=true;draw()});const a=$('#ask');if(a)a.oninput=()=>ask=a.value;TN.forEach((_,i)=>on('#k'+i,()=>{topen=topen===i?null:i;draw();show('#how')}))}
+for(const v of['student','nastavnik'])$('#v-'+v).onclick=()=>{clearTimeout(T);if(done>=0&&done<TN.length)done=-1;view=v;draw();scrollTo(0,0)};draw();
+</script></body></html>
