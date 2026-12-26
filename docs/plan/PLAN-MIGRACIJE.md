@@ -460,7 +460,7 @@ Ovo **mijenja raniji plan**. Po „Pet faza” i D2 staging je dolazio tek uz pr
 #### Odnos prema ostatku plana
 
 - **M11.4 i GO uvjeti ostaju.** Lažni OIDC na stagingu nije dokaz stvarnog AAI toka (D-203 D1). Prije stvarnih korisnika i dalje treba prolaz prijave preko AAI@EduHr (opcija A).
-- **Proba 22. 2. 2027.** ide na ovom stagingu. Do F4 staging prati migracijske grane; nakon F4 prelazi na `main`.
+- **Proba 22. 2. 2027.** ide na ovom stagingu. Do F4 staging prati migracijske grane; nakon F4 prelazi na `main`. (Stanje 26. 12. 2026.: Blueprint poslužitelja traži `main`, vidi `docs/STAGING.md`.)
 - **Faza 5 se ne mijenja:** produkcija samo na Danielovu riječ, uz pravno mišljenje i DPIA.
 - `STAGING-KONFIG.md` (nacrt s `<…>` mjestima) dopunjen je stvarnim imenima servisa i projekata. Mjerodavne upute za postavljanje su `docs/STAGING.md` u Institution_serveru.
 

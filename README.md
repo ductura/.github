@@ -7,7 +7,7 @@ Plan, odluke, pravila, prototipovi i postavke alata Ducture
 
 Zajednički tokovi koje pozivaju ostali repozitoriji, s testovima, žive u [ductura/zajednicke-provjere](https://github.com/ductura/zajednicke-provjere). Ovdje ih se ne dodaje.
 
-`self-test.yml` je jedini tok ovog repozitorija koji se pokreće na pull requestu i na `push` u `main`. Repozitorij je privatan, pa se minute broje po započetoj minuti svakog posla; zato kratke provjere dijele jedan posao.
+`self-test.yml` je jedini tok ovog repozitorija koji se pokreće na pull requestu i na `push` u `main`. Kratke provjere dijele jedan posao.
 
 | Posao | Što radi |
 |---|---|

@@ -1,6 +1,6 @@
 # Produkcijska infrastruktura Ducture (ductura.org)
 
-Plan, ne izvedba. Stanje 29. 11. 2026. Ništa se ne objavljuje, ne naplaćuje i ne stvara dok vlasnik ne kaže ([PLAN-MIGRACIJE.md](PLAN-MIGRACIJE.md): „račune i tajne otvara i upisuje Daniel”).
+Plan, ne izvedba. Stanje 29. 11. 2026.; redci o stagingu u odjeljku 7 usklađeni 26. 12. 2026. Ništa se ne objavljuje, ne naplaćuje i ne stvara dok vlasnik ne kaže ([PLAN-MIGRACIJE.md](PLAN-MIGRACIJE.md): „račune i tajne otvara i upisuje Daniel”).
 
 Nazivi datoteka bez poveznice (`STAGING.md`, `DEPLOY.md`, `OPERATIONS.md`, `PRVI-ADMINISTRATOR.md`, `render.yaml`, `scripts/…`) odnose se na repozitorij `ductura/Institution_server` (`docs/pogon/` i korijen). Izvorni nacrt bio je PR Institution_server#1119; vlasnik je 30. 11. 2026. odlučio da plan živi ovdje.
 
@@ -87,7 +87,7 @@ Svaki korak nakon 1 čeka odobrenje vlasnika za trošak. Orkestrator odobrava pr
 
 | Područje              | Staging (danas)                                                                                         | Produkcija (plan)                                                              |
 | --------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Blueprint             | `render.staging.yaml`, grana `migracija/kopija-ductus-backend`, `autoDeployTrigger: "off"`              | `render.yaml`, grana `main` (STAGING.md)                                    |
+| Blueprint             | `render.staging.yaml`, grana `main`, `autoDeployTrigger: "off"`              | `render.yaml`, grana `main` (STAGING.md)                                    |
 | Server                | `ductura-institution-server-staging`, 0.5 CPU / 512 MB                                                  | `ductura-institution-server`, preporuka 1 CPU / 2 GB                           |
 | Glavna baza           | `basic_1gb` (`0.5c-1g`)                                                                                 | `0.5c-1g` ili veća po probi opterećenja                                        |
 | Baza zapisa           | `basic_256mb` (0.1 CPU)                                                                                 | `0.5c-1g`                                                                      |
