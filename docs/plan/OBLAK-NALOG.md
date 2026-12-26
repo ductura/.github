@@ -6,7 +6,8 @@ Orkestrator sesiji šalje samo ulogu, zadatke, datoteke i granu. Sve ostalo je o
 1. Prvo provjeri kodom: `git grep` i `git log origin/main --oneline -- <putanja>`. Što već postoji, zapiši u PR kao `datoteka:redak` i ne gradi ponovno.
 2. Čitaj samo potrebne retke (pretraga, pa raspon). Duge ispise šalji u datoteku i čitaj samo padove.
 3. Bez podagenata. CI ne čekaj petljom u kojoj sudjeluje model: pokreni čekanje kao pozadinsku naredbu.
-4. Opis PR-a najviše 25 redaka, javka na kanal najviše 8.
+4. Zadatke iz plana editora i reprodukcije čitaj skriptom: `node scripts/plan-zadaci.mjs --paketi E2,E3 --iduci 8`, a puni tekst s `--id <ID>`. Priloge i `registar.jsonl` ne otvaraj cijele. Srodne male zadatke spoji u jedan PR od oko 400 redaka.
+5. Opis PR-a najviše 25 redaka, javka na kanal najviše 8.
 
 ## Provjere (WEB)
 Povezani testovi (`pnpm exec vitest related --run`), `pnpm run tekst:lint`, `pnpm run mrtvi-kod`, `pnpm run typecheck:brzo`, a u `packages/app` `pnpm exec vitest run no-direct-api no-middle-dot`. Puni testovi idu u CI. Test se ne preskače.
@@ -20,5 +21,5 @@ Povezani testovi (`pnpm exec vitest related --run`), `pnpm run tekst:lint`, `pnp
 - Zakazane zadatke i poruke drugim sesijama ne stvaraš.
 
 ## Predaja
-- Jedan PR, commit po zadatku s retkom `Task: <ID>`; u opisu i `Agent:` i `Risk:`. Nacrt izvadi kad je gotovo, zatim riješi CI do zelenog `ci-ok`. Spaja orkestrator.
+- Jedan PR, commit po zadatku s retkom `Task: <ID>` (skripta po njemu zna da je gotovo; za nepotpuno piši `Task: <ID> (dio)`); u opisu i `Agent:` i `Risk:`. Nacrt izvadi kad je gotovo, zatim riješi CI do zelenog `ci-ok`. Spaja orkestrator.
 - Na `danielrisavi77-create/Ductus#2083` piši samo komentare: prvi redak `<ULOGA> · <RIJEČ>`, a riječi su POČETAK, BLOK, SPREMAN i PREDAJA (PR i puna glava, gotovo, što nedostaje, idući korak). Kanal je javan: bez tajni, osobnih podataka i sigurnosnih nalaza. U Ductus ne pushaš.

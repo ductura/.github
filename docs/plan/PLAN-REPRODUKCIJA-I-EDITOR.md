@@ -60,6 +60,20 @@ Koraci nisu strogo jedan za drugim. Usporedno mogu ići četiri linije koje ne d
 
 Alati po struci (korak 9) mogu početi ranije za struku fakulteta koji prvi ulazi.
 
+## 3a. Linije u oblaku (Daniel, 26. 12. 2026.: više sesija na editor i reprodukciju)
+
+| Linija | Skupine redom | Samo ona dira |
+| --- | --- | --- |
+| PISANJE-SIGURNOST | P0, E1, E11 | lokalni dnevnik, `evidence-session.ts`, oblik dokumenta, verzije |
+| PISANJE-NAREDBE | E2, E3 | izbornici, naredbe, stilovi i stranica |
+| PISANJE-IZVORI | E4, E9 | izvori, navodi, literatura, upućivanja, bilješke |
+| EDITOR | E5, E6, zatim E8 | tablice, slike, grafikoni, formule, uvoz i izvoz |
+| REPRODUKCIJA | R1 do R7 | prikaz reprodukcije |
+| REPRO-ZAPIS | R8, R9, R11 | izvoz, potpis i pouzdanost zapisa |
+| PISANJE-SRV | poslužiteljska polja koja linije zatraže | ugovor i migracije za editor |
+
+Svaka linija ima najviše dva nedovršena posla. Kad linija završi, uzima sljedeće skupine: E7, E10, E14, E16, E13, E15, pa N2, N1, N3 i G2. Koji su zadaci otvoreni kaže `node scripts/plan-zadaci.mjs --paketi <skupine>`; cijeli prilozi se ne čitaju.
+
 ## 4. Korak 0: najprije spojiti što već postoji
 
 Ovo su nalazi pregleda koda koje nijedan stari plan nije imao. Daju najviše za najmanje posla.
