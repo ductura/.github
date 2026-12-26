@@ -160,3 +160,6 @@ Odluke 1, 3 i 6 mijenja §5/3 (Daniel 17. 12.): sadržaj više nije u karticama.
    - Redak ima jednu glavnu radnju; ostale su u izborniku „Više” (opasne zadnje, odvojene crtom).
 4. **Otvoren redak ne posivi (Daniel 18. 12.).** Siva podloga na prijelaz mišem označava samo zatvoren redak. Kad se redak otvori u detalj, detalj stoji u istom retku bez sive podloge i bez okvira; od susjeda ga dijeli samo crta od 1 px.
 
+## 6. Izgled A: grafit (Daniel 26. 12.)
+
+Studentski i nastavnički ekrani slijede [izgled-a/README.md](izgled-a/README.md) i slike u toj mapi. Mijenja staklo iz §4/1, kapsulu iz §0 (Izbor prikaza) i radnju ispod teksta na mobitelu iz §4/4: podloga je jednobojna, filtar je redak riječi sa zlatnom crtom, a radnja stoji desno u istom retku. Bočna traka i zaglavlje na mobitelu ostaju kakvi jesu.
