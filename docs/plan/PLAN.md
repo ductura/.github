@@ -66,7 +66,7 @@ Pojedini zadaci i njihovo stanje su u `STANJE.md`; ovdje je samo red prioriteta.
 
 **Učenje iz odluka (Daniel, 26. 12. 2026.: „Može da”):** RAZ-9, učenje iz prihvaćenih i odbijenih prijedloga bez teksta rada, prema [RAZUMIJEVANJE-RADA-ML](RAZUMIJEVANJE-RADA-ML.md) §6.7, nakon osnovnih funkcija uređivača i reprodukcije. Dobrovoljni pristanak za učenje na radovima je pitanje C2 u [popisu za pravnika](../pravno/popis-za-pravnika.md), a ne odobren zadatak.
 
-**Podaci i izračuni u radu (Daniel, 26. 12. 2026.: „Može, upiši u plan i napravi uzorak”):** student iz ankete dobije tablicu, grafikon i brojke ravno u rad, a nastavnik jednim klikom ponovi izračun, prema [opisu](podaci-i-izracuni/README.md). Gradimo sami, u pregledniku, bez vanjske plaćene usluge. Izrada počinje nakon 22. 2. 2027., kad Daniel odobri izgled.
+**Podaci i izračuni u radu (Daniel, 26. 12. 2026.: „Može, upiši u plan i napravi uzorak”):** student iz ankete dobije tablicu, grafikon i brojke ravno u rad, a nastavnik jednim klikom ponovi izračun, prema [opisu](podaci-i-izracuni/README.md). Gradimo sami, u pregledniku, bez vanjske plaćene usluge. Izgled je odobren 26. 12. 2026.; uvoz ide iz CSV-a i Excela, a zatim iz povezane Google tablice. Izrada počinje nakon 22. 2. 2027.
 
 Prvotno je vrijedilo dok Codex radi editor i reprodukciju, koji imaju prednost. Gdje se zadaci dodiruju, usklađuju se s njim. Oznake su u [EKRANI-ZADACI](EKRANI-ZADACI.md), [ULOGE-ZADACI](ULOGE-ZADACI.md) i [PLAN-PRIJAVA-ISVU](PLAN-PRIJAVA-ISVU.md).
 
