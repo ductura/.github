@@ -201,7 +201,7 @@ Daniel je odgovorio u anketi odluka (artifact „Odluke Ductura”) i 26. 11. u 
 - Orkestrator pokreće do 40 pisaca u oblaku istodobno na slobodne zadatke iz reda, jedan zadatak = jedan PR.
 - Svaki SPREMAN se spaja čim je baza zelena i PR prođe `ci-ok`; kritični nakon neovisnog pregleda.
 - Graditelj lokalno dokazuje V2 na svakoj promjeni toka (sustavni test).
-- Ovaj dokument se ažurira kad se promijeni odluka, vrata ili kontrolna točka; `STANJE.md` se regenerira automatski.
+- Ovaj dokument se ažurira kad se promijeni odluka, vrata ili kontrolna točka; živo stanje se svaki dan osvježava samo na grani `stanje` (poveznica je u `STANJE.md`), a rokove u odjeljku 8 zato piši punim datumom, npr. „15. 1. 2027.”.
 
 ## 10. Održavanje plana (23. 11. 2026., Daniel: „Može, napravi sve”)
 

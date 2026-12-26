@@ -18,6 +18,10 @@ Zajednički tokovi koje pozivaju ostali repozitoriji, s testovima, žive u [duct
 | `osv-scan` | ranjivosti u svim zaključanim ovisnostima; zamjenjuje `dependency-review`, koji u privatnom repozitoriju traži plaćeni plan. Licence novih ovisnosti zato provjerava review |
 | `ci-ok` | obvezni status; zelen samo kad su uspjeli svi poslovi, bez iznimke za preskočene |
 
+## Živo stanje
+
+`stanje.yml` (svaki dan i ručno, samo s grane `main`) pokreće `scripts/stanje-plana.mjs` i sprema `STANJE.md` na granu `stanje`, na kojoj nema ničega drugog; u `main` ne piše. Stranica prikazuje glave repozitorija, otvorene PR-ove, spremnost staginga i odluke iz `docs/plan/PLAN.md` §8, te upozorava na rok koji je prošao i na odluku koja navodi zatvoren PR. Repozitorij koji zadani token ne može pročitati (privatni `Lab`) piše „nije pročitano”. Tekst plana skripta ne mijenja.
+
 ## Tjedna provjera razilaženja
 
 `drift-check.yml` (ponedjeljkom i ručno) samo čita postavke repoa navedenih u `drift/expected.json`: zadanu granu, zaštitu grane, obvezni status `ci-ok` i labele iz `labels.yml`. Oba posla (`scan` i `report`) imaju samo `contents: read` i ništa ne mijenjaju. Posao `report` piše ishod u sažetak posla i učitava ga kao artefakt `drift-report`. Razilaženje i skeniranje koje nije dovršeno ili mu izlaz nije prepoznat (tada izvještaj kaže da stanje nije poznato) ruše pokretanje; čista provjera prolazi. Nečitljiv odgovor (mreža, neispravan JSON, krivi oblik) je nalaz, nikad prolaz, a izvještaj broji nečitljive repoe u zasebnom retku. Logika je u `scripts/drift.mjs` i `scripts/drift-report.mjs` (testovi uz njih).
