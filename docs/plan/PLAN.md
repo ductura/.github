@@ -58,7 +58,9 @@ Pojedini zadaci i njihovo stanje su u `STANJE.md`; ovdje je samo red prioriteta.
 
 ### 5a. Red za sesije u oblaku (Daniel, 26. 12. 2026.: „Može da”)
 
-Vrijedi dok Codex radi editor i reprodukciju, koji imaju prednost. Gdje se zadaci dodiruju, usklađuju se s njim. Oznake su u [EKRANI-ZADACI](EKRANI-ZADACI.md), [ULOGE-ZADACI](ULOGE-ZADACI.md) i [PLAN-PRIJAVA-ISVU](PLAN-PRIJAVA-ISVU.md).
+**Izmjena istog dana (Daniel):** editor za pisanje i reprodukcija sa svim funkcijama idu prvi, s više sesija usporedno, a „izgled se doslovno može raditi na kraju svega”. Zatim dolaze dodatne vrijednosti za studente i nastavnike. Započeti PR-ovi izgleda se dovršavaju, novi se ne otvaraju. Donji red čeka, osim cjeline 1 i započetih PR-ova iz 2 i 5. Podjela po linijama je u [PLAN-REPRODUKCIJA-I-EDITOR](PLAN-REPRODUKCIJA-I-EDITOR.md) §3a.
+
+Prvotno je vrijedilo dok Codex radi editor i reprodukciju, koji imaju prednost. Gdje se zadaci dodiruju, usklađuju se s njim. Oznake su u [EKRANI-ZADACI](EKRANI-ZADACI.md), [ULOGE-ZADACI](ULOGE-ZADACI.md) i [PLAN-PRIJAVA-ISVU](PLAN-PRIJAVA-ISVU.md).
 
 | Red | Cjelina | Zadaci |
 |---|---|---|
