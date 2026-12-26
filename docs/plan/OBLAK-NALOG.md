@@ -1,0 +1,23 @@
+# Zajednički nalog za pisca u oblaku
+
+Orkestrator sesiji šalje samo ulogu, zadatke, datoteke i granu. Sve ostalo je ovdje i ne ponavlja se u nalogu. Pravila Ducture (`docs/pravila/CLAUDE.md`) imaju prednost.
+
+## Štednja
+1. Prvo provjeri kodom: `git grep` i `git log origin/main --oneline -- <putanja>`. Što već postoji, zapiši u PR kao `datoteka:redak` i ne gradi ponovno.
+2. Čitaj samo potrebne retke (pretraga, pa raspon). Duge ispise šalji u datoteku i čitaj samo padove.
+3. Bez podagenata. CI ne čekaj petljom u kojoj sudjeluje model: pokreni čekanje kao pozadinsku naredbu.
+4. Opis PR-a najviše 25 redaka, javka na kanal najviše 8.
+
+## Provjere (WEB)
+Povezani testovi (`pnpm exec vitest related --run`), `pnpm run tekst:lint`, `pnpm run mrtvi-kod`, `pnpm run typecheck:brzo`, a u `packages/app` `pnpm exec vitest run no-direct-api no-middle-dot`. Puni testovi idu u CI. Test se ne preskače.
+
+## Granice
+- Mijenjaš samo datoteke iz naloga. Ne diraš `packages/ui`, ugovor ni migracije ako nalog to izričito ne kaže.
+- Fali li polje ili ruta, ne izmišljaj: javi BLOK s točnim poljem i nastavi sljedećim zadatkom.
+- Podatak bez rute smije ostati na uređaju samo postojećim obrascem po korisniku koji se briše pri odjavi.
+- Izgled slijedi `DIZAJN-PRAVILA.md`: bez kartica, kompaktno. Snimke na 1440 i 400 px u obje teme idu u PR.
+- Zakazane zadatke i poruke drugim sesijama ne stvaraš.
+
+## Predaja
+- Jedan PR, commit po zadatku s retkom `Task: <ID>`; u opisu i `Agent:` i `Risk:`. Nacrt izvadi kad je gotovo, zatim riješi CI do zelenog `ci-ok`. Spaja orkestrator.
+- Na `danielrisavi77-create/Ductus#2083` piši samo komentare: prvi redak `<ULOGA> · <RIJEČ>`, a riječi su POČETAK, BLOK, SPREMAN i PREDAJA (PR i puna glava, gotovo, što nedostaje, idući korak). Kanal je javan: bez tajni, osobnih podataka i sigurnosnih nalaza. U Ductus ne pushaš.

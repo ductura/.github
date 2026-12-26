@@ -5,6 +5,9 @@
 // Upotreba:
 //   node scripts/oblak-stanje.mjs --repo ductura/Institution_front_web_chrome \
 //     [--grane claude/student-,claude/editor-] [--pr 3104,3108] [--stanje <datoteka>] [--sve]
+//   … --cekaj <minuta>   čeka bez modela i završi čim neki PR traži odluku ili sesija javi na kanal
+//   … --spoji 3104       spoji taj PR (squash, točna glava) samo ako je SPOJI i nema otvorenih niti
+//   … --kanal vlasnik/repo#broj --uloge STUDENT-A,STUDENT-B   prati i kratke javke sesija
 // --stanje: datoteka s prošlim stanjem (zadano u privremenoj mapi). --sve: ispiši i nepromijenjeno.
 //
 // SPOJI znači: izvan nacrta, bez sukoba, zadnji `ci-ok` zelen na glavi, a za critical i
@@ -21,22 +24,29 @@ const ghApi = async (path) =>
   JSON.parse((await run("gh", ["api", path], { maxBuffer: 64 * 1024 * 1024 })).stdout);
 
 export function parseArgs(argv) {
-  const opts = { repo: "", grane: [], pr: [], stanje: "", sve: false };
+  const opts = { repo: "", grane: [], pr: [], stanje: "", sve: false, cekaj: 0, spoji: 0, kanal: "", uloge: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--sve") {
       opts.sve = true;
       continue;
     }
-    if (!["--repo", "--grane", "--pr", "--stanje"].includes(a)) throw new Error(`Nepoznat argument ${a}`);
+    if (!["--repo", "--grane", "--pr", "--stanje", "--cekaj", "--spoji", "--kanal", "--uloge"].includes(a)) throw new Error(`Nepoznat argument ${a}`);
     const v = argv[++i];
     if (v === undefined || v.startsWith("--")) throw new Error(`${a} traži vrijednost`);
     if (a === "--grane") opts.grane = v.split(",").filter(Boolean);
-    else if (a === "--pr") opts.pr = v.split(",").map(Number);
+    else if (a === "--uloge") opts.uloge = v.split(",").filter(Boolean);
+    else if (a === "--cekaj" || a === "--spoji") {
+      const n = Number(v);
+      if (!Number.isInteger(n) || n < 1) throw new Error(`${a} traži cijeli broj veći od 0`);
+      opts[a.slice(2)] = n;
+    } else if (a === "--pr") opts.pr = v.split(",").map(Number);
     else opts[a.slice(2)] = v;
   }
   if (!/^[\w.-]+\/[\w.-]+$/.test(opts.repo)) throw new Error("--repo traži oblik vlasnik/repo");
   if (opts.pr.some((n) => !Number.isInteger(n) || n < 1)) throw new Error("--pr traži brojeve");
+  if (opts.kanal && !/^[\w.-]+\/[\w.-]+#\d+$/.test(opts.kanal)) throw new Error("--kanal traži oblik vlasnik/repo#broj");
+  if (opts.kanal && !opts.uloge.length) throw new Error("--kanal traži i --uloge");
   return opts;
 }
 
@@ -47,7 +57,9 @@ export function ciState(checkRuns) {
     .sort((a, b) => b.id - a.id)[0];
   if (!last) return "nema";
   if (last.status !== "completed") return "traje";
-  return last.conclusion === "success" ? "zelen" : "crven";
+  if (last.conclusion === "success") return "zelen";
+  // `ci-ok` završava zadnji: ako još nešto čeka, crven je od otkazanog pokretanja, a novo tek kreće.
+  return checkRuns.some((c) => c.status !== "completed") ? "traje" : "crven";
 }
 
 export function riskOf(body) {
@@ -69,9 +81,10 @@ export function decide({ draft, mergeable, ci, risk, verdict }) {
   if (mergeable === "dirty") return "SUKOB";
   if (verdict === "TRAŽI IZMJENE") return "TRAŽI IZMJENE";
   if (draft) return "NACRT";
+  // GitHub stanje spajanja računa naknadno; dok nije poznato, ništa se ne tvrdi.
+  if (mergeable === "unknown") return "ČEKA GITHUB";
   if (ci === "crven") return "CI CRVEN";
   if (ci !== "zelen") return "ČEKA CI";
-  // GitHub stanje spajanja računa naknadno; dok nije poznato, ne tvrdi se da je spremno.
   if (!["clean", "unstable"].includes(mergeable)) return "ČEKA GITHUB";
   if (risk === "critical" && verdict !== "ODOBRENO") return "TREBA PREGLED";
   return "SPOJI";
@@ -114,10 +127,10 @@ async function readPr(api, repo, number) {
 }
 
 /** Čita sve stranice; `gh --paginate` se ovdje može tiho zaustaviti nakon prve. */
-export async function pages(api, path, key) {
+export async function pages(api, path, key, query = "") {
   const all = [];
   for (let page = 1; ; page++) {
-    const data = await api(`${path}?per_page=100&page=${page}`);
+    const data = await api(`${path}?per_page=100&page=${page}${query}`);
     const items = key ? data[key] : data;
     all.push(...items);
     if (items.length < 100) return all;
@@ -142,14 +155,93 @@ export async function collect(api, { repo, grane, pr }) {
   return now;
 }
 
+/** Stanja zbog kojih se model budi; ostala samo čekaju. */
+const DECISIONS = ["SPOJI", "CI CRVEN", "SUKOB", "TREBA PREGLED", "TRAŽI IZMJENE"];
+
+export function needsDecision(before, now) {
+  return Object.entries(now).some(
+    ([n, p]) => DECISIONS.includes(p.state) && (before[n]?.state !== p.state || before[n]?.head !== p.head),
+  );
+}
+
+/** Javke koje ne traže odluku pa zbog njih model ne treba buditi. */
+const QUIET = /·\s*(POČETAK|PREUZETO)\b/;
+
+/** Prvi redak svake nove javke zadanih uloga (`ULOGA · RIJEČ`), bez ostatka komentara. */
+export function reports(comments, roles, lastId) {
+  return comments
+    .filter((c) => c.id > lastId && ["OWNER", "MEMBER", "COLLABORATOR"].includes(c.author_association))
+    .map((c) => ({ id: c.id, line: (c.body ?? "").split("\n")[0].replace(/[*#]/g, "").trim().slice(0, 100) }))
+    .filter((c) => roles.some((r) => c.line.startsWith(`${r} `)));
+}
+
+async function readChannel(api, { kanal, uloge }, seen) {
+  if (!kanal) return { lines: [], seen };
+  const [, repo, issue] = /^(.+)#(\d+)$/.exec(kanal);
+  const comments = await pages(api, `repos/${repo}/issues/${issue}/comments`, undefined, `&since=${seen.at}`);
+  const found = reports(comments, uloge, seen.id);
+  const last = comments.at(-1);
+  return {
+    lines: found.map((c) => `kanal c.${c.id}: ${c.line}`),
+    seen: last ? { id: Math.max(seen.id, last.id), at: last.updated_at } : seen,
+  };
+}
+
+/** Spaja samo ono što je sada spremno, i to točno glavu koja je provjerena. */
+export async function merge(api, put, repo, number) {
+  const pr = await readPr(api, repo, number);
+  if (pr.state !== "SPOJI") return `#${number} NIJE SPOJEN: ${pr.state}`;
+  const threads = await api(`repos/${repo}/pulls/${number}/ccr/review_threads`);
+  // Oblik odgovora nije zajamčen: bez jasnog popisa niti ne spaja se.
+  const list = Array.isArray(threads) ? threads : threads?.review_threads ?? threads?.threads;
+  if (!Array.isArray(list)) return `#${number} NIJE SPOJEN: niti se ne mogu pročitati`;
+  if (list.some((t) => (t.isResolved ?? t.is_resolved) !== true)) return `#${number} NIJE SPOJEN: otvorene niti`;
+  const done = await put(`repos/${repo}/pulls/${number}/merge`, { merge_method: "squash", sha: pr.head });
+  return done.merged ? `#${number} SPOJEN ${done.sha.slice(0, 8)}` : `#${number} NIJE SPOJEN: ${done.message}`;
+}
+
+const ghPut = async (path, fields) =>
+  JSON.parse(
+    (await run("gh", ["api", "-X", "PUT", path, ...Object.entries(fields).flatMap(([k, v]) => ["-f", `${k}=${v}`])]))
+      .stdout,
+  );
+
+const EVERY_MS = 120_000;
+const MAX_FAILURES = 5;
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
+  if (opts.spoji) {
+    const line = await merge(ghApi, ghPut, opts.repo, opts.spoji);
+    console.log(line);
+    if (!line.includes(" SPOJEN ") || line.includes("NIJE")) process.exitCode = 1;
+    return;
+  }
   const file = opts.stanje || join(tmpdir(), `oblak-stanje-${opts.repo.replace("/", "-")}.json`);
-  const before = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
-  const now = await collect(ghApi, opts);
-  const lines = changes(before, now, opts.sve);
-  writeFileSync(file, JSON.stringify(now));
-  if (lines.length) console.log(lines.join("\n"));
+  const saved = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  const before = saved.pr ?? {};
+  let seen = saved.kanal ?? { id: 0, at: new Date().toISOString() };
+  const until = Date.now() + opts.cekaj * 60_000;
+  const said = [];
+  for (let failures = 0; ; ) {
+    try {
+      const now = await collect(ghApi, opts);
+      const channel = await readChannel(ghApi, opts, seen);
+      failures = 0;
+      seen = channel.seen;
+      said.push(...channel.lines);
+      if (!opts.cekaj || said.some((l) => !QUIET.test(l)) || needsDecision(before, now) || Date.now() >= until) {
+        const lines = [...changes(before, now, opts.sve), ...said];
+        writeFileSync(file, JSON.stringify({ pr: now, kanal: seen }));
+        if (lines.length) console.log(lines.join("\n"));
+        return;
+      }
+    } catch (e) {
+      // Kratak prekid mreže ne prekida čekanje; trajan se javlja.
+      if (!opts.cekaj || ++failures >= MAX_FAILURES) throw e;
+    }
+    await new Promise((r) => setTimeout(r, EVERY_MS));
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { changes, ciState, collect, decide, pages, parseArgs, riskOf, verdictFor } from "./oblak-stanje.mjs";
+import { changes, ciState, collect, decide, merge, needsDecision, pages, parseArgs, reports, riskOf, verdictFor } from "./oblak-stanje.mjs";
 
 const HEAD = "a".repeat(40);
 const ready = { draft: false, mergeable: "clean", ci: "zelen", risk: "standard", verdict: "nema" };
@@ -11,6 +11,7 @@ test("a ready PR is merged only when nothing stands in the way", () => {
   assert.equal(decide({ ...ready, draft: true }), "NACRT");
   assert.equal(decide({ ...ready, mergeable: "dirty" }), "SUKOB");
   assert.equal(decide({ ...ready, mergeable: "unknown" }), "ČEKA GITHUB");
+  assert.equal(decide({ ...ready, mergeable: "unknown", ci: "crven" }), "ČEKA GITHUB");
   assert.equal(decide({ ...ready, ci: "crven" }), "CI CRVEN");
   assert.equal(decide({ ...ready, ci: "nema" }), "ČEKA CI");
   assert.equal(decide({ ...ready, verdict: "TRAŽI IZMJENE" }), "TRAŽI IZMJENE");
@@ -45,6 +46,10 @@ test("only the newest ci-ok decides", () => {
   assert.equal(ciState([c(1, "completed", "success"), c(2, "in_progress", null)]), "traje");
   assert.equal(ciState([c(1, "completed", "skipped")]), "crven");
   assert.equal(ciState([]), "nema");
+  // A cancelled run leaves a red ci-ok while its replacement is still queued.
+  const queued = { id: 1, name: "changes", status: "queued", conclusion: null };
+  assert.equal(ciState([c(2, "completed", "failure"), queued]), "traje");
+  assert.equal(ciState([c(2, "completed", "success"), queued]), "zelen");
 });
 
 test("nothing is said when nothing changed", () => {
@@ -79,4 +84,36 @@ test("arguments are checked", () => {
   assert.throws(() => parseArgs(["--repo", "a/b", "--pr", "x"]), /brojeve/);
   assert.throws(() => parseArgs(["--repo", "a/b", "--što"]), /Nepoznat/);
   assert.deepEqual(parseArgs(["--repo", "a/b", "--grane", "x,y"]).grane, ["x", "y"]);
+});
+
+test("waiting ends for a decision, not for a draft or a running CI", () => {
+  const p = (state, head = HEAD) => ({ 5: { state, head } });
+  assert.equal(needsDecision({}, p("NACRT")), false);
+  assert.equal(needsDecision(p("NACRT"), p("ČEKA CI")), false);
+  assert.equal(needsDecision(p("ČEKA CI"), p("SPOJI")), true);
+  assert.equal(needsDecision(p("CI CRVEN"), p("CI CRVEN")), false);
+  assert.equal(needsDecision(p("CI CRVEN"), p("CI CRVEN", "b".repeat(40))), true);
+});
+
+test("the channel gives only the first line of new reports of the asked roles", () => {
+  const c = (id, body, author_association = "MEMBER") => ({ id, body, author_association });
+  const all = [c(1, "STUDENT-A · POČETAK"), c(2, "**STUDENT-A · BLOK**\nlong"), c(3, "CODEX · x"), c(4, "STUDENT-A · x", "NONE")];
+  assert.deepEqual(reports(all, ["STUDENT-A"], 1), [{ id: 2, line: "STUDENT-A · BLOK" }]);
+});
+
+test("merging takes the checked head and stops at an open or unreadable thread", async () => {
+  const api = (threads, state = "clean") => async (path) => {
+    if (path.includes("/check-runs")) return { check_runs: [{ id: 1, name: "ci-ok", status: "completed", conclusion: "success" }] };
+    if (path.includes("/comments")) return [];
+    if (path.endsWith("review_threads")) return threads;
+    return { head: { sha: HEAD }, draft: false, mergeable_state: state, body: "Risk: low", title: "t" };
+  };
+  const sent = [];
+  const put = async (path, fields) => (sent.push(fields), { merged: true, sha: "c".repeat(40) });
+  assert.match(await merge(api([{ isResolved: false }]), put, "a/b", 5), /otvorene niti/);
+  assert.match(await merge(api({}), put, "a/b", 5), /ne mogu pročitati/);
+  assert.match(await merge(api([], "dirty"), put, "a/b", 5), /SUKOB/);
+  assert.equal(sent.length, 0);
+  assert.match(await merge(api([]), put, "a/b", 5), /SPOJEN cccccccc/);
+  assert.deepEqual(sent, [{ merge_method: "squash", sha: HEAD }]);
 });
