@@ -130,8 +130,8 @@ Ukupno 9: ima 0, dio 7, nema 2, provjeriti 0.
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | R-121 | Nastavnik najprije čita trenutak, zatim studentovo objašnjenje; student vidi isti redoslijed | dio | da | da |  | Objašnjenja se čitaju prije zaključka; redoslijed otkrivanja nije vođen ni zapisan. | EF-17, R-154 |
-| 2 | R-14 | Pitanja za usmenu obranu iz nastanka rada, koja student vidi unaprijed | dio | da | da |  | Pitanja upisuje nastavnik uz prijedloge; ne nastaju iz zapisa, navoda i izjave, nema rubrike obrane. | TEH-20, EF-6, EF-80, V3, EF-171, EF-214, OC-56, OC-57 |
-| 3 | R-15 | Student se priprema za obranu na trenucima iz vlastitog rada i vježba s odbrojavanjem | dio | da |  |  | Proba obrane postoji iz teksta; nema trenutaka iz zapisa ni popisa za označavanje. | EF-7 |
+| 2 | R-14 | Pitanja za usmenu obranu iz nastanka rada, koja student vidi unaprijed | dio | da | da |  | Pitanja upisuje nastavnik uz prijedloge; ne nastaju iz zapisa, navoda i izjave, nema rubrike obrane. Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Proba obrane. | TEH-20, EF-6, EF-80, V3, EF-171, EF-214, OC-56, OC-57 |
+| 3 | R-15 | Student se priprema za obranu na trenucima iz vlastitog rada i vježba s odbrojavanjem | dio | da |  |  | Proba obrane postoji iz teksta; nema trenutaka iz zapisa ni popisa za označavanje. Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Proba obrane. | EF-7 |
 | 4 | R-135 | Razgovor počinje slobodnim studentovim iskazom, a zapis razgovora student vidi i ispravlja | dio | da | da |  | Postoje poziv, objašnjenja i bilješke studenta; nema zapisa razgovora koji student ispravlja. | R-66, R-137, R-147, R-148 |
 | 5 | OC-191 | Pitanja recenzenta za obranu vezana na kriterij | dio | da | da |  | pitanja nastavnika postoje samo na poslužitelju i nisu vezana na kriterij |  |
 | 6 | OC-192 | Zapis obrane i odluke povjerenstva odvojen od ocjene teksta | dio | da | da |  | termin i stanje obrane postoje; nema zapisnika ni odluke |  |
