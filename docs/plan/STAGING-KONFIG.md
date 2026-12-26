@@ -2,6 +2,8 @@
 
 > **NACRT. Ovdje nema tajni ni stvarnih vrijednosti.** Sve vrijednosti su rezervirana mjesta u obliku `<…>`. Račune i tajne otvara i upisuje Daniel (D3). Ovaj dokument ne stvara račune i ne pokreće deploy.
 
+**Stanje 26. 12. 2026.:** staging je postavljen i radi. `GET https://ductura-staging.vercel.app/api/v1/ready` vraća `database`, `storage` i `signing` kao `ok`. Blueprint poslužitelja sada traži granu `main`; migracijske grane iz dopune niže stoje od 29. 11. 2026. Ovaj dokument ostaje kao opis varijabli i odluka, a stvarne postavke i koraci su u `docs/STAGING.md` u Institution_serveru.
+
 **Dopuna 23. 11. 2026. (odluka Daniel):** staging se diže s migracijskih grana, prije F4. Stvarna imena: Render servis `ductura-institution-server-staging` (Blueprint „Ductura”, grana `migracija/kopija-ductus-backend`), Vercel projekt `ductura-staging` (`https://ductura-staging.vercel.app`, grana `migracija/kopija-ductus-front`). Prijava zasad ide lažnim OIDC servisom (opcija B, STG-OIDC), a AAI@EduHr (opcija A, STG-AAI) čeka da fakultet odobri matičnu ustanovu. Vidi `PLAN-MIGRACIJE.md`, „Dopuna 23. 11. 2026.: staging s migracijskih grana”. Mjerodavni koraci: `docs/STAGING.md` u Institution_serveru.
 
 Zadatak: P-STAGING (`PLAN-MIGRACIJE.md`, „Faze nakon V2”). Proba je 22. 2. 2027.
@@ -56,7 +58,7 @@ Ne postavljati na stagingu: `NODE_ENV`, `DUCTURA_MODE`, `DUCTUS_DEV_SIGNING_KEY_
 
 Baze (Render, Frankfurt, PostgreSQL 17): `<staging>-institution-db` (`ductus`, uz ručno stvorenu `ductus_legal`) i `<staging>-institution-logs-db` (`ductus_logs`). Uloge i migracije po `docs/DEPLOY.md`, „Što Daniel radi ručno”.
 
-Poznato ograničenje: potpis dokaza rada izvan razvoja još ne radi (`POST /api/v1/evidence/commit` daje 503 `signing`, D-71). To treba riješiti prije probe A01–A10 na stagingu. Ovaj dokument to ne rješava.
+Potpis dokaza rada na stagingu radi preko AWS KMS-a (D-71): varijable `DUCTUS_KMS_PROVIDER`, `DUCTUS_KMS_KEY_ID`, `DUCTUS_KMS_REGION`, `AWS_ACCESS_KEY_ID` i `AWS_SECRET_ACCESS_KEY`, ključ u `eu-north-1`, a javni ključ upisan je u registar 29. 11. 2026. (`docs/STAGING.md` §5 i §6b). A01–A10 na samom stagingu tek treba proći.
 
 ## Institution_front_web_chrome (Vercel)
 
@@ -85,7 +87,7 @@ Izvor: `.env.example` u `ductura/Aplication_server`.
 
 ## AI pomoćnik
 
-Na stagingu ostaje isključen (`ai_disabled`). Pružatelja bira Daniel (Q-10 / D6, rok 15. 12. 2026.). Do tada nema varijabli za pružatelja.
+Na stagingu ostaje isključen (`ai_disabled`). Pružatelj je OpenAI (Q-10, D-316 od 26. 11. 2026.); za prave studente ostaje isključen do pravnog mišljenja (C16). Varijable za pružatelja ovdje još nisu opisane.
 
 ## Podaci
 
@@ -93,6 +95,8 @@ Na stagingu ostaje isključen (`ai_disabled`). Pružatelja bira Daniel (Q-10 / D
 - Izmišljene ustanove i korisnici: `config/faculties/demo-fakultet*.json` i `db/main/local/seed.sql` kao predložak. Prijava ide kroz AAI testne račune, pa izmišljene osobe trebaju testne račune Srca **[ODLUKA Daniel]**.
 
 ## Što radi Daniel (D3)
+
+Za staging je napravljeno, osim testne registracije AAI@EduHr, koja čeka matičnu ustanovu.
 
 1. Otvara račune: Render, Vercel, pružatelj S3, testna registracija AAI@EduHr.
 2. Bira `<STAGING_ORIGIN>` i postavlja DNS.

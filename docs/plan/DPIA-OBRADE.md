@@ -57,8 +57,8 @@ Nijedan izvršitelj nije ugovoren. Ugovore o obradi (čl. 28.) i prijenose izvan
 | Vercel | hosting fronta (Next.js) i rub ispred servera | promet preglednika prema `ductura.org` i `/api/v1/*` | nije određeno | odluka D2; račun otvara Daniel (D3). Regija i DPA **[PRAVNIK]** |
 | Pružatelj S3 pohrane | odsječci evidencije (klasa 21) | sadržaj odsječaka | nije određeno | nije izabran; račun otvara Daniel (D3) |
 | Pružatelj hostinga Aplication_servera | baza ustanova i administratora | podaci O-13, O-14 | nije određeno | nije izabran |
-| AI pružatelj | odgovor pomoćnika | odlomak koji student pošalje | nije određeno | **čeka Q-10 / D6, bira Daniel** (rok 15. 12. 2026.). Isključeni su pružatelji i modeli s kineskim sjedištem (D-194 t. 2). |
-| AWS KMS | potpis potvrda | samo digest, bez sadržaja | eu-central-1 (prijedlog) | planirano (D-71, D-92); još se ne koristi |
+| AI pružatelj | odgovor pomoćnika | odlomak koji student pošalje | nije određeno | izabran OpenAI (Q-10, D-316 od 26. 11. 2026.); za prave studente isključen do pravnog mišljenja. Isključeni su pružatelji i modeli s kineskim sjedištem (D-194 t. 2). |
+| AWS KMS | potpis potvrda | samo digest, bez sadržaja | produkcija: eu-central-1 (prijedlog); staging: eu-north-1 | na stagingu u upotrebi od 29. 11. 2026., samo izmišljeni podaci; produkcija planirana (D-71, D-92) |
 | Srce (AAI@EduHr) | izvor identiteta | atributi prijave | HR | ustanova registrira uslugu; je li izvršitelj **[PRAVNIK]** |
 | GitHub, Linear | razvojni alati | ne smiju dobiti stvarne osobne podatke | — | izvan obrade, ako pravilo vrijedi **[PRAVNIK]** |
 

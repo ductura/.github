@@ -17,13 +17,15 @@ Pilot na fakultetu s probom stvarnog toka **22. 2. 2027.**: student piše u edit
 
 ## 2. Gdje živi kod
 
-| Dio | Repo | Integracijska grana |
+Od 29. 11. 2026. poslužitelj i web razvijaju se na `main`. Migracijske grane `migracija/kopija-ductus-backend` i `migracija/kopija-ductus-front` ostaju samo kao zapis staroga stanja: na njih se ne grana. Gdje ovaj plan spominje integracijsku granu ili migracijsku bazu, sada vrijedi `main`.
+
+| Dio | Repo | Grana za razvoj |
 |---|---|---|
-| Web aplikacija (Vite host) | `Institution_front_web_chrome`, samo `packages/app/src/host/` | `migracija/kopija-ductus-front` |
-| Poslužitelj, baza, ugovori | `Institution_server` | `migracija/kopija-ductus-backend` |
+| Web aplikacija (Vite host) | `Institution_front_web_chrome`, samo `packages/app/src/host/` | `main` |
+| Poslužitelj, baza, ugovori | `Institution_server` | `main` |
 | Učitavanje aplikacije | `Preloader` | — (zadnji u `main`) |
 
-Stari Next kod (`src/app`) je zamrznut i briše se kad INT-10 bude zelen. Ostali repoi (mobile, desktop, Web_other) čekaju odluku nakon probe.
+Stari Next kod (`src/app`) je uklonjen iz `main` (provjereno 26. 12. 2026.). Ostali repoi (mobile, desktop, Web_other) čekaju odluku nakon probe.
 
 ## 3. Vrata (redom, bez preskakanja)
 
@@ -38,7 +40,7 @@ Stari Next kod (`src/app`) je zamrznut i briše se kad INT-10 bude zelen. Ostali
 
 | Datum | Što mora biti istina |
 |---|---|
-| **30. 11. 2026.** | V1 na WEB i SRV; V2 (DAN-887) dokazan. |
+| **30. 11. 2026.** (prošla) | V1 na WEB i SRV; V2 (DAN-887) dokazan. Zadnji `vs-run.json` u `main` je `ok: true` od 24. 11. 2026., na tadašnjim glavama; za trenutne glave treba novi dokaz. |
 | **15. 1. 2027.** | Tokovi probe A01–A10 rade na stvarnom stogu i prikazuju istinu; stavke stupca „nužno za probu” (40) gotove; sustavni posao (`sistem.yml`) dio `ci-ok`. |
 | **22. 2. 2027.** | Proba stvarnog toka s fakultetom. Ostale stavke pilota (stupac „nakon 15. 1.”, 73) koje do tada nisu gotove isporučuju se tijekom pilota, po redu iz odjeljka 5; ne izbacuju se iz opsega. |
 
@@ -51,10 +53,10 @@ Pojedini zadaci i njihovo stanje su u `STANJE.md`; ovdje je samo red prioriteta.
 1. **Zelene baze.** Sustavni run na trenutnim glavama (ZEL-WEB-SISTEM-GLAVE: INT-03 / A08 pada na koraku izjave od 24. 11.), zadani Preloader u `sistem.yml` prebaciti na `migracija/nextjs`.
 2. **V2** na trenutnim glavama, `vs-run.json` u bazu.
 3. **Stupac „nužno za probu”** (40 stavki): najprije popravci mrtvih ili neistinitih tokova probe, zatim ostale nužne funkcije (P-1 podrijetlo teksta, P-D1…P-D8, NF stavke označene „nužno”).
-4. **Blokade staginga i probe:** potpis izvan dev-a (D-71, sada 503; ključ u KMS-u daje Daniel) i Docker slika bez `config/` (obrazac izjave). Bez njih A01–A10 ne rade na stagingu.
+4. **Blokade staginga i probe: riješene.** Potpis radi preko ključa u KMS-u (D-71), a `GET /api/v1/ready` na stagingu 26. 12. 2026. vraća `database`, `storage` i `signing` kao `ok`. Docker slika sadrži obrazac izjave za `demo-fakultet`. Ostaje proći A01–A10 na samom stagingu: `ready` potvrđuje da su servisi spremni, a ne da tokovi prolaze.
 5. **Stupac „nakon 15. 1.”** (73 stavke) po redu iz `02c`; ono što ne stigne do 22. 2. isporučuje se tijekom pilota. Ovdje su i dorade iz chata 26. 11. (§6d): SRV rute ED-42 (prijedlozi nastavnika: SRV-ED42-PRIJEDLOZI) i ED-43 (slanje dorade: SRV-ED43-DORADA-POSALJI), zatim montaža na WEB-u kad rute uđu u ugovor.
 6. VIZ dorada po prototipu (V3).
-7. F4 (grana → `main`) nakon kontrolne točke 30. 11. i Danielova „Spoji n”, zatim proba i objava po odjeljku „Faze nakon V2” u `PLAN-MIGRACIJE.md`.
+7. F4 (grana → `main`) je proveden za poslužitelj i web (29. 11. 2026.). Slijede proba i objava po odjeljku „Faze nakon V2” u `PLAN-MIGRACIJE.md`.
 
 ### 5a. Red za sesije u oblaku (Daniel, 26. 12. 2026.: „Može da”)
 
@@ -109,12 +111,12 @@ Iz analize naloga 24. 11. (`_analiza/nalog-2411/`, prijedlozi u [`PRIJEDLOZI-241
 |---|---|
 | Faza 3 lokalno (Daniel 23. 11.: „Može, radiš ti sve”) | A01–A10 na stvarnom stogu (Postgres, lažni OIDC, poslužitelj, frontovi iza edgea) radi graditelj lokalno, ulaz `pnpm sve` u Preloaderu. Popravci idu kao PR u migracijske baze, nikad u `main`. 23. 11. lokalno 13/13 PROLAZ (WEB bc2e5f1a, SRV ffb96c57). |
 | V3 (Daniel 23. 11.: „pričekajmo A01–A10”) | Uvjet je ispunjen 23. 11. 19:00 (tablica A01–A10 sva PROLAZ, Ductus#2055 c.7110879950), pa su VIZ zadaci otvoreni. Sustavni run na glavama 24. 11. ponovno pada (ZEL-WEB-SISTEM-GLAVE): zeleni V1 ima prednost pred VIZ-om, a novi VIZ zadaci ne pokreću se dok sustavni run ne bude opet zelen. |
-| F4 (Daniel 24. 11.: „Može”) | PR u `main` (F4-PR-SRV, F4-PR-WEB, F4-PRE-HOST) tek nakon kontrolne točke 30. 11., kad su SRV-MENTOR-3, SRV-MENTOR-3B, NF6-SIFRA-PRIJEDLOG, SRV-ADMIN-2B i SRV-ADMIN-3B spojeni i provjereni na stvarnom stogu (INT-28 do INT-30). Priprema smije odmah (Daniel: „Može da za oboje”): F4-SYNC (main u migracijsku bazu) i F4-PREGLED. Svako spajanje u `main` i dalje traži „Spoji n”. |
-| NF-6 pečaćena poruka sebi | Poslužiteljski dio spojen 24. 11. (SRV #676: SRV-NF6-SIFRA, NF6-SIFRA-PRIJEDLOG). U radu su klijent (WEB-NF6-SIFRA) i dorade iz neovisnog pregleda (SRV-NF6-SIFRA-2). Rok čuvanja ključa je otvoren za Daniela. |
+| F4 (Daniel 24. 11.: „Može”) | **Provedeno 29. 11. 2026.** za poslužitelj i web; razvoj ide na `main`. Tadašnji uvjeti: PR u `main` (F4-PR-SRV, F4-PR-WEB, F4-PRE-HOST) tek nakon kontrolne točke 30. 11., kad su SRV-MENTOR-3, SRV-MENTOR-3B, NF6-SIFRA-PRIJEDLOG, SRV-ADMIN-2B i SRV-ADMIN-3B spojeni i provjereni na stvarnom stogu (INT-28 do INT-30). Priprema smije odmah (Daniel: „Može da za oboje”): F4-SYNC (main u migracijsku bazu) i F4-PREGLED. Svako spajanje u `main` i dalje traži „Spoji n”. |
+| NF-6 pečaćena poruka sebi | Poslužiteljski dio spojen 24. 11. (SRV #676: SRV-NF6-SIFRA, NF6-SIFRA-PRIJEDLOG). Klijent je u `main` (`src/client/sealed-self-note/`). Rok čuvanja ključa i dalje je otvoren za Daniela (ugovor `self-note-sealed-v1.md` §4.5 u Institution_serveru). |
 | Pregled na laptopu (Daniel 23. 11.: „Može, postavi 25. 11.”) | Trajni stog s izmišljenim podacima na laptopu za Danielovo klikanje, ne prije 25. 11. 09:48 (LOK-PREGLED-LAPTOP, graditelj). Vide se samo promjene spojene u migracijske baze. Staging i dalje samo na Danielovu riječ. |
 | Bilježenje sadržaja tipki (K-1, Ustav v1.9 / P-3, Daniel 21. 11.) | Samo u polju za pisanje u editoru, kao zasebna klasa podataka koja se briše nakon izračuna oznake, najkasnije 30 dana nakon predaje; nikad se ne prikazuje kao zapis tipki. Sa stvarnim studentima tek nakon pravnog mišljenja i DPIA. **Ne ide u red pisaca prije pilota** (detalj u `PLAN-MIGRACIJE.md`, K-1). |
-| Dopune Ustava P-1–P-4 | Tekstovi su u nacrt-PR-ovima #48 (P-1), #49 (P-2), #50 (P-3), #63 (P-4, ispitni način). Do Danielove potvrde teksta (i pravnog mišljenja za P-3 i P-4) mjerodavne su odluke u ovom planu i `PLAN-MIGRACIJE.md`. P-1 je u pilotu (C13); ispitni način (P-4) nema zadataka u redu i ne gradi se prije potvrde teksta. |
-| Stanje reda | `STANJE.md` je regeneriran 25. 11. 2026. (DAN-1528) iz GitHub REST-a: SHA-ovi izvora i otvoreni PR-ovi. Brojke zadataka po statusu ovise o `_raspored/red.json`, koji oblak ne vidi; u tom izdanju nisu navedene. |
+| Dopune Ustava P-1–P-4 | **P-1 je potvrđen** (26. 11. 2026.; konačni tekst `P-1.md`, uneseno u Ustav v1.11) i u pilotu je (C13). P-2, P-3 i P-4 ostaju za kasnije: nacrt-PR-ovi #49, #50 i #63 (i #48 za P-1) zatvoreni su 22. 12. 2026. bez spajanja po Danielovoj odluci, a grane su sačuvane (zadatak ISPIT-PRAVILA-P1-P4). Do potvrde teksta (i pravnog mišljenja za P-3 i P-4) mjerodavne su odluke u ovom planu i `PLAN-MIGRACIJE.md`; ispitni način se ne gradi. |
+| Stanje reda | `STANJE.md` je snimka od 25. 11. 2026. (DAN-1528) iz GitHub REST-a i ne vrijedi kao trenutačno stanje. Brojke zadataka po statusu ovise o `_raspored/red.json`, koji oblak ne vidi; u tom izdanju nisu navedene. |
 
 ## 6c. Lekta kao izvor pravila (Daniel 26. 11. 2026.)
 
@@ -186,15 +188,20 @@ Daniel je odgovorio u anketi odluka (artifact „Odluke Ductura”) i 26. 11. u 
 
 ## 8. Odluke koje čekaju Daniela
 
+Usklađeno 26. 12. 2026.; rokove je tada postavio Daniel.
+
 | Odluka | Rok |
 |---|---|
-| D-71: ključ za potpis u KMS-u (AWS račun) | prije staginga |
-| C17: osnivanje d.o.o.; C16: narudžba pravnog mišljenja i pentesta (odobreno, §6e) | C17 odmah; C16 15. 12. |
-| C23: zamjenik s pristupom za hitne slučajeve | 15. 12. |
+| C16: narudžba pravnog mišljenja i pentesta (odobreno, §6e) | 15. 1. 2027. |
+| C23: zamjenik s pristupom za hitne slučajeve | 15. 1. 2027. |
+| C17: osnivanje d.o.o. (istraživanja od 24. 12. predviđaju ga tek nakon prijave na HZZ) | 22. 2. 2027. |
 | C1, C11: čekaju odgovor Srca | kad stigne odgovor |
-| Potvrda teksta dopuna Ustava P-1–P-4 (nacrt-PR-ovi #48, #49, #50, #63) | P-1 prije PRODUCT pravila 4 (C13) |
-| NF-6: rok čuvanja ključa pečaćene poruke | prije pilota |
-| Računi i tajne za staging i objavu (D3), narudžba pravnog mišljenja i DPIA (D7); ostale odluke D1–D8 su u `PLAN-MIGRACIJE.md`, „Faze nakon V2” | prije probe / F5 |
+| NF-6: rok čuvanja ključa pečaćene poruke | 22. 2. 2027. |
+| D3: računi i tajne za objavu (produkcija); otvorena pitanja su u `PRODUKCIJA-INFRA.md` §6 | 22. 2. 2027. |
+| D7: DPIA (pravno mišljenje je u C16); ostale odluke D1–D8 su u `PLAN-MIGRACIJE.md`, „Faze nakon V2” | 22. 2. 2027. |
+| Potvrda teksta dopuna Ustava P-2, P-3 i P-4 (§6b) | bez roka, za kasnije |
+
+**Riješeno:** D-71, ključ za potpis u KMS-u (staging, 29. 11. 2026.); D3 u dijelu za staging; potvrda P-1 (26. 11. 2026.); Q-10, AI pružatelj (D-316, 26. 11. 2026.).
 
 ## 9. Ubrzani razvoj (kako)
 

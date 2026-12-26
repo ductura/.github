@@ -82,7 +82,7 @@ Obavezan, bez obzira na L5. Provjera hasheva nad postojećim bucketom ne dokazuj
 1. Vratiti repliku bucketa (§4.7, `rclone sync` na drugi račun) u novi, privremeni bucket.
 2. Staging server privremeno usmjeriti na vraćeni bucket i vraćenu bazu; varijable mijenja Daniel.
 3. `restore-drill` nad vraćenom bazom i vraćenim bucketom: hashevi objekata i potvrde se slažu.
-4. Preduvjet: izabran dobavljač pohrane (D-08). Dok nije, staging commit rada vraća 503 `storage`, pa S2b čeka D-08 i ostaje otvorena stavka.
+4. Preduvjet: pohrana priključena na staging. Ispunjeno: `GET /api/v1/ready` 26. 12. 2026. vraća `storage: ok`. Sama proba S2b još nije zapisana kao izvedena.
 
 **S3. Rollback na stagingu**
 - Ručni deploy prethodnog commita u Renderu (`autoDeployTrigger: "off"`). Deploy radi Daniel.
