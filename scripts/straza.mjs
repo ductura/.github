@@ -9,6 +9,7 @@
 //     "smije": { "ductura/Institution_server#2082": { "glava": "bb8069ed", "nakon": [2081] } },
 //     "zna": ["ductura/Institution_server#2083@302572d6"],
 //     "main": { "ductura/.github": "self-test.yml" },
+//     "pusti": [{ "pr": "ductura/Institution_server#2087", "glava": "24e01a98" }], "prolaza": 2,
 //     "skupi": 20, "najdulje": 115
 //   }
 // smije: točno ta glava smije u main kad je SPOJI (nova glava traži novo dopuštenje);
@@ -17,19 +18,23 @@
 // zna:   glave za koje orkestrator već zna da čekaju pregled ili popravak; zbog njih se ne budi,
 //        a nova glava opet budi. Crveni main ima ključ vlasnik/repo#main@glava.
 // main:  workflow koji govori je li main zelen; zadano ci.yml.
+// pusti: nacrti koje straža redom vadi iz nacrta, svaki samo na zadanoj glavi i samo dok u njegovu
+//        repou puni prolaz teče na manje od `prolaza` praćenih PR-ova (dva već zauzmu sve strojeve).
 // skupi: koliko minuta skupljati odluke od prve; najdulje: kad završiti i bez odluke.
 //
 // Spajanje ide kroz `merge` iz oblak-stanje.mjs: zelen ci-ok, za critical i ODOBRENO na istoj
 // glavi, bez otvorenih niti. Straža ništa od toga ne može preskočiti.
+import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { promisify } from "node:util";
 import { collect, DECISIONS, ghApi, ghPut, merge } from "./oblak-stanje.mjs";
 
 const EVERY_MS = 120_000;
 const MAX_FAILURES = 5;
 
 const SHA = /^[0-9a-f]{8,40}$/;
-const DEFAULTS = { repo: {}, smije: {}, zna: [], main: {}, skupi: 20, najdulje: 115 };
+const DEFAULTS = { repo: {}, smije: {}, zna: [], main: {}, pusti: [], prolaza: 2, skupi: 20, najdulje: 115 };
 const RULE_KEYS = ["glava", "nakon", "popravak"];
 
 /** Popis piše čovjek ili model, pa tipfeler mora stati odmah, a ne tiho pustiti spajanje. */
@@ -49,6 +54,12 @@ export function parseList(text) {
   }
   if (!Array.isArray(list.zna)) throw new Error("zna mora biti popis");
   for (const z of list.zna) if (!/^[\w.-]+\/[\w.-]+#(\d+|main)@[0-9a-f]{8,40}$/.test(z)) throw new Error(`zna: ${z} nije vlasnik/repo#broj@glava`);
+  if (!Array.isArray(list.pusti)) throw new Error("pusti mora biti popis");
+  for (const q of list.pusti) {
+    if (!/^[\w.-]+\/[\w.-]+#\d+$/.test(q.pr ?? "") || !SHA.test(q.glava ?? "") || Object.keys(q).length !== 2)
+      throw new Error("pusti: svaki član ima samo pr (vlasnik/repo#broj) i glavu od barem 8 znakova");
+  }
+  if (!Number.isInteger(list.prolaza) || list.prolaza < 1) throw new Error("prolaza mora biti cijeli broj veći od 0");
   if (!Object.keys(list.repo).length) throw new Error("popis nema nijedan repo");
   return list;
 }
@@ -76,13 +87,25 @@ export function action(key, pr, { smije, zna }) {
   return known(zna, key, pr.head) && pr.state !== "SPOJI" ? "ništa" : "budi";
 }
 
+/** Nacrti koji sada smiju u puni prolaz, redom s popisa i najviše do slobodnih mjesta. */
+export function release(repo, now, { pusti, prolaza }) {
+  const free = prolaza - Object.values(now).filter((pr) => pr.state === "ČEKA CI").length;
+  return pusti
+    .map((q) => ({ ...q, number: q.pr.slice(repo.length + 1), mine: q.pr.startsWith(`${repo}#`) }))
+    .filter((q) => q.mine && now[q.number]?.state === "NACRT" && now[q.number].head.startsWith(q.glava))
+    .slice(0, Math.max(0, free))
+    .map((q) => Number(q.number));
+}
+
 async function mergedAll(api, repo, numbers) {
   for (const n of numbers) if (!(await api(`repos/${repo}/pulls/${n}`)).merged) return false;
   return true;
 }
 
+const ghReady = (repo, n) => promisify(execFile)("gh", ["api", "-X", "POST", `repos/${repo}/pulls/${n}/ccr/ready_for_review`]);
+
 /** Jedan krug: spoji dopušteno, vrati retke o spojenom i ono što traži odluku. */
-export async function round(api, put, list) {
+export async function round(api, put, list, ready = ghReady) {
   const done = [];
   const decide = {};
   for (const [repo, grane] of Object.entries(list.repo)) {
@@ -106,6 +129,15 @@ export async function round(api, put, list) {
       } catch (e) {
         // Greška na jednom PR-u ne smije izgubiti ono što je u ovom krugu već spojeno.
         decide[key] = `${key} GREŠKA PRI SPAJANJU: ${String(e.message).split("\n")[0].slice(0, 120)}`;
+      }
+    }
+    // Dok je main crven, ništa ne bi ušlo, pa se ni strojevi ne troše.
+    if (main.state !== "ZELEN") continue;
+    for (const n of release(repo, now, list)) {
+      try {
+        await ready(repo, n);
+      } catch (e) {
+        decide[`${repo}#${n}`] = `${repo}#${n} NIJE IZVAĐEN IZ NACRTA: ${String(e.message).split("\n")[0].slice(0, 120)}`;
       }
     }
   }
