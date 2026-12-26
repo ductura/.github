@@ -10,17 +10,17 @@ Prilog planu [PLAN-REPRODUKCIJA-I-EDITOR.md](../PLAN-REPRODUKCIJA-I-EDITOR.md). 
 
 **Gotovo kad:** Cijeli put na probnom stogu prolazi za izmišljene osobe s tri fakulteta; nijedna poruka ne govori suprotno od druge.
 
-Ukupno 14: ima 3, dio 4, nema 6, provjeriti 1.
+Ukupno 14: ima 6, dio 3, nema 4, provjeriti 1.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | ED-STUD-LIJEPLJENJE-PORUKA | Nakon lijepljenja kratka poruka kaže što se dogodilo i što se bilježi | dio |  |  |  | Poruka-ponuda postoji od 3 riječi; ne kaže što se bilježi. Evidencija se ne dira. |  |
+| 1 | ED-STUD-LIJEPLJENJE-PORUKA | Nakon lijepljenja kratka poruka kaže što se dogodilo i što se bilježi | ima |  |  |  | Na webu od 24. 12. (#3008): poruka kaže i da se lijepljenje bilježi i da to vidi nastavnik. |  |
 | 2 | IDE-T8 | Početni zaslon mobitela: rok, riječi i sljedeći korak | dio |  |  |  | Sljedeći korak i rokovi postoje na početnoj; riječi na kartici zadatka nisu potvrđene. |  |
 | 3 | IDE-R15 | Obilazak koji se sam skraćuje prema tome što student već koristi | dio |  |  |  | Obilazak se prikaže jednom; skraćivanje prema uporabi ne postoji (nisko prioritetno). |  |
 | 4 | TEH-49 | Svaki element rada ima svoj identitet, izvor, natpis, podrijetlo i verzije | dio | da | da |  | blokovi imaju trajni identifikator i natpis; izvor i podrijetlo po elementu nisu potpuni; isto traži R-69 i EF-138 | EF-138 |
 | 5 | OC-1 | Rubrika s kriterijima vidljiva na probnoj (demo) verziji, nikad prazna stranica | provjeriti | da |  |  | kod rubrike postoji i spojen je; sadržaj na stagingu nije se mogao provjeriti |  |
-| 6 | ED-STUD-OBAVIJEST-OZNAKE | Obavijest o otvorenim mjestima nije na listu i ne gura tekst | nema |  | da |  | Traka i dalje postoji, bez stila, i kaže „Blokira predaju.” dok prozor predaje kaže da ne blokira. |  |
-| 7 | ED-STUD-VODIC-FOKUS | Vodič ne prekriva tekst, a nakon zatvaranja kursor je u tekstu | nema |  |  |  | Fokus se vraća samo na gumb koji je otvorio vodič; kod samostalnog otvaranja ne ide u tekst. |  |
+| 6 | ED-STUD-OBAVIJEST-OZNAKE | Obavijest o otvorenim mjestima nije na listu i ne gura tekst | ima |  | da |  | Na webu od 24. 12. (#3025): traka iznad lista je uklonjena, mjesta broji redak u „Provjeri”. |  |
+| 7 | ED-STUD-VODIC-FOKUS | Vodič ne prekriva tekst, a nakon zatvaranja kursor je u tekstu | ima |  |  |  | Na webu od 24. 12. (#3019): nakon vodiča fokus ide u tekst; na mobitelu namjerno ne. |  |
 | 8 | FAK-8-SRV | Prijava s neuključenog fakulteta javlja pravi razlog, tek nakon AAI potvrde | nema | da | da |  |  |  |
 | 9 | FAK-8 | Poruka da fakultet još nije uključen | nema | da | da |  |  |  |
 | 10 | FAK-14-SRV | Ista korisnička oznaka nikad ne otvara tuđi stari račun | nema | da | da |  | prije gradnje provjeriti izdaje li AAI trajnu oznaku |  |
@@ -129,7 +129,7 @@ Ukupno 35: ima 1, dio 16, nema 18, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | ED-POB-69 | Jedan prozor za sve načine prikaza | dio |  |  | ED-POB-68 | Izbornik Prikaz i prozor „Prikaz i čitanje” su odvojeni. |  |
+| 1 | ED-POB-69 | Jedan prozor za sve načine prikaza | dio |  |  | ED-POB-68 | Od 26. 12. (#3300) prozor „Prikaz i čitanje” skuplja načine prikaza i otvara se iz lijevog stupca; raspored lijevog stupca ostaje u svom izborniku. |  |
 | 2 | IDE-V10 | Sličice stranica za skok na stranicu | dio |  |  |  | Ima pregled jedne stranice i skok na broj; dodaj: mrežu sličica. |  |
 | 3 | ED-POB-113-SRV | Oblik i boja podcrtavanja se spremaju i izvoze | dio | da | da | ED-POB-64-SRV | Samo obično podcrtavanje. |  |
 | 4 | ED-POB-113 | Više vrsta i boja podcrtavanja | dio | da |  | ED-POB-78, ED-POB-113-SRV | Postoji samo obično podcrtavanje. |  |
@@ -243,18 +243,18 @@ Ukupno 61: ima 9, dio 25, nema 27, provjeriti 0.
 
 **Gotovo kad:** Spremanje, ponovno otvaranje, Word i PDF daju isti izgled.
 
-Ukupno 42: ima 5, dio 17, nema 20, provjeriti 0.
+Ukupno 42: ima 7, dio 15, nema 20, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | ED-POB-64-SRV | Poslužitelj prima opis slike, širine stupaca, omatanje i izvor grafikona | ima | da | da |  |  |  |
-| 2 | ED-POB-64 | Opis slike, širine stupaca, tekst oko slike i izvor grafikona spremaju se u rad | dio |  | da | ED-POB-64-SRV | Web zna samo alt bez polja za unos; columnWidths, wrap i chartSource nema. |  |
+| 2 | ED-POB-64 | Opis slike, širine stupaca, tekst oko slike i izvor grafikona spremaju se u rad | dio |  | da | ED-POB-64-SRV | Oblik rada v5 na webu čuva širine stupaca, tekst oko slike i izvor grafikona (#3042). Radovi se još ne otvaraju u v5, a tekst oko slike u prozoru slike samo je pregled. |  |
 | 3 | ED-POB-65-SRV | Word izvoz sa stvarnim širinama stupaca i opisom slike | ima | da |  | ED-POB-64-SRV |  |  |
-| 4 | ED-POB-65 | Širine stupaca spremaju se i prenose u Word | dio |  | da | ED-POB-64, ED-POB-65-SRV | Danas samo pregled. Poslužitelj je spreman. |  |
+| 4 | ED-POB-65 | Širine stupaca spremaju se i prenose u Word | dio |  | da | ED-POB-64, ED-POB-65-SRV | Širina se mijenja povlačenjem i sprema u radu oblika v5 (#3298). Nedostaje otvaranje radova u v5. |  |
 | 5 | ED-POB-66-SRV | Word i ODT izvoz slike s tekstom oko nje | nema | da |  | ED-POB-64-SRV, ED-POB-65-SRV |  |  |
 | 6 | ED-POB-66 | Tekst oko slike sprema se i vidi u radu | dio |  | da | ED-POB-64, ED-POB-66-SRV | Samo pregled, ne sprema se. |  |
-| 7 | ED-POB-85 | Odabir više ćelija povlačenjem i tipkama pa jedna radnja za sve | dio |  |  | ED-POB-76 | Postoji Shift+klik za spajanje i boju; nedostaje povlačenje, Shift+strelice, brisanje i kopiranje odabranog. |  |
-| 8 | ED-POB-87 | Redci, stupci i širine mijenjaju se mišem na samoj tablici | dio |  |  | ED-POB-65, ED-POB-85 | Povlačenje širine postoji samo u pregledu (ED-POB-65); nema premještanja redaka/stupaca ni „+” na rubu. |  |
+| 7 | ED-POB-85 | Odabir više ćelija povlačenjem i tipkama pa jedna radnja za sve | ima |  |  | ED-POB-76 | Na webu od 24. 12. (#2989): povlačenje, Shift+strelice, brisanje, boja, spajanje i kopiranje odabranog. |  |
+| 8 | ED-POB-87 | Redci, stupci i širine mijenjaju se mišem na samoj tablici | ima |  |  | ED-POB-65, ED-POB-85 | Na webu od 26. 12. (#3298): premještanje redaka i stupaca, „+” i povlačenje širine. Širina se sprema tek u v5 (ED-POB-65). |  |
 | 9 | ED-POB-92 | Slike iz Worda ostaju pri lijepljenju ili se jasno ponudi dodavanje | dio |  | da | ED-POB-91 | Postoji samo oznaka „[Slika nije umetnuta]”; nema zadržavanja slike ni otvaranja odabira datoteke. |  |
 | 10 | ED-POB-93 | Izrezivanje i zamjena slike na samom listu | dio |  |  | ED-POB-78 | Prozor za izrez (klizači) postoji, ali ga nijedan zaslon ne uvozi; prikaz u editoru ne crta izrez; nema „Zamijeni sliku”. |  |
 | 11 | ED-POB-138 | Gotovi oblici tablice, oblik brojeva i jednake širine | dio |  |  | ED-POB-90 | Postoje zaglavlje, pruge i boja ćelija; nema gotovih oblika, oblika brojeva ni kosih naslova. | IDE-R10 |
