@@ -4,7 +4,7 @@ Odabrao Daniel 26. 12. 2026. („idemo sa tom verzijom A”). Vrijedi za student
 
 ## Što ostaje kakvo je
 - **Bočna traka i zaglavlje na mobitelu** ostaju točno kakvi su sada, isti za studenta i nastavnika (`SideShell`): iste ikone, boje, stavke i odabir. Ne mijenja ih nitko.
-- Editor i reprodukcija (radi ih Codex).
+- Editor.
 
 ## Pravila
 1. **Podloga** je jedna mirna boja kao u editoru (uzorak: `#181a19`). Nema mrlja u boji (`--ambient`), prijelaza ni maslinasto-sivih ploha. Isto na svakom ekranu.
@@ -24,3 +24,15 @@ Odabrao Daniel 26. 12. 2026. („idemo sa tom verzijom A”). Vrijedi za student
 - `razgovor`: termin na vrhu, pitanja kao redci, otvoreno samo ono na koje se odgovara, uz odlomak rada. Desno dogovoreno i bilješke.
 - `danas`: što čeka nastavnika i koliko dugo. Desno uskoro i stanje predaja po kolegiju.
 - `predaje`: crta predano, kasni, nije predano; filtri; redci; traka za odabrane.
+- `reprodukcija`: vidi niže.
+
+## Reprodukcija rada
+Odobrio Daniel 26. 12. 2026. („Sviđa mi se ovaj izgled. Da, može.”). Slike `reprodukcija-1440.png` i `reprodukcija-390.png`, mjere u `reprodukcija.css`. Vrijedi za cijelu stranicu `/reprodukcija`, u obje teme i za obje uloge.
+- Podloga je `#191a1a`, crte među dijelovima `#555652`, među stavkama `#393a38`. Nema kartica, crne plohe ni okvira oko grafikona, sesije i papira. Bočna traka ostaje vidljiva.
+- Jedan put natrag, naslov, podaci u jednom retku. Jedan zlatni gumb: „Reproduciraj cijeli rad”. „Nastavi od promjene N” je radnja sa strelicom.
+- Kartice, pogled studenta i nastavnika te „Sesije / Tjedni” su redci riječi sa zlatnom crtom ispod odabranog. Na mobitelu se otvara prikaz po tjednima.
+- „Usporedi dvije” i „Nađi riječ” su radnje; polje se otvara na zahtjev.
+- Ispod grafikona je sesija: naslov, prethodna i sljedeća, kartice i bijeli papir sa studentovim tekstom, bez okvira oko papira.
+- Dopune na dnu su redci: „Prvi tekst”, „Nastanak rada kao tekst i tablica” i „Što zapis ne vidi i ne pokazuje”. U zadnji ide i uvodni tekst te objašnjenje grafikona.
+- Nijedna postojeća funkcija ne nestaje, ni ona koje na slici nema.
+- Prozor reprodukcije ostaje kakav je odobren 22. 12. 2026.; mijenja se samo podloga: `#191a1a`, a ploha `#222323`.
