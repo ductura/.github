@@ -8,7 +8,7 @@ Izvor stavki: `docs/plan/AAI-ISVU-ISTRAZIVANJE-2026-12-24.md` (158 stavki, ovdje
 - Od 136 stavki 15 već radi (IMA), 61 radi djelomično (DIO), 59 ne postoji (NEMA), a za 1 se bez stvarnog AAI-ja ne može reći (NEJASNO).
 - Po vrsti: 104 traži kod, 10 dokument, 7 odluku vlasnika, 15 nekoga izvana.
 - **Prijava je u kodu gotova, ali nikad nije isprobana na stvarnom AAI-ju.** Pravog ISVU-a u kodu nema: postoji samo izmišljeni izvor.
-- **Najvažniji nalaz u kodu:** student danas smije zatražiti mentora samo ako prijava ili ISVU daju razinu, godinu i trajanje studija. AAI godinu i trajanje javno ne nudi, a ISVU nije spojen. U pilotu bi zahtjev za mentora zato bio zatvoren svima. To rješava IDN-1-SRV, nakon odgovora na pitanje 4.
+- **Najvažniji nalaz u kodu:** student danas smije zatražiti mentora samo ako prijava ili ISVU daju razinu, godinu i trajanje studija. AAI godinu i trajanje javno ne nudi, a ISVU nije spojen. U pilotu bi zahtjev za mentora zato bio zatvoren svima. To rješava IDN-1-SRV, prema odluci uz pitanje 4.
 - **Najvažnije pitanje izvana:** Pravilnik AAI@EduHr, čl. 34, davatelju usluge ne dopušta čuvanje vrijednosti podataka iz prijave, osim u zapisima sa svrhom i rokom. Ductura čuva AAI oznaku, ime, pripadnost i stanje studija. Odgovor Srca treba prije pravih studenata.
 - Pilot ne čeka ISVU. Popis studenata može doći iz datoteke, što već radi.
 
@@ -247,7 +247,7 @@ Oznaka sa „-SRV” je poslužitelj, bez toga sučelje, uputa ili proba. Svaki 
 
 | Zadatak | Što se radi | Gotovo kad | Stavke | Kritično |
 |---|---|---|---|---|
-| IDN-1-SRV | Pravo na zahtjev za mentora ne ovisi samo o podatku koji AAI ne objavljuje: uz AAI i ISVU dodaje se treći izvor, potvrda ustanove | bez podatka iz AAI-ja i ISVU-a student kojega je ustanova potvrdila može zatražiti mentora; nepotvrđeni ne može; izvor i osoba koja je potvrdila ostaju zapisani | AAI-4 | da |
+| IDN-1-SRV | Pravo na zahtjev za mentora ne ovisi samo o podatku koji AAI ne objavljuje: uz AAI i ISVU dodaje se treći izvor, potvrda ustanove | bez podatka iz AAI-ja i ISVU-a student kojega je ustanova potvrdila može zatražiti mentora; nepotvrđeni ne može; izvor i osoba koja je potvrdila ostaju zapisani; čim ISVU pošalje podatak, vrijedi ISVU, bez ičije radnje | AAI-4 | da |
 | IDN-1 | Administrator potvrđuje studij i godinu (pojedinačno ili iz popisa), a student vidi zašto zahtjev još nije otvoren | student nikad ne vidi samo sivi gumb bez razloga | AAI-4 | da |
 | IDN-2-SRV | Od AAI-ja se traže samo podaci koje on javno nudi; test uspoređuje popis s datiranom kopijom javnog opisa | kod više ne traži nijedan podatak izvan popisa; novi podatak bez svrhe ruši test | AAI-4 | da |
 | IDN-3 | Popis podataka iz prijave: svrha, čuva li se, koliko i smije li se ne tražiti; tekst opisa usluge na hrvatskom i engleskom; pitanja za Srce | popis, politika privatnosti i kod navode iste podatke | AAI-4, AAI-106 | da |
@@ -269,7 +269,7 @@ Oznaka sa „-SRV” je poslužitelj, bez toga sučelje, uputa ili proba. Svaki 
 | IDN-16 | Popis neprevedenih ekrana i njihov engleski tekst, najprije prijava, predaja i rokovi | ekrani na popisu nemaju miješanih jezika | AAI-82 |  |
 | IDN-17 | Provjera računa koji je i student i zaposlenik | na jednom kolegiju predaje, na drugom ocjenjuje, i nijedno pravo ne prelazi na drugi | AAI-9 | da |
 
-**Redoslijed:** IDN-2-SRV odmah, a IDN-1-SRV i IDN-1 čim stigne odgovor na pitanje 4: bez njih u pilotu nitko ne bi mogao zatražiti mentora. Zatim IDN-3, IDN-4 i IDN-6-SRV. ISVU niz (IDN-8-SRV, pa IDN-9-SRV, pa IDN-10-SRV) može ići usporedno.
+**Redoslijed:** IDN-2-SRV odmah, a uz njega IDN-1-SRV pa IDN-1, jer je pitanje 4 riješeno: bez njih u pilotu nitko ne bi mogao zatražiti mentora. Zatim IDN-3, IDN-4 i IDN-6-SRV. ISVU niz (IDN-8-SRV, pa IDN-9-SRV, pa IDN-10-SRV) može ići usporedno.
 
 **Kroz plan fakulteta, bez novog zadatka:**
 
@@ -331,7 +331,7 @@ Pad bilo koje probe pod 1, 2 ili 4 zaustavlja pilot.
 
 ## 7. Što se može odmah, bez ičijeg odobrenja
 
-- 19 od 21 zadataka iz odjeljka 5 i navedeni zadaci FAK. Rade na lažnoj prijavi i izmišljenom ISVU-u. Samo IDN-1-SRV i IDN-1 čekaju odgovor na pitanje 4.
+- Svi zadaci iz odjeljka 5 (21) i navedeni zadaci FAK. Rade na lažnoj prijavi i izmišljenom ISVU-u.
 - Već radi i samo se čuva testovima: AAI-10, AAI-12, AAI-31, AAI-35, AAI-37, AAI-38, AAI-40, AAI-45, AAI-46, AAI-63, AAI-89, AAI-116, AAI-130, AAI-133, AAI-156.
 
 ## 8. Što čeka
@@ -349,7 +349,7 @@ Pad bilo koje probe pod 1, 2 ili 4 zaustavlja pilot.
 1. **Tko je nositelj prijave?** Preporuka: FPZG za probu i pilot, kako je već odlučeno (D-200 P6), a tvrtka postaje partner čim postoji. Partner smije biti i privatna tvrtka: Srce ih na javnom popisu ima više od 50.
 2. **Smije li se Srcu poslati jedan paket od pet pitanja?** Preporuka: da, odmah, jer o prvom odgovoru ovisi pilot. (a) Smije li Ductura trajno čuvati AAI oznaku, ime, pripadnost i stanje studija i pod kojim uvjetom. (b) Dodjeljuje li se oznaka ikad drugoj osobi i šalje li se trajna oznaka. (c) Dobiva li usluga potvrdu o dvostrukoj provjeri. (d) Može li privatna tvrtka biti vlasnik ISVU pristupa za više fakulteta i koliko preporuka treba. (e) Što se dogodi kad usluga zatraži nepoznat podatak.
 3. **Ostaje li pravilo „samo AAI@EduHr” i za vanjske mentore, polaznike programa i strane studente?** Preporuka: da. Fakultet im po Pravilniku (čl. 29) smije izdati AAI račun ako su s njim povezani. Prijava pozivnicom ili stranim računom tada ne ulazi. Posljedica: učilište bez AAI@EduHr ne može biti korisnik.
-4. **Smije li ustanova sama potvrditi studij i godinu studenta, dok ISVU nije spojen?** Preporuka: da, uz zapis tko je potvrdio. Dosadašnja odluka navodi samo AAI i ISVU kao izvore, pa bi bez ovoga zahtjev za mentora u pilotu bio zatvoren svima. Pravilo tko smije zatražiti mentora ostaje isto.
+4. **Smije li ustanova sama potvrditi studij i godinu studenta, dok ISVU nije spojen?** Preporuka: da, uz zapis tko je potvrdio. Dosadašnja odluka navodi samo AAI i ISVU kao izvore, pa bi bez ovoga zahtjev za mentora u pilotu bio zatvoren svima. Pravilo tko smije zatražiti mentora ostaje isto. **Odluka (Daniel, 26. 12. 2026.):** smije, ali samo kao rezerva dok ISVU ne radi. Glavni put je ISVU, automatski; ručna potvrda ostaje mala i ne gradi se kao zaseban sustav.
 
 ## 10. Što ne ulazi i što je spojeno
 
