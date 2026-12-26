@@ -16,7 +16,7 @@
 | # | Točka priloga | Što je pokriveno | Što nije |
 | --- | --- | --- | --- |
 | 1 | Rad je vlasništvo studenta | tekst nacrta; `UVJETI-KORISTENJA.md` ima samo oznaku [PRAVNIK] | licenca i odnos prema pravilniku fakulteta čekaju pravnika |
-| 2 | Zabrana treniranja | tekst nacrta; politika privatnosti ne koristi podatke za oglašavanje | nema zasebnog zadatka koji to provodi tehnički; ostaje ugovorna obveza |
+| 2 | Zabrana treniranja i slanja u tuđe baze za usporedbu | tekst nacrta; politika privatnosti ne koristi podatke za oglašavanje | nema zasebnog zadatka koji to provodi tehnički; ostaje ugovorna obveza |
 | 3 | Bez jednostrane izmjene i EULA-e za predaju | tekst nacrta | `UVJETI-KORISTENJA.md` §8 i pitanje 4 („je li pristanak uvjet pristupa nastavi”) otvoreni |
 | 4 | EU, DPA, DPIA, podizvođači | EVID-DPA i EVID-DPIA-ULAZ spojeni; popis podobrađivača u SRV-u | DPIA fakulteta nije provedena; dio podobrađivača „nije u repou” |
 | 5 | Čuvanje i brisanje, test brisanja | rok obavijesti spojen; zapis brisanja spojen | PRAVO-BRISANJE i NF-A-GDPR-BRISANJE-* nisu pokriveni; rokovi većine klasa nisu određeni |
@@ -38,12 +38,14 @@
 | `popis-za-pravnika.md` (pitanje o licenci, opseg bez objave i bez treniranja) | u redu | pitanje je postavljeno, odgovor nema |
 | EVID-DPA (`ugovor-o-obradi-dpa.md`, svrha obrade čl. 3.1) | spojeno (.github#170) | predložak; svrha obrade je pružanje usluge |
 
-### Točka 2. Zabrana treniranja bez pisane suglasnosti fakulteta
+### Točka 2. Zabrana treniranja i slanja u tuđe baze za usporedbu bez pisane suglasnosti fakulteta
 
 **Predloženi tekst.**
 2.1. Ductura ne smije radove studenata ni evidenciju nastanka teksta koristiti za treniranje, prilagodbu ni ocjenu generativnih modela, klasifikatora ni detektora, uključujući i kad su podaci anonimizirani ili agregirani.
 2.2. Iznimka je moguća samo uz **prethodnu pisanu suglasnost Fakulteta** za točno opisanu svrhu, opseg i trajanje.
 2.3. Ductura ne dopušta takvu uporabu ni podobrađivačima; podobrađivači koji primaju sadržaj rada obvezuju se da ga ne koriste za treniranje `[PRAVNIK: formulacija obveze podobrađivača]`.
+2.4. Ductura radove studenata, njihove dijelove ni otiske teksta ne šalje niti daje na raspolaganje bazama za usporedbu radova trećih strana (npr. Turnitin). Iznimka je moguća samo uz prethodnu pisanu suglasnost Fakulteta za točno navedeni alat, uz obavijest studentu `[PRAVNIK: osnova i oblik obavijesti studentu]`.
+2.5. Ako Fakultet rad preuzme i sam ga provjeri vanjskim alatom, o tome odlučuje i odgovara Fakultet. Kad alat nudi provjeru bez trajne pohrane rada u bazu za usporedbu, Fakultet bira tu mogućnost, osim ako njegovi propisi traže pohranu `[PRAVNIK: smije li se ovo ugovoriti kao obveza Fakulteta]`.
 
 **Što ispunjava**
 
@@ -52,6 +54,8 @@
 | `popis-za-pravnika.md` (pitanje o izjavi da se radovi ne koriste za treniranje, D-260 t. 4) | u redu | pitanje postavljeno pravniku |
 | `DPIA-OPENAI.md` §5 i `ugovor-o-obradi-dpa.md` (pomoćnik u čitanju) | u redu | izvor OpenAI-ja navodi da se podaci API-ja ne koriste za treniranje; AI pomoćnik je isključen za prave studente do DPIA i mišljenja |
 | Tehnička provedba (zabrana izvoza radova u korpus) | nije pokriveno | nema zadatka; ostaje ugovorna obveza i pregled uvjeta podobrađivača |
+| Zabrana slanja u bazu treće strane (2.4) | nije pokriveno | nema zadatka ni provjere koja to tehnički sprječava; ostaje ugovorna obveza |
+| Provjera vanjskim alatom koju radi Fakultet (2.5) | nije pokriveno | Ductura ne može spriječiti učitavanje preuzetog rada; postoji li u licenciji Fakulteta postavka bez pohrane, treba potvrditi sa Srcem |
 
 ### Točka 3. Bez jednostrane izmjene uvjeta i EULA-e za predaju
 
@@ -129,3 +133,4 @@
 3. Izlaz ustanove (SRV#1530) je otvoren; točka 6.1 za ustanovu vrijedi tek kad se spoji.
 4. Licenca, EULA i pristanak kao uvjet pristupa (točke 1 i 3) čekaju pravnika.
 5. Rokovi čuvanja po klasama (točka 5.1) nisu određeni.
+6. Prije slanja nacrta potvrditi sa Srcem nudi li Turnitin u nacionalnoj licenciji provjeru bez pohrane rada (točka 2.5).
