@@ -35,13 +35,13 @@ Ukupno 14: ima 6, dio 3, nema 4, provjeriti 1.
 
 **Gotovo kad:** Prekid u bilo kojem trenutku ne gubi i ne udvostručuje tekst; tipkanje je izmjereno na 100, 200 i 300 stranica.
 
-Ukupno 27: ima 4, dio 15, nema 7, provjeriti 1.
+Ukupno 27: ima 6, dio 14, nema 6, provjeriti 1.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | ED-POB-09 | Jasno se vidi je li tekst na uređaju ili na poslužitelju; upozorenje prije odjave | dio |  | da |  | Oznaka i poruka pri odjavi postoje. Nema traženja trajne pohrane preglednika (storage.persist). | EF-46, EF-81, EF-145, IDE-S3 |
-| 2 | ED-POB-10 | Nastavak pisanja ondje gdje se stalo | dio |  |  |  | Vraća na zadnje poglavlje, ne na položaj kursora. | ED-STUD-OTVORI-ZADNJE, IDE-S5 |
-| 3 | ED-POB-16 | Oporavak nakon pada: usporedba i mogućnost da se zadrže obje inačice | dio |  | da | ED-POB-15 | Postoji izbor jedne strane; nema „zadrži oboje”. | EF-136 |
+| 2 | ED-POB-10 | Nastavak pisanja ondje gdje se stalo | dio |  |  |  | Od 26. 12. (#3311) vraća na mjesto pisanja na istom uređaju. Ostaje: isto mjesto na drugom uređaju. | ED-STUD-OTVORI-ZADNJE, IDE-S5 |
+| 3 | ED-POB-16 | Oporavak nakon pada: usporedba i mogućnost da se zadrže obje inačice | ima |  | da | ED-POB-15 | Ušlo 26. 12. (#3320): nakon prekida mogu ostati obje inačice. | EF-136 |
 | 4 | ED-POB-18 | Tipkanje ostaje brzo i u radu od 300 stranica | dio |  |  |  | Proračun brzine postoji na oko 15000 riječi; nema mjerenja na 100, 200, 300 stranica ni prekida provjere pri tipkanju. Mjeri aplikaciju, ne studenta. | EF-59, EF-85, EF-86 |
 | 5 | R-51 | Jasno piše je li rad spremljen, čeka li vezu i kad je zadnje potvrđen | dio |  | da |  | Stanja postoje; uz njih nisam našao vrijeme zadnje potvrde poslužitelja. |  |
 | 6 | IDE-B1 | Alati se učitavaju tek kad se otvore | dio |  |  |  | Učitavanje po potrebi postoji na nekoliko mjesta; dodaj: svi teški dijelovi (tablice, formule, ispravci). Mjeriti proračunom brzine. |  |
@@ -56,7 +56,7 @@ Ukupno 27: ima 4, dio 15, nema 7, provjeriti 1.
 | 15 | GR-195 | Grupa ne gubi rad kad član koji ga je započeo ode ili mu se zatvori račun | dio | da | da |  | Kad nositelj izađe iz tima, ostali članovi i dalje pišu; lanac ostaje na njegovu računu. Nije provjereno zatvaranje računa i brisanje nositelja |  |
 | 16 | IDE-B4 | Spremaju se samo promjene, ne cijeli dokument | dio | da | da |  | Šalju se koraci promjena, ali uz svaki i cijeli dokument (evidence.commit). Dodaj: rjeđe slanje cijelog dokumenta, uz mjerenje. |  |
 | 17 | IDE-B11 | Manje ponovnih crtanja okolnih ploča dok se tipka | provjeriti |  |  |  | Potrebno mjerenje u pregledniku. |  |
-| 18 | ED-POB-14 | Gumb „Poništi” kaže što poništava; jedan korak vraća lijepljenje | nema |  | da | ED-POB-11 | Zapis o radu ostaje. |  |
+| 18 | ED-POB-14 | Gumb „Poništi” kaže što poništava; jedan korak vraća lijepljenje | ima |  | da | ED-POB-11 | Ušlo 26. 12. (#3336). Zapis o radu ostaje. |  |
 | 19 | ED-POB-19 | Vrlo dugi radovi prikazuju se brže | nema |  |  | ED-POB-18 | Uvjet: samo ako mjerenje iz ED-POB-18 pokaže potrebu. | IDE-B2 |
 | 20 | IDE-B9 | Sljedeći vjerojatni rad priprema se u mirovanju | nema |  |  |  | Nisko prioritetno; bez dodatnog prijenosa na slaboj vezi. |  |
 | 21 | TEH-87 | Bilježenje mjerenja i fotografija na terenu bez mreže, sukob se vidi | nema | da | da |  | rad na tekstu bez mreže postoji, ali nema terenskog zapisa; lokacija samo uz pristanak | GR-135 |
@@ -73,15 +73,15 @@ Ukupno 27: ima 4, dio 15, nema 7, provjeriti 1.
 
 **Gotovo kad:** Svaka ponuđena naredba radi, ima jedan naziv svugdje i dostupna je tipkovnicom.
 
-Ukupno 41: ima 3, dio 24, nema 13, provjeriti 1.
+Ukupno 41: ima 4, dio 24, nema 12, provjeriti 1.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | ED-POB-01 | Izbornik uz odabrano nudi radnje koje odgovaraju onome što je odabrano | dio |  |  |  | Balončić uvijek nudi iste radnje; ovisnost o vrsti postoji samo na gumbu trake. Nedostaje balončić nad slikom, formulom, tablicom, poveznicom. |  |
+| 1 | ED-POB-01 | Izbornik uz odabrano nudi radnje koje odgovaraju onome što je odabrano | dio |  |  |  | Od 26. 12. (#3319) radnje ovise o odabranom. Ostaje: u naslovu nema podebljanog, kurziva, navoda ni Odloži, a na 390 px redak s poveznicom klizi vodoravno. |  |
 | 2 | ED-POB-03 | Brži odabir rečenice, odlomka i bloka mišem i tipkovnicom | dio |  |  | ED-OGL-23 | Postoji samo preko „Više” i plusa. Nema Ctrl+klik rečenice, širenja tipkama ni Esc za blok. |  |
 | 3 | ED-POB-04 | Pronalaženje naredbi i prečaca, skok na poglavlje i oznaka trenutnog poglavlja | dio |  |  |  | Pretraga po dijelu naziva i oznaka poglavlja postoje; sinonimi rade u „/” izborniku. Nedostaje pretraga u popisu prečaca, Ctrl+Shift+V u popisu i sinonimi u paleti. | NAR-3, IDE-P2, IDE-R18 |
 | 4 | ED-POB-11 | Pomoć pri lijepljenju: spajanje redaka iz PDF-a, obični tekst, dojava uklonjenih stilova | dio |  | da |  | Spajanje redaka postoji. Nedostaju „Zalijepi kao običan tekst” i dojava o uklonjenim stilovima. |  |
-| 5 | ED-POB-12 | Desni klik nudi popravak nalaza, obično lijepljenje, izvor i pitanje nastavniku | dio |  |  | ED-STU-08, ED-POB-11 | Izvor za tvrdnju postoji. Nedostaju blok Lekte, obično lijepljenje i „Pitaj nastavnika”. |  |
+| 5 | ED-POB-12 | Desni klik nudi popravak nalaza, obično lijepljenje, izvor i pitanje nastavniku | dio |  |  | ED-STU-08, ED-POB-11 | Od 26. 12. (#3319) dio radnji na desni klik. Obično lijepljenje ostaje uputa na Ctrl+Shift+V jer bi inače tražilo promjenu zapisa rada. |  |
 | 6 | ED-POB-37 | Lijepljenje iz Docsa, Worda i weba čuva navode i bilješke | dio |  | da | ED-POB-11 | Čuvaju se popisi i razine; navodi i fusnote ne. | EF-49 |
 | 7 | ED-POB-76 | Svaka radnja dostupna i na listu i u prozoru | dio |  |  | ED-POB-01 | Paleta preuzima radnje trake; nema zajedničkog popisa s oba puta ni testa koji pada. |  |
 | 8 | ED-POB-94 | Naslovi, potpisi i opisi uređuju se klikom ondje gdje stoje | dio |  |  | ED-POB-64, ED-POB-76 | Potpis se upisuje pri umetanju; na listu nema polja za uređivanje natpisa tablice, slike i koda. |  |
@@ -102,7 +102,7 @@ Ukupno 41: ima 3, dio 24, nema 13, provjeriti 1.
 | 23 | IDE-R13 | Donja traka: riječi, navodi, mjesta za provjeru i komentari | dio |  |  |  | Dijelovi postoje; dodaj: sve četiri brojke zajedno. |  |
 | 24 | TEH-143 | Traženje po formulama, simbolima, vrijednostima i oznakama unutar svojih radova | dio | da | da |  | traženje u tekstu, fusnotama i ćelijama; formule i crteži se ne traže; prava po odnosu |  |
 | 25 | ED-STUD-MANJE-KONTROLA | Manje gumba na zaslonu i poruka „Za provjeru” na jednom mjestu | provjeriti |  |  |  | „Za provjeru” je i dalje u traci, brojačima i oznakama; broj vidljivih kontrola traži mjerenje u pregledniku. |  |
-| 26 | ED-POB-02 | Pregled navoda, fusnote, poveznice i upućivanja prelaskom ili fokusom, bez klika | nema |  |  | ED-OGL-25 |  |  |
+| 26 | ED-POB-02 | Pregled navoda, fusnote, poveznice i upućivanja prelaskom ili fokusom, bez klika | ima |  |  | ED-OGL-25 | Ušlo 27. 12. (#3332). |  |
 | 27 | ED-POB-77 | Klik na ručku ili plus otvara krug s radnjama za taj blok | nema |  |  | ED-POB-13, ED-POB-76, ED-POB-82 | Ovisi o ED-KRUG-01. |  |
 | 28 | ED-POB-78 | Drugi krug s pregledom promjene na listu prije potvrde | nema |  |  | ED-POB-77 |  |  |
 | 29 | ED-POB-79 | Krug po mjeri: student bira svojih pet radnji | nema |  |  | ED-POB-77 |  |  |
@@ -125,11 +125,11 @@ Ukupno 41: ima 3, dio 24, nema 13, provjeriti 1.
 
 **Gotovo kad:** Što se vidi na listu isto je u PDF-u i Wordu.
 
-Ukupno 35: ima 1, dio 16, nema 18, provjeriti 0.
+Ukupno 35: ima 3, dio 15, nema 17, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | ED-POB-69 | Jedan prozor za sve načine prikaza | dio |  |  | ED-POB-68 | Od 26. 12. (#3300) prozor „Prikaz i čitanje” skuplja načine prikaza i otvara se iz lijevog stupca; raspored lijevog stupca ostaje u svom izborniku. |  |
+| 1 | ED-POB-69 | Jedan prozor za sve načine prikaza | ima |  |  | ED-POB-68 | Ušlo 27. 12. (#3322): prozor „Prikaz i čitanje” skuplja načine prikaza. Raspored lijevog stupca je ED-POB-68. |  |
 | 2 | IDE-V10 | Sličice stranica za skok na stranicu | dio |  |  |  | Ima pregled jedne stranice i skok na broj; dodaj: mrežu sličica. |  |
 | 3 | ED-POB-113-SRV | Oblik i boja podcrtavanja se spremaju i izvoze | dio | da | da | ED-POB-64-SRV | Samo obično podcrtavanje. |  |
 | 4 | ED-POB-113 | Više vrsta i boja podcrtavanja | dio | da |  | ED-POB-78, ED-POB-113-SRV | Postoji samo obično podcrtavanje. |  |
@@ -151,7 +151,7 @@ Ukupno 35: ima 1, dio 16, nema 18, provjeriti 0.
 | 20 | ED-POB-68 | Povećanje stranice na širinu ili cijelu stranicu | nema |  |  |  | Danas se mijenja samo veličina teksta. |  |
 | 21 | ED-POB-70 | Dvije stranice jedna uz drugu | nema |  |  | ED-POB-69 |  |  |
 | 22 | ED-POB-71 | Drugi dio istog rada za čitanje uz mjesto pisanja | nema |  | da | ED-POB-69 | Zapis se vodi samo iz glavnog uređivača. |  |
-| 23 | ED-POB-100 | Kopiranje oblikovanja s jednog mjesta na druga | nema |  |  |  |  |  |
+| 23 | ED-POB-100 | Kopiranje oblikovanja s jednog mjesta na druga | ima |  |  |  | Ušlo 26. 12.: preuzmi izgled i primijeni ga na drugom mjestu. |  |
 | 24 | TEH-117 | Provjera prije tiska velikih formata: crte, sivi tonovi, margine, mjerilo | nema |  |  |  |  |  |
 | 25 | ED-POB-101-SRV | Novi redak u odlomku se sprema, uvozi i izvozi | nema | da | da | ED-POB-64-SRV | Poslužiteljski dio za ED-POB-101; rad v4 ga odbija. |  |
 | 26 | ED-POB-101 | Shift+Enter radi novi redak unutar odlomka | nema | da | da | ED-POB-101-SRV | Danas otvara novi odlomak. Treba ED-POB-101-SRV. |  |
@@ -171,7 +171,7 @@ Ukupno 35: ima 1, dio 16, nema 18, provjeriti 0.
 
 **Gotovo kad:** Pravila su iz stvarnih uputa hrvatskih fakulteta, sa zapisanim izvorom; pogrešan ili nepotpun izvor nikad ne nestane.
 
-Ukupno 61: ima 9, dio 25, nema 27, provjeriti 0.
+Ukupno 61: ima 9, dio 26, nema 26, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -183,9 +183,9 @@ Ukupno 61: ima 9, dio 25, nema 27, provjeriti 0.
 | 6 | OC-349 | Uvoz literature, dvostruki unosi i stil citiranja na jednom mjestu | dio |  |  |  | Uvoz, stil i oznaka mogućeg duplikata postoje; spajanje duplikata bez gubitka citata nedostaje (ED-POB-28) |  |
 | 7 | IDE-A10 | Uz izvor zapis zašto je uzet i gdje, vidljiv i pri citiranju | dio |  |  |  | Bilješke uz izvor postoje u bilježnici; u prozoru za umetanje navoda nisam ih našao. Dodaj: prikaz bilješke pri citiranju. |  |
 | 8 | IDE-R2 | Kod popunjavanja rupe prvo ponuditi izvore iz istog poglavlja | dio |  |  |  | Sada se nude samo zadnje korišteni; dodaj: izvori iz poglavlja. |  |
-| 9 | ED-POB-26-SRV | Poslužitelj prima nova polja izvora i nepotpune izvore | nema | da | da | ED-FAK-04-SRV, ED-FAK-05-SRV, ED-FAK-06-SRV |  |  |
+| 9 | ED-POB-26-SRV | Poslužitelj prima nova polja izvora i nepotpune izvore | dio | da | da | ED-FAK-04-SRV, ED-FAK-05-SRV, ED-FAK-06-SRV | Ušlo 26. 12. (server #2103): nova polja i nepotpuni izvori. Ostaje: stari uvoz izvora i dalje odbija nepotpune unose. |  |
 | 10 | ED-POB-26 | Nepotpun izvor ne ispada; polja DOI, ISBN, izdanje, prevoditelj, serija, datum pristupa | dio | da | da | ED-FAK-04-PRAVNI-IZVORI, ED-FAK-05-VRSTE-IZVORA, ED-FAK-06-DOHVAT-IZVORA, ED-POB-26-SRV | Danas 4 vrste s obaveznim poljima; nepotpun zapis se ne uvozi. Nova polja ne postoje. |  |
-| 11 | ED-POB-29 | Navod s više izvora, uvodom i dodatkom, bez autora, vrste lokatora | dio | da | da | ED-POB-26 | Postoje lokator i „prema”. Ostalo nema. |  |
+| 11 | ED-POB-29 | Navod s više izvora, uvodom i dodatkom, bez autora, vrste lokatora | dio | da | da | ED-POB-26 | Poslužitelj gotov 26. 12. (server #2107). Ostaje zaslon. |  |
 | 12 | ED-NOV-15-SRV | Poslužitelj prima arhivsku poveznicu izvora | nema | da | da | ED-POB-26-SRV |  |  |
 | 13 | ED-NOV-15 | Arhivska poveznica i automatski datum pristupa mrežnom izvoru | dio | da | da | ED-POB-26, ED-NOV-15-SRV | Datum se sam upisuje samo pri uvozu; arhivske poveznice nema. |  |
 | 14 | ED-POB-107-SRV | Poslužitelj šalje stil fakulteta i isti koristi u izvozu | dio | da | da | ED-POB-64-SRV | Stil se već šalje, ali izvoz v5 na poslužitelju piše brojčane navode [n] bez obzira na stil. | FAK-4-SRV |
@@ -243,7 +243,7 @@ Ukupno 61: ima 9, dio 25, nema 27, provjeriti 0.
 
 **Gotovo kad:** Spremanje, ponovno otvaranje, Word i PDF daju isti izgled.
 
-Ukupno 42: ima 7, dio 15, nema 20, provjeriti 0.
+Ukupno 47: ima 10, dio 14, nema 23, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -255,12 +255,12 @@ Ukupno 42: ima 7, dio 15, nema 20, provjeriti 0.
 | 6 | ED-POB-66 | Tekst oko slike sprema se i vidi u radu | dio |  | da | ED-POB-64, ED-POB-66-SRV | Samo pregled, ne sprema se. |  |
 | 7 | ED-POB-85 | Odabir više ćelija povlačenjem i tipkama pa jedna radnja za sve | ima |  |  | ED-POB-76 | Na webu od 24. 12. (#2989): povlačenje, Shift+strelice, brisanje, boja, spajanje i kopiranje odabranog. |  |
 | 8 | ED-POB-87 | Redci, stupci i širine mijenjaju se mišem na samoj tablici | ima |  |  | ED-POB-65, ED-POB-85 | Na webu od 26. 12. (#3298): premještanje redaka i stupaca, „+” i povlačenje širine. Širina se sprema tek u v5 (ED-POB-65). |  |
-| 9 | ED-POB-92 | Slike iz Worda ostaju pri lijepljenju ili se jasno ponudi dodavanje | dio |  | da | ED-POB-91 | Postoji samo oznaka „[Slika nije umetnuta]”; nema zadržavanja slike ni otvaranja odabira datoteke. |  |
-| 10 | ED-POB-93 | Izrezivanje i zamjena slike na samom listu | dio |  |  | ED-POB-78 | Prozor za izrez (klizači) postoji, ali ga nijedan zaslon ne uvozi; prikaz u editoru ne crta izrez; nema „Zamijeni sliku”. |  |
+| 9 | ED-POB-92 | Slike iz Worda ostaju pri lijepljenju ili se jasno ponudi dodavanje | dio |  | da | ED-POB-91 | Ušlo 26. 12. (#3301): slika ostaje ili se nudi odabir datoteke. Ostaje: slika u ćeliji tablice i proba s pravim Wordom. |  |
+| 10 | ED-POB-93 | Izrezivanje i zamjena slike na samom listu | ima |  |  | ED-POB-78 | Ušlo 27. 12. (#3331): izrez i zamjena na samom listu. |  |
 | 11 | ED-POB-138 | Gotovi oblici tablice, oblik brojeva i jednake širine | dio |  |  | ED-POB-90 | Postoje zaglavlje, pruge i boja ćelija; nema gotovih oblika, oblika brojeva ni kosih naslova. | IDE-R10 |
 | 12 | ED-POB-140 | Više vrsta grafikona s osima, greškama i regresijom | dio |  |  | ED-POB-67 | Postoje samo stupčasti i linijski. | TEH-44, TEH-45 |
 | 13 | TEH-43 | Nazivi osi i jedinice grafikona preuzimaju se iz zaglavlja tablice | dio |  |  |  | nazivi serija dolaze iz tablice; jedinice na osima nisu potvrđene |  |
-| 14 | IDE-R11 | Provjera tablice: prazne ćelije, broj stupaca, naslov i izvor | dio |  |  |  | Provjeravaju se naslovi i brojevi tablica; dodaj: prazne ćelije, broj stupaca i nedostajući izvor, samo upozorenje. |  |
+| 14 | IDE-R11 | Provjera tablice: prazne ćelije, broj stupaca, naslov i izvor | ima |  |  |  | Ušlo 26. 12. (#3335): prazne ćelije, broj stupaca, naslov i izvor, samo upozorenje. |  |
 | 15 | ED-POB-43 | Popis slika i tablica s kratkim naslovom; jasna poruka kad je tablica prevelika | dio | da | da | ED-POB-42 | Popisi postoje i odbijanje se javlja; nema kratkog naslova ni prijedloga dijeljenja. | TEH-48, EF-83 |
 | 16 | ED-NOV-18 | Provjera slika za daltoniste i crno-bijeli ispis; kredit i licenca | dio | da | da | ED-NOV-01 | Izvor slike postoji; nema licence ni provjere boja. | TEH-142, GR-95 |
 | 17 | ED-POB-137-SRV | Ponavljanje zaglavlja i bilješke tablice u izvozu | dio | da | da | ED-POB-64-SRV | Ponavljanje postoji u Wordu; bilješki nema. |  |
@@ -269,7 +269,7 @@ Ukupno 42: ima 7, dio 15, nema 20, provjeriti 0.
 | 20 | ED-POB-143 | Primaju se SVG, PDF, TIFF, HEIC i GIF uz okretanje i svjetlinu | dio | da |  | ED-POB-91, ED-POB-143-SRV | U radu samo PNG, JPEG, WebP. Odluka D-231 nije provjerena. |  |
 | 21 | ED-POB-67 | Grafikon se osvježi kad se promijeni njegova tablica | nema |  | da | ED-POB-64, ED-POB-65 |  | TEH-42, EF-41, EF-107, R-36 |
 | 22 | ED-POB-86 | Raspon iz Excela ili Worda zalijepi se u ćelije od odabrane nadalje | nema |  | da | ED-POB-85 | Potvrđeno: lijepljenje u ćeliju ide kao običan tekst u jednu ćeliju. Tekst pitanja prije zamjene punih ćelija ne smije koristiti riječ iz rječnika („prepisati”). | TEH-39 |
-| 23 | ED-POB-88 | Sortiranje tablice po stupcu te zbroj i prosjek kao upisan broj | nema |  |  | ED-POB-85 |  |  |
+| 23 | ED-POB-88 | Sortiranje tablice po stupcu te zbroj i prosjek kao upisan broj | ima |  |  | ED-POB-85 | Ušlo 27. 12. (#3321). |  |
 | 24 | ED-POB-89 | Podjela tablice na dvije i spajanje dviju tablica | nema |  | da | ED-POB-85 |  |  |
 | 25 | ED-POB-91 | Slika se povuče s računala ili zalijepi s Ctrl+V | nema |  | da | ED-POB-64 | Danas samo odabir datoteke; nema obrade ispuštanja ni slike iz međuspremnika. Ulaz mora ostati zabilježen. |  |
 | 26 | OC-343 | Slika bez izvora i prava uporabe označena je prije predaje | nema |  |  |  |  |  |
@@ -288,7 +288,12 @@ Ukupno 42: ima 7, dio 15, nema 20, provjeriti 0.
 | 39 | TEH-78 | Slika uzorka s mjernom trakom, oznakama i povećanjem, izvornik netaknut | nema | da |  |  | oznake i mjernu traku daje i ED-POB-142; dodaj: zapisana kalibracija i povećanje |  |
 | 40 | IDE-F8 | Grafovi i tablice iz podataka, s izvozom slike | ima |  |  |  | Izgrađeno: stupčasti i linijski graf kao slika u radu. |  |
 | 41 | IDE-F11 | Datoteke uz rad kao prilozi | ima |  | da |  | Izgrađeno; ograničenje veličine koje postavlja fakultet nije provjereno. |  |
-| 42 | IDE-B7 | Slike se smanjuju pri dodavanju i učitavaju po potrebi | ima |  |  |  | Smanjivanje postoji; učitavanje po potrebi nije posebno potvrđeno. |  |
+| 42 | IDE-B7 | Slike se smanjuju pri dodavanju i učitavaju po potrebi | ima |  |  |  | Smanjivanje i učitavanje kad se slika približi mjestu čitanja potvrđeni su u kodu. Dorada: SL-2 i SL-3. |  |
+| 43 | SL-1 | Brojač prostora za slike: „iskorišteno 12 od 100 MB” | nema |  |  |  | Danas se granica od 100 MB i 200 slika po radu vidi tek kad se dosegne. Izrada nakon što Daniel odobri izgled. |  |
+| 44 | SL-2 | Jače sažimanje slika pri dodavanju, bez vidljivog gubitka | dio |  |  | IDE-B7 | Slike PNG i JPEG do 5 MB i 2000 točaka danas prolaze nesmanjene. Snimke zaslona i grafovi ostaju oštri. Uz to se uklanja lokacija i iz slika koje prolaze nesmanjene. |  |
+| 45 | SL-3 | Manja inačica slike za čitanje na ekranu i pamćenje u pregledniku | nema | da | da | SL-2 | Izvornik ostaje za ispis i izvoz. Ista slika ne preuzima se dvaput. Novo na poslužitelju ide na novu rutu. |  |
+| 46 | SL-4 | Manje slike u izvezenom Wordu i PDF-u | nema | da | da | SL-2 | Slika se u datoteku stavlja u veličini u kojoj se tiska. Predana datoteka i njezin otisak se ne mijenjaju. |  |
+| 47 | SL-5 | Trajno spremište slika i sigurnosna kopija prije objave | nema | da | da |  | Uvjet za objavu: `render.yaml` nema trajni disk, a noćna kopija obuhvaća samo bazu. Odluka o trošku: Daniel, prije objave. Bez nove plaćene usluge bez njegova odobrenja. |  |
 
 ## E6 · Formule, kod, crteži i proračuni
 
@@ -375,13 +380,13 @@ Ukupno 32: ima 2, dio 19, nema 11, provjeriti 0.
 
 **Gotovo kad:** Povratni uvoz izvezene datoteke daje isti rad; popis izgubljenog je točan.
 
-Ukupno 47: ima 5, dio 15, nema 27, provjeriti 0.
+Ukupno 47: ima 6, dio 14, nema 27, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | ED-POB-33 | LaTeX izvoz sa stvarnim navodima povezanim s popisom izvora | dio |  |  | ED-POB-32, ED-POB-31 | .bib je u paketu, ali navodi su običan tekst i popis je \item, ne \cite. |  |
 | 2 | EF-253 | Uvoz PDF-a jasno označen kao rekonstrukcija | dio |  | da |  | uvoz PDF-a postoji i označen je kao uvezeno; nema napomene da je oblik rekonstruiran |  |
-| 3 | TEH-37 | Uvoz Excel i CSV tablice s vrijednostima i formulama | dio |  |  |  | uvoz postoji, ali formule se gube i ostaje samo zadnja vrijednost |  |
+| 3 | TEH-37 | Uvoz Excel i CSV tablice s vrijednostima i formulama | ima |  |  |  | Ušlo 26. 12. (#3317). Formula bez spremljene vrijednosti ostaje prazna uz poruku. |  |
 | 4 | ED-POB-36-SRV | Poslužitelj uvozi komentare iz Worda i prima veće datoteke | nema | da | da | ED-POB-35-SRV | Prvo odluka o ADR K8 i granici zapisa od 2 MiB; skeniranje datoteke. |  |
 | 5 | ED-POB-36 | Uvoz s komentarima, većim datotekama i izvještajem što i gdje je izostalo | dio | da | da | ED-POB-35, ED-POB-36-SRV | Broji izostavljeno po vrsti (i komentare, zaglavlja, okvire). Nema mjesta, komentara ni 10 MB (granica 2 MB). Komentari traže odluku (ADR K8). |  |
 | 6 | ED-POB-62-SRV | Poslužitelj potvrđuje puni uvoz bez dvostrukog unosa | dio | da | da |  | appendDocxV4 postoji, ali ga nijedna ruta ne poziva. |  |
@@ -433,7 +438,7 @@ Ukupno 47: ima 5, dio 15, nema 27, provjeriti 0.
 
 **Gotovo kad:** Premještanje poglavlja ne pokvari nijedno upućivanje; pokvareno se odmah javi.
 
-Ukupno 33: ima 1, dio 17, nema 15, provjeriti 0.
+Ukupno 33: ima 2, dio 17, nema 14, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -463,7 +468,7 @@ Ukupno 33: ima 1, dio 17, nema 15, provjeriti 0.
 | 24 | ED-POB-38-SRV | Word izvoz fusnota s oblikovanjem i navodima | ima | da | da | ED-FAK-01-SRV, ED-POB-26-SRV |  |  |
 | 25 | ED-POB-38 | Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti | nema |  | da | ED-FAK-07-PSEUDOKOD, ED-FAK-08-NUMERACIJA, ED-FAK-10-RTL-JEZICI, ED-POB-29, ED-POB-38-SRV | Poslužitelj to već prima (FootnoteNodeV4.content); nedostaje web. |  |
 | 26 | ED-POB-135 | Sortiranje odlomaka i stavki popisa | nema |  | da | ED-POB-76 |  |  |
-| 27 | TEH-7 | Popis oznaka nastaje sam iz formula i pazi na dosljednost oznaka | nema |  |  |  |  |  |
+| 27 | TEH-7 | Popis oznaka nastaje sam iz formula i pazi na dosljednost oznaka | ima |  |  |  | Ušlo 26. 12. (#3304). |  |
 | 28 | IDE-V8 | Umanjena karta dugog rada sa strane | nema |  |  |  | Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Karta rada: zaseban ekran, a ne traka sa strane. Odobrio Daniel 26. 12. 2026. Vrijedi naziv stavke; izvorni tekst govori o literaturi i nije dio ovog ekrana. |  |
 | 29 | ED-POB-74-SRV | Uvoz i izvoz krajnjih bilješki u Wordu | nema | da | da | ED-POB-38-SRV |  |  |
 | 30 | ED-POB-74 | Krajnje bilješke i brojanje fusnota po poglavlju | nema | da | da | ED-POB-38, ED-POB-74-SRV | Samo gdje fakultet traži; uskladiti s Lektom. |  |
