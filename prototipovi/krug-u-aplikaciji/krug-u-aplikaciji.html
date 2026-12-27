@@ -125,7 +125,7 @@ wedge=(a0,a1,r0,r1,h=6.5)=>{const p=(r,a)=>`${(r*Math.cos(a)).toFixed(1)} ${(r*M
 draw=()=>{const n=items.length,s=2*Math.PI/n,r0=R*.39,r1=R-8,rm=R*.69;hot=-1;svg.classList.remove('has','pick');
  svg.setAttribute('viewBox',`${-R} ${-R} ${2*R} ${2*R}`);svg.style.cssText=`width:${2*R}px;height:${2*R}px;left:${-R}px;top:${-R}px`;hub.style.width=hub.style.height=R*.7+'px';
  svg.innerHTML=`<circle class="base" r="${R}"/><path id="nd" d="M${(R*.325*Math.cos(-.32)).toFixed(1)} ${(R*.325*Math.sin(-.32)).toFixed(1)}A${R*.325} ${R*.325} 0 0 1 ${(R*.325*Math.cos(.32)).toFixed(1)} ${(R*.325*Math.sin(.32)).toFixed(1)}"/>`+items.map((t,i)=>{const a=-Math.PI/2+i*s,x=rm*Math.cos(a),y=rm*Math.sin(a),r=t.l.split('|');
- return`<g class="wd in" role="menuitem" ${t.c?'aria-haspopup="true"':''} aria-label="${t.l.replace('-|','').replace('|',' ')}, ${t.h}" tabindex="${i?-1:0}" data-n="${i}" style="--dx:${(R*.065*Math.cos(a)).toFixed(1)}px;--dy:${(R*.065*Math.sin(a)).toFixed(1)}px;animation-delay:${i*28}ms"><path d="${wedge(a-s/2,a+s/2,r0,r1)}"/>${r.map((q,j)=>`<text x="${x}" y="${y+(j-(r.length-1)/2)*21}">${q}</text>`).join('')}</g>`}).join('');rest()},
+ return`<g class="wd in" role="menuitem" ${t.c?'aria-haspopup="true"':''} aria-label="${t.l.replaceAll('-|','').replaceAll('|',' ')}, ${t.h}" tabindex="${i?-1:0}" data-n="${i}" style="--dx:${(R*.065*Math.cos(a)).toFixed(1)}px;--dy:${(R*.065*Math.sin(a)).toFixed(1)}px;animation-delay:${i*28}ms"><path d="${wedge(a-s/2,a+s/2,r0,r1)}"/>${r.map((q,j)=>`<text x="${x}" y="${y+(j-(r.length-1)/2)*21}">${q}</text>`).join('')}</g>`}).join('');rest()},
 rest=()=>{hub.innerHTML=`<span>${sub?'Natrag':'Zatvori'}</span>`},
 setHot=i=>{if(i===hot||busy)return;hot=i;svg.classList.toggle('has',i>=0);svg.querySelectorAll('.wd').forEach((w,j)=>{w.classList.remove('in');w.classList.toggle('hot',j===i)});if(i<0){rest();return}
  const d=i*360/items.length-90;rot+=((d-rot)%360+540)%360-180;$('nd').style.transform=`rotate(${rot}deg)`;hub.innerHTML=`<span>${items[i].h}</span>`},
@@ -136,7 +136,7 @@ hide=()=>{if(!open)return;open=false;busy=false;drag=null;ring.classList.remove(
 back=()=>{if(sub){items=M[kind];sub=false;draw()}else{hide();dot.focus({preventScroll:true})}},
 commit=i=>{const t=items[i];if(!t||busy)return;if(hot!==i)setHot(i);busy=true;svg.classList.add('pick');navigator.vibrate?.(12);
  if(t.c)setTimeout(()=>{if(!open)return;busy=false;items=t.c;sub=true;draw();svg.querySelector('.wd').focus({preventScroll:true})},calm?0:150);
- else setTimeout(()=>{if(!open)return;const n=t.l.replace('-|','').replace('|',' '),k=cilj?izabrani().length>1?izabrani().length+' studenta':ime():'';hide();if(t.f)t.f();say(t.f?n+(k?': '+k:''):'U aplikaciji se ovdje otvara: '+n+(k?', '+k:'')+'.');clean()},calm?0:190)},
+ else setTimeout(()=>{if(!open)return;const n=t.l.replaceAll('-|','').replaceAll('|',' '),k=cilj?izabrani().length>1?izabrani().length+' studenta':ime():'';hide();if(t.f)t.f();say(t.f?n+(k?': '+k:''):'U aplikaciji se ovdje otvara: '+n+(k?', '+k:'')+'.');clean()},calm?0:190)},
 at=(x,y,q)=>{const dx=x-(q?q.x:cx),dy=y-(q?q.y:cy),d=Math.hypot(dx,dy);if(d<(q?24:R*.37)||(!q&&d>R+34))return-1;const n=items.length;return Math.round(((Math.atan2(dy,dx)+Math.PI/2)/(2*Math.PI)*n+n))%n};
 dot.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();show();drag={x:e.clientX,y:e.clientY,far:false}});
 dot.addEventListener('click',e=>{if(e.detail===0&&!open){show();svg.querySelector('.wd').focus()}});
