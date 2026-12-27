@@ -72,7 +72,7 @@ Alati po struci (korak 9) mogu početi ranije za struku fakulteta koji prvi ulaz
 | REPRO-ZAPIS | R8, R9, R11 | izvoz, potpis i pouzdanost zapisa |
 | PISANJE-SRV | poslužiteljska polja koja linije zatraže | ugovor i migracije za editor |
 
-Svaka linija ima najviše dva nedovršena posla. Kad linija završi, uzima sljedeće skupine: E7, E10, E14, E16, E13, E15, pa N2, N1, N3 i G2. Koji su zadaci otvoreni kaže `node scripts/plan-zadaci.mjs --paketi <skupine>`; cijeli prilozi se ne čitaju.
+Svaka linija ima najviše dva nedovršena posla, a Editor najviše četiri, uz uvjet da poslovi ne diraju iste datoteke (Daniel, 27. 12. 2026., „Digni na četiri”). Orkestrator 29. 12. uspoređuje brojke i Editor vraća na dva ako nema koristi. Kad linija završi, uzima sljedeće skupine: E7, E10, E14, E16, E13, E15, pa N2, N1, N3 i G2. Koji su zadaci otvoreni kaže `node scripts/plan-zadaci.mjs --paketi <skupine>`; cijeli prilozi se ne čitaju.
 
 ## 4. Korak 0: najprije spojiti što već postoji
 
