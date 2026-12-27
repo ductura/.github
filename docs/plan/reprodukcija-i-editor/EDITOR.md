@@ -89,12 +89,12 @@ Ukupno 41: ima 4, dio 24, nema 12, provjeriti 1.
 | 10 | ED-POB-98 | Klik na sadržaj, popise ili grafikon nudi njihove postavke na mjestu | dio |  |  | ED-POB-67, ED-POB-78 | Postoji: premještanje poglavlja, kopiranje sadržaja, „Uredi tablicu”. Nema dubine sadržaja, vrste grafikona ni „Osvježi”. |  |
 | 11 | ED-POB-99 | „Pretvori u”: odlomak, naslov, popis, citat, okvir i tablica bez gubitka teksta | dio |  | da | ED-POB-77 | Postoji promjena vrste odlomka, u blok-citat i u fusnotu; nema tekst u tablicu i natrag ni upozorenja što se gubi. |  |
 | 12 | ED-POB-104 | Traženje alata razumije nazive iz Worda i LibreOfficea i pokaže gdje je alat | dio |  |  | ED-POB-04, ED-POB-76 | Sinonimi postoje samo u kosoj naredbi; nema engleskih naziva iz Worda, paleta ih nema, ne pokazuje mjesto na listu. |  |
-| 13 | NAR-1 | Sve ponuđene naredbe stvarno rade ili ih nema | dio |  |  |  | Numerirani popis sada radi. Ostaje: „Podcrtano” u paleti, /runda, gumb mjesta za navod, tablicu i sliku, prečac za blok-citat. |  |
+| 13 | NAR-1 | Sve ponuđene naredbe stvarno rade ili ih nema | ima |  |  |  | Ušlo 27. 12. (#3334): gumb mjesta za tablicu i sliku; ostalo je već bilo u kodu. |  |
 | 14 | NAR-2 | Uz naredbu se vide prečac i razlog zašto nije dostupna | dio |  |  |  | Nedavne naredbe na vrhu rade; prečac i razlog su i dalje skriveni. |  |
 | 15 | NAR-5 | Desni klik nudi radnje za ono na što se kliknulo | dio |  |  |  | Postoje izbornik za tekst i grafikon na tablici; nema za sliku, navod, fusnotu, naslov i retke tablice. |  |
 | 16 | NAR-7 | Sve se može umetnuti kosom naredbom | dio |  |  |  | Dodani naslovi, odlomak i popisi (#2910); formula, kemija, kod, poveznica, znak, prijelom i sadržaj i dalje sivi. |  |
 | 17 | NAR-10 | Sitnice: savjet o prečacu, brzo poništavanje, veće mete | dio |  |  |  | Nema savjeta o prečacu. „Mjehurić tek od nekoliko znakova” proturječi ED-ODABIR-KRATKI (dovoljno jedno slovo): taj dio ne graditi bez odluke. |  |
-| 18 | EF-192 | Pomoć uz radnju baš tamo gdje se radnja izvodi | dio |  |  |  | postoje savjeti uz tekst i vodič; ne uz svaku radnju |  |
+| 18 | EF-192 | Pomoć uz radnju baš tamo gdje se radnja izvodi | ima |  |  |  | Ušlo 27. 12. (#3341): kratka pomoć uz radnje u izborniku uz odabir i u prikazu „Čitanje”. |  |
 | 19 | EF-193 | Prazan zaslon kaže koji je sljedeći korak | dio |  |  |  | dio praznih stanja ima uputu; nisam provjerio sve |  |
 | 20 | EF-219 | Upoznavanje s aplikacijom može se preskočiti i nastaviti, po ulozi | dio |  |  |  | preskakanje postoji; nastavak od istog koraka nisam našao | EF-237 |
 | 21 | IDE-V3 | Uski rub uz tekst s oznakama komentara i nedostajućih izvora | dio |  |  |  | Rub lista postoji (oznake i procjena stranica); potvrditi da pokazuje i mjesta bez izvora. |  |
@@ -110,7 +110,7 @@ Ukupno 41: ima 4, dio 24, nema 12, provjeriti 1.
 | 31 | ED-POB-82 | Povlačenje jednog ili više blokova uz crtu koja pokazuje mjesto | nema |  | da | ED-POB-13, ED-POB-81 | Bilježi se kao premještanje, ne kao zalijepljeno. |  |
 | 32 | ED-POB-83 | Stavke popisa povlače se s podstavkama i mijenjaju razinu | nema |  | da | ED-POB-82 |  |  |
 | 33 | ED-POB-84 | Izvor, odložen odlomak ili prilog povuče se iz ploče na list | nema |  | da | ED-POB-82 |  |  |
-| 34 | ED-POB-97 | Klik na oznaku uz blok mijenja razinu, vrstu, jezik ili oblik popisa | nema |  |  | ED-POB-78 |  |  |
+| 34 | ED-POB-97 | Klik na oznaku uz blok mijenja razinu, vrstu, jezik ili oblik popisa | dio |  |  | ED-POB-78 | Ušlo 27. 12. (#3328): broj naslova, znak popisa i ime okvira; jezik koda je već radio. Ostaje: oblik znaka popisa i početni broj, za što zapis rada nema polje. |  |
 | 35 | ED-POB-133 | Vlastite kratice koje se razviju u rečenicu i popis zamjena | nema |  | da |  | Umetnuto mora ostati zabilježeno kao umetnuto (pravilo 8). |  |
 | 36 | NAR-4 | Jedna naredba ima jedan naziv svugdje | nema |  |  |  | Nazivi za komentar i odlaganje i dalje se razlikuju; nema testa usklađenosti. |  |
 | 37 | NAR-8 | Sve površine pune se iz jednog popisa naredbi | nema |  |  |  | Traka, paleta, kosa naredba i desni klik i dalje imaju odvojene popise. |  |
@@ -148,7 +148,7 @@ Ukupno 35: ima 3, dio 15, nema 17, provjeriti 0.
 | 17 | ED-POB-123-SRV | Zaglavlja i podnožja po odjeljku u izvozu | dio | da | da | ED-POB-64-SRV | Samo broj stranice u podnožju i prva stranica bez njega. |  |
 | 18 | ED-POB-123 | Zaglavlje s poglavljem, „stranica X od Y”, parne i neparne, rub za uvez | dio | da |  | ED-FAK-09-ODJELJCI, ED-POB-123-SRV | Postoje broj stranice, numeriranje po dijelovima i zaglavlja iz predloška; ostalo nema. |  |
 | 19 | ED-FAK-09 | Odjeljci stranice: svoje zaglavlje, rimski brojevi na početku, položena stranica | dio | da |  |  | Postoje oblik stranice, prekid stranice i položene tablice; odjeljka s vlastitim postavkama nema. |  |
-| 20 | ED-POB-68 | Povećanje stranice na širinu ili cijelu stranicu | nema |  |  |  | Danas se mijenja samo veličina teksta. |  |
+| 20 | ED-POB-68 | Povećanje stranice na širinu ili cijelu stranicu | ima |  |  |  | Ušlo 27. 12. (#3333): „Širina stranice” i „Cijela stranica” u prozoru „Prikaz i čitanje”. |  |
 | 21 | ED-POB-70 | Dvije stranice jedna uz drugu | nema |  |  | ED-POB-69 |  |  |
 | 22 | ED-POB-71 | Drugi dio istog rada za čitanje uz mjesto pisanja | nema |  | da | ED-POB-69 | Zapis se vodi samo iz glavnog uređivača. |  |
 | 23 | ED-POB-100 | Kopiranje oblikovanja s jednog mjesta na druga | ima |  |  |  | Ušlo 26. 12.: preuzmi izgled i primijeni ga na drugom mjestu. |  |
@@ -178,7 +178,7 @@ Ukupno 61: ima 9, dio 26, nema 26, provjeriti 0.
 | 1 | ED-POB-28 | Izvještaj uvoza po zapisu s popravkom i spajanje duplikata | dio |  |  | ED-POB-26, ED-POB-27 | Samo broj uvezenih, duplikata i nepotpunih; duplikat po naslovu i godini, bez DOI-ja i spajanja. |  |
 | 2 | ED-POB-106 | Novi izvor odmah stoji na svom mjestu u popisu, a nenavedeni je označen | dio |  |  | ED-POB-105 | Spojeno (#2954): mjesto, oznaka i neizvoženje rade. Nedostaje samo izbor studenta da nenavedeni izvor ipak uđe u izvoz. |  |
 | 3 | ED-POB-109 | PDF povučen na literaturu postaje izvor s priloženom datotekom | dio |  |  | ED-POB-105 | Postoji dohvat po upisu i čitač PDF-a; nema ispuštanja PDF-a ni traženja DOI-ja ili naslova u njemu. |  |
-| 4 | ED-POB-110 | Cijeli popis literature uveze se odjednom i poveže s navodima | dio |  | da | ED-POB-105, ED-POB-28 | Uvoz BibTeX, RIS i CSL JSON postoji; nema razdvajanja zalijepljenog ili Word popisa ni povezivanja navoda. |  |
+| 4 | ED-POB-110 | Cijeli popis literature uveze se odjednom i poveže s navodima | dio |  | da | ED-POB-105, ED-POB-28 | Ušlo (#3308, #3318): zalijepljeni popis prepoznaje i brojčane, skraćene i narativne navode. Narativni se navod samo pokazuje, bez povezivanja. Popis iz uvezenog Worda treba provjeriti. |  |
 | 5 | OC-347 | Student traži hrvatsku literaturu (Hrčak, CROSBI) iz uređivača | dio |  |  |  | postoje poveznice koje otvaraju vanjsku pretragu; nema rezultata unutar zadatka |  |
 | 6 | OC-349 | Uvoz literature, dvostruki unosi i stil citiranja na jednom mjestu | dio |  |  |  | Uvoz, stil i oznaka mogućeg duplikata postoje; spajanje duplikata bez gubitka citata nedostaje (ED-POB-28) |  |
 | 7 | IDE-A10 | Uz izvor zapis zašto je uzet i gdje, vidljiv i pri citiranju | dio |  |  |  | Bilješke uz izvor postoje u bilježnici; u prozoru za umetanje navoda nisam ih našao. Dodaj: prikaz bilješke pri citiranju. |  |
@@ -308,10 +308,10 @@ Ukupno 25: ima 2, dio 11, nema 12, provjeriti 0.
 | 1 | ED-POB-44 | Jasne pogreške u formuli, kopiranje kao LaTeX ili slika, vlastite oznake | dio |  |  |  | Neispravan zapis se vidi; nema mjesta greške, kopiranja ni makroa. | TEH-9 |
 | 2 | ED-POB-46 | Isticanje redaka koda, ispis u crno-bijelom i prijelom dugih redaka | dio |  |  | ED-FAK-07-PSEUDOKOD | LaTeX listings s hrvatskim slovima i prijelomom postoji; nema isticanja redaka, teme za ispis ni minted. |  |
 | 3 | ED-POB-95 | Formula se mijenja u malom polju uz mjesto s prikazom dok se piše | dio |  |  | ED-POB-76 | Postoji prozor za formulu s prikazom (dvoklik); nema malog polja uz mjesto. |  |
-| 4 | ED-POB-145 | Poravnane jednadžbe, sustavi, brojevi (1a) i kretanje kroz matricu | dio |  |  | ED-POB-95 | Postoje sustavi, slučajevi, matrica i numerirani koraci; nema (1a)/(1b) ni teksta među redcima. |  |
+| 4 | ED-POB-145 | Poravnane jednadžbe, sustavi, brojevi (1a) i kretanje kroz matricu | dio |  |  | ED-POB-95 | Ušlo 27. 12. (#3325): poravnate jednadžbe s brojevima (1a) i (1b), tekst među redcima i Tab kroz matricu. Ostaje: isti prikaz u Wordu i ispisu. |  |
 | 5 | ED-POB-151 | Strukturne kemijske formule i sheme reakcija na listu | dio |  |  | ED-POB-144 | Postoje samo kemijske formule i reakcije u retku; nema struktura ni SMILES. Licencu biblioteke provjeriti prije koda. | TEH-61 |
 | 6 | TEH-8 | Zalijepljena slika formule vodi se kao slika, ne kao formula | dio |  |  |  | slika ostaje slika; nema posebne napomene ni prijedloga da se upiše kao formula |  |
-| 7 | TEH-62 | Kemijska jednadžba s provjerom jednakosti atoma i naboja kao pomoć | dio |  |  |  | pisanje kemijskih formula i reakcija postoji; provjera ravnoteže atoma i naboja ne postoji |  |
+| 7 | TEH-62 | Kemijska jednadžba s provjerom jednakosti atoma i naboja kao pomoć | ima |  |  |  | Ušlo 27. 12. (#3325): prozor formule kaže je li reakcija uravnotežena, kao pomoć bez ocjene. |  |
 | 8 | ED-POB-147-SRV | Prošireni popis jezika koda u spremanju i izvozu | dio | da | da | ED-POB-64-SRV | Popis je kratak (isti kao na webu). |  |
 | 9 | ED-POB-147 | Svi traženi programski jezici u jednom popisu | dio | da |  | ED-POB-147-SRV | Danas 7 stavki (Python, JavaScript, Java, C/C++/C#, SQL, R, HTML). Treba SRV dio. |  |
 | 10 | TEH-4 | Proračun u više poravnatih redaka, mentor komentira pojedini korak | dio | da | da |  | poravnati numerirani koraci postoje; komentar na korak ne postoji (komentar veže samo tekst) |  |
