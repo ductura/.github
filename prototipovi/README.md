@@ -2,10 +2,11 @@
 
 Ovdje su samo prototipovi koji vrijede (Daniel, 22. 12. 2026.: ostaje ono što je napravljeno 21. i 22. 12., staro se briše). Aplikacija mora biti **identična** njima.
 
-Dok student piše, uzor je ogledni rad (`packages/app/public/ogledni-rad` u repou institucijskog weba). Za ono što dolazi poslije vrijede ove mape:
+Za alate uređivača uzor je `editor-krug/`. Za ostalo dok student piše uzor je ogledni rad (`packages/app/public/ogledni-rad` u repou institucijskog weba). Za ono što dolazi poslije vrijede ove mape:
 
 | Mapa | Što pokazuje | Odluka |
 |---|---|---|
+| `editor-krug/` | Uređivač dok student piše: čist list i krug s alatima (`krug.html`) | Smjer prihvaćen 27. 12., točka, pismo i boje dorađeni isti dan |
 | `editor-student-predano/` | Student nakon predaje: čeka osvrt, osvrt zaključen, zatražena dorada | Prihvaćeno 22. 12. |
 | `editor-nastavnik-predano/` | Nastavnik čita predani rad (`dist/predaja/index.html`) | Prihvaćeno 22. 12., bez crteža i bez kartica |
 | `reprodukcija-izgled/` | Reprodukcija pisanja (`reprodukcija.html`) | Prihvaćeno 22. 12. |
