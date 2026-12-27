@@ -73,7 +73,7 @@ Ukupno 27: ima 6, dio 14, nema 6, provjeriti 1.
 
 **Gotovo kad:** Svaka ponuđena naredba radi, ima jedan naziv svugdje i dostupna je tipkovnicom.
 
-Ukupno 41: ima 8, dio 21, nema 11, provjeriti 1.
+Ukupno 45: ima 8, dio 22, nema 14, provjeriti 1.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -82,12 +82,12 @@ Ukupno 41: ima 8, dio 21, nema 11, provjeriti 1.
 | 3 | ED-POB-04 | Pronalaženje naredbi i prečaca, skok na poglavlje i oznaka trenutnog poglavlja | ima |  |  |  | Sinonimi u paleti i kosoj naredbi, pretraga popisa prečaca, Ctrl+Shift+V i skok na poglavlje rade (web#3363). | NAR-3, IDE-P2, IDE-R18 |
 | 4 | ED-POB-11 | Pomoć pri lijepljenju: spajanje redaka iz PDF-a, obični tekst, dojava uklonjenih stilova | dio |  | da |  | Spajanje redaka postoji. Nedostaju „Zalijepi kao običan tekst” i dojava o uklonjenim stilovima. |  |
 | 5 | ED-POB-12 | Desni klik nudi popravak nalaza, obično lijepljenje, izvor i pitanje nastavniku | dio |  |  | ED-STU-08, ED-POB-11 | Od 26. 12. (#3319) dio radnji na desni klik. Obično lijepljenje ostaje uputa na Ctrl+Shift+V jer bi inače tražilo promjenu zapisa rada. |  |
-| 6 | ED-POB-37 | Lijepljenje iz Docsa, Worda i weba čuva navode i bilješke | dio |  | da | ED-POB-11 | Navod zalijepljen u drugi rad ostaje navod ako rad ima taj izvor, inače postaje tekst (web#3368). U izradi: isto unutar fusnote (web#3370). Ostaje: lijepljenje izravno u polje fusnote, čeka poslužitelj. | EF-49 |
+| 6 | ED-POB-37 | Lijepljenje iz Docsa, Worda i weba čuva navode i bilješke | dio |  | da | ED-POB-11 | Navod zalijepljen u drugi rad ostaje navod ako rad ima taj izvor, inače postaje tekst, i u fusnoti (web#3368, web#3370). Ostaje: lijepljenje izravno u polje fusnote, čeka poslužitelj. | EF-49 |
 | 7 | ED-POB-76 | Svaka radnja dostupna i na listu i u prozoru | dio |  |  | ED-POB-01 | Zajednički popis i test postoje (web#3361); alati za tablicu imaju drugi put (web#3367). Ostaje na listu: umetanje (ED-POB-80), premještanje i udvajanje bloka (ED-POB-77, ED-POB-82), oblikovanje teksta i odlomka. |  |
 | 8 | ED-POB-94 | Naslovi, potpisi i opisi uređuju se klikom ondje gdje stoje | dio |  |  | ED-POB-64, ED-POB-76 | Izvor slike upisuje se na listu, polje nema okvir (web#3358). Ostaje: opis slike za čitač zaslona i ulaz tipkovnicom, sada u prozoru „Naslov i izvor”. |  |
 | 9 | ED-POB-96 | Fusnota, navod, poveznica i referenca mijenjaju se u prozorčiću uz mjesto | dio |  |  | ED-POB-02, ED-POB-76 | Već radi: tekst fusnote, stranica navoda i „citirano prema”, adresa poveznice. Nedostaje: zamjena izvora navoda i cilja reference. |  |
 | 10 | ED-POB-98 | Klik na sadržaj, popise ili grafikon nudi njihove postavke na mjestu | dio |  |  | ED-POB-67, ED-POB-78 | Postoji: premještanje poglavlja, kopiranje sadržaja, „Uredi tablicu”. Nema dubine sadržaja, vrste grafikona ni „Osvježi”. |  |
-| 11 | ED-POB-99 | „Pretvori u”: odlomak, naslov, popis, citat, okvir i tablica bez gubitka teksta | dio |  | da | ED-POB-77 | Postoji promjena vrste odlomka, u blok-citat i u fusnotu; nema tekst u tablicu i natrag ni upozorenja što se gubi. |  |
+| 11 | ED-POB-99 | „Pretvori u”: odlomak, naslov, popis, citat, okvir i tablica bez gubitka teksta | dio |  | da | ED-POB-77 | „Pretvori u” radi; upozorenje o gubicima je u izradi. Ostaje: podrijetlo, oblikovanje, navodi i fusnote po ćeliji (ugovor poslužitelja). |  |
 | 12 | ED-POB-104 | Traženje alata razumije nazive iz Worda i LibreOfficea i pokaže gdje je alat | ima |  |  | ED-POB-04, ED-POB-76 | Nazivi iz Worda i LibreOfficea u paleti i kosoj naredbi (web#3363); mjesto se pokazuje kao skupina u „Svi alati”. |  |
 | 13 | NAR-1 | Sve ponuđene naredbe stvarno rade ili ih nema | ima |  |  |  | Ušlo 27. 12. (#3334): gumb mjesta za tablicu i sliku; ostalo je već bilo u kodu. |  |
 | 14 | NAR-2 | Uz naredbu se vide prečac i razlog zašto nije dostupna | dio |  |  |  | Nedavne naredbe na vrhu rade; prečac i razlog su i dalje skriveni. |  |
@@ -103,13 +103,13 @@ Ukupno 41: ima 8, dio 21, nema 11, provjeriti 1.
 | 24 | TEH-143 | Traženje po formulama, simbolima, vrijednostima i oznakama unutar svojih radova | dio | da | da |  | traženje u tekstu, fusnotama i ćelijama; formule i crteži se ne traže; prava po odnosu |  |
 | 25 | ED-STUD-MANJE-KONTROLA | Manje gumba na zaslonu i poruka „Za provjeru” na jednom mjestu | provjeriti |  |  |  | „Za provjeru” je i dalje u traci, brojačima i oznakama; broj vidljivih kontrola traži mjerenje u pregledniku. |  |
 | 26 | ED-POB-02 | Pregled navoda, fusnote, poveznice i upućivanja prelaskom ili fokusom, bez klika | ima |  |  | ED-OGL-25 | Ušlo 27. 12. (#3332). |  |
-| 27 | ED-POB-77 | Klik na ručku ili plus otvara krug s radnjama za taj blok | nema |  |  | ED-POB-13, ED-POB-76, ED-POB-82 | Ovisi o ED-KRUG-01. |  |
-| 28 | ED-POB-78 | Drugi krug s pregledom promjene na listu prije potvrde | nema |  |  | ED-POB-77 |  |  |
+| 27 | ED-POB-77 | Klik na ručku ili plus otvara krug s radnjama za taj blok | nema |  |  | ED-POB-13, ED-POB-76, ED-POB-82 | Uzor je prototipovi/editor-krug (27. 12.): krug se otvara klikom na točku. Tekst, prazan redak i ćelija su ED-KRUG-01 i 02; ovdje ostaju ostali blokovi. |  |
+| 28 | ED-POB-78 | Drugi krug s pregledom promjene na listu prije potvrde | nema |  |  | ED-POB-77 | Drugi krug i pregled uživo za tekst rade se u ED-KRUG-01; ovdje ostaju okvir i širina slike. |  |
 | 29 | ED-POB-79 | Krug po mjeri: student bira svojih pet radnji | nema |  |  | ED-POB-77 |  |  |
 | 30 | ED-POB-80 | Umetanje tablice mrežom i blokova na mjestu klika bez prozora | nema |  | da | ED-POB-77 |  |  |
 | 31 | ED-POB-82 | Povlačenje jednog ili više blokova uz crtu koja pokazuje mjesto | nema |  | da | ED-POB-13, ED-POB-81 | Bilježi se kao premještanje, ne kao zalijepljeno. |  |
 | 32 | ED-POB-83 | Stavke popisa povlače se s podstavkama i mijenjaju razinu | nema |  | da | ED-POB-82 |  |  |
-| 33 | ED-POB-84 | Izvor, odložen odlomak ili prilog povuče se iz ploče na list | nema |  | da | ED-POB-82 | U izradi: prvi dio, izvor iz literature postaje navod na mjestu ispuštanja. |  |
+| 33 | ED-POB-84 | Izvor, odložen odlomak ili prilog povuče se iz ploče na list | dio |  | da | ED-POB-82 | Izvor iz literature povlači se na list. Ostaje: odlomak s Police, pa slika iz priloga. |  |
 | 34 | ED-POB-97 | Klik na oznaku uz blok mijenja razinu, vrstu, jezik ili oblik popisa | dio |  |  | ED-POB-78 | Ušlo 27. 12. (#3328): broj naslova, znak popisa i ime okvira; jezik koda je već radio. Ostaje: oblik znaka popisa i početni broj, za što zapis rada nema polje. |  |
 | 35 | ED-POB-133 | Vlastite kratice koje se razviju u rečenicu i popis zamjena | nema |  | da |  | Umetnuto mora ostati zabilježeno kao umetnuto (pravilo 8). |  |
 | 36 | NAR-4 | Jedna naredba ima jedan naziv svugdje | nema |  |  |  | Nazivi za komentar i odlaganje i dalje se razlikuju; nema testa usklađenosti. |  |
@@ -118,6 +118,10 @@ Ukupno 41: ima 8, dio 21, nema 11, provjeriti 1.
 | 39 | ED-POB-05 | Traženje i zamjena i bez kvačica te u fusnotama | ima |  |  |  |  | EF-50 |
 | 40 | ED-POB-81 | Pomicanje, dupliciranje i brisanje bilo kojeg bloka | ima |  | da |  |  |  |
 | 41 | ED-POB-102 | Klik između dviju tablica ili slika otvara mjesto za pisanje | ima |  |  | ED-POB-80 | Spojeno (#2931). „+” s krugom na tom mjestu ovisi o krugu (drugi zadaci). |  |
+| 42 | ED-KRUG-01 | Točka i krug za odabrani tekst na listu | nema |  | da | ED-POB-76 | Uzor: prototipovi/editor-krug. |  |
+| 43 | ED-KRUG-02 | Krug za prazan redak i ćeliju tablice | nema |  | da | ED-KRUG-01 | Uzor: prototipovi/editor-krug. |  |
+| 44 | ED-KRUG-03 | Jedan izbornik umjesto alatne trake i ploča | nema |  |  | ED-KRUG-02 | Uzor: prototipovi/editor-krug. |  |
+| 45 | ED-KRUG-04 | Izbor boje kruga | nema |  |  | ED-KRUG-01 | Uzor: prototipovi/editor-krug. |  |
 
 ## E3 · Oblikovanje i stranica
 
