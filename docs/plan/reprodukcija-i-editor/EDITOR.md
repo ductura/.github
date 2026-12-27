@@ -73,16 +73,16 @@ Ukupno 27: ima 6, dio 14, nema 6, provjeriti 1.
 
 **Gotovo kad:** Svaka ponuđena naredba radi, ima jedan naziv svugdje i dostupna je tipkovnicom.
 
-Ukupno 45: ima 8, dio 22, nema 14, provjeriti 1.
+Ukupno 45: ima 11, dio 21, nema 12, provjeriti 1.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | ED-POB-01 | Izbornik uz odabrano nudi radnje koje odgovaraju onome što je odabrano | dio |  |  |  | Od 26. 12. (#3319) radnje ovise o odabranom. Ostaje: u naslovu nema podebljanog, kurziva, navoda ni Odloži, a na 390 px redak s poveznicom klizi vodoravno. |  |
+| 1 | ED-POB-01 | Izbornik uz odabrano nudi radnje koje odgovaraju onome što je odabrano | ima |  |  |  | Radnje ovise o odabranom; u naslovu rade podebljano, kurziv i Odloži, a izbornik se na uskom zaslonu prelama (web#3319, web#3372). Navod se u naslovu ne nudi. |  |
 | 2 | ED-POB-03 | Brži odabir rečenice, odlomka i bloka mišem i tipkovnicom | dio |  |  | ED-OGL-23 | Postoji samo preko „Više” i plusa. Nema Ctrl+klik rečenice, širenja tipkama ni Esc za blok. |  |
 | 3 | ED-POB-04 | Pronalaženje naredbi i prečaca, skok na poglavlje i oznaka trenutnog poglavlja | ima |  |  |  | Sinonimi u paleti i kosoj naredbi, pretraga popisa prečaca, Ctrl+Shift+V i skok na poglavlje rade (web#3363). | NAR-3, IDE-P2, IDE-R18 |
-| 4 | ED-POB-11 | Pomoć pri lijepljenju: spajanje redaka iz PDF-a, obični tekst, dojava uklonjenih stilova | dio |  | da |  | Spajanje redaka postoji. Nedostaju „Zalijepi kao običan tekst” i dojava o uklonjenim stilovima. |  |
+| 4 | ED-POB-11 | Pomoć pri lijepljenju: spajanje redaka iz PDF-a, obični tekst, dojava uklonjenih stilova | ima |  | da |  | Spajanje redaka iz PDF-a, obično lijepljenje i obavijest o oblikovanju koje nije preneseno rade (web#2910, web#3387, web#3388). |  |
 | 5 | ED-POB-12 | Desni klik nudi popravak nalaza, obično lijepljenje, izvor i pitanje nastavniku | dio |  |  | ED-STU-08, ED-POB-11 | Od 26. 12. (#3319) dio radnji na desni klik. Obično lijepljenje ostaje uputa na Ctrl+Shift+V jer bi inače tražilo promjenu zapisa rada. |  |
-| 6 | ED-POB-37 | Lijepljenje iz Docsa, Worda i weba čuva navode i bilješke | dio |  | da | ED-POB-11 | Navod zalijepljen u drugi rad ostaje navod ako rad ima taj izvor, inače postaje tekst, i u fusnoti (web#3368, web#3370). Ostaje: lijepljenje izravno u polje fusnote, čeka poslužitelj. | EF-49 |
+| 6 | ED-POB-37 | Lijepljenje iz Docsa, Worda i weba čuva navode i bilješke | dio |  | da | ED-POB-11 | Navod zalijepljen u drugi rad ostaje navod ako rad ima taj izvor, inače postaje tekst, i u fusnoti (web#3368, web#3370). Oblikovanje zalijepljenog odlomka ostaje i u objavljenoj aplikaciji (web#3399). U izradi: podcrtano, poravnanje i razmaci iz Google dokumenta. Ostaje: lijepljenje izravno u polje fusnote. | EF-49 |
 | 7 | ED-POB-76 | Svaka radnja dostupna i na listu i u prozoru | dio |  |  | ED-POB-01 | Zajednički popis i test postoje (web#3361); alati za tablicu imaju drugi put (web#3367). Ostaje na listu: umetanje (ED-POB-80), premještanje i udvajanje bloka (ED-POB-77, ED-POB-82), oblikovanje teksta i odlomka. |  |
 | 8 | ED-POB-94 | Naslovi, potpisi i opisi uređuju se klikom ondje gdje stoje | dio |  |  | ED-POB-64, ED-POB-76 | Izvor slike upisuje se na listu, polje nema okvir (web#3358). Ostaje: opis slike za čitač zaslona i ulaz tipkovnicom, sada u prozoru „Naslov i izvor”. |  |
 | 9 | ED-POB-96 | Fusnota, navod, poveznica i referenca mijenjaju se u prozorčiću uz mjesto | dio |  |  | ED-POB-02, ED-POB-76 | Već radi: tekst fusnote, stranica navoda i „citirano prema”, adresa poveznice. Nedostaje: zamjena izvora navoda i cilja reference. |  |
@@ -109,7 +109,7 @@ Ukupno 45: ima 8, dio 22, nema 14, provjeriti 1.
 | 30 | ED-POB-80 | Umetanje tablice mrežom i blokova na mjestu klika bez prozora | nema |  | da | ED-POB-77 |  |  |
 | 31 | ED-POB-82 | Povlačenje jednog ili više blokova uz crtu koja pokazuje mjesto | nema |  | da | ED-POB-13, ED-POB-81 | Bilježi se kao premještanje, ne kao zalijepljeno. |  |
 | 32 | ED-POB-83 | Stavke popisa povlače se s podstavkama i mijenjaju razinu | nema |  | da | ED-POB-82 |  |  |
-| 33 | ED-POB-84 | Izvor, odložen odlomak ili prilog povuče se iz ploče na list | dio |  | da | ED-POB-82 | Izvor iz literature povlači se na list. Ostaje: odlomak s Police, pa slika iz priloga. |  |
+| 33 | ED-POB-84 | Izvor, odložen odlomak ili prilog povuče se iz ploče na list | dio |  | da | ED-POB-82 | Izvor iz literature postaje navod na mjestu ispuštanja (web#3373). Ostaje: odložen odlomak i prilog. |  |
 | 34 | ED-POB-97 | Klik na oznaku uz blok mijenja razinu, vrstu, jezik ili oblik popisa | dio |  |  | ED-POB-78 | Ušlo 27. 12. (#3328): broj naslova, znak popisa i ime okvira; jezik koda je već radio. Ostaje: oblik znaka popisa i početni broj, za što zapis rada nema polje. |  |
 | 35 | ED-POB-133 | Vlastite kratice koje se razviju u rečenicu i popis zamjena | nema |  | da |  | Umetnuto mora ostati zabilježeno kao umetnuto (pravilo 8). |  |
 | 36 | NAR-4 | Jedna naredba ima jedan naziv svugdje | nema |  |  |  | Nazivi za komentar i odlaganje i dalje se razlikuju; nema testa usklađenosti. |  |
@@ -118,8 +118,8 @@ Ukupno 45: ima 8, dio 22, nema 14, provjeriti 1.
 | 39 | ED-POB-05 | Traženje i zamjena i bez kvačica te u fusnotama | ima |  |  |  |  | EF-50 |
 | 40 | ED-POB-81 | Pomicanje, dupliciranje i brisanje bilo kojeg bloka | ima |  | da |  |  |  |
 | 41 | ED-POB-102 | Klik između dviju tablica ili slika otvara mjesto za pisanje | ima |  |  | ED-POB-80 | Spojeno (#2931). „+” s krugom na tom mjestu ovisi o krugu (drugi zadaci). |  |
-| 42 | ED-KRUG-01 | Točka i krug za odabrani tekst na listu | nema |  | da | ED-POB-76 | Uzor: prototipovi/editor-krug. |  |
-| 43 | ED-KRUG-02 | Krug za prazan redak i ćeliju tablice | nema |  | da | ED-KRUG-01 | Uzor: prototipovi/editor-krug. |  |
+| 42 | ED-KRUG-01 | Točka i krug za odabrani tekst na listu | ima |  | da | ED-POB-76 | Točka i krug za odabrani tekst rade po uzoru prototipovi/editor-krug (web#3384, web#3397). Dodir na stvarnom telefonu nije isproban. |  |
+| 43 | ED-KRUG-02 | Krug za prazan redak i ćeliju tablice | dio |  | da | ED-KRUG-01 | Ukloni pita gdje je bio pokazivač (web#3407). U izradi: krug za prazan redak i ćeliju. Poravnanje stupca čeka zapis u novom obliku rada. |  |
 | 44 | ED-KRUG-03 | Jedan izbornik umjesto alatne trake i ploča | nema |  |  | ED-KRUG-02 | Uzor: prototipovi/editor-krug. |  |
 | 45 | ED-KRUG-04 | Izbor boje kruga | nema |  |  | ED-KRUG-01 | Uzor: prototipovi/editor-krug. |  |
 
@@ -129,7 +129,7 @@ Ukupno 45: ima 8, dio 22, nema 14, provjeriti 1.
 
 **Gotovo kad:** Što se vidi na listu isto je u PDF-u i Wordu.
 
-Ukupno 35: ima 5, dio 15, nema 15, provjeriti 0.
+Ukupno 35: ima 6, dio 14, nema 15, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -145,7 +145,7 @@ Ukupno 35: ima 5, dio 15, nema 15, provjeriti 0.
 | 10 | ED-POB-118 | Prored, razmaci, uvlake, obrub i podloga odlomka | dio | da |  | ED-POB-118-SRV | Postoje poravnanje i uvlaka; nema proreda i razmaka po odlomku, prvog retka, viseće uvlake ni obruba. |  |
 | 11 | ED-POB-119-SRV | Pravila tijeka teksta prenose se u izvoz | dio | da | da | ED-POB-64-SRV | Samo naslovi se drže uz sljedeći odlomak. |  |
 | 12 | ED-POB-119 | Naslov ne ostaje sam na dnu i odlomci se drže na okupu | dio | da |  | ED-POB-118, ED-POB-119-SRV | Prikaz stranica to radi sam; nema postavki po odlomku (drži uz sljedeći, nova stranica). | EF-265 |
-| 13 | ED-POB-120-SRV | Oblik i početni broj popisa se spremaju i izvoze | dio | da | da | ED-POB-64-SRV | Samo razine. |  |
+| 13 | ED-POB-120-SRV | Oblik i početni broj popisa se spremaju i izvoze | ima | da | da | ED-POB-64-SRV | Oznaka, početni broj i razina popisa čuvaju se i izvoze, a pregled uvoza iz Worda ih čita (srv#2122, srv#2125). Ostaje web, u ED-POB-120; brojenje nije provjereno u pravom Wordu. |  |
 | 14 | ED-POB-120 | Popisi s a), (i), 1.1, vlastitim znakom i početnim brojem | dio | da |  | ED-POB-83, ED-POB-120-SRV | Postoje točkasti i numerirani popis i razine; nema oblika, početnog broja, kvačica ni popisa pojmova. |  |
 | 15 | ED-POB-122-SRV | Isto rastavljanje u PDF-u i Wordu | nema | da |  |  | Poslužiteljski dio za ED-POB-122. |  |
 | 16 | ED-POB-122 | Rastavljanje riječi po jeziku i neprekidivi znakovi | dio | da |  | ED-POB-118, ED-POB-122-SRV | Postoji samo neprekidivi razmak iz hrvatske tipografije; nema rastavljanja ni meke crtice. | EF-266, EF-267 |
@@ -538,14 +538,14 @@ Ukupno 40: ima 3, dio 17, nema 20, provjeriti 0.
 
 **Gotovo kad:** Izmjena uvijek ima autora; Word izvoz čuva praćene izmjene i komentare.
 
-Ukupno 22: ima 4, dio 13, nema 5, provjeriti 0.
+Ukupno 22: ima 5, dio 12, nema 5, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | ED-POB-57 | Komentar na sliku, tablicu, formulu ili bilješku i bolji filtri | dio |  | da | ED-OGL-22 | Poslužitelj ima komentar na blok i naslov; web to ne koristi. Filtri „na vama”, „čeka”, „novo” i po poglavlju postoje. | EF-105 |
 | 2 | ED-POB-72 | „Moje izmjene” u samom tekstu od zadnje predane ili pregledane verzije | dio |  |  | ED-OGL-26 | Danas prozor uspoređuje zadnje dvije predaje; nema trenutnog teksta ni oznaka u tekstu. |  |
 | 3 | IDE-R6 | Nova runda: samo novi komentari i preskakivanje kroz njih | dio |  |  |  | Filtar „Novo” i krugovi postoje; preskakivanje kroz nove potvrditi. |  |
-| 4 | ED-POB-54-SRV | Poslužitelj uspoređuje dvije verzije i čuva naziv i bilješku | dio | da | da |  | Usporedba po revizijama i imenovane točke postoje; bilješke nema. |  |
+| 4 | ED-POB-54-SRV | Poslužitelj uspoređuje dvije verzije i čuva naziv i bilješku | ima | da | da |  | Usporedba, naziv i kratka bilješka uz verziju; autor bilješku može obrisati (srv#2113, srv#2117). Ostaje prikaz na webu, u ED-POB-54. |  |
 | 5 | ED-POB-54 | Usporedba bilo kojih dviju verzija i imenovane verzije s bilješkom | dio | da | da | ED-OGL-20, ED-OGL-26, ED-POB-54-SRV | Verzije imaju naziv i usporedbu s trenutnom ili među predajama; nema dviju proizvoljnih ni bilješke. | EF-134, R-45, IDE-V7 |
 | 6 | ED-POB-55 | Usporedba pokazuje promjene formula, slika, tablica i premještene odlomke | dio | da | da | ED-POB-54 | Premještaje vidi nastavnik; student i atomi u tekstu nemaju isto (pravilo 5: isto za oboje). | TEH-144, EF-139, R-69 |
 | 7 | ED-POB-56-SRV | Poslužitelj čuva rokove uz komentar i promjene po autoru | dio | da | da |  | Privatne bilješke postoje; rok uz komentar ne. |  |
