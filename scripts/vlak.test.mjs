@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { assemble, contained, membersOf, parseArgs, refusal, trainBody } from "./vlak.mjs";
+import { assemble, contained, membersOf, openTrain, parseArgs, refusal, trainBody } from "./vlak.mjs";
 
 const HEAD = "a".repeat(40);
 const verdict = (word, head = HEAD) => [{ author_association: "MEMBER", body: `PRESUDA: ${word}\n${head}` }];
@@ -73,6 +73,14 @@ test("the body keeps the members and their heads", () => {
   const body = trainBody([{ number: 5, head: HEAD, title: "x" }], "critical");
   assert.deepEqual(membersOf(body), [{ number: 5, head: HEAD }]);
   assert.match(body, /^Risk: critical$/m);
+});
+
+test("the train is opened ready, in one call, so CI starts only once", async () => {
+  const calls = [];
+  const send = async (...call) => (calls.push(call), { number: 7 });
+  const members = [{ number: 5, head: HEAD, title: "x" }, { number: 6, head: HEAD, title: "y" }];
+  assert.deepEqual(await openTrain(send, "a/b", "vlak/1", members, "standard"), { number: 7 });
+  assert.deepEqual(calls, [["POST", "repos/a/b/pulls", { title: "chore: train #5 #6", head: "vlak/1", base: "main", body: trainBody(members, "standard"), draft: false }]]);
 });
 
 test("arguments: two to eight members, each once", () => {
