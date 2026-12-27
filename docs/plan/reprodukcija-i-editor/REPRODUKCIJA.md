@@ -12,17 +12,18 @@ Usklađeno 25. 12. 2026. sa spojenim radom (WEB `64428cb4`, SRV `03dd26e`): R-10
 
 **Gotovo kad:** Iz završnog teksta i iz trake dolazi se na točan trenutak; sve radi tipkovnicom i čitačem zaslona.
 
-Ukupno 7: ima 1, dio 4, nema 2, provjeriti 0.
+Ukupno 8: ima 1, dio 4, nema 3, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | R-17 | Pregled reprodukcije u 30 sekundi, 2 ili 10 minuta, isti za studenta i nastavnika | dio |  |  |  | Postoje 30 s, 1 i 3 min. | EF-44, R-13 |
+| 1 | R-17 | Pregled reprodukcije u 30 sekundi, 2 ili 10 minuta, isti za studenta i nastavnika | dio |  |  |  | 30 s, 2 i 10 min nude se svugdje i objema ulogama (web#3362); film od 3 min postoji. U izradi: ključni trenuci iz zapisa i njihovi titlovi (R-13). | EF-44, R-13 |
 | 2 | R-185 | Od pregleda do detalja: sužavanje, povezivanje i izvoz odabranog dijela | dio |  |  |  | Filtri, pretraga i povećanje trake postoje; nema povijesti pogleda ni izvoza odabira. |  |
 | 3 | R-33 | Klik na rečenicu u gotovom radu vodi na njezin nastanak | dio |  |  |  | Iz komentara na predanom radu otvara se nastanak odlomka (web#3057). Klik na rečenicu u gotovom tekstu ne postoji; rečenica se bira unutar reprodukcije. | EF-13 |
 | 4 | R-63 | Stanje se vidi prelaskom preko trake, a vježba obrane na kopiji ne dira predani rad | dio |  |  |  | Pretpregled na traci postoji; nema virtualne kopije rada za vježbu. |  |
 | 5 | R-42 | Sužavanje trenutka kad se odlomak promijenio u nekoliko koraka | nema |  |  |  | Samo u reprodukciji. |  |
 | 6 | R-43 | Prikaz rada bez odabranog umetka, jasno označen kao hipotetski | nema |  |  |  | Zapis ostaje netaknut. |  |
 | 7 | R-56 | Reprodukcija bez animacije, korak po korak, s najavom za čitač zaslona | ima |  |  |  |  |  |
+| 8 | R-13-SRV | Podaci za komentare i izjave među ključnim trenucima | nema | da | da |  | Danas stiže samo revizija niti komentara i zadnja izjava. |  |
 
 ## R2 · Priča o nastanku
 
@@ -36,7 +37,7 @@ Ukupno 14: ima 1, dio 6, nema 6, provjeriti 1.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | R-1 | Student i nastavnik prekidačem vide točno isti prikaz, uz poruku da skrivenih polja nema | dio |  | da |  | Postoji rečenica o istom prikazu i studentski pogled za rad uživo; nema prekidača na sažetku i reprodukciji. | GR-30, EF-1 |
 | 2 | R-23 | Nastanak rada kao čitljiv tekst i tablica, za čitač zaslona i ispis | ima |  |  |  | Ušlo 27. 12. (#3350): „Nastanak rada kao tekst i tablica” u reprodukciji, s ispisom, isto studentu i nastavniku. | R-85, R-105, R-64 |
-| 3 | R-32 | Na kraju svakog prikaza piše što zapis ne dokazuje i ne vidi | dio |  |  |  | Kratke napomene postoje; nema jedinstvenog odlomka granica na svakom prikazu i izvozu. | EF-2, EF-9, EF-79, EF-144, EF-187, EF-188, EF-247, R-2, R-40 |
+| 3 | R-32 | Na kraju svakog prikaza piše što zapis ne dokazuje i ne vidi | dio |  |  |  | Zajednički odjeljak postoji u reprodukciji, sažecima i ispisu, dopunjen u web#3359. Ostaje: prikaz snimki iz Word dodatka nema odjeljak. | EF-2, EF-9, EF-79, EF-144, EF-187, EF-188, EF-247, R-2, R-40 |
 | 4 | R-53 | Svaka tvrdnja sažetka ima poveznicu na trenutak u reprodukciji; bez nje se ne prikazuje | dio |  |  |  | Poveznice imaju sesije i važna mjesta, ne svaka tvrdnja. | EF-18, R-176, R-149, R-182, R-192 |
 | 5 | R-7 | Svako poglavlje ima svoju traku i otvara se njegova reprodukcija, vidi se redoslijed nastanka | dio | da |  |  | Postoje reprodukcija odlomka i trake po sesijama; nema traka po poglavljima. U obliku: os su promjene, ne vrijeme. | R-75, R-91, R-100, R-101, R-86 |
 | 6 | R-16 | Nekoliko ključnih trenutaka nastanka rada, svaki s poveznicom u reprodukciju | dio | da |  |  | Važna mjesta pokrivaju lijepljenja, prijenose, uvoze i praznine; nema revizija, navoda i predaje. | R-95, R-183 |
