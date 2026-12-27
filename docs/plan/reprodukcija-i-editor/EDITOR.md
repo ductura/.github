@@ -289,7 +289,7 @@ Ukupno 47: ima 10, dio 14, nema 23, provjeriti 0.
 | 40 | IDE-F8 | Grafovi i tablice iz podataka, s izvozom slike | ima |  |  |  | Izgrađeno: stupčasti i linijski graf kao slika u radu. |  |
 | 41 | IDE-F11 | Datoteke uz rad kao prilozi | ima |  | da |  | Izgrađeno; ograničenje veličine koje postavlja fakultet nije provjereno. |  |
 | 42 | IDE-B7 | Slike se smanjuju pri dodavanju i učitavaju po potrebi | ima |  |  |  | Smanjivanje i učitavanje kad se slika približi mjestu čitanja potvrđeni su u kodu. Dorada: SL-2 i SL-3. |  |
-| 43 | SL-1 | Brojač prostora za slike: „iskorišteno 12 od 100 MB” | nema |  |  |  | Danas se granica od 100 MB i 200 slika po radu vidi tek kad se dosegne. Izrada nakon što Daniel odobri izgled. |  |
+| 43 | SL-1 | Brojač prostora za slike: „iskorišteno 12 od 100 MB” | nema |  |  |  | Danas se granica od 100 MB i 200 slika po radu vidi tek kad se dosegne. Izgled odobren 27. 12. 2026.: uzorci `uzorci/SL-1-*.jpg`. Poslužitelj prvo daje zbroj bajtova i broj slika po radu (nova ruta). |  |
 | 44 | SL-2 | Jače sažimanje slika pri dodavanju, bez vidljivog gubitka | dio |  |  | IDE-B7 | Slike PNG i JPEG do 5 MB i 2000 točaka danas prolaze nesmanjene. Snimke zaslona i grafovi ostaju oštri. Uz to se uklanja lokacija i iz slika koje prolaze nesmanjene. |  |
 | 45 | SL-3 | Manja inačica slike za čitanje na ekranu i pamćenje u pregledniku | nema | da | da | SL-2 | Izvornik ostaje za ispis i izvoz. Ista slika ne preuzima se dvaput. Novo na poslužitelju ide na novu rutu. |  |
 | 46 | SL-4 | Manje slike u izvezenom Wordu i PDF-u | nema | da | da | SL-2 | Slika se u datoteku stavlja u veličini u kojoj se tiska. Predana datoteka i njezin otisak se ne mijenjaju. |  |
