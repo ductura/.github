@@ -4,6 +4,8 @@ Prilog planu [PLAN-REPRODUKCIJA-I-EDITOR.md](../PLAN-REPRODUKCIJA-I-EDITOR.md). 
 
 Usklađeno 25. 12. 2026. sa spojenim radom (WEB `64428cb4`, SRV `03dd26e`): R-10, R-29, R-33, R-37, R-61, R-74, R-79, R-104, R-179 i R-189. Ostale stavke nose stanje od 24. 12.
 
+Usklađeno 27. 12. 2026. čitanjem koda (WEB `a289c64d`, SRV `499e7e49`): sve stavke koje su bile „nema”. Prije dodjele stavke provjeriti oznaku zadatka u kodu, jer popis može kasniti.
+
 „Srv”: treba promjena poslužitelja. „Krit.”: dira prijavu, prava, bazu, zapis ili predaju, pa treba neovisni pregled. „Uključuje”: ideje iz drugih popisa koje su ovdje spojene; prije izvedbe pročitati i njihov izvorni tekst u `registar.jsonl`. Redoslijed je preporuka: prvo ono što je već djelomično napravljeno. Obvezne su samo ovisnosti.
 
 ## R1 · Kretanje i prikaz reprodukcije
@@ -12,16 +14,16 @@ Usklađeno 25. 12. 2026. sa spojenim radom (WEB `64428cb4`, SRV `03dd26e`): R-10
 
 **Gotovo kad:** Iz završnog teksta i iz trake dolazi se na točan trenutak; sve radi tipkovnicom i čitačem zaslona.
 
-Ukupno 8: ima 3, dio 3, nema 2, provjeriti 0.
+Ukupno 8: ima 5, dio 3, nema 0, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | R-17 | Pregled reprodukcije u 30 sekundi, 2 ili 10 minuta, isti za studenta i nastavnika | ima |  |  |  | 30 s, 2 i 10 min nude se svugdje i objema ulogama (web#3362); film od 3 min ima ključne trenutke, komentare i izjave s titlovima (web#3365, web#3404). | EF-44, R-13 |
 | 2 | R-185 | Od pregleda do detalja: sužavanje, povezivanje i izvoz odabranog dijela | dio |  |  |  | Filtri, pretraga i povećanje trake postoje; nema povijesti pogleda ni izvoza odabira. |  |
-| 3 | R-33 | Klik na rečenicu u gotovom radu vodi na njezin nastanak | dio |  |  |  | Iz komentara na predanom radu otvara se nastanak odlomka (web#3057). Klik na rečenicu u gotovom tekstu ne postoji; rečenica se bira unutar reprodukcije. | EF-13 |
+| 3 | R-33 | Klik na rečenicu u gotovom radu vodi na njezin nastanak | ima |  |  |  | Rečenica se u reprodukciji bira iz gotovog rada i vodi na svoj nastanak. | EF-13 |
 | 4 | R-63 | Stanje se vidi prelaskom preko trake, a vježba obrane na kopiji ne dira predani rad | dio |  |  |  | Pretpregled na traci postoji; nema virtualne kopije rada za vježbu. |  |
-| 5 | R-42 | Sužavanje trenutka kad se odlomak promijenio u nekoliko koraka | nema |  |  |  | Samo u reprodukciji. |  |
-| 6 | R-43 | Prikaz rada bez odabranog umetka, jasno označen kao hipotetski | nema |  |  |  | Zapis ostaje netaknut. |  |
+| 5 | R-42 | Sužavanje trenutka kad se odlomak promijenio u nekoliko koraka | dio |  |  |  | Sužavanje u koracima postoji u prozoru odlomka od web#3116. Prijedlog dorade: dva označena mjesta, skok na sredinu i nalaz s tekstom prije i poslije. |  |
+| 6 | R-43 | Prikaz rada bez odabranog umetka, jasno označen kao hipotetski | ima |  |  |  | Zamišljen prikaz bez umetka postoji u prozoru odlomka od web#3116. Prijedlog dorade: prikaz na samom listu. |  |
 | 7 | R-56 | Reprodukcija bez animacije, korak po korak, s najavom za čitač zaslona | ima |  |  |  |  |  |
 | 8 | R-13-SRV | Podaci za komentare i izjave među ključnim trenucima | ima | da | da |  | Mjesta komentara i povijest izjava dolaze s reprodukcijom (srv#2118). |  |
 
@@ -31,24 +33,24 @@ Ukupno 8: ima 3, dio 3, nema 2, provjeriti 0.
 
 **Gotovo kad:** Svaka rečenica sažetka ima poveznicu na trenutak u reprodukciji; na kraju piše što zapis ne dokazuje.
 
-Ukupno 14: ima 2, dio 5, nema 6, provjeriti 1.
+Ukupno 14: ima 8, dio 4, nema 1, provjeriti 1.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | R-1 | Student i nastavnik prekidačem vide točno isti prikaz, uz poruku da skrivenih polja nema | dio |  | da |  | Postoji rečenica o istom prikazu i studentski pogled za rad uživo; nema prekidača na sažetku i reprodukciji. | GR-30, EF-1 |
 | 2 | R-23 | Nastanak rada kao čitljiv tekst i tablica, za čitač zaslona i ispis | ima |  |  |  | Ušlo 27. 12. (#3350): „Nastanak rada kao tekst i tablica” u reprodukciji, s ispisom, isto studentu i nastavniku. | R-85, R-105, R-64 |
-| 3 | R-32 | Na kraju svakog prikaza piše što zapis ne dokazuje i ne vidi | dio |  |  |  | Zajednički odjeljak postoji u reprodukciji, sažecima i ispisu, dopunjen u web#3359. Ostaje: prikaz snimki iz Word dodatka nema odjeljak. | EF-2, EF-9, EF-79, EF-144, EF-187, EF-188, EF-247, R-2, R-40 |
+| 3 | R-32 | Na kraju svakog prikaza piše što zapis ne dokazuje i ne vidi | ima |  |  |  | Odjeljak postoji u reprodukciji, sažecima i ispisu (web#3359) te uz prikaz snimki iz dodatka za Word (web#3422). | EF-2, EF-9, EF-79, EF-144, EF-187, EF-188, EF-247, R-2, R-40 |
 | 4 | R-53 | Svaka tvrdnja sažetka ima poveznicu na trenutak u reprodukciji; bez nje se ne prikazuje | ima |  |  |  | Svaka tvrdnja na stranici nastavnika i studenta vodi do svojeg mjesta u reprodukciji ili prikazu (web#3377, web#3395). | EF-18, R-176, R-149, R-182, R-192 |
 | 5 | R-7 | Svako poglavlje ima svoju traku i otvara se njegova reprodukcija, vidi se redoslijed nastanka | dio | da |  |  | Postoje reprodukcija odlomka i trake po sesijama; nema traka po poglavljima. U obliku: os su promjene, ne vrijeme. | R-75, R-91, R-100, R-101, R-86 |
 | 6 | R-16 | Nekoliko ključnih trenutaka nastanka rada, svaki s poveznicom u reprodukciju | dio | da |  |  | Važna mjesta pokrivaju lijepljenja, prijenose, uvoze i praznine; nema revizija, navoda i predaje. | R-95, R-183 |
 | 7 | OC-49 | Sažetak nastanka rada uz rubriku | dio | da |  |  | sažetak procesa postoji; nedostaje prikaz uz rubriku s verzijama, komentarima i izjavom |  |
 | 8 | R-201 | Redoslijed i grupiranje studenta ostaju, a izvedeni prikazi jasno su označeni | provjeriti |  |  |  | Nije utvrđeno: redoslijed zapisa se čuva, ali nema zasebne oznake izvedenih prikaza. |  |
 | 9 | R-24 | Na mobitelu priča, ključni trenuci i izjava na jednom zaslonu, detalji na dodir | nema |  |  |  | Pregled rada radi na mobitelu, ali nema sažetog prikaza samo bitnog. |  |
-| 10 | R-44 | Po poglavlju se vidi koliko je sesija i promjena na njemu radilo | nema | da |  |  | U obliku: broj sesija i promjena po poglavlju, minute samo kao trajanje sesije; bez ocjene i poretka. |  |
-| 11 | R-52 | Student može uz sesiju zapisati što radi, a to se vidi u reprodukciji | nema | da |  |  | Sesija pisanja s ciljem riječi ostaje samo na uređaju i nije u reprodukciji. Dobrovoljno, neocjenjivano. | R-128 |
-| 12 | R-84 | Student sam označi fazu rada (plan, pisanje, dorada) i ona se vidi uz sesije | nema | da |  |  | U obliku: student bira fazu; automatsko zaključivanje faze je procjena o osobi i ovisi o otvorenoj odluci (plan §13 t. 1). |  |
-| 13 | R-54 | Samo promjene koje su dovele do predanog teksta, odbačeno posebno | nema | da |  |  | Samo u reprodukciji. |  |
-| 14 | R-116 | Po poglavlju se vidi koliko je napisanog ostalo do predaje | nema | da |  |  | U obliku: bez ljestvice i bez riječi rizik; međustanja samo u reprodukciji. |  |
+| 10 | R-44 | Po poglavlju se vidi koliko je sesija i promjena na njemu radilo | ima | da |  |  | Broj sesija i promjena po poglavlju, bez ocjene i poretka. |  |
+| 11 | R-52 | Student može uz sesiju zapisati što radi, a to se vidi u reprodukciji | ima | da |  |  | Student uz sesiju dobrovoljno zapisuje bilješku i vidi se u reprodukciji. | R-128 |
+| 12 | R-84 | Student sam označi fazu rada (plan, pisanje, dorada) i ona se vidi uz sesije | ima | da |  |  | Student sam bira plan, pisanje ili doradu uz sesiju; ništa se ne zaključuje automatski. |  |
+| 13 | R-54 | Samo promjene koje su dovele do predanog teksta, odbačeno posebno | ima | da |  |  | Dva izbora u reprodukciji: samo promjene čiji tekst stoji u radu i samo odbačene. |  |
+| 14 | R-116 | Po poglavlju se vidi koliko je napisanog ostalo do predaje | ima | da |  |  | Uz poglavlje piše koliki je udio napisanog ostao u radu. |  |
 
 ## R3 · Događaji i slojevi
 
@@ -56,7 +58,7 @@ Ukupno 14: ima 2, dio 5, nema 6, provjeriti 1.
 
 **Gotovo kad:** Prije i poslije svake promjene slaže se s točnom obnovom rada; izvorni zapis se ne mijenja.
 
-Ukupno 10: ima 3, dio 4, nema 3, provjeriti 0.
+Ukupno 10: ima 4, dio 6, nema 0, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -66,9 +68,9 @@ Ukupno 10: ima 3, dio 4, nema 3, provjeriti 0.
 | 4 | R-97 | Svaki prijedlog ima stanje: predložen, prihvaćen, odbijen, povučen, ugrađen | dio | da |  |  | Prijedlozi nastavnika imaju prihvat i odbijanje; nema jedinstvenog stanja za AI, komentar i doradu. | EF-131, EF-133, EF-279, OC-211 |
 | 5 | R-37 | Dvije sesije poravnate po poglavljima s istaknutim razlikama | ima | da |  |  | Usporedba stanja na kraju dviju sesija po poglavljima (web#3011). Međustanja samo u reprodukciji (pravilo 7). | R-92 |
 | 6 | TEH-51 | Uvezeni element je označen, a vidi se što je dorađeno u aplikaciji | dio | da | da |  | uvoz ostaje zabilježen u evidenciji; prikaz po elementu ne postoji; u obliku bez tvrdnje o autorstvu |  |
-| 7 | R-74 | Slojevi teksta, navoda, izjave, komentara i objašnjenja pale se i gase u reprodukciji | nema | da |  |  | Danas samo legenda oznaka na traci; zapis se ne mijenja. Od R-170 postoji broj promjena koje filtri izostavljaju i razlog (web#2999). | R-80, R-102, R-170 |
-| 8 | R-126 | Student može označiti vrstu dorade (sitna, preformulacija, promjena smisla) | nema | da |  |  | U obliku: student označava sam; automatsko razvrstavanje bila bi analiza procesa. | EF-37, EF-62, EF-179, EF-186, EF-216 |
-| 9 | R-150 | Za odlomak se vidi na čemu se temelji i što o njemu ovisi, uz upozorenje na prekinutu vezu | nema | da |  |  |  |  |
+| 7 | R-74 | Slojevi teksta, navoda, izjave, komentara i objašnjenja pale se i gase u reprodukciji | dio | da |  |  | Promjene se u reprodukciji filtriraju po vrsti, uz broj izostavljenih (web#2999). Ostaje: zasebni slojevi za navode, komentare i izjavu. | R-80, R-102, R-170 |
+| 8 | R-126 | Student može označiti vrstu dorade (sitna, preformulacija, promjena smisla) | ima | da |  |  | Student sam označava vrstu dorade uz promjenu; ne zaključuje se iz razlike. | EF-37, EF-62, EF-179, EF-186, EF-216 |
+| 9 | R-150 | Za odlomak se vidi na čemu se temelji i što o njemu ovisi, uz upozorenje na prekinutu vezu | dio | da |  |  | Izravna upućivanja na odlomak i iz njega, uz upozorenje na prekinutu vezu, postoje. Ostaje: izvori, bilješke i komentari na kojima se odlomak temelji. |  |
 | 10 | R-41 | Svaka promjena pokazuje što je točno dodano i obrisano | ima |  |  |  | Promjene navoda i izjave kao zasebni događaji pripadaju R-74. |  |
 
 ## R4 · Obrisani tekst, verzije i grane
@@ -106,7 +108,7 @@ Ukupno 3: ima 0, dio 2, nema 1, provjeriti 0.
 
 **Gotovo kad:** Nit od komentara do dorade otvara točna mjesta; student vidi kad ga netko prati uživo.
 
-Ukupno 9: ima 2, dio 4, nema 3, provjeriti 0.
+Ukupno 9: ima 2, dio 5, nema 2, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -115,7 +117,7 @@ Ukupno 9: ima 2, dio 4, nema 3, provjeriti 0.
 | 3 | R-22 | Nastavnik prati pisanje uživo, student to vidi, a poslije se reproducira | dio | da | da |  | Praćenje i reprodukcija postoje; nije nađena oznaka studentu da ga netko upravo gleda. | EF-28 |
 | 4 | OC-50 | Od kriterija do odlomka i njegove povijesti | dio | da |  |  | odlomci po kriteriju samo na poslužitelju; nema zaslona ni povijesti odlomka |  |
 | 5 | R-193 | Mentor planira intervencije s razlogom i ostavlja izvještaj zamjeni | nema | da | da |  | Postoji primopredaja mentorstva, ne plan intervencija. Privatne bilješke: D-130. |  |
-| 6 | R-38 | Student jednim klikom javlja mentoru da je zapeo | nema | da |  |  | SUKOB: praćenje dugog stajanja je mjerenje stanki (pravilo 4) i upozorenje o studentu. U obliku: student sam šalje poruku. |  |
+| 6 | R-38 | Student jednim klikom javlja mentoru da je zapeo | dio | da |  |  | Student iz uređivača šalje mentoru pitanje da je zapeo, uz pregled prije slanja. Ne šalje se jednim klikom ni automatski. |  |
 | 7 | EF-172 | Nastavnik postavi pitanje uz točan trenutak reprodukcije rada | nema | da | da |  | student vidi isto pitanje | EF-174 |
 | 8 | R-34 | Komentar ostaje uz svoj odlomak i kad se tekst pomakne | ima |  | da |  |  |  |
 | 9 | OC-59 | Reprodukcija nastanka odlomka dok nastavnik ocjenjuje | ima |  |  |  | služi razgovoru, ne oznaci sumnje ni automatskoj ocjeni (pravilo 7) |  |
@@ -146,7 +148,7 @@ Ukupno 9: ima 0, dio 7, nema 2, provjeriti 0.
 
 **Gotovo kad:** Neovisan program potvrđuje izvezeni paket; promijenjen bajt se otkriva.
 
-Ukupno 20: ima 2, dio 9, nema 9, provjeriti 0.
+Ukupno 20: ima 3, dio 9, nema 8, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -159,7 +161,7 @@ Ukupno 20: ima 2, dio 9, nema 9, provjeriti 0.
 | 7 | TEH-135 | QR kod na potvrdi i ispisanom crtežu vodi na provjeru verzije | dio | da | da |  | QR na potvrdi predaje i javna provjera postoje; na crtežu ne |  |
 | 8 | OC-83 | Izvoz zapisa ocjene: verzija, rubrika, bodovi, komentari i izjava | dio | da | da |  | provjerljivi paket i izvozi postoje; rubrika i ocjena nisu u njemu (pravilo 5 i granice D-135 provjeriti) |  |
 | 9 | OC-248 | Fakultet može otići s rubrikama, ocjenama i komentarima u otvorenom obliku | dio | da | da |  | Ugovor i operaterske rute postoje; predaja paketa (P03) nije napravljena; zaslona nema | OC-416 |
-| 10 | R-35 | Fakultet vidi devet provjera kvalitete zapisa u dokumentaciji i izvozu | nema | da | da |  |  |  |
+| 10 | R-35 | Fakultet vidi devet provjera kvalitete zapisa u dokumentaciji i izvozu | ima | da | da |  | Devet provjera kvalitete zapisa piše u izvozu. |  |
 | 11 | R-59 | Arhivski paket rada po knjižničarskom standardu s provjerom cjelovitosti | nema | da | da |  |  | EF-175, EF-280, EF-281, EF-283 |
 | 12 | R-94 | Iz svakog mjesta predane datoteke ovlaštena osoba otvara njegov nastanak | nema | da | da |  | Javna kopija bez karte; vezano uz otisak datoteke. | R-151 |
 | 13 | R-26 | Fakultet može preuzeti događaje kolegija u standardnom obliku, bez teksta rada | nema | da | da |  |  |  |
@@ -177,7 +179,7 @@ Ukupno 20: ima 2, dio 9, nema 9, provjeriti 0.
 
 **Gotovo kad:** Skup oglednih zapisa (pošten, diktiran, grupni, tehnički, bez mreže) prolazi pri svakom izdanju.
 
-Ukupno 29: ima 8, dio 17, nema 3, provjeriti 1.
+Ukupno 29: ima 8, dio 18, nema 2, provjeriti 1.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -208,7 +210,7 @@ Ukupno 29: ima 8, dio 17, nema 3, provjeriti 1.
 | 25 | OC-84 | Student vidi tko je i kada otvorio njegov rad | ima | da | da |  |  | GR-29 |
 | 26 | OC-247 | Ocjene imaju sigurnosnu kopiju i provjerenu obnovu | ima |  | da |  | Noćna kopija i CI test povrata (docs/pogon/backup.md); proba na produkciji nije utvrdiva iz koda |  |
 | 27 | OS-1 | Nakon odbijenog slanja student zadržava tekst i nastavlja, a prekid se vidi u reprodukciji | nema | da | da |  | U tijeku: oznaka na poslužitelju, prikaz u reprodukciji (slika prijedloga prvo Danielu), polje u reprodukciji, zatim izbor „zadrži moj tekst” u uređivaču. |  |
-| 28 | OS-2 | Sažetak procesa i potvrda predaje pokazuju isti prekid kao reprodukcija | nema | da | da | OS-1 | Rok: prije početka nastave. |  |
+| 28 | OS-2 | Sažetak procesa i potvrda predaje pokazuju isti prekid kao reprodukcija | dio | da | da | OS-1 | Potvrda predaje i sažetak na poslužitelju nose isti prekid kao reprodukcija (srv#2131, srv#2133), web ga prihvaća (web#3396). Ostaje usklađen izgled u sažetku. |  |
 | 29 | OS-3 | Isti oporavak slanja u prezentacijama i tablicama | nema |  | da | OS-1 | Nakon OS-1. |  |
 
 ## R10 · Reprodukcija grupnog i tehničkog rada
@@ -231,7 +233,7 @@ Ukupno 3: ima 0, dio 2, nema 1, provjeriti 0.
 
 **Gotovo kad:** Nijedna činjenica nije ocjena ni sumnja; student može objasniti prije predaje, a nastavnik to vidi prvi put zajedno s činjenicom.
 
-Ukupno 18: ima 1, dio 11, nema 6, provjeriti 0.
+Ukupno 18: ima 4, dio 12, nema 2, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -246,10 +248,10 @@ Ukupno 18: ima 1, dio 11, nema 6, provjeriti 0.
 | 9 | R-168 | Promjena pravila prolazi obrazloženje, odobrenje, obavijest i vidljivo povlačenje | dio | da | da |  | Fakultet uređuje pragove; nema toka odobrenja i povlačenja. | EF-20, EF-115, R-195, R-180 |
 | 10 | OC-54 | Nastavnik uz kriterij sam označi mjesto za razgovor | dio | da | da |  | u obliku: ručna oznaka; automatski znak s razlozima krši pravila 2 i 13; dodavanje u razgovor postoji, veza s kriterijem ne |  |
 | 11 | OC-55 | Studentovo objašnjenje uz mjesto za razgovor i zatvaranje s razlogom | dio | da |  |  | objašnjenja postoje; nedostaje zatvaranje s razlogom i provjera greške sustava; bez 'znaka' |  |
-| 12 | R-119 | Uz istaknutu činjenicu stoje moguća poštena objašnjenja i pitanja za razgovor, bez bodova | nema |  |  |  | U obliku: bez stupca nedopušteno i bez zbrajanja. | EF-22, R-120, R-159, R-157 |
-| 13 | R-124 | Uz pauze i ritam piše da su uobičajeni i da iz njih ništa ne slijedi | nema |  | da |  | u obliku: opis i pošteno objašnjenje, bez praga i oznake (D-319 od 8. 12. 2026.) |  |
-| 14 | R-130 | Kad zapisa nema dovoljno, sustav to kaže s razlogom i ne ističe ništa | nema | da |  |  |  | EF-21, R-177 |
+| 12 | R-119 | Uz istaknutu činjenicu stoje moguća poštena objašnjenja i pitanja za razgovor, bez bodova | ima |  |  |  | Uz istaknutu činjenicu stoje moguća objašnjenja i pitanja za razgovor, istim riječima studentu i nastavniku. | EF-22, R-120, R-159, R-157 |
+| 13 | R-124 | Uz pauze i ritam piše da su uobičajeni i da iz njih ništa ne slijedi | ima |  | da |  | Uz pauze i ritam piše da su uobičajeni i da nisu dokaz. |  |
+| 14 | R-130 | Kad zapisa nema dovoljno, sustav to kaže s razlogom i ne ističe ništa | ima | da |  |  | Zapis bez sadržaja zasebno je stanje s razlogom. | EF-21, R-177 |
 | 15 | EF-217 | Nastavnik bira što se zbraja, a student taj izbor vidi | nema | da | da |  | u obliku: izbor smije samo suziti ono što je student potvrdio (pravilo 14) | R-200 |
-| 16 | EF-232 | Student kroz kolegije prati vlastite revizije, dijeli samo uz svoj pristanak | nema | da | da |  | u obliku: iz verzija, vidi ga samo student; bez mjera vremena | R-181 |
+| 16 | EF-232 | Student kroz kolegije prati vlastite revizije, dijeli samo uz svoj pristanak | dio | da | da |  | Student u „Moje brojke” vidi vlastite verzije po radu. Ostaje dijeljenje uz pristanak. | R-181 |
 | 17 | TEH-52 | Isti nacrt, tablica ili formula u dva rada prikazani kao činjenica s izjavom | nema | da | da |  | u obliku: samo činjenica ovlaštenom nastavniku, bez oznake sumnje, rangiranja i presude (PRODUCT §5.2); potrebna odluka o pravima |  |
 | 18 | GR-112 | Student uz zapis doda bilješku da je radio na terenu ili izvan aplikacije | ima | da | da |  | Dopune i osporavanja događaja, zapis ostaje nepromijenjen; za zajednički rad nije provjereno vide li ih drugi članovi |  |
