@@ -73,22 +73,22 @@ Ukupno 27: ima 6, dio 14, nema 6, provjeriti 1.
 
 **Gotovo kad:** Svaka ponuđena naredba radi, ima jedan naziv svugdje i dostupna je tipkovnicom.
 
-Ukupno 41: ima 6, dio 23, nema 11, provjeriti 1.
+Ukupno 41: ima 8, dio 21, nema 11, provjeriti 1.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | ED-POB-01 | Izbornik uz odabrano nudi radnje koje odgovaraju onome što je odabrano | dio |  |  |  | Od 26. 12. (#3319) radnje ovise o odabranom. Ostaje: u naslovu nema podebljanog, kurziva, navoda ni Odloži, a na 390 px redak s poveznicom klizi vodoravno. |  |
 | 2 | ED-POB-03 | Brži odabir rečenice, odlomka i bloka mišem i tipkovnicom | dio |  |  | ED-OGL-23 | Postoji samo preko „Više” i plusa. Nema Ctrl+klik rečenice, širenja tipkama ni Esc za blok. |  |
-| 3 | ED-POB-04 | Pronalaženje naredbi i prečaca, skok na poglavlje i oznaka trenutnog poglavlja | dio |  |  |  | Pretraga po dijelu naziva i oznaka poglavlja postoje; sinonimi rade u „/” izborniku. Nedostaje pretraga u popisu prečaca, Ctrl+Shift+V u popisu i sinonimi u paleti. | NAR-3, IDE-P2, IDE-R18 |
+| 3 | ED-POB-04 | Pronalaženje naredbi i prečaca, skok na poglavlje i oznaka trenutnog poglavlja | ima |  |  |  | Sinonimi u paleti i kosoj naredbi, pretraga popisa prečaca, Ctrl+Shift+V i skok na poglavlje rade (web#3363). | NAR-3, IDE-P2, IDE-R18 |
 | 4 | ED-POB-11 | Pomoć pri lijepljenju: spajanje redaka iz PDF-a, obični tekst, dojava uklonjenih stilova | dio |  | da |  | Spajanje redaka postoji. Nedostaju „Zalijepi kao običan tekst” i dojava o uklonjenim stilovima. |  |
 | 5 | ED-POB-12 | Desni klik nudi popravak nalaza, obično lijepljenje, izvor i pitanje nastavniku | dio |  |  | ED-STU-08, ED-POB-11 | Od 26. 12. (#3319) dio radnji na desni klik. Obično lijepljenje ostaje uputa na Ctrl+Shift+V jer bi inače tražilo promjenu zapisa rada. |  |
 | 6 | ED-POB-37 | Lijepljenje iz Docsa, Worda i weba čuva navode i bilješke | dio |  | da | ED-POB-11 | Čuvaju se popisi i razine; navodi i fusnote ne. | EF-49 |
-| 7 | ED-POB-76 | Svaka radnja dostupna i na listu i u prozoru | dio |  |  | ED-POB-01 | Paleta preuzima radnje trake; nema zajedničkog popisa s oba puta ni testa koji pada. |  |
-| 8 | ED-POB-94 | Naslovi, potpisi i opisi uređuju se klikom ondje gdje stoje | dio |  |  | ED-POB-64, ED-POB-76 | Potpis se upisuje pri umetanju; na listu nema polja za uređivanje natpisa tablice, slike i koda. |  |
+| 7 | ED-POB-76 | Svaka radnja dostupna i na listu i u prozoru | dio |  |  | ED-POB-01 | Zajednički popis i test postoje (web#3361); radnje s jednim putem upisane su kao nedostatak. U izradi: drugi put za te radnje. |  |
+| 8 | ED-POB-94 | Naslovi, potpisi i opisi uređuju se klikom ondje gdje stoje | dio |  |  | ED-POB-64, ED-POB-76 | Izvor slike upisuje se na listu, polje nema okvir (web#3358). Ostaje: opis slike za čitač zaslona i ulaz tipkovnicom, sada u prozoru „Naslov i izvor”. |  |
 | 9 | ED-POB-96 | Fusnota, navod, poveznica i referenca mijenjaju se u prozorčiću uz mjesto | dio |  |  | ED-POB-02, ED-POB-76 | Već radi: tekst fusnote, stranica navoda i „citirano prema”, adresa poveznice. Nedostaje: zamjena izvora navoda i cilja reference. |  |
 | 10 | ED-POB-98 | Klik na sadržaj, popise ili grafikon nudi njihove postavke na mjestu | dio |  |  | ED-POB-67, ED-POB-78 | Postoji: premještanje poglavlja, kopiranje sadržaja, „Uredi tablicu”. Nema dubine sadržaja, vrste grafikona ni „Osvježi”. |  |
 | 11 | ED-POB-99 | „Pretvori u”: odlomak, naslov, popis, citat, okvir i tablica bez gubitka teksta | dio |  | da | ED-POB-77 | Postoji promjena vrste odlomka, u blok-citat i u fusnotu; nema tekst u tablicu i natrag ni upozorenja što se gubi. |  |
-| 12 | ED-POB-104 | Traženje alata razumije nazive iz Worda i LibreOfficea i pokaže gdje je alat | dio |  |  | ED-POB-04, ED-POB-76 | Sinonimi postoje samo u kosoj naredbi; nema engleskih naziva iz Worda, paleta ih nema, ne pokazuje mjesto na listu. |  |
+| 12 | ED-POB-104 | Traženje alata razumije nazive iz Worda i LibreOfficea i pokaže gdje je alat | ima |  |  | ED-POB-04, ED-POB-76 | Nazivi iz Worda i LibreOfficea u paleti i kosoj naredbi (web#3363); mjesto se pokazuje kao skupina u „Svi alati”. |  |
 | 13 | NAR-1 | Sve ponuđene naredbe stvarno rade ili ih nema | ima |  |  |  | Ušlo 27. 12. (#3334): gumb mjesta za tablicu i sliku; ostalo je već bilo u kodu. |  |
 | 14 | NAR-2 | Uz naredbu se vide prečac i razlog zašto nije dostupna | dio |  |  |  | Nedavne naredbe na vrhu rade; prečac i razlog su i dalje skriveni. |  |
 | 15 | NAR-5 | Desni klik nudi radnje za ono na što se kliknulo | dio |  |  |  | Postoje izbornik za tekst i grafikon na tablici; nema za sliku, navod, fusnotu, naslov i retke tablice. |  |
@@ -177,7 +177,7 @@ Ukupno 61: ima 10, dio 25, nema 26, provjeriti 0.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | ED-POB-28 | Izvještaj uvoza po zapisu s popravkom i spajanje duplikata | dio |  |  | ED-POB-26, ED-POB-27 | Samo broj uvezenih, duplikata i nepotpunih; duplikat po naslovu i godini, bez DOI-ja i spajanja. |  |
 | 2 | ED-POB-106 | Novi izvor odmah stoji na svom mjestu u popisu, a nenavedeni je označen | ima |  |  | ED-POB-105 | Ušlo (#2954, #3356): mjesto, oznaka i izbor nenavedenih izvora pri izvozu. Prije objave weba poslužitelj mora biti barem 1.497.0; s pravim poslužiteljem još nije isprobano. |  |
-| 3 | ED-POB-109 | PDF povučen na literaturu postaje izvor s priloženom datotekom | dio |  |  | ED-POB-105 | Postoji dohvat po upisu i čitač PDF-a; nema ispuštanja PDF-a ni traženja DOI-ja ili naslova u njemu. |  |
+| 3 | ED-POB-109 | PDF povučen na literaturu postaje izvor s priloženom datotekom | dio |  |  | ED-POB-105 | PDF se ispušta bilo gdje na literaturu i postaje izvor (web#3364). Ostaje: trajan prilog uz izvor (poslužitelj ili spremanje na uređaju). |  |
 | 4 | ED-POB-110 | Cijeli popis literature uveze se odjednom i poveže s navodima | dio |  | da | ED-POB-105, ED-POB-28 | Ušlo (#3308, #3318): zalijepljeni popis prepoznaje i brojčane, skraćene i narativne navode. Narativni se navod samo pokazuje, bez povezivanja. Popis iz uvezenog Worda treba provjeriti. |  |
 | 5 | OC-347 | Student traži hrvatsku literaturu (Hrčak, CROSBI) iz uređivača | dio |  |  |  | postoje poveznice koje otvaraju vanjsku pretragu; nema rezultata unutar zadatka |  |
 | 6 | OC-349 | Uvoz literature, dvostruki unosi i stil citiranja na jednom mjestu | dio |  |  |  | Uvoz, stil i oznaka mogućeg duplikata postoje; spajanje duplikata bez gubitka citata nedostaje (ED-POB-28) |  |
@@ -438,7 +438,7 @@ Ukupno 47: ima 6, dio 14, nema 27, provjeriti 0.
 
 **Gotovo kad:** Premještanje poglavlja ne pokvari nijedno upućivanje; pokvareno se odmah javi.
 
-Ukupno 33: ima 2, dio 17, nema 14, provjeriti 0.
+Ukupno 34: ima 2, dio 17, nema 15, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -466,7 +466,7 @@ Ukupno 33: ima 2, dio 17, nema 14, provjeriti 0.
 | 22 | TEH-146 | PDF s klikabilnim popisima i provjera slomljenih poveznica prije predaje | dio | da |  |  | slomljena uputa vidi se u izvozu; klikabilnost PDF-a nije provjerena; nema provjere vanjskih poveznica |  |
 | 23 | ED-POB-13 | Povlačenje poglavlja i blokova mišem ili tipkama | nema |  | da |  | Tipke Alt+Shift+strelice za poglavlja već rade. Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Karta rada. |  |
 | 24 | ED-POB-38-SRV | Word izvoz fusnota s oblikovanjem i navodima | ima | da | da | ED-FAK-01-SRV, ED-POB-26-SRV |  |  |
-| 25 | ED-POB-38 | Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti | nema |  | da | ED-FAK-07-PSEUDOKOD, ED-FAK-08-NUMERACIJA, ED-FAK-10-RTL-JEZICI, ED-POB-29, ED-POB-38-SRV | Poslužitelj to već prima (FootnoteNodeV4.content); nedostaje web. |  |
+| 25 | ED-POB-38 | Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti | nema |  | da | ED-FAK-07-PSEUDOKOD, ED-FAK-08-NUMERACIJA, ED-FAK-10-RTL-JEZICI, ED-POB-29, ED-POB-38-SRV | U izradi u tri dijela: web čita i prikazuje (web#3366), zatim piše kurziv, podebljano i poveznicu tek nakon objave prvog dijela, zatim navod iz popisa. Indeks i eksponent čekaju ED-POB-182-SRV. |  |
 | 26 | ED-POB-135 | Sortiranje odlomaka i stavki popisa | nema |  | da | ED-POB-76 |  |  |
 | 27 | TEH-7 | Popis oznaka nastaje sam iz formula i pazi na dosljednost oznaka | ima |  |  |  | Ušlo 26. 12. (#3304). |  |
 | 28 | IDE-V8 | Umanjena karta dugog rada sa strane | nema |  |  |  | Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Karta rada: zaseban ekran, a ne traka sa strane. Odobrio Daniel 26. 12. 2026. Vrijedi naziv stavke; izvorni tekst govori o literaturi i nije dio ovog ekrana. |  |
@@ -475,6 +475,7 @@ Ukupno 33: ima 2, dio 17, nema 14, provjeriti 0.
 | 31 | ED-POB-130-SRV | Prilog kao vrsta poglavlja u spremanju i izvozu | nema | da | da | ED-POB-64-SRV | Poslužiteljski dio za ED-POB-130. |  |
 | 32 | ED-POB-130 | Prilozi s vlastitom numeracijom i popisom | nema | da |  | ED-POB-48, ED-POB-130-SRV | Treba SRV dio. |  |
 | 33 | TEH-50 | Student upisuje odakle je element; bez upisa stoji podsjetnik, bez bodova | nema | da |  |  | u obliku: činjenica „nije upisano”, bez oznake sumnje |  |
+| 34 | ED-POB-182-SRV | Indeks i eksponent u fusnoti na poslužitelju | nema | da | da | ED-POB-38-SRV | Danas prima podebljano, kurziv, poveznicu i navod. |  |
 
 ## E10 · Pisanje i razmišljanje
 
