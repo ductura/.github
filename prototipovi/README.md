@@ -7,6 +7,7 @@ Za alate uređivača uzor je `editor-krug/`. Za ostalo dok student piše uzor je
 | Mapa | Što pokazuje | Odluka |
 |---|---|---|
 | `editor-krug/` | Uređivač dok student piše: čist list i krug s alatima (`krug.html`) | Smjer prihvaćen 27. 12., točka, pismo i boje dorađeni isti dan |
+| `krug-u-aplikaciji/` | Isti krug na popisima studenta, nastavnika, administratora ustanove i mrežnog inženjera (`krug-u-aplikaciji.html`) | Prihvaćeno 27. 12.; gradi se nakon uređivača |
 | `editor-student-predano/` | Student nakon predaje: čeka osvrt, osvrt zaključen, zatražena dorada | Prihvaćeno 22. 12. |
 | `editor-nastavnik-predano/` | Nastavnik čita predani rad (`dist/predaja/index.html`) | Prihvaćeno 22. 12., bez crteža i bez kartica |
 | `reprodukcija-izgled/` | Reprodukcija pisanja (`reprodukcija.html`) | Prihvaćeno 22. 12. |
