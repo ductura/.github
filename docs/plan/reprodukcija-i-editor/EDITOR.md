@@ -82,8 +82,8 @@ Ukupno 41: ima 8, dio 21, nema 11, provjeriti 1.
 | 3 | ED-POB-04 | Pronalaženje naredbi i prečaca, skok na poglavlje i oznaka trenutnog poglavlja | ima |  |  |  | Sinonimi u paleti i kosoj naredbi, pretraga popisa prečaca, Ctrl+Shift+V i skok na poglavlje rade (web#3363). | NAR-3, IDE-P2, IDE-R18 |
 | 4 | ED-POB-11 | Pomoć pri lijepljenju: spajanje redaka iz PDF-a, obični tekst, dojava uklonjenih stilova | dio |  | da |  | Spajanje redaka postoji. Nedostaju „Zalijepi kao običan tekst” i dojava o uklonjenim stilovima. |  |
 | 5 | ED-POB-12 | Desni klik nudi popravak nalaza, obično lijepljenje, izvor i pitanje nastavniku | dio |  |  | ED-STU-08, ED-POB-11 | Od 26. 12. (#3319) dio radnji na desni klik. Obično lijepljenje ostaje uputa na Ctrl+Shift+V jer bi inače tražilo promjenu zapisa rada. |  |
-| 6 | ED-POB-37 | Lijepljenje iz Docsa, Worda i weba čuva navode i bilješke | dio |  | da | ED-POB-11 | Čuvaju se popisi i razine; navodi i fusnote ne. | EF-49 |
-| 7 | ED-POB-76 | Svaka radnja dostupna i na listu i u prozoru | dio |  |  | ED-POB-01 | Zajednički popis i test postoje (web#3361); radnje s jednim putem upisane su kao nedostatak. U izradi: drugi put za te radnje. |  |
+| 6 | ED-POB-37 | Lijepljenje iz Docsa, Worda i weba čuva navode i bilješke | dio |  | da | ED-POB-11 | Navod zalijepljen u drugi rad ostaje navod ako rad ima taj izvor, inače postaje tekst (web#3368). U izradi: isto unutar fusnote (web#3370). Ostaje: lijepljenje izravno u polje fusnote, čeka poslužitelj. | EF-49 |
+| 7 | ED-POB-76 | Svaka radnja dostupna i na listu i u prozoru | dio |  |  | ED-POB-01 | Zajednički popis i test postoje (web#3361); alati za tablicu imaju drugi put (web#3367). Ostaje na listu: umetanje (ED-POB-80), premještanje i udvajanje bloka (ED-POB-77, ED-POB-82), oblikovanje teksta i odlomka. |  |
 | 8 | ED-POB-94 | Naslovi, potpisi i opisi uređuju se klikom ondje gdje stoje | dio |  |  | ED-POB-64, ED-POB-76 | Izvor slike upisuje se na listu, polje nema okvir (web#3358). Ostaje: opis slike za čitač zaslona i ulaz tipkovnicom, sada u prozoru „Naslov i izvor”. |  |
 | 9 | ED-POB-96 | Fusnota, navod, poveznica i referenca mijenjaju se u prozorčiću uz mjesto | dio |  |  | ED-POB-02, ED-POB-76 | Već radi: tekst fusnote, stranica navoda i „citirano prema”, adresa poveznice. Nedostaje: zamjena izvora navoda i cilja reference. |  |
 | 10 | ED-POB-98 | Klik na sadržaj, popise ili grafikon nudi njihove postavke na mjestu | dio |  |  | ED-POB-67, ED-POB-78 | Postoji: premještanje poglavlja, kopiranje sadržaja, „Uredi tablicu”. Nema dubine sadržaja, vrste grafikona ni „Osvježi”. |  |
@@ -109,7 +109,7 @@ Ukupno 41: ima 8, dio 21, nema 11, provjeriti 1.
 | 30 | ED-POB-80 | Umetanje tablice mrežom i blokova na mjestu klika bez prozora | nema |  | da | ED-POB-77 |  |  |
 | 31 | ED-POB-82 | Povlačenje jednog ili više blokova uz crtu koja pokazuje mjesto | nema |  | da | ED-POB-13, ED-POB-81 | Bilježi se kao premještanje, ne kao zalijepljeno. |  |
 | 32 | ED-POB-83 | Stavke popisa povlače se s podstavkama i mijenjaju razinu | nema |  | da | ED-POB-82 |  |  |
-| 33 | ED-POB-84 | Izvor, odložen odlomak ili prilog povuče se iz ploče na list | nema |  | da | ED-POB-82 |  |  |
+| 33 | ED-POB-84 | Izvor, odložen odlomak ili prilog povuče se iz ploče na list | nema |  | da | ED-POB-82 | U izradi: prvi dio, izvor iz literature postaje navod na mjestu ispuštanja. |  |
 | 34 | ED-POB-97 | Klik na oznaku uz blok mijenja razinu, vrstu, jezik ili oblik popisa | dio |  |  | ED-POB-78 | Ušlo 27. 12. (#3328): broj naslova, znak popisa i ime okvira; jezik koda je već radio. Ostaje: oblik znaka popisa i početni broj, za što zapis rada nema polje. |  |
 | 35 | ED-POB-133 | Vlastite kratice koje se razviju u rečenicu i popis zamjena | nema |  | da |  | Umetnuto mora ostati zabilježeno kao umetnuto (pravilo 8). |  |
 | 36 | NAR-4 | Jedna naredba ima jedan naziv svugdje | nema |  |  |  | Nazivi za komentar i odlaganje i dalje se razlikuju; nema testa usklađenosti. |  |
@@ -438,7 +438,7 @@ Ukupno 47: ima 6, dio 14, nema 27, provjeriti 0.
 
 **Gotovo kad:** Premještanje poglavlja ne pokvari nijedno upućivanje; pokvareno se odmah javi.
 
-Ukupno 34: ima 2, dio 17, nema 15, provjeriti 0.
+Ukupno 34: ima 2, dio 18, nema 14, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -466,7 +466,7 @@ Ukupno 34: ima 2, dio 17, nema 15, provjeriti 0.
 | 22 | TEH-146 | PDF s klikabilnim popisima i provjera slomljenih poveznica prije predaje | dio | da |  |  | slomljena uputa vidi se u izvozu; klikabilnost PDF-a nije provjerena; nema provjere vanjskih poveznica |  |
 | 23 | ED-POB-13 | Povlačenje poglavlja i blokova mišem ili tipkama | nema |  | da |  | Tipke Alt+Shift+strelice za poglavlja već rade. Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Karta rada. |  |
 | 24 | ED-POB-38-SRV | Word izvoz fusnota s oblikovanjem i navodima | ima | da | da | ED-FAK-01-SRV, ED-POB-26-SRV |  |  |
-| 25 | ED-POB-38 | Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti | nema |  | da | ED-FAK-07-PSEUDOKOD, ED-FAK-08-NUMERACIJA, ED-FAK-10-RTL-JEZICI, ED-POB-29, ED-POB-38-SRV | U izradi u tri dijela: web čita i prikazuje (web#3366), zatim piše kurziv, podebljano i poveznicu tek nakon objave prvog dijela, zatim navod iz popisa. Indeks i eksponent čekaju ED-POB-182-SRV. |  |
+| 25 | ED-POB-38 | Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti | dio |  | da | ED-FAK-07-PSEUDOKOD, ED-FAK-08-NUMERACIJA, ED-FAK-10-RTL-JEZICI, ED-POB-29, ED-POB-38-SRV | Prvi dio od tri je ušao: web čita i prikazuje oblikovanu fusnotu (web#3366). Ostaje: pisanje kurziva, podebljanog i poveznice tek nakon objave prvog dijela, zatim navod iz popisa. Indeks i eksponent čekaju ED-POB-182-SRV. |  |
 | 26 | ED-POB-135 | Sortiranje odlomaka i stavki popisa | nema |  | da | ED-POB-76 |  |  |
 | 27 | TEH-7 | Popis oznaka nastaje sam iz formula i pazi na dosljednost oznaka | ima |  |  |  | Ušlo 26. 12. (#3304). |  |
 | 28 | IDE-V8 | Umanjena karta dugog rada sa strane | nema |  |  |  | Izgled i ponašanje: [interaktivni-ekrani](../interaktivni-ekrani/README.md), Karta rada: zaseban ekran, a ne traka sa strane. Odobrio Daniel 26. 12. 2026. Vrijedi naziv stavke; izvorni tekst govori o literaturi i nije dio ovog ekrana. |  |
