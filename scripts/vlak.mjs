@@ -106,6 +106,13 @@ export function trainBody(members, risk) {
   ].join("\n");
 }
 
+// Bez nacrta: otvaranje nacrta pa odmah ready_for_review daje dva pokretanja CI-ja u istoj
+// concurrency skupini, a kad ono za nacrt stigne drugo, poništi puno i ci-ok padne.
+export async function openTrain(send, repo, branch, members, risk) {
+  const title = `chore: train ${members.map((m) => `#${m.number}`).join(" ")}`;
+  return send("POST", `repos/${repo}/pulls`, { title, head: branch, base: "main", body: trainBody(members, risk), draft: false });
+}
+
 export function membersOf(body) {
   return [...(body ?? "").matchAll(/^- #(\d+) ([0-9a-f]{40}) /gm)].map(([, n, head]) => ({ number: Number(n), head }));
 }
@@ -174,8 +181,7 @@ async function build({ repo, pr, mapa }) {
   await git("push", "-q", "origin", `${tip}:refs/heads/${branch}`);
   const risk = taken.some((m) => m.risk === "critical") ? "critical" : "standard";
   const numbers = taken.map((m) => `#${m.number}`).join(" ");
-  const opened = await write("POST", `repos/${repo}/pulls`, { title: `chore: train ${numbers}`, head: branch, base: "main", body: trainBody(taken, risk), draft: true });
-  await write("POST", `repos/${repo}/pulls/${opened.number}/ccr/ready_for_review`);
+  const opened = await openTrain(write, repo, branch, taken, risk);
   console.log(`VLAK #${opened.number} ${tip} ${branch} | ${risk} | ${numbers}`);
 }
 
