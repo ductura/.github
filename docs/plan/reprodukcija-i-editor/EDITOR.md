@@ -73,7 +73,7 @@ Ukupno 27: ima 6, dio 14, nema 6, provjeriti 1.
 
 **Gotovo kad:** Svaka ponuđena naredba radi, ima jedan naziv svugdje i dostupna je tipkovnicom.
 
-Ukupno 41: ima 4, dio 24, nema 12, provjeriti 1.
+Ukupno 41: ima 6, dio 23, nema 11, provjeriti 1.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -125,7 +125,7 @@ Ukupno 41: ima 4, dio 24, nema 12, provjeriti 1.
 
 **Gotovo kad:** Što se vidi na listu isto je u PDF-u i Wordu.
 
-Ukupno 35: ima 3, dio 15, nema 17, provjeriti 0.
+Ukupno 35: ima 5, dio 15, nema 15, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -150,7 +150,7 @@ Ukupno 35: ima 3, dio 15, nema 17, provjeriti 0.
 | 19 | ED-FAK-09 | Odjeljci stranice: svoje zaglavlje, rimski brojevi na početku, položena stranica | dio | da |  |  | Postoje oblik stranice, prekid stranice i položene tablice; odjeljka s vlastitim postavkama nema. |  |
 | 20 | ED-POB-68 | Povećanje stranice na širinu ili cijelu stranicu | ima |  |  |  | Ušlo 27. 12. (#3333): „Širina stranice” i „Cijela stranica” u prozoru „Prikaz i čitanje”. |  |
 | 21 | ED-POB-70 | Dvije stranice jedna uz drugu | nema |  |  | ED-POB-69 |  |  |
-| 22 | ED-POB-71 | Drugi dio istog rada za čitanje uz mjesto pisanja | nema |  | da | ED-POB-69 | Zapis se vodi samo iz glavnog uređivača. |  |
+| 22 | ED-POB-71 | Drugi dio istog rada za čitanje uz mjesto pisanja | ima |  | da | ED-POB-69 | Ušlo 27. 12. (#3346): drugi dio istog rada samo za čitanje; student bira ostaje li lijeva ploča otvorena. Zapis se vodi samo iz glavnog uređivača. |  |
 | 23 | ED-POB-100 | Kopiranje oblikovanja s jednog mjesta na druga | ima |  |  |  | Ušlo 26. 12.: preuzmi izgled i primijeni ga na drugom mjestu. |  |
 | 24 | TEH-117 | Provjera prije tiska velikih formata: crte, sivi tonovi, margine, mjerilo | nema |  |  |  |  |  |
 | 25 | ED-POB-101-SRV | Novi redak u odlomku se sprema, uvozi i izvozi | nema | da | da | ED-POB-64-SRV | Poslužiteljski dio za ED-POB-101; rad v4 ga odbija. |  |
@@ -171,12 +171,12 @@ Ukupno 35: ima 3, dio 15, nema 17, provjeriti 0.
 
 **Gotovo kad:** Pravila su iz stvarnih uputa hrvatskih fakulteta, sa zapisanim izvorom; pogrešan ili nepotpun izvor nikad ne nestane.
 
-Ukupno 61: ima 9, dio 26, nema 26, provjeriti 0.
+Ukupno 61: ima 10, dio 25, nema 26, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | ED-POB-28 | Izvještaj uvoza po zapisu s popravkom i spajanje duplikata | dio |  |  | ED-POB-26, ED-POB-27 | Samo broj uvezenih, duplikata i nepotpunih; duplikat po naslovu i godini, bez DOI-ja i spajanja. |  |
-| 2 | ED-POB-106 | Novi izvor odmah stoji na svom mjestu u popisu, a nenavedeni je označen | dio |  |  | ED-POB-105 | Spojeno (#2954): mjesto, oznaka i neizvoženje rade. Nedostaje samo izbor studenta da nenavedeni izvor ipak uđe u izvoz. |  |
+| 2 | ED-POB-106 | Novi izvor odmah stoji na svom mjestu u popisu, a nenavedeni je označen | ima |  |  | ED-POB-105 | Ušlo (#2954, #3356): mjesto, oznaka i izbor nenavedenih izvora pri izvozu. Prije objave weba poslužitelj mora biti barem 1.497.0; s pravim poslužiteljem još nije isprobano. |  |
 | 3 | ED-POB-109 | PDF povučen na literaturu postaje izvor s priloženom datotekom | dio |  |  | ED-POB-105 | Postoji dohvat po upisu i čitač PDF-a; nema ispuštanja PDF-a ni traženja DOI-ja ili naslova u njemu. |  |
 | 4 | ED-POB-110 | Cijeli popis literature uveze se odjednom i poveže s navodima | dio |  | da | ED-POB-105, ED-POB-28 | Ušlo (#3308, #3318): zalijepljeni popis prepoznaje i brojčane, skraćene i narativne navode. Narativni se navod samo pokazuje, bez povezivanja. Popis iz uvezenog Worda treba provjeriti. |  |
 | 5 | OC-347 | Student traži hrvatsku literaturu (Hrčak, CROSBI) iz uređivača | dio |  |  |  | postoje poveznice koje otvaraju vanjsku pretragu; nema rezultata unutar zadatka |  |
@@ -243,7 +243,7 @@ Ukupno 61: ima 9, dio 26, nema 26, provjeriti 0.
 
 **Gotovo kad:** Spremanje, ponovno otvaranje, Word i PDF daju isti izgled.
 
-Ukupno 47: ima 10, dio 14, nema 23, provjeriti 0.
+Ukupno 47: ima 12, dio 13, nema 22, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -289,8 +289,8 @@ Ukupno 47: ima 10, dio 14, nema 23, provjeriti 0.
 | 40 | IDE-F8 | Grafovi i tablice iz podataka, s izvozom slike | ima |  |  |  | Izgrađeno: stupčasti i linijski graf kao slika u radu. |  |
 | 41 | IDE-F11 | Datoteke uz rad kao prilozi | ima |  | da |  | Izgrađeno; ograničenje veličine koje postavlja fakultet nije provjereno. |  |
 | 42 | IDE-B7 | Slike se smanjuju pri dodavanju i učitavaju po potrebi | ima |  |  |  | Smanjivanje i učitavanje kad se slika približi mjestu čitanja potvrđeni su u kodu. Dorada: SL-2 i SL-3. |  |
-| 43 | SL-1 | Brojač prostora za slike: „iskorišteno 12 od 100 MB” | nema |  |  |  | Danas se granica od 100 MB i 200 slika po radu vidi tek kad se dosegne. Izgled odobren 27. 12. 2026.: uzorci `uzorci/SL-1-*.jpg`. Poslužitelj prvo daje zbroj bajtova i broj slika po radu (nova ruta). |  |
-| 44 | SL-2 | Jače sažimanje slika pri dodavanju, bez vidljivog gubitka | dio |  |  | IDE-B7 | Slike PNG i JPEG do 5 MB i 2000 točaka danas prolaze nesmanjene. Snimke zaslona i grafovi ostaju oštri. Uz to se uklanja lokacija i iz slika koje prolaze nesmanjene. |  |
+| 43 | SL-1 | Brojač prostora za slike: „iskorišteno 12 od 100 MB” | ima |  |  |  | Ušlo 27. 12. (#3349): „Slike u radu” pokazuje iskorišten prostor. |  |
+| 44 | SL-2 | Jače sažimanje slika pri dodavanju, bez vidljivog gubitka | ima |  |  | IDE-B7 | Ušlo 27. 12. (#3349): slike se pri dodavanju jače sažimaju, a lokacija se uklanja. |  |
 | 45 | SL-3 | Manja inačica slike za čitanje na ekranu i pamćenje u pregledniku | nema | da | da | SL-2 | Izvornik ostaje za ispis i izvoz. Ista slika ne preuzima se dvaput. Novo na poslužitelju ide na novu rutu. |  |
 | 46 | SL-4 | Manje slike u izvezenom Wordu i PDF-u | nema | da | da | SL-2 | Slika se u datoteku stavlja u veličini u kojoj se tiska. Predana datoteka i njezin otisak se ne mijenjaju. |  |
 | 47 | SL-5 | Trajno spremište slika i sigurnosna kopija prije objave | nema | da | da |  | Uvjet za objavu: `render.yaml` nema trajni disk, a noćna kopija obuhvaća samo bazu. Odluka o trošku: Daniel, prije objave. Bez nove plaćene usluge bez njegova odobrenja. |  |
@@ -301,7 +301,7 @@ Ukupno 47: ima 10, dio 14, nema 23, provjeriti 0.
 
 **Gotovo kad:** Svaki element se sprema kao podatak, a ne kao slika, i radi u izvozu.
 
-Ukupno 25: ima 2, dio 11, nema 12, provjeriti 0.
+Ukupno 25: ima 3, dio 10, nema 12, provjeriti 0.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

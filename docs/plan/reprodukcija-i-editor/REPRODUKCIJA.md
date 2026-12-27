@@ -30,12 +30,12 @@ Ukupno 7: ima 1, dio 4, nema 2, provjeriti 0.
 
 **Gotovo kad:** Svaka rečenica sažetka ima poveznicu na trenutak u reprodukciji; na kraju piše što zapis ne dokazuje.
 
-Ukupno 14: ima 0, dio 7, nema 6, provjeriti 1.
+Ukupno 14: ima 1, dio 6, nema 6, provjeriti 1.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | R-1 | Student i nastavnik prekidačem vide točno isti prikaz, uz poruku da skrivenih polja nema | dio |  | da |  | Postoji rečenica o istom prikazu i studentski pogled za rad uživo; nema prekidača na sažetku i reprodukciji. | GR-30, EF-1 |
-| 2 | R-23 | Nastanak rada kao čitljiv tekst i tablica, za čitač zaslona i ispis | dio |  |  |  | Zapisnik događaja postoji za nastavnika; nema priče ni ispisa za studenta. | R-85, R-105, R-64 |
+| 2 | R-23 | Nastanak rada kao čitljiv tekst i tablica, za čitač zaslona i ispis | ima |  |  |  | Ušlo 27. 12. (#3350): „Nastanak rada kao tekst i tablica” u reprodukciji, s ispisom, isto studentu i nastavniku. | R-85, R-105, R-64 |
 | 3 | R-32 | Na kraju svakog prikaza piše što zapis ne dokazuje i ne vidi | dio |  |  |  | Kratke napomene postoje; nema jedinstvenog odlomka granica na svakom prikazu i izvozu. | EF-2, EF-9, EF-79, EF-144, EF-187, EF-188, EF-247, R-2, R-40 |
 | 4 | R-53 | Svaka tvrdnja sažetka ima poveznicu na trenutak u reprodukciji; bez nje se ne prikazuje | dio |  |  |  | Poveznice imaju sesije i važna mjesta, ne svaka tvrdnja. | EF-18, R-176, R-149, R-182, R-192 |
 | 5 | R-7 | Svako poglavlje ima svoju traku i otvara se njegova reprodukcija, vidi se redoslijed nastanka | dio | da |  |  | Postoje reprodukcija odlomka i trake po sesijama; nema traka po poglavljima. U obliku: os su promjene, ne vrijeme. | R-75, R-91, R-100, R-101, R-86 |
@@ -176,15 +176,15 @@ Ukupno 20: ima 2, dio 9, nema 9, provjeriti 0.
 
 **Gotovo kad:** Skup oglednih zapisa (pošten, diktiran, grupni, tehnički, bez mreže) prolazi pri svakom izdanju.
 
-Ukupno 26: ima 7, dio 18, nema 0, provjeriti 1.
+Ukupno 29: ima 8, dio 17, nema 3, provjeriti 1.
 
 | Red | Oznaka | Što korisnik dobije | Stanje | Srv | Krit. | Ovisi o | Napomena | Uključuje |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | R-61 | Praznina zaustavlja reprodukciju s oznakom nepoznato i svaka tvrdnja ima razinu dokaza | dio |  | da |  | Zaustavljanje postoji, a u pregledu promjena uz promjenu piše vrsta dokaza kad unos nije opažen u uređivaču (web#3089). Razina dokaza nije uz svaku tvrdnju izvan tog prikaza. |  |
-| 2 | R-104 | Svako izdanje provjerava da reprodukcija daje isti tekst kao predani i isti pogled svima | dio | da | da |  | Pet oglednih radova daje isti završni tekst na webu i na poslužitelju (srv#2027). Nedostaje provjera istog pogleda za studenta i nastavnika kao dio svakog izdanja. | EF-60, EF-118, R-175 |
+| 2 | R-104 | Svako izdanje provjerava da reprodukcija daje isti tekst kao predani i isti pogled svima | ima | da | da |  | Ušlo 27. 12. (srv#2027, srv#2111): pet oglednih radova daje isti završni tekst na webu i na poslužitelju te istu reprodukciju studentu i nastavniku; provjera ide pri svakoj promjeni. | EF-60, EF-118, R-175 |
 | 3 | R-117 | Jasno je što se iz zapisa koliko čuva, a zapis u korist studenta ne briše se | dio | da | da |  | Postoje klase čuvanja (probni prolaz) i pravna zadržavanja; nedostaje upozorenje da sačuvani dio nije reprezentativan. U obliku: bez markera sumnje. | EF-148 |
-| 4 | R-132 | Prikaz kaže do kada je potpun, a kasno pristigle promjene vide se s oba vremena | dio | da | da |  | Postoji samo vrijeme zadnje promjene; nema oznake potpunosti ni bočnog prikaza kasnih upisa. | R-60 |
-| 5 | R-143 | Uz prazninu u zapisu piše mogući uzrok: pad, bez mreže, uvoz, drugi uređaj ili nepoznato | dio | da | da |  | Praznina se prikazuje, uzrok ne. U obliku: praznina nije znak ničega (pravilo 3). |  |
+| 4 | R-132 | Prikaz kaže do kada je potpun, a kasno pristigle promjene vide se s oba vremena | dio | da | da |  | Ušlo 27. 12. (#3354): u reprodukciji piše do kada je poslužitelj primio zapis. Ostaje: bočni prikaz kasnih upisa s oba vremena. | R-60 |
+| 5 | R-143 | Uz prazninu u zapisu piše mogući uzrok: pad, bez mreže, uvoz, drugi uređaj ili nepoznato | dio | da | da |  | Ušlo 27. 12. (#3354): uz prazninu piše „Uzrok nepoznat.” Ostaje: poznati uzroci kad ih zapis ima. U obliku: praznina nije znak ničega (pravilo 3). |  |
 | 6 | R-153 | Pristup radu samo po potrebi i s rokom; hitni pristup je vidljiv studentu | dio | da | da |  | Dnevnik pristupa postoji; nije nađen hitni pristup s naknadnim pregledom. |  |
 | 7 | R-169 | Uz svaku promjenu čuvaju se vrijeme uređaja, vrijeme poslužitelja i redni broj | dio | da | da |  | Postoje minuta uređaja i poslužitelja po odsječku i redoslijed; nema zone ni ispravka sata. Iz vremena se ne računa ništa (pravilo 4). | R-103, R-70 |
 | 8 | R-194 | Sustav ne dopušta nemoguća stanja rada, a kvar zapisa nikad se ne tumači protiv studenta | dio | da | da |  | Poslužitelj odbija prekinut niz; nema javne tablice dopuštenih prijelaza. |  |
@@ -206,6 +206,9 @@ Ukupno 26: ima 7, dio 18, nema 0, provjeriti 1.
 | 24 | R-55 | Razdoblje bez zapisa jasno je označeno kao nepoznato, a ne kao mirovanje ili znak | ima |  | da |  |  | R-82, R-133 |
 | 25 | OC-84 | Student vidi tko je i kada otvorio njegov rad | ima | da | da |  |  | GR-29 |
 | 26 | OC-247 | Ocjene imaju sigurnosnu kopiju i provjerenu obnovu | ima |  | da |  | Noćna kopija i CI test povrata (docs/pogon/backup.md); proba na produkciji nije utvrdiva iz koda |  |
+| 27 | OS-1 | Nakon odbijenog slanja student zadržava tekst i nastavlja, a prekid se vidi u reprodukciji | nema | da | da |  | U tijeku: oznaka na poslužitelju, prikaz u reprodukciji (slika prijedloga prvo Danielu), polje u reprodukciji, zatim izbor „zadrži moj tekst” u uređivaču. |  |
+| 28 | OS-2 | Sažetak procesa i potvrda predaje pokazuju isti prekid kao reprodukcija | nema | da | da | OS-1 | Rok: prije početka nastave. |  |
+| 29 | OS-3 | Isti oporavak slanja u prezentacijama i tablicama | nema |  | da | OS-1 | Nakon OS-1. |  |
 
 ## R10 · Reprodukcija grupnog i tehničkog rada
 
