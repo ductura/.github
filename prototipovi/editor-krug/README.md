@@ -5,6 +5,7 @@ Uzor za novi uređivač teksta (Daniel, 27. 12. 2026.). Otvori `krug.html`; teks
 ## Što mora biti isto
 
 - List je čist, bez alatne trake. U zaglavlju su samo Poništi, Izbornik i Predaj rad.
+- Točka se pojavi uz pokazivač, ondje gdje je miš kliknuo ili otpustio označavanje (dolje desno, 16 i 22 px), a ne na kraju označenog dijela. Ostaje na tom mjestu teksta i kad se list pomiče. Dvoklik i dalje označava riječ, ne otvara krug. Odabir tipkovnicom nema pokazivača, pa točka stoji uz kraj odabira.
 - Klik na list pokaže malu točku: svijetla pločica s toliko latica koliko krug ima izbora. Klik na nju otvara krug, povlačenje od nje odmah bira smjerom.
 - Jedan krug, riječi umjesto ikonica, svaki natpis izgleda kao ono što radi. Pismo natpisa je Newsreader.
 - Samo ono što treba za pisanje, prema mjestu: tekst (Podebljano, Kurziv, Podcrtano, Istakni, Popis, Naslov), prazan redak (Naslov, Tablica, Slika, Formula, Popis), ćelija tablice (Redak, Stupac, Ukloni, Poravnaj). Izbor s više vrijednosti otvara drugi krug na istom mjestu.
