@@ -1,5 +1,7 @@
 # Ductura Copilot, Faza 2: čista deterministička jezgra, MVP engine
 
+> **Zastarjela taksonomija vrsta radova u ovom dokumentu, 2026-12-29.** Dodatak s vrstama seminar, završni, diplomski, doktorski i nepoznata ne vrijedi. Kanonska je 8 glavnih s 33 podvrste iz copilot-vrste-radova-hr-2026-12-28.md odjeljak 6, strojno taxonomy/vrste-radova.json.
+
 Datum: 2026-12-28
 Status: detaljan plan izvedbe, ništa od ovoga još nije napravljeno u ovom dokumentu
 Izvorni zadatak: Institution_front_web_chrome#3688
@@ -379,3 +381,57 @@ Tek tada počinje Faza 3, sadržaj paketa pravila za general, 8 područja, 6 pil
 ## Dodatak 2026-12-28, vrsta rada u jezgri
 
 CopilotInput nosi workType iz Faze 1. evaluateRules filtrira pravila i očekivana poglavlja po vrsti rada prije rangiranja, detectPhase uzima vrstu rada u obzir samo kroz ciljni opseg i očekivanu strukturu, ne kroz brzinu pisanja. Testni skup iz COP-2.11 mora imati barem jedan rad svake vrste, seminar, završni, diplomski i doktorski, i jedan s nepoznatom vrstom.
+
+## Dodatak 2026-12-28, zadaci iz audita rupa, dio B
+
+Zadaci iz audita rupa od 2026-12-28, dio B, upisani 2026-12-28 uz Danielovo odobrenje. Izvor: copilot-rupe-audit-2026-12-28.md, rupe R-10, R-14, R-23, R-24 i R-32.
+
+### COP-2.14 Miješani jezik i citati na stranom jeziku (R-10)
+
+Faza: 2. Važnost: srednja. Izvor: audit rupa R-10.
+
+Opis: Faza 2 ignorira citate, ali ne kaže što s dugim citatima i tuđim odlomcima u klasifikaciji. Uvodi se prag udjela citata u radu i isključenje citiranog teksta iz bodovanja klasifikacije i pravila, da tuđi tekst ne okida smjernice.
+
+Vlasnik: izvođač Faze 2.
+
+Kriterij gotovosti: Testni rad s dugim stranim citatima ne mijenja klasifikaciju ni kartice u odnosu na isti rad bez citata, prag udjela zapisan je u planu i testu.
+
+### COP-2.15 Performanse na jeftinom mobitelu i budžet veličine paketa (R-14)
+
+Faza: 2. Važnost: srednja. Izvor: audit rupa R-14.
+
+Opis: Faza 2 ima ciljeve mjerenja bez uređaja i bez granice veličine paketa pravila. Mjerenje se radi na jeftinom Android uređaju, a za sve pakete zajedno postavlja se budžet veličine u kilobajtima koji validator ili test provjerava.
+
+Vlasnik: izvođač Faze 2.
+
+Kriterij gotovosti: Mjerenje na imenovanom jeftinom Androidu zapisano je s vremenima, budžet veličine paketa u KB zapisan je i test pada kad se probije.
+
+### COP-2.16 Rad bez poglavlja i vrlo kratak rad (R-23)
+
+Faza: 2. Važnost: srednja. Izvor: audit rupa R-23.
+
+Opis: detectPhase pretpostavlja strukturu, a esej od 800 riječi bez poglavlja nije opisan. Definira se ponašanje jezgre za rad bez naslova i ispod praga riječi: bez faznih pravila koja traže strukturu, samo general smjernice koje vrijede za cijeli tekst.
+
+Vlasnik: izvođač Faze 2.
+
+Kriterij gotovosti: Testni esej bez naslova i rad ispod praga riječi daju stabilan izlaz bez lažnog poglavlja i bez kartica o strukturi.
+
+### COP-2.17 Više metodologija u jednom radu (R-24)
+
+Faza: 2. Važnost: srednja. Izvor: audit rupa R-24.
+
+Opis: COP-2.6 vraća jednu metodologiju, a mijesane metode su ceste. Jezgra vraća najviše dvije metodologije s redoslijedom po jacini, a pravila se primjenjuju za obje bez duplikata kartica.
+
+Vlasnik: izvođač Faze 2.
+
+Kriterij gotovosti: Testni rad s miješanim metodama vraća dvije metodologije redom, kartice nemaju duplikate, rad s jednom metodom ne mijenja izlaz.
+
+### COP-2.18 Testni radovi, pravi uzorci (R-32)
+
+Faza: 2. Važnost: niska. Izvor: audit rupa R-32.
+
+Opis: Testni skup ima 30 izmišljenih radova i nema plana za dopuštene prave radove iz repozitorija. Pravi uzorci uzimaju se samo uz dopuštenje i anonimizaciju, s zapisanim izvorom i osnovom za svaki uzorak. Bez dopuštenja uzorak ne ulazi u skup.
+
+Vlasnik: izvođač Faze 2, dopuštenja prikuplja Daniel.
+
+Kriterij gotovosti: Svaki pravi uzorak u testnom skupu ima zapisano dopuštenje i anonimizaciju, ili skup ostaje samo na izmisljenim radovima i to je zapisano kao ograničenje.

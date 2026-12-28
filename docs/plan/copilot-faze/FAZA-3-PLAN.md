@@ -480,3 +480,87 @@ Ako bilo koja stavka nije istina, Faza 3 nije gotova. Manji broj pravila uz sve 
 ## Dodatak 2026-12-28, pravila po vrsti rada
 
 Svaki paket iz COP-3.2 do COP-3.20 označava pravila po vrsti rada gdje se očekivanja razlikuju, na primjer opseg metode i literature kod seminarskog naspram doktorskog. Pravilo bez oznake vrste vrijedi za sve vrste. Pozitivan i negativan primjer provjeravaju i filtriranje po vrsti, ne samo sadržaj.
+
+## Dodatak 2026-12-28, zadaci iz audita rupa, dio B
+
+Zadaci iz audita rupa od 2026-12-28, dio B, upisani 2026-12-28 uz Danielovo odobrenje. Izvor: copilot-rupe-audit-2026-12-28.md, rupe R-02, R-03, R-09, R-16, R-18, R-21, R-25 i R-26. Redoslijed zatvaranja iz audita: prije pravila Faze 3 idu R-02, R-03 i R-18, prije prodaje R-21.
+
+### COP-3.24 Sva polja NN 3/2024 izvan 6 pilot-polja, valovi s vlasnikom i budžetom (R-02)
+
+Faza: 3. Važnost: visoka. Izvor: audit rupa R-02.
+
+Opis: Odjeljak 9 ima valove po broju fakulteta, ali bez popisa svih polja, vlasnika, roka i budžeta po valu. Medicina, građevina, elektrotehnika, poljoprivreda, veterina, farmacija, pedagogija, sociologija, filologija i ostala polja nemaju ni skeleton pravila izvan krovnog paketa, a prodajna tvrdnja svi fakulteti pada na prvom pitanju dekana medicine ili građevine. Radi se tablica svih polja NN 3/2024 s brojem fakulteta iz mape 135 prefiksa, redoslijedom valova i procjenom sati po polju. Prije pisanja pravila Faze 3.
+
+Vlasnik: vlasnik po valu i po polju, upisan u tablicu; redoslijed valova odobrava Daniel.
+
+Kriterij gotovosti: Tablica ima redak za svako polje NN 3/2024 s brojem fakulteta iz mape, valom, procjenom sati, rokom i imenovanim vlasnikom; nijedno polje nije bez vlasnika i reda u valu.
+
+### COP-3.25 Tko piše i održava pravila, model autorstva (R-03)
+
+Faza: 3. Važnost: visoka. Izvor: audit rupa R-03.
+
+Opis: Faza 3 kaže kako se pravilo piše, ne tko ga stručno piše i provjerava. Oko 302 pravila ne može napisati jedna osoba bez struke, a krivo pravilo u pravu ili medicini šteti više nego nikakvo pravilo. Uvodi se model autorstva: svaki paket nosi autora, stručnog recenzenta, datum pregleda, izvor i rok sljedećeg pregleda, plus postupak kad se propis ili norma promijeni i godišnji pregled paketa. Prije pisanja pravila Faze 3.
+
+Vlasnik: autor i stručni recenzent po polju, imenovani u svakom paketu; model odobrava Daniel.
+
+Kriterij gotovosti: Shema paketa traži autora, recenzenta, datum pregleda, izvor i rok sljedećeg pregleda, validator odbija paket bez tih polja, postupak promjene propisa zapisan je u dokumentaciji.
+
+### COP-3.26 Jezici osim hrvatskog i engleskog (R-09)
+
+Faza: 3. Važnost: srednja. Izvor: audit rupa R-09.
+
+Opis: Njemački, talijanski i manjinski jezici te radovi na jeziku struke nisu pokriveni. Radi se samo detekcija jezika i tiho povlačenje na general paket, bez pravila za te jezike, dok nema potražnje.
+
+Vlasnik: izvođač Faze 3.
+
+Kriterij gotovosti: Rad na njemačkom ili talijanskom dobiva samo general smjernice ili tišinu, bez kartica iz hrvatskih paketa, dokazano testom.
+
+### COP-3.27 Verzije i migracije pravila, preimenovanje ruleId (R-16)
+
+Faza: 3. Važnost: srednja. Izvor: audit rupa R-16.
+
+Opis: Semver postoji, ali migracija prigušenih ruleId kad se pravilo preimenuje ili ukine ne postoji. Uvodi se pravilo preimenovanja s aliasom starog ruleId i test migracije lokalne pohrane, da student ne izgubi prigušenje ni odabir pri novoj verziji paketa.
+
+Vlasnik: izvođač Faze 3.
+
+Kriterij gotovosti: Test migracije: prigušeni ruleId nakon preimenovanja i ukidanja pravila ostaje prigušen ili se čisto uklanja, bez gubitka ostalih odabira.
+
+### COP-3.28 Lažni alarmi po polju, prag po paketu (R-18)
+
+Faza: 3. Važnost: srednja. Izvor: audit rupa R-18.
+
+Opis: Prag 2 na 100 je ukupan, ne po polju ni po vrsti rada. Uvodi se prag lažnih alarma po paketu, a paket koji probije prag ne izlazi u izdanje. Prije pisanja pravila Faze 3.
+
+Vlasnik: izvođač Faze 3, prag po paketu odobrava Daniel.
+
+Kriterij gotovosti: Mjerenje iz COP-3.22 ispisuje lažne alarme po paketu i vrsti rada, izdanje v1 ne sadrži paket iznad praga, prag je zapisan uz svaki paket.
+
+### COP-3.29 Natjecanje s AI alatima, usporedba za prodaju (R-21)
+
+Faza: 3. Važnost: srednja. Izvor: audit rupa R-21.
+
+Opis: Plan uspoređuje Vale i textlint, ne ChatGPT i Grammarly koje student već koristi. Radi se prodajna i funkcijska usporedba: Copilot ne piše tekst, radi offline, zna pravila fakulteta, AI alat to ne zna. Prije prodaje.
+
+Vlasnik: Daniel, tekst usporedbe priprema izvođač Faze 3.
+
+Kriterij gotovosti: Usporedba zapisana u prodajnom materijalu, bez tvrdnje da Copilot piše tekst ili detektira AI, svaka tvrdnja ima pokriće u izgrađenoj funkciji.
+
+### COP-3.30 Umjetničko područje bez teksta (R-25)
+
+Faza: 3. Važnost: niska. Izvor: audit rupa R-25.
+
+Opis: Krovni paket umjetničko ima pravila, ali rad je često izvedba ili portfolio. Pravila umjetničkog područja vrijede samo za obrazloženje i dokumentaciju izvedbe, ne za samu izvedbu.
+
+Vlasnik: autor paketa umjetničko uz stručnog recenzenta iz COP-3.25.
+
+Kriterij gotovosti: Paket umjetničko označava da vrijedi za obrazloženje i dokumentaciju, test s portfoliom bez obrazloženja ne daje kartice o strukturi teksta.
+
+### COP-3.31 Doktorski rad i izvorni znanstveni doprinos (R-26)
+
+Faza: 3. Važnost: niska. Izvor: audit rupa R-26.
+
+Opis: Pravila za doktorski rad ne razlikuju monografiju i rad po člancima. U valu Faze 3 uvodi se podvrsta doktorskog rada, monografija i rad po člancima, s pravilima o izvornom znanstvenom doprinosu po podvrsti.
+
+Vlasnik: autor paketa polja uz stručnog recenzenta iz COP-3.25.
+
+Kriterij gotovosti: WorkTypeId ili podvrsta razlikuje dvije podvrste doktorskog, ogledna pravila prolaze validator za obje podvrste.

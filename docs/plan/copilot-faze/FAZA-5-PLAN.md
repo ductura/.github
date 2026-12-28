@@ -423,3 +423,67 @@ Faza 5 je gotova kad sve stavke vrijede i dokazane su testom ili staging scenari
 ## Dodatak 2026-12-28, sinkronizacija odabira i oznaka za mentora
 
 Ako Daniel odluči za sinkronizaciju, Faza 5 dobiva zaseban zadatak: pohrana ručnog odabira područja, metodologije i prigušenih ruleId uz rad, bez teksta, naslova i sidra, uz privolu studenta i brisanje na zahtjev. Ako odluči za oznaku mentoru, mentor vidi samo naziv područja i vrstu rada, nikad smjernice, bodove ni prigušena pravila, i tek nakon provjere PRODUCT.md par. 5 i DPIA. Bez tih odluka ništa od toga se ne gradi.
+
+## Dodatak 2026-12-28, zadaci iz audita rupa, dio B
+
+Zadaci iz audita rupa od 2026-12-28, dio B, upisani 2026-12-28 uz Danielovo odobrenje. Izvor: copilot-rupe-audit-2026-12-28.md, rupe R-07, R-15, R-17, R-20, R-27 i R-30. Redoslijed zatvaranja iz audita: prije prodaje ide R-07. Cijena, oznaka za mentora i sinkronizacija odabira ostaju Danielove odluke i ne upisuju se kao donesene.
+
+### COP-5.13 Cijena i prodajna vrijednost fakultetu, Danielova odluka (R-07)
+
+Faza: 5. Važnost: visoka. Izvor: audit rupa R-07.
+
+Opis: Nijedna faza ne kaže je li Copilot uključen u cijenu Ducture, Dodatak ili besplatan, ni koju rečenicu prodaje nosi. Bez toga se gradi funkcija bez kupca. Odluka o pakiranju i cijeni donosi se prije poslužiteljske konfiguracije, jer konfiguracija po kolegiju ima smisla samo ako se prodaje. Ovo je Danielova odluka, ne upisuje se kao donesena i nitko je ne donosi umjesto njega. Prije prodaje.
+
+Vlasnik: Daniel, odluka o pakiranju i cijeni.
+
+Kriterij gotovosti: Danielova odluka zapisana s datumom prije gradnje konfiguracije po kolegiju, prodajna rečenica zapisana, konfiguracija se gradi samo u opsegu koji odluka pokriva.
+
+### COP-5.14 Sigurnost paketa izvan potpisa, opoziv i granice regexa (R-15)
+
+Faza: 5. Važnost: srednja. Izvor: audit rupa R-15.
+
+Opis: Faza 5 ima potpis i hash, ali nema opoziva paketa ni odgovora što ako je paket zlonamjeran regexom koji visi. Uvodi se opoziv verzije paketa, a granice regexa i vremena evaluacije provjerava validator Faze 1.
+
+Vlasnik: izvođač Faze 5, granice u validatoru Faze 1.
+
+Kriterij gotovosti: Opozvana verzija paketa ne učitava se na klijentu, validator odbija regex izvan granica, test s visećim regexom pada u validatoru, ne kod studenta.
+
+### COP-5.15 Mjerenje kvalitete u produkciji (R-17)
+
+Faza: 5. Važnost: srednja. Izvor: audit rupa R-17.
+
+Opis: Faza 3 mjeri na testnom skupu, u produkciji samo opcionalni RAZ-9 brojači. Uvodi se kvartalni izvještaj prigušivanja po pravilu i ukidanje pravila s visokim prigusivanjem, bez podataka o osobi.
+
+Vlasnik: vlasnik paketa pravila, kvartalni pregled ima imenovanog vlasnika.
+
+Kriterij gotovosti: Kvartalni izvještaj postoji po pravilu bez osobe, pravila iznad praga prigušivanja imaju odluku ukidanje ili popravak s vlasnikom i rokom.
+
+### COP-5.16 AAI i ISVU veza, podaci zadatka ispred klasifikacije (R-20)
+
+Faza: 5. Važnost: srednja. Izvor: audit rupa R-20.
+
+Opis: Plan ne kaže dolazi li područje i vrsta rada iz AAI računa, ISVU kolegija ili zadatka, iako to uklanja nagađanje. Podaci zadatka i kolegija imaju prednost nad klasifikacijom, AAI služi samo za ustanovu, bez OIB. Ne tvrdi se da je AAI ili ISVU integracija odobrena ili gotova.
+
+Vlasnik: izvođač Faze 5, opseg integracije odobrava Daniel.
+
+Kriterij gotovosti: Kad zadatak ili kolegij nosi područje i vrstu rada, klasifikacija ih ne nadjačava, AAI se ne koristi izvan ustanove i OIB se ne traži ni ne čuva, dokazano testom.
+
+### COP-5.17 Plagijat i AI detekcija, zapisana granica (R-27)
+
+Faza: 5. Važnost: niska. Izvor: audit rupa R-27.
+
+Opis: Plan kaže bez postotka, ali prodajni razgovor će tražiti detekciju. Granica se zapisuje uz odgovor za prodaju: Copilot pokazuje kako je rad nastao i daje smjernice, ne daje postotak AI pisanja ni presudu o plagijatu. Bez funkcije detekcije.
+
+Vlasnik: Daniel, tekst granice priprema izvođač Faze 5.
+
+Kriterij gotovosti: Granica i prodajni odgovor zapisani su u dokumentaciji, nijedna funkcija ni materijal ne obećava detekciju ni postotak.
+
+### COP-5.18 Statistika za fakultet bez osobe (R-30)
+
+Faza: 5. Važnost: niska. Izvor: audit rupa R-30.
+
+Opis: RAZ-9 je opcionalan, a fakultet će tražiti dokaz koristi. Radi se zbirni izvještaj po kolegiju s najmanjim brojem studenata ispod kojeg se izvještaj ne prikazuje, bez podataka o osobi. Uključivanje čeka pravnu provjeru i Danielovo odobrenje kao COP-5.10.
+
+Vlasnik: izvođač Faze 5, uključivanje odobrava Daniel.
+
+Kriterij gotovosti: Izvjestaj po kolegiju ne prikazuje se ispod praga broja studenata, nema podataka o osobi, bez pravnog odobrenja ostaje neizgrađen ili ugašen.
