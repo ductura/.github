@@ -1,0 +1,92 @@
+{
+  "izvor": "Pravilnik o znanstvenim i interdisciplinarnim podrucjima, poljima i granama, NN 3/2024, https://narodne-novine.nn.hr/clanci/sluzbeni/2024_01_3_69.html",
+  "napomena": "Oznake pilot-polja preuzete iz plana Faze 1 i README-a PR-a 330, provjera u sluzbenom tekstu za provjeru pri sljedecem prolazu.",
+  "podrucja": [
+    {
+      "id": "general",
+      "labelHr": "Opca akademska pravila",
+      "nnCode": null
+    },
+    {
+      "id": "prirodne",
+      "labelHr": "Prirodne znanosti",
+      "nnCode": "1"
+    },
+    {
+      "id": "tehnicke",
+      "labelHr": "Tehnicke znanosti",
+      "nnCode": "2"
+    },
+    {
+      "id": "biomedicina",
+      "labelHr": "Biomedicina i zdravstvo",
+      "nnCode": "3"
+    },
+    {
+      "id": "biotehnicke",
+      "labelHr": "Biotehnicke znanosti",
+      "nnCode": "4"
+    },
+    {
+      "id": "drustvene",
+      "labelHr": "Drustvene znanosti",
+      "nnCode": "5"
+    },
+    {
+      "id": "humanisticke",
+      "labelHr": "Humanisticke znanosti",
+      "nnCode": "6"
+    },
+    {
+      "id": "umjetnicko",
+      "labelHr": "Umjetnicko podrucje",
+      "nnCode": null,
+      "napomena": "Bez brojcanog oblika 1.xx do 6.xx u planu, za provjeru u izvoru."
+    },
+    {
+      "id": "interdisciplinarno",
+      "labelHr": "Interdisciplinarno podrucje",
+      "nnCode": null,
+      "napomena": "Kombinacija podrucja, bez jedne oznake."
+    }
+  ],
+  "pilotPolja": [
+    {
+      "id": "economics",
+      "labelHr": "Ekonomija",
+      "area": "drustvene",
+      "nnFieldCode": "5.01"
+    },
+    {
+      "id": "law",
+      "labelHr": "Pravo",
+      "area": "drustvene",
+      "nnFieldCode": "5.02"
+    },
+    {
+      "id": "psychology",
+      "labelHr": "Psihologija",
+      "area": "drustvene",
+      "nnFieldCode": "5.07",
+      "napomena": "NN 3/2024 je 5.07, stari NN 118/2009 bio je 5.06, ne ispravljati natrag."
+    },
+    {
+      "id": "mechanical",
+      "labelHr": "Strojarstvo",
+      "area": "tehnicke",
+      "nnFieldCode": "2.11"
+    },
+    {
+      "id": "history",
+      "labelHr": "Povijest",
+      "area": "humanisticke",
+      "nnFieldCode": "6.04"
+    },
+    {
+      "id": "computing",
+      "labelHr": "Racunarstvo",
+      "area": "tehnicke",
+      "nnFieldCode": "2.09"
+    }
+  ]
+}

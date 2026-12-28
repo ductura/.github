@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0",
+  "sample": true,
+  "id": "mechanical",
+  "area": "tehnicke",
+  "version": "1.0.0",
+  "labelHr": "Strojarstvo",
+  "keywords": [
+    {
+      "stem": "proracun",
+      "weight": 5,
+      "kind": "method"
+    },
+    {
+      "stem": "naprezanj",
+      "weight": 5,
+      "kind": "topic"
+    },
+    {
+      "stem": "toleranc",
+      "weight": 4,
+      "kind": "topic"
+    },
+    {
+      "stem": "validac",
+      "weight": 4,
+      "kind": "method"
+    }
+  ],
+  "expectedSections": [
+    {
+      "id": "proracun",
+      "labelHr": "Proracun",
+      "matchStems": [
+        "proracun",
+        "rezultat"
+      ],
+      "requiredFor": [
+        "zavrsni_studija",
+        "prakticni/tehnicki_projekt"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "mec.broj_bez_jedinice",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "numeric_has_unit",
+      "scope": "paragraph",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Dodaj mjernu jedinicu",
+      "messageHr": "Brojcana vrijednost nema mjernu jedinicu.",
+      "whyHr": "Prikazano jer odlomak ima brojeve bez jedinice.",
+      "action": "jump",
+      "predicate": {
+        "op": "numeric_without_unit",
+        "minOccurrences": 1
+      },
+      "workTypes": [
+        "zavrsni_studija",
+        "prakticni"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Naprezanje iznosi 120."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Naprezanje iznosi 120 MPa."
+        }
+      ]
+    },
+    {
+      "id": "mec.pretpostavke",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Navedi ulazne pretpostavke",
+      "messageHr": "Proracun treba ulazne pretpostavke i normu.",
+      "whyHr": "Prikazano jer poglavlje spominje proracun bez pretpostavki.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "proracun"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "pretpostavk",
+                "norm",
+                "iso",
+                "hrn"
+              ]
+            }
+          }
+        ]
+      },
+      "workTypes": [
+        "zavrsni_studija",
+        "prakticni/tehnicki_projekt"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Proracun daje rezultat."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Proracun polazi od pretpostavki i norme ISO, rezultat slijedi."
+        }
+      ]
+    },
+    {
+      "id": "mec.validacija",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Usporedi rezultat sa zahtjevom",
+      "messageHr": "Usporedi rezultat s tehnickim zahtjevom ili granicom.",
+      "whyHr": "Prikazano jer poglavlje ima rezultat bez usporedbe sa zahtjevom.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "contains_any_stem",
+        "scope": "chapter",
+        "stems": [
+          "rezultat"
+        ]
+      },
+      "workTypes": [
+        "zavrsni_studija"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rezultat je 120 MPa."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uvod."
+        }
+      ]
+    }
+  ],
+  "nnFieldCode": "2.11",
+  "extends": "tehnicke"
+}

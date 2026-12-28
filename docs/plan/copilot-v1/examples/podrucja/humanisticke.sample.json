@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0",
+  "sample": true,
+  "id": "humanisticke",
+  "area": "humanisticke",
+  "version": "1.0.0",
+  "labelHr": "Humanisticke znanosti",
+  "keywords": [],
+  "expectedSections": [],
+  "rules": [
+    {
+      "id": "hum.podrucje_skeleton",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "humanisticke",
+      "kind": "style_hint",
+      "scope": "work",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Smjernice podrucja Humanisticke znanosti",
+      "messageHr": "Ovo je skeleton paket podrucja, dubinska pravila dolaze u Fazi 3.",
+      "whyHr": "Prikazano kao ogledni skeleton paketa podrucja.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "min_words",
+        "scope": "work",
+        "value": 1
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Tekst rada postoji."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": ""
+        }
+      ]
+    }
+  ],
+  "extends": "general"
+}

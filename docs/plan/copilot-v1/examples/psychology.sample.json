@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0",
+  "sample": true,
+  "id": "psychology",
+  "area": "drustvene",
+  "version": "1.0.0",
+  "labelHr": "Psihologija",
+  "keywords": [
+    {
+      "stem": "hipotez",
+      "weight": 5,
+      "kind": "method"
+    },
+    {
+      "stem": "ispitanic",
+      "weight": 5,
+      "kind": "method"
+    },
+    {
+      "stem": "anket",
+      "weight": 4,
+      "kind": "method"
+    },
+    {
+      "stem": "skal",
+      "weight": 4,
+      "kind": "artifact"
+    }
+  ],
+  "expectedSections": [
+    {
+      "id": "metoda",
+      "labelHr": "Metoda",
+      "matchStems": [
+        "metod",
+        "uzorak",
+        "ispitanic"
+      ],
+      "requiredFor": [
+        "zavrsni_studija",
+        "znanstveni_clanak"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "psy.uzorak_opis",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Opisi uzorak",
+      "messageHr": "Navedi velicinu uzorka, dob i kriterije ukljucenja ispitanika.",
+      "whyHr": "Prikazano jer poglavlje spominje ispitanike bez opisa uzorka.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "ispitanic",
+              "uzorak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "kriterij",
+                "dob",
+                "godina"
+              ]
+            }
+          }
+        ]
+      },
+      "workTypes": [
+        "zavrsni_studija",
+        "znanstveni_clanak"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Ispitanici su ispunili upitnik."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uzorak ima 120 ispitanika, dob 20 do 30 godina, kriterij ukljucenja je naveden."
+        }
+      ]
+    },
+    {
+      "id": "psy.instrument",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Opisi instrument",
+      "messageHr": "Navedi instrument ili skalu, broj cestica i pouzdanost.",
+      "whyHr": "Prikazano jer se spominje skala bez opisa instrumenta.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "skal",
+              "upitnik"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "pouzdanost",
+                "cronbach",
+                "cestic"
+              ]
+            }
+          }
+        ]
+      },
+      "workTypes": [
+        "zavrsni_studija"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Koristena je skala zadovoljstva."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Skala ima 10 cestica, pouzdanost Cronbach alfa je navedena."
+        }
+      ]
+    },
+    {
+      "id": "psy.hipoteza_rasprava",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "cross_section_link",
+      "scope": "work",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Osvrni se na hipoteze u raspravi",
+      "messageHr": "Svaka hipoteza iz uvoda treba odgovor u raspravi.",
+      "whyHr": "Prikazano jer rad ima hipoteze i raspravu.",
+      "action": "jump",
+      "predicate": {
+        "op": "has_section",
+        "matchStems": [
+          "rasprav"
+        ]
+      },
+      "workTypes": [
+        "zavrsni_studija"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rasprava: hipoteza je podrzana."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uvod s hipotezom."
+        }
+      ]
+    }
+  ],
+  "nnFieldCode": "5.07",
+  "extends": "drustvene"
+}

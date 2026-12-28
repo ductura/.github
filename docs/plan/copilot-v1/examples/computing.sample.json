@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0",
+  "sample": true,
+  "id": "computing",
+  "area": "tehnicke",
+  "version": "1.0.0",
+  "labelHr": "Racunarstvo",
+  "keywords": [
+    {
+      "stem": "algoritam",
+      "weight": 5,
+      "kind": "topic"
+    },
+    {
+      "stem": "arhitektur",
+      "weight": 4,
+      "kind": "topic"
+    },
+    {
+      "stem": "api",
+      "weight": 4,
+      "kind": "artifact"
+    },
+    {
+      "stem": "testiranj",
+      "weight": 4,
+      "kind": "method"
+    }
+  ],
+  "expectedSections": [
+    {
+      "id": "zahtjevi",
+      "labelHr": "Zahtjevi sustava",
+      "matchStems": [
+        "zahtjev",
+        "ogranicenj"
+      ],
+      "requiredFor": [
+        "zavrsni_studija",
+        "prakticni/projektni_zadatak"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "cs.zahtjevi",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "section_required",
+      "scope": "work",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Navedi zahtjeve i ogranicenja sustava",
+      "messageHr": "Rad treba zahtjeve sustava i ogranicenja prije opisa rjesenja.",
+      "whyHr": "Prikazano jer nije prepoznato poglavlje zahtjeva.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "section_missing",
+        "matchStems": [
+          "zahtjev"
+        ]
+      },
+      "workTypes": [
+        "zavrsni_studija",
+        "prakticni"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Sustav radi brzo."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zahtjevi sustava: odziv ispod sekunde, ogranicenje je memorija."
+        }
+      ]
+    },
+    {
+      "id": "cs.testiranje",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Opisi testiranje i mjerenje",
+      "messageHr": "Navedi kako je rjesenje testirano i kojim kriterijem.",
+      "whyHr": "Prikazano jer poglavlje opisuje rjesenje bez testiranja.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "algoritam",
+              "sustav"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "test",
+                "mjerenj",
+                "evaluac"
+              ]
+            }
+          }
+        ]
+      },
+      "workTypes": [
+        "zavrsni_studija"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Algoritam sortira podatke."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Algoritam je testiran, mjerenje vremena i evaluacija su navedeni."
+        }
+      ]
+    },
+    {
+      "id": "cs.ponovljivost",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Navedi verzije i parametre pokusa",
+      "messageHr": "Za ponovljivost navedi verzije, skup podataka i parametre.",
+      "whyHr": "Prikazano jer poglavlje opisuje pokus bez verzija i parametara.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "contains_any_stem",
+        "scope": "chapter",
+        "stems": [
+          "pokus",
+          "eksperiment"
+        ]
+      },
+      "workTypes": [
+        "zavrsni_studija",
+        "znanstveni_clanak"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pokus je proveden."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uvod."
+        }
+      ]
+    }
+  ],
+  "nnFieldCode": "2.09",
+  "extends": "tehnicke"
+}

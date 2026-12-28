@@ -5,10 +5,24 @@
   "description": "Deklarativni, verzionirani paket akademskih pravila bez izvršnog koda i bez AI ovisnosti.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "id", "area", "version", "labelHr", "keywords", "expectedSections", "rules"],
+  "required": [
+    "schemaVersion",
+    "id",
+    "area",
+    "version",
+    "labelHr",
+    "keywords",
+    "expectedSections",
+    "rules"
+  ],
   "properties": {
-    "schemaVersion": { "const": "1.0" },
-    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,40}$" },
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{1,40}$"
+    },
     "area": {
       "enum": [
         "general",
@@ -31,18 +45,41 @@
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     },
-    "labelHr": { "type": "string", "minLength": 2 },
-    "extends": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,40}$" },
+    "labelHr": {
+      "type": "string",
+      "minLength": 2
+    },
+    "extends": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{1,40}$"
+    },
     "keywords": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["stem", "weight", "kind"],
+        "required": [
+          "stem",
+          "weight",
+          "kind"
+        ],
         "properties": {
-          "stem": { "type": "string", "minLength": 2 },
-          "weight": { "type": "integer", "minimum": 1, "maximum": 5 },
-          "kind": { "enum": ["topic", "method", "artifact"] }
+          "stem": {
+            "type": "string",
+            "minLength": 2
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "kind": {
+            "enum": [
+              "topic",
+              "method",
+              "artifact"
+            ]
+          }
         }
       }
     },
@@ -51,37 +88,134 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "labelHr", "matchStems", "requiredFor"],
+        "required": [
+          "id",
+          "labelHr",
+          "matchStems",
+          "requiredFor"
+        ],
         "properties": {
-          "id": { "type": "string", "minLength": 2 },
-          "labelHr": { "type": "string", "minLength": 2 },
+          "id": {
+            "type": "string",
+            "minLength": 2
+          },
+          "labelHr": {
+            "type": "string",
+            "minLength": 2
+          },
           "matchStems": {
             "type": "array",
             "minItems": 1,
-            "items": { "type": "string", "minLength": 2 }
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
           },
           "requiredFor": {
             "type": "array",
-            "items": { "enum": ["seminar", "bachelor", "master", "specialist", "phd", "essay", "other"] }
+            "items": {
+              "enum": [
+                "kratki_kolegijski",
+                "pravni_akt",
+                "seminarski",
+                "zavrsni_studija",
+                "znanstveni_clanak",
+                "prakticni",
+                "prikazni",
+                "ostalo",
+                "kratki_kolegijski/esej",
+                "kratki_kolegijski/referat",
+                "kratki_kolegijski/podnesak_osvrt",
+                "kratki_kolegijski/recenzija",
+                "kratki_kolegijski/prijevod_komentar",
+                "pravni_akt/podnesak",
+                "pravni_akt/tuzba",
+                "pravni_akt/zalba",
+                "pravni_akt/pravno_misljenje",
+                "seminarski/seminarski",
+                "seminarski/kriticki_prikaz",
+                "zavrsni_studija/zavrsni",
+                "zavrsni_studija/diplomski",
+                "zavrsni_studija/specijalisticki_strucni",
+                "zavrsni_studija/specijalisticki_poslijediplomski",
+                "zavrsni_studija/magistarski",
+                "zavrsni_studija/doktorski",
+                "znanstveni_clanak/izvorni",
+                "znanstveni_clanak/pregledni",
+                "znanstveni_clanak/strucni",
+                "znanstveni_clanak/prikaz_slucaja_medicinski",
+                "znanstveni_clanak/studija_slucaja",
+                "prakticni/izvjestaj_prakse",
+                "prakticni/dnevnik_prakse",
+                "prakticni/projektni_zadatak",
+                "prakticni/laboratorijski_izvjestaj",
+                "prakticni/tehnicki_projekt",
+                "prakticni/poslovni_plan",
+                "prikazni/prezentacija",
+                "prikazni/poster",
+                "prikazni/umjetnicki_portfolio",
+                "ostalo/ostalo",
+                "ostalo/nepoznato"
+              ]
+            }
           }
         }
       }
     },
     "rules": {
       "type": "array",
-      "items": { "$ref": "#/$defs/rule" }
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "sample": {
+      "type": "boolean"
     }
   },
   "$defs": {
     "rule": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "version", "area", "discipline", "kind", "scope", "phases", "severity", "titleHr", "messageHr", "whyHr", "action", "predicate"],
+      "required": [
+        "id",
+        "version",
+        "area",
+        "discipline",
+        "kind",
+        "scope",
+        "phases",
+        "severity",
+        "titleHr",
+        "messageHr",
+        "whyHr",
+        "action",
+        "predicate"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$" },
-        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-        "area": { "type": "string" },
-        "discipline": { "type": "string" },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "area": {
+          "enum": [
+            "general",
+            "prirodne",
+            "tehnicke",
+            "biomedicina",
+            "biotehnicke",
+            "drustvene",
+            "humanisticke",
+            "umjetnicko",
+            "interdisciplinarno"
+          ]
+        },
+        "discipline": {
+          "type": "string"
+        },
         "methodologies": {
           "type": "array",
           "items": {
@@ -110,35 +244,137 @@
             "style_hint"
           ]
         },
-        "scope": { "enum": ["work", "chapter", "paragraph"] },
+        "scope": {
+          "enum": [
+            "work",
+            "chapter",
+            "paragraph"
+          ]
+        },
         "phases": {
           "type": "array",
           "minItems": 1,
-          "items": { "enum": ["okvir", "pisanje", "dorada", "pred_predaju"] }
+          "items": {
+            "enum": [
+              "okvir",
+              "pisanje",
+              "dorada",
+              "pred_predaju"
+            ]
+          }
         },
-        "severity": { "enum": ["important", "recommended", "hint"] },
-        "titleHr": { "type": "string", "minLength": 3 },
-        "messageHr": { "type": "string", "minLength": 5 },
-        "whyHr": { "type": "string", "minLength": 10 },
+        "severity": {
+          "enum": [
+            "important",
+            "recommended",
+            "hint"
+          ]
+        },
+        "titleHr": {
+          "type": "string",
+          "minLength": 3
+        },
+        "messageHr": {
+          "type": "string",
+          "minLength": 5
+        },
+        "whyHr": {
+          "type": "string",
+          "minLength": 10
+        },
         "checklist": {
           "type": "array",
-          "items": { "type": "string", "minLength": 3 }
+          "items": {
+            "type": "string",
+            "minLength": 3
+          }
         },
-        "action": { "enum": ["jump", "open_checklist", "show_structure_guide", "verify_source"] },
-        "predicate": { "$ref": "#/$defs/predicate" },
+        "action": {
+          "enum": [
+            "jump",
+            "open_checklist",
+            "show_structure_guide",
+            "verify_source"
+          ]
+        },
+        "predicate": {
+          "$ref": "#/$defs/predicate"
+        },
         "examples": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["name", "expectTriggered", "sampleText"],
+            "required": [
+              "name",
+              "expectTriggered",
+              "sampleText"
+            ],
             "properties": {
-              "name": { "type": "string" },
-              "expectTriggered": { "type": "boolean" },
-              "sampleTitle": { "type": "string" },
-              "sampleChapterTitle": { "type": "string" },
-              "sampleText": { "type": "string" }
+              "name": {
+                "type": "string"
+              },
+              "expectTriggered": {
+                "type": "boolean"
+              },
+              "sampleTitle": {
+                "type": "string"
+              },
+              "sampleChapterTitle": {
+                "type": "string"
+              },
+              "sampleText": {
+                "type": "string"
+              }
             }
+          }
+        },
+        "workTypes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "kratki_kolegijski",
+              "pravni_akt",
+              "seminarski",
+              "zavrsni_studija",
+              "znanstveni_clanak",
+              "prakticni",
+              "prikazni",
+              "ostalo",
+              "kratki_kolegijski/esej",
+              "kratki_kolegijski/referat",
+              "kratki_kolegijski/podnesak_osvrt",
+              "kratki_kolegijski/recenzija",
+              "kratki_kolegijski/prijevod_komentar",
+              "pravni_akt/podnesak",
+              "pravni_akt/tuzba",
+              "pravni_akt/zalba",
+              "pravni_akt/pravno_misljenje",
+              "seminarski/seminarski",
+              "seminarski/kriticki_prikaz",
+              "zavrsni_studija/zavrsni",
+              "zavrsni_studija/diplomski",
+              "zavrsni_studija/specijalisticki_strucni",
+              "zavrsni_studija/specijalisticki_poslijediplomski",
+              "zavrsni_studija/magistarski",
+              "zavrsni_studija/doktorski",
+              "znanstveni_clanak/izvorni",
+              "znanstveni_clanak/pregledni",
+              "znanstveni_clanak/strucni",
+              "znanstveni_clanak/prikaz_slucaja_medicinski",
+              "znanstveni_clanak/studija_slucaja",
+              "prakticni/izvjestaj_prakse",
+              "prakticni/dnevnik_prakse",
+              "prakticni/projektni_zadatak",
+              "prakticni/laboratorijski_izvjestaj",
+              "prakticni/tehnicki_projekt",
+              "prakticni/poslovni_plan",
+              "prikazni/prezentacija",
+              "prikazni/poster",
+              "prikazni/umjetnicki_portfolio",
+              "ostalo/ostalo",
+              "ostalo/nepoznato"
+            ]
           }
         }
       }
@@ -148,76 +384,181 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["op", "rules"],
+          "required": [
+            "op",
+            "rules"
+          ],
           "properties": {
-            "op": { "enum": ["all", "any"] },
-            "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/predicate" } }
+            "op": {
+              "enum": [
+                "all",
+                "any"
+              ]
+            },
+            "rules": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/predicate"
+              }
+            }
           }
         },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["op", "rule"],
+          "required": [
+            "op",
+            "rule"
+          ],
           "properties": {
-            "op": { "const": "not" },
-            "rule": { "$ref": "#/$defs/predicate" }
+            "op": {
+              "const": "not"
+            },
+            "rule": {
+              "$ref": "#/$defs/predicate"
+            }
           }
         },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["op", "matchStems"],
+          "required": [
+            "op",
+            "matchStems"
+          ],
           "properties": {
-            "op": { "enum": ["has_section", "section_missing"] },
-            "matchStems": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            "op": {
+              "enum": [
+                "has_section",
+                "section_missing"
+              ]
+            },
+            "matchStems": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
           }
         },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["op", "scope", "stems"],
+          "required": [
+            "op",
+            "scope",
+            "stems"
+          ],
           "properties": {
-            "op": { "const": "contains_any_stem" },
-            "scope": { "enum": ["work", "chapter"] },
-            "stems": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            "op": {
+              "const": "contains_any_stem"
+            },
+            "scope": {
+              "enum": [
+                "work",
+                "chapter"
+              ]
+            },
+            "stems": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
           }
         },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["op", "scope", "units"],
+          "required": [
+            "op",
+            "scope",
+            "units"
+          ],
           "properties": {
-            "op": { "const": "contains_unit" },
-            "scope": { "enum": ["chapter", "paragraph"] },
-            "units": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            "op": {
+              "const": "contains_unit"
+            },
+            "scope": {
+              "enum": [
+                "chapter",
+                "paragraph"
+              ]
+            },
+            "units": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
           }
         },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["op", "artifact"],
+          "required": [
+            "op",
+            "artifact"
+          ],
           "properties": {
-            "op": { "const": "has_unreferenced_artifact" },
-            "artifact": { "enum": ["table", "figure"] }
+            "op": {
+              "const": "has_unreferenced_artifact"
+            },
+            "artifact": {
+              "enum": [
+                "table",
+                "figure"
+              ]
+            }
           }
         },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["op", "minOccurrences"],
+          "required": [
+            "op",
+            "minOccurrences"
+          ],
           "properties": {
-            "op": { "const": "numeric_without_unit" },
-            "minOccurrences": { "type": "integer", "minimum": 1 }
+            "op": {
+              "const": "numeric_without_unit"
+            },
+            "minOccurrences": {
+              "type": "integer",
+              "minimum": 1
+            }
           }
         },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["op", "scope", "value"],
+          "required": [
+            "op",
+            "scope",
+            "value"
+          ],
           "properties": {
-            "op": { "enum": ["min_words", "max_words", "citation_count_lt"] },
-            "scope": { "enum": ["work", "chapter"] },
-            "value": { "type": "integer", "minimum": 0 }
+            "op": {
+              "enum": [
+                "min_words",
+                "max_words",
+                "citation_count_lt"
+              ]
+            },
+            "scope": {
+              "enum": [
+                "work",
+                "chapter"
+              ]
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0
+            }
           }
         }
       ]
