@@ -164,13 +164,19 @@ export type CopilotOutput = {
 ### Faza 1 · Specifikacija, taksonomija i deklarativni ugovor
 **Cilj:** definirati stabilne tipove, shemu pravila i jasne granice prema `assist/`, `lekta-core` i `Institution_server`.
 
-- **Zadaci:**
-  1. Uskladiti službenu mapu za 6 početnih disciplina prema Pravilniku NN 3/2024 (pohraniti `nnFieldCode` uz svaku disciplinu radi buduće veze s CroRIS-om i fakultetima).
-  2. Definirati JSON Schema (ili zod shemu) za `DisciplinePack`, `MethodologyPack` i `RulePredicate`.
-  3. Definirati ugovor za `CopilotInput` / `CopilotOutput` (uključujući `anchor: { block, start, end }` kompatibilan s [sentence-roles-v1.md](../../Institution_server/docs/contracts/sentence-roles-v1.md)).
-  4. Definirati ručni override u stanju dokumenta: `{ disciplines?: DisciplineId[]; methodology?: MethodologyId; lockedByStudent: boolean }`.
-  5. Provjeriti popis zabranjenih pojmova iz `PRODUCT.md` §5 i uključiti automatsku provjeru za sve `titleHr` / `messageHr` / `whyHr` tekstove paketa.
-- **Gotovo kad:** sheme i tipovi prolaze validaciju; 0 AI/ML ovisnosti; dokumentiran format jednog oglednog pravila za svaku vrstu `RuleKind`.
+**Pokrivenost svih hrvatskih fakulteta (2-razinski model):** umjesto da izolirano gradimo samo 6 disciplina, taksonomija je usklađena s [Pravilnikom NN 3/2024](https://narodne-novine.nn.hr/clanci/sluzbeni/2024_01_3_69.html) i s **493 postojeća Lekta paketa (135 prefiksa fakulteta, veleučilišta i akademija)** u `Institution_server/server/domain/lekta/paketi/`. Svako od 8 krovnih područja (`prirodne`, `tehnicke`, `biomedicina`, `biotehnicke`, `drustvene`, `humanisticke`, `umjetnicko`, `interdisciplinarno`) dobiva vlastiti bazni paket, a dubinska polja (`economics` `5.01`, `law` `5.02`, `psychology` `5.07`, `mechanical` `2.11`, `history` `6.04`, `computing` `2.09`…) ga nasljeđuju preko `extends`.
+
+**Artefakti Faze 1 (započeto u ovom PR-u):**
+- [copilot-v1/README.md](copilot-v1/README.md) — pregled 2-razinske taksonomije i veza na 135 fakulteta iz Lekta paketa.
+- [copilot-v1/types.ts](copilot-v1/types.ts) — TypeScript ugovor tipova (`ScientificAreaId`, `PilotDisciplineId`, `MethodologyId`, `RulePredicate`, `CopilotRule`, `DisciplinePack`, `CopilotOutput`, `ManualOverride`).
+- [copilot-v1/discipline-pack.schema.json](copilot-v1/discipline-pack.schema.json) — JSON Schema (draft 2020-12) za validaciju deklarativnih paketa bez `eval`.
+- [copilot-v1/examples/economics.sample.json](copilot-v1/examples/economics.sample.json) — ogledni paket za Ekonomiju (`5.01`).
+
+- **Preostali zadaci Faze 1:**
+  1. Popisati preostale točne `nnFieldCode` oznake za sva polja iz NN 3/2024 i izraditi mapu `135` prefiksa Lekta paketa → `(ScientificAreaId, DisciplineId?)`.
+  2. Dodati automatsku validaciju JSON paketa prema `discipline-pack.schema.json` i provjeru zabranjenih pojmova iz `PRODUCT.md` §5 za sva `titleHr` / `messageHr` / `whyHr` polja.
+  3. Uskladiti sidro `anchor: { block, start, end }` s [sentence-roles-v1.md](../../Institution_server/docs/contracts/sentence-roles-v1.md).
+- **Gotovo kad:** sheme, tipovi i mapa fakulteta prolaze validaciju; 0 AI/ML ovisnosti; dokumentiran format oglednih pravila.
 
 ### Faza 2 · Čista deterministička jezgra (MVP Engine)
 **Cilj:** implementirati čist TS/JS motor bez UI-ja i bez mreže, koji radi u Web Workeru.

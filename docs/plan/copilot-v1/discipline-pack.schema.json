@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ductura.org/schemas/copilot/discipline-pack-v1.schema.json",
+  "title": "Ductura Copilot DisciplinePack v1",
+  "description": "Deklarativni, verzionirani paket akademskih pravila bez izvršnog koda i bez AI ovisnosti.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "area", "version", "labelHr", "keywords", "expectedSections", "rules"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,40}$" },
+    "area": {
+      "enum": [
+        "general",
+        "prirodne",
+        "tehnicke",
+        "biomedicina",
+        "biotehnicke",
+        "drustvene",
+        "humanisticke",
+        "umjetnicko",
+        "interdisciplinarno"
+      ]
+    },
+    "nnFieldCode": {
+      "type": "string",
+      "pattern": "^[1-9]\\.[0-9]{2}$",
+      "description": "Službena oznaka znanstvenog polja prema Pravilniku NN 3/2024 (npr. 5.01)."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "labelHr": { "type": "string", "minLength": 2 },
+    "extends": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,40}$" },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stem", "weight", "kind"],
+        "properties": {
+          "stem": { "type": "string", "minLength": 2 },
+          "weight": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "kind": { "enum": ["topic", "method", "artifact"] }
+        }
+      }
+    },
+    "expectedSections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "labelHr", "matchStems", "requiredFor"],
+        "properties": {
+          "id": { "type": "string", "minLength": 2 },
+          "labelHr": { "type": "string", "minLength": 2 },
+          "matchStems": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 2 }
+          },
+          "requiredFor": {
+            "type": "array",
+            "items": { "enum": ["seminar", "bachelor", "master", "specialist", "phd", "essay", "other"] }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rule" }
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "area", "discipline", "kind", "scope", "phases", "severity", "titleHr", "messageHr", "whyHr", "action", "predicate"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "area": { "type": "string" },
+        "discipline": { "type": "string" },
+        "methodologies": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "unknown",
+              "literature_review",
+              "survey_quantitative",
+              "qualitative_interview",
+              "case_study",
+              "legal_analysis",
+              "engineering_design",
+              "software_artifact",
+              "artistic_research"
+            ]
+          }
+        },
+        "kind": {
+          "enum": [
+            "section_required",
+            "cross_section_link",
+            "artifact_has_explanation",
+            "numeric_has_unit",
+            "claim_needs_evidence",
+            "method_checklist",
+            "consistency",
+            "style_hint"
+          ]
+        },
+        "scope": { "enum": ["work", "chapter", "paragraph"] },
+        "phases": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["okvir", "pisanje", "dorada", "pred_predaju"] }
+        },
+        "severity": { "enum": ["important", "recommended", "hint"] },
+        "titleHr": { "type": "string", "minLength": 3 },
+        "messageHr": { "type": "string", "minLength": 5 },
+        "whyHr": { "type": "string", "minLength": 10 },
+        "checklist": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 3 }
+        },
+        "action": { "enum": ["jump", "open_checklist", "show_structure_guide", "verify_source"] },
+        "predicate": { "$ref": "#/$defs/predicate" },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "expectTriggered", "sampleText"],
+            "properties": {
+              "name": { "type": "string" },
+              "expectTriggered": { "type": "boolean" },
+              "sampleTitle": { "type": "string" },
+              "sampleChapterTitle": { "type": "string" },
+              "sampleText": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "predicate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "rules"],
+          "properties": {
+            "op": { "enum": ["all", "any"] },
+            "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/predicate" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "rule"],
+          "properties": {
+            "op": { "const": "not" },
+            "rule": { "$ref": "#/$defs/predicate" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "matchStems"],
+          "properties": {
+            "op": { "enum": ["has_section", "section_missing"] },
+            "matchStems": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "scope", "stems"],
+          "properties": {
+            "op": { "const": "contains_any_stem" },
+            "scope": { "enum": ["work", "chapter"] },
+            "stems": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "scope", "units"],
+          "properties": {
+            "op": { "const": "contains_unit" },
+            "scope": { "enum": ["chapter", "paragraph"] },
+            "units": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "artifact"],
+          "properties": {
+            "op": { "const": "has_unreferenced_artifact" },
+            "artifact": { "enum": ["table", "figure"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "minOccurrences"],
+          "properties": {
+            "op": { "const": "numeric_without_unit" },
+            "minOccurrences": { "type": "integer", "minimum": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "scope", "value"],
+          "properties": {
+            "op": { "enum": ["min_words", "max_words", "citation_count_lt"] },
+            "scope": { "enum": ["work", "chapter"] },
+            "value": { "type": "integer", "minimum": 0 }
+          }
+        }
+      ]
+    }
+  }
+}
