@@ -38,3 +38,23 @@ Zbog toga **ne gradimo izoliranih 6 disciplina**, nego **2-razinski model naslje
 ## Napomena o oznakama NN 3/2024
 
 U odnosu na stari Pravilnik (NN 118/2009), važeći **NN 3/2024** razdvojio je informacijske (`5.04`) i komunikacijske znanosti (`5.05`), pa je `Sociologija` postala `5.06`, `Psihologija` `5.07`, a `Pedagogija` `5.08`. U svakom paketu polja kod se zapisuje u `nnFieldCode` i mora se provjeriti prema službenom tekstu NN 3/2024.
+
+## Faza 1 dovrsena 2026-12-28
+
+- Vrsta rada u 2 razine u types.ts i shemi: 8 glavnih vrsta s podvrstama,
+  specijalisticki_strucni i specijalisticki_poslijediplomski odvojeno.
+  requiredFor i workTypes nose glavnu vrstu ili "glavna/podvrsta".
+- Ogledni paketi: general, 8 podrucja u examples/podrucja/ i 6 pilot-polja,
+  svaki sample true, svako pravilo pozitivan i negativan primjer.
+- Mapa prefiksa: taxonomy/lekta-prefiksi-mapa.json i .md. Stvarno izbrojeno
+  496 datoteka i 138 prefiksa 2026-12-28, ne 493 i 135 iz ranijeg plana.
+- Validacija: python3 validate.py, bez AI ovisnosti i bez mreze.
+  Testovi pada: tests/README.md.
+- Sidro: anchor.md. Odluke: ODLUKE.md. Provjera faze: PROVJERA-FAZE-1.md.
+- Dodavanje novog polja: taksonomija i nnFieldCode iz NN 3/2024, paket s
+  extends na podrucje, mapa prefiksa, ogledna pravila s primjerima,
+  validator, PR vezan na #3688.
+- Verzije: semver paketa. Glavna verzija raste kad pravilo mijenja znacenje,
+  sporedna kad se pravilo dodaje, zakrpna kad se ispravlja tekst.
+  rulesetHash je SHA-256 nad kanonskim JSON-om aktivnih paketa poredanih
+  po id, kljucevi poredani abecedno, bez razmaka. Racuna ga Faza 2.

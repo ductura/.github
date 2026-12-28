@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0",
+  "sample": true,
+  "id": "general",
+  "area": "general",
+  "version": "1.0.0",
+  "labelHr": "Opca akademska pravila",
+  "keywords": [],
+  "expectedSections": [
+    {
+      "id": "uvod",
+      "labelHr": "Uvod",
+      "matchStems": [
+        "uvod"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija"
+      ]
+    },
+    {
+      "id": "zakljucak",
+      "labelHr": "Zakljucak",
+      "matchStems": [
+        "zakljucak"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "gen.cilj_zakljucak",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "cross_section_link",
+      "scope": "work",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Zakljucak odgovara na cilj",
+      "messageHr": "Provjeri odgovara li zakljucak na cilj iz uvoda.",
+      "whyHr": "Prikazano jer rad ima zakljucak.",
+      "action": "jump",
+      "predicate": {
+        "op": "has_section",
+        "matchStems": [
+          "zakljucak"
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zakljucak odgovara na cilj."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uvod."
+        }
+      ]
+    },
+    {
+      "id": "gen.tablica_tekst",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Spomeni tablicu u tekstu",
+      "messageHr": "Svaka tablica i slika treba recenicu u tekstu koja je objasnjava.",
+      "whyHr": "Prikazano jer postoji tablica bez upucivanja u tekstu.",
+      "action": "jump",
+      "predicate": {
+        "op": "has_unreferenced_artifact",
+        "artifact": "table"
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Tablica 1 prikazuje podatke."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Tekst bez tablice."
+        }
+      ]
+    }
+  ]
+}

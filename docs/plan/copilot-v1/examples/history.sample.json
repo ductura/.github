@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0",
+  "sample": true,
+  "id": "history",
+  "area": "humanisticke",
+  "version": "1.0.0",
+  "labelHr": "Povijest",
+  "keywords": [
+    {
+      "stem": "arhiv",
+      "weight": 5,
+      "kind": "artifact"
+    },
+    {
+      "stem": "stolje",
+      "weight": 4,
+      "kind": "topic"
+    },
+    {
+      "stem": "kronolog",
+      "weight": 4,
+      "kind": "method"
+    },
+    {
+      "stem": "izvor",
+      "weight": 3,
+      "kind": "artifact"
+    }
+  ],
+  "expectedSections": [
+    {
+      "id": "izvori",
+      "labelHr": "Izvori",
+      "matchStems": [
+        "izvor",
+        "arhiv",
+        "literatura"
+      ],
+      "requiredFor": [
+        "zavrsni_studija",
+        "seminarski"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "his.primarni_izvor",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "history",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Razlikuj primarne i sekundarne izvore",
+      "messageHr": "Navedi je li izvor primarni ili sekundarni i tko ga je stvorio.",
+      "whyHr": "Prikazano jer poglavlje spominje izvor bez vrste i podrijetla.",
+      "action": "verify_source",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "izvor",
+              "arhiv"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "primarn",
+                "sekundarn"
+              ]
+            }
+          }
+        ]
+      },
+      "workTypes": [
+        "zavrsni_studija",
+        "seminarski"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Izvor navodi dogadaj."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Primarni izvor iz arhiva navodi dogadaj, sekundarni ga tumaci."
+        }
+      ]
+    },
+    {
+      "id": "his.kronologija",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "history",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Oznaci razdoblje i godinu",
+      "messageHr": "Dogadaji trebaju godinu ili razdoblje da kronologija bude jasna.",
+      "whyHr": "Prikazano jer poglavlje opisuje dogadaje bez godine.",
+      "action": "jump",
+      "predicate": {
+        "op": "contains_any_stem",
+        "scope": "chapter",
+        "stems": [
+          "rat",
+          "kralj",
+          "republik"
+        ]
+      },
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rat je promijenio kraljevstvo."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uvod."
+        }
+      ]
+    },
+    {
+      "id": "his.kontekst",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "history",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
+      "severity": "recommended",
+      "titleHr": "Kontekstualiziraj izvor",
+      "messageHr": "Navedi tko je izvor stvorio, kada i zasto.",
+      "whyHr": "Prikazano jer se izvor citira bez konteksta nastanka.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "contains_any_stem",
+        "scope": "chapter",
+        "stems": [
+          "svjedoc",
+          "povelj"
+        ]
+      },
+      "workTypes": [
+        "zavrsni_studija"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Svjedok opisuje dogadaj."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uvod."
+        }
+      ]
+    }
+  ],
+  "nnFieldCode": "6.04",
+  "extends": "humanisticke"
+}

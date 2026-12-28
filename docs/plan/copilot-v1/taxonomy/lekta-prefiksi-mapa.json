@@ -1,0 +1,1127 @@
+{
+  "sazetak": {
+    "datumPopisa": "2026-12-28",
+    "izvor": "Institution_server/server/domain/lekta/paketi/ preko GitHub API-ja, ref 896117c4233b591fbeb9608750fc7d5d763a8c62",
+    "ukupnoDatoteka": 496,
+    "ukupnoPrefiksa": 138,
+    "poPodrucju": {
+      "umjetnicko": 8,
+      "biotehnicke": 6,
+      "tehnicke": 28,
+      "drustvene": 36,
+      "prirodne": 10,
+      "general": 26,
+      "biomedicina": 14,
+      "humanisticke": 10
+    },
+    "sDisciplinom": 23,
+    "nejasno": 26,
+    "napomena": "Stvarno izbrojeno 496 datoteka i 138 prefiksa, ne 493 i 135 iz ranijeg plana. Prefiks je dio imena prije prve crtice."
+  },
+  "redci": [
+    {
+      "prefiks": "adu",
+      "brojPaketa": 5,
+      "area": "umjetnicko",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "umjetnicka akademija ili studij"
+    },
+    {
+      "prefiks": "agr",
+      "brojPaketa": 3,
+      "area": "biotehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "agronomija, sumarstvo, prehrana ili biotehnologija"
+    },
+    {
+      "prefiks": "algebra",
+      "brojPaketa": 5,
+      "area": "tehnicke",
+      "discipline": "computing",
+      "sigurnost": "vjerojatno",
+      "razlog": "racunarstvo ili informatika u nazivu prefiksa"
+    },
+    {
+      "prefiks": "alu",
+      "brojPaketa": 8,
+      "area": "umjetnicko",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "umjetnicka akademija ili studij"
+    },
+    {
+      "prefiks": "apuri",
+      "brojPaketa": 2,
+      "area": "umjetnicko",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "umjetnicka akademija ili studij"
+    },
+    {
+      "prefiks": "arca",
+      "brojPaketa": 2,
+      "area": "umjetnicko",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "umjetnicka akademija ili studij"
+    },
+    {
+      "prefiks": "arh",
+      "brojPaketa": 2,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "aspira",
+      "brojPaketa": 4,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "bak",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "biolos",
+      "brojPaketa": 2,
+      "area": "prirodne",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "prirodoslovno matematicki ili prirodni studij"
+    },
+    {
+      "prefiks": "biotech",
+      "brojPaketa": 3,
+      "area": "biotehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "agronomija, sumarstvo, prehrana ili biotehnologija"
+    },
+    {
+      "prefiks": "citati",
+      "brojPaketa": 1,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+    },
+    {
+      "prefiks": "cps",
+      "brojPaketa": 1,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "vjerojatno",
+      "razlog": "poslovno ili drustveno usmjerenje, za provjeru"
+    },
+    {
+      "prefiks": "dizajn",
+      "brojPaketa": 1,
+      "area": "umjetnicko",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "umjetnicka akademija ili studij"
+    },
+    {
+      "prefiks": "effectus",
+      "brojPaketa": 3,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "efos",
+      "brojPaketa": 6,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "efri",
+      "brojPaketa": 4,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "efst",
+      "brojPaketa": 5,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "efzg",
+      "brojPaketa": 8,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "erf",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "evtos",
+      "brojPaketa": 2,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "fazos",
+      "brojPaketa": 3,
+      "area": "biotehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "agronomija, sumarstvo, prehrana ili biotehnologija"
+    },
+    {
+      "prefiks": "fbf",
+      "brojPaketa": 2,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "fdmri",
+      "brojPaketa": 2,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "fdmz",
+      "brojPaketa": 1,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "fer",
+      "brojPaketa": 4,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "ferit",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "fesb",
+      "brojPaketa": 2,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "fetpu",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "ffos",
+      "brojPaketa": 14,
+      "area": "humanisticke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "filozofski, teoloski ili humanisticki studij"
+    },
+    {
+      "prefiks": "ffpu",
+      "brojPaketa": 2,
+      "area": "humanisticke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "filozofski, teoloski ili humanisticki studij"
+    },
+    {
+      "prefiks": "ffri",
+      "brojPaketa": 12,
+      "area": "humanisticke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "filozofski, teoloski ili humanisticki studij"
+    },
+    {
+      "prefiks": "ffrz",
+      "brojPaketa": 3,
+      "area": "humanisticke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "filozofski, teoloski ili humanisticki studij"
+    },
+    {
+      "prefiks": "ffst",
+      "brojPaketa": 2,
+      "area": "humanisticke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "filozofski, teoloski ili humanisticki studij"
+    },
+    {
+      "prefiks": "ffzg",
+      "brojPaketa": 15,
+      "area": "humanisticke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "filozofski, teoloski ili humanisticki studij"
+    },
+    {
+      "prefiks": "fgag",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "fhs",
+      "brojPaketa": 4,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "fipu",
+      "brojPaketa": 2,
+      "area": "tehnicke",
+      "discipline": "computing",
+      "sigurnost": "vjerojatno",
+      "razlog": "racunarstvo ili informatika u nazivu prefiksa"
+    },
+    {
+      "prefiks": "fizos",
+      "brojPaketa": 2,
+      "area": "prirodne",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "prirodoslovno matematicki ili prirodni studij"
+    },
+    {
+      "prefiks": "fizri",
+      "brojPaketa": 3,
+      "area": "prirodne",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "prirodoslovno matematicki ili prirodni studij"
+    },
+    {
+      "prefiks": "fkit",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "fmtu",
+      "brojPaketa": 3,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "foi",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "foozos",
+      "brojPaketa": 4,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "foozpu",
+      "brojPaketa": 3,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "forenzika",
+      "brojPaketa": 1,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "fpz",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "fpzg",
+      "brojPaketa": 13,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "fpzpu",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "fsb",
+      "brojPaketa": 6,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "ftrr",
+      "brojPaketa": 3,
+      "area": "humanisticke",
+      "discipline": "history",
+      "sigurnost": "vjerojatno",
+      "razlog": "prefiks upucuje na povijest, za provjeru"
+    },
+    {
+      "prefiks": "fzsri",
+      "brojPaketa": 2,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "geof",
+      "brojPaketa": 2,
+      "area": "prirodne",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "prirodoslovno matematicki ili prirodni studij"
+    },
+    {
+      "prefiks": "geoteh",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "grad",
+      "brojPaketa": 4,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "gradri",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "grafos",
+      "brojPaketa": 2,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "grf",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "hks",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "inf",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": "computing",
+      "sigurnost": "vjerojatno",
+      "razlog": "racunarstvo ili informatika u nazivu prefiksa"
+    },
+    {
+      "prefiks": "iv",
+      "brojPaketa": 2,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "izjave",
+      "brojPaketa": 1,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+    },
+    {
+      "prefiks": "kbf",
+      "brojPaketa": 3,
+      "area": "humanisticke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "filozofski, teoloski ili humanisticki studij"
+    },
+    {
+      "prefiks": "kbfdj",
+      "brojPaketa": 1,
+      "area": "humanisticke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "filozofski, teoloski ili humanisticki studij"
+    },
+    {
+      "prefiks": "kbfst",
+      "brojPaketa": 3,
+      "area": "humanisticke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "filozofski, teoloski ili humanisticki studij"
+    },
+    {
+      "prefiks": "kemos",
+      "brojPaketa": 2,
+      "area": "prirodne",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "prirodoslovno matematicki ili prirodni studij"
+    },
+    {
+      "prefiks": "kif",
+      "brojPaketa": 3,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "kifos",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "kifst",
+      "brojPaketa": 3,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "ktfst",
+      "brojPaketa": 3,
+      "area": "prirodne",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "prirodoslovno matematicki ili prirodni studij"
+    },
+    {
+      "prefiks": "libertas",
+      "brojPaketa": 5,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "logri",
+      "brojPaketa": 2,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "mapu",
+      "brojPaketa": 2,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "math",
+      "brojPaketa": 3,
+      "area": "prirodne",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "prirodoslovno matematicki ili prirodni studij"
+    },
+    {
+      "prefiks": "mathos",
+      "brojPaketa": 2,
+      "area": "prirodne",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "prirodoslovno matematicki ili prirodni studij"
+    },
+    {
+      "prefiks": "medri",
+      "brojPaketa": 8,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "mef",
+      "brojPaketa": 2,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "mefos",
+      "brojPaketa": 2,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "mefst",
+      "brojPaketa": 3,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "mev",
+      "brojPaketa": 3,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "mfpu",
+      "brojPaketa": 1,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "more",
+      "brojPaketa": 2,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "muza",
+      "brojPaketa": 2,
+      "area": "umjetnicko",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "umjetnicka akademija ili studij"
+    },
+    {
+      "prefiks": "mvi",
+      "brojPaketa": 3,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "naslovnice",
+      "brojPaketa": 1,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+    },
+    {
+      "prefiks": "oss",
+      "brojPaketa": 3,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "ozs",
+      "brojPaketa": 2,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "par",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "pbf",
+      "brojPaketa": 3,
+      "area": "biotehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "agronomija, sumarstvo, prehrana ili biotehnologija"
+    },
+    {
+      "prefiks": "pfri",
+      "brojPaketa": 4,
+      "area": "drustvene",
+      "discipline": "law",
+      "sigurnost": "jednoznacno",
+      "razlog": "pravni fakultet"
+    },
+    {
+      "prefiks": "pfst",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": "law",
+      "sigurnost": "jednoznacno",
+      "razlog": "pravni fakultet"
+    },
+    {
+      "prefiks": "pmf",
+      "brojPaketa": 10,
+      "area": "prirodne",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "prirodoslovno matematicki ili prirodni studij"
+    },
+    {
+      "prefiks": "pmfst",
+      "brojPaketa": 2,
+      "area": "prirodne",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "prirodoslovno matematicki ili prirodni studij"
+    },
+    {
+      "prefiks": "pravo",
+      "brojPaketa": 13,
+      "area": "drustvene",
+      "discipline": "law",
+      "sigurnost": "jednoznacno",
+      "razlog": "pravni fakultet"
+    },
+    {
+      "prefiks": "pravos",
+      "brojPaketa": 4,
+      "area": "drustvene",
+      "discipline": "law",
+      "sigurnost": "jednoznacno",
+      "razlog": "pravni fakultet"
+    },
+    {
+      "prefiks": "pravri",
+      "brojPaketa": 5,
+      "area": "drustvene",
+      "discipline": "law",
+      "sigurnost": "jednoznacno",
+      "razlog": "pravni fakultet"
+    },
+    {
+      "prefiks": "ptfos",
+      "brojPaketa": 2,
+      "area": "biotehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "agronomija, sumarstvo, prehrana ili biotehnologija"
+    },
+    {
+      "prefiks": "pvzg",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "vjerojatno",
+      "razlog": "poslovno ili drustveno usmjerenje, za provjeru"
+    },
+    {
+      "prefiks": "radno",
+      "brojPaketa": 1,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+    },
+    {
+      "prefiks": "rgnf",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "riteh",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "rrif",
+      "brojPaketa": 3,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "securus",
+      "brojPaketa": 1,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "sfzg",
+      "brojPaketa": 2,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "simet",
+      "brojPaketa": 1,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "sociologija.json",
+      "brojPaketa": 1,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+    },
+    {
+      "prefiks": "sois",
+      "brojPaketa": 5,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "sumfak",
+      "brojPaketa": 3,
+      "area": "biotehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "agronomija, sumarstvo, prehrana ili biotehnologija"
+    },
+    {
+      "prefiks": "tfpu",
+      "brojPaketa": 2,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "trgovacko",
+      "brojPaketa": 1,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+    },
+    {
+      "prefiks": "ttf",
+      "brojPaketa": 5,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "tvz",
+      "brojPaketa": 2,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "uaos",
+      "brojPaketa": 4,
+      "area": "umjetnicko",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "umjetnicka akademija ili studij"
+    },
+    {
+      "prefiks": "ufri",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "ufzg",
+      "brojPaketa": 3,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "umas",
+      "brojPaketa": 2,
+      "area": "umjetnicko",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "umjetnicka akademija ili studij"
+    },
+    {
+      "prefiks": "unidu",
+      "brojPaketa": 12,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "unin",
+      "brojPaketa": 7,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "unisb",
+      "brojPaketa": 8,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "unizd",
+      "brojPaketa": 34,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "vef",
+      "brojPaketa": 3,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    },
+    {
+      "prefiks": "veleknin",
+      "brojPaketa": 2,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "veleri",
+      "brojPaketa": 2,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "vevu",
+      "brojPaketa": 3,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "vguk",
+      "brojPaketa": 2,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "vhzk",
+      "brojPaketa": 1,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "vkjs",
+      "brojPaketa": 3,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "vnt",
+      "brojPaketa": 3,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "vsig",
+      "brojPaketa": 2,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "vsite",
+      "brojPaketa": 2,
+      "area": "tehnicke",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "tehnicki fakultet ili veleuciliste"
+    },
+    {
+      "prefiks": "vss",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "drustvene znanosti, obrazovanje, kineziologija ili rehabilitacija"
+    },
+    {
+      "prefiks": "vub",
+      "brojPaketa": 5,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "vuka",
+      "brojPaketa": 11,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "vus",
+      "brojPaketa": 2,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "vuv",
+      "brojPaketa": 3,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "vvg",
+      "brojPaketa": 2,
+      "area": "general",
+      "discipline": null,
+      "sigurnost": "nejasno",
+      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+    },
+    {
+      "prefiks": "zsem",
+      "brojPaketa": 3,
+      "area": "drustvene",
+      "discipline": "economics",
+      "sigurnost": "jednoznacno",
+      "razlog": "ekonomski fakultet ili poslovna skola"
+    },
+    {
+      "prefiks": "zvu",
+      "brojPaketa": 2,
+      "area": "biomedicina",
+      "discipline": null,
+      "sigurnost": "jednoznacno",
+      "razlog": "medicina, zdravstvo, farmacija, stomatologija ili veterina"
+    }
+  ]
+}

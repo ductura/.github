@@ -46,7 +46,24 @@ export type MethodologyId =
 
 export type WritingPhase = "okvir" | "pisanje" | "dorada" | "pred_predaju";
 
-export type WorkKind = "seminar" | "bachelor" | "master" | "specialist" | "phd" | "essay" | "other";
+/** Vrsta rada, razina 1. Vrsta se ne pogada za obvezna pravila. */
+export type WorkTypeMainId =
+  | "kratki_kolegijski" | "pravni_akt" | "seminarski" | "zavrsni_studija"
+  | "znanstveni_clanak" | "prakticni" | "prikazni" | "ostalo";
+/** Vrsta rada, razina 2. Specijalisticki ima dvije podvrste. */
+export type WorkTypeSubtypeId =
+  | "esej" | "referat" | "podnesak_osvrt" | "recenzija" | "prijevod_komentar"
+  | "podnesak" | "tuzba" | "zalba" | "pravno_misljenje"
+  | "seminarski" | "kriticki_prikaz"
+  | "zavrsni" | "diplomski" | "specijalisticki_strucni" | "specijalisticki_poslijediplomski" | "magistarski" | "doktorski"
+  | "izvorni" | "pregledni" | "strucni" | "prikaz_slucaja_medicinski" | "studija_slucaja"
+  | "izvjestaj_prakse" | "dnevnik_prakse" | "projektni_zadatak" | "laboratorijski_izvjestaj" | "tehnicki_projekt" | "poslovni_plan"
+  | "prezentacija" | "poster" | "umjetnicki_portfolio" | "ostalo" | "nepoznato";
+export type WorkType = { readonly main: WorkTypeMainId; readonly subtype?: WorkTypeSubtypeId };
+/** Referenca vrste u paketima: glavna vrsta ili "glavna/podvrsta". */
+export type WorkTypeRef = WorkTypeMainId | `${WorkTypeMainId}/${WorkTypeSubtypeId}`;
+/** Stari naziv, zadrzan radi citljivosti starijih planova. */
+export type WorkKind = WorkTypeMainId;
 
 export type RuleKind =
   | "section_required"
@@ -87,7 +104,7 @@ export type ExpectedSection = {
   readonly id: string;
   readonly labelHr: string;
   readonly matchStems: readonly string[];
-  readonly requiredFor: readonly WorkKind[];
+  readonly requiredFor: readonly WorkTypeRef[];
 };
 
 export type RuleTestFixture = {
@@ -104,6 +121,8 @@ export type CopilotRule = {
   readonly area: ScientificAreaId;
   readonly discipline: DisciplineId;
   readonly methodologies?: readonly MethodologyId[];
+  /** Vrste rada za koje pravilo vrijedi. Prazno znaci sve vrste. */
+  readonly workTypes?: readonly WorkTypeRef[];
   readonly kind: RuleKind;
   readonly scope: RuleScope;
   readonly phases: readonly WritingPhase[];
@@ -120,6 +139,8 @@ export type CopilotRule = {
 
 export type DisciplinePack = {
   readonly schemaVersion: "1.0";
+  /** Ogledni paket Faze 1, nije produkcijska baza pravila. */
+  readonly sample?: boolean;
   readonly id: DisciplineId;
   readonly area: ScientificAreaId;
   /** Službena oznaka polja prema Pravilniku NN 3/2024 (npr. "5.01"). */
@@ -133,7 +154,9 @@ export type DisciplinePack = {
   readonly rules: readonly CopilotRule[];
 };
 
-/** Sidro usklađeno s Institution_server/docs/contracts/sentence-roles-v1.md. */
+/** Sidro uskladeno sa sentence-roles-v1: block je redni broj tekstnog bloka od 0,
+ * start i end broje kodne tocke bloka, end nije ukljucen i veci je od start.
+ * Prazno sidro za pravila razine cijelog rada je izostanak polja anchor. */
 export type TextAnchor = {
   readonly block: number;
   readonly start: number;
@@ -142,9 +165,12 @@ export type TextAnchor = {
 
 export type ManualOverride = {
   readonly lockedByStudent: boolean;
+  readonly workId?: string;
   readonly area?: ScientificAreaId;
   readonly disciplines?: readonly DisciplineId[];
   readonly methodology?: MethodologyId;
+  readonly workType?: WorkType;
+  readonly mutedRuleIds?: readonly string[];
 };
 
 export type CopilotSuggestion = {
@@ -169,6 +195,7 @@ export type CopilotSuggestion = {
 export type DetectionStatus = "confident" | "interdisciplinary" | "uncertain" | "manual";
 
 export type CopilotOutput = {
+  readonly workType?: WorkType;
   readonly packVersions: Readonly<Record<string, string>>;
   readonly rulesetHash: string; // SHA-256 skupa aktivnih paketa
   readonly activeArea: ScientificAreaId;

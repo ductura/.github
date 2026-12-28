@@ -7,22 +7,65 @@
   "labelHr": "Ekonomija",
   "extends": "drustvene",
   "keywords": [
-    { "stem": "bilanc", "weight": 5, "kind": "artifact" },
-    { "stem": "dobit", "weight": 4, "kind": "topic" },
-    { "stem": "prihod", "weight": 3, "kind": "topic" },
-    { "stem": "likvidn", "weight": 5, "kind": "topic" },
-    { "stem": "inflac", "weight": 4, "kind": "topic" },
-    { "stem": "bdp", "weight": 5, "kind": "topic" },
-    { "stem": "roe", "weight": 5, "kind": "artifact" },
-    { "stem": "roi", "weight": 5, "kind": "artifact" },
-    { "stem": "poslovanj", "weight": 3, "kind": "topic" }
+    {
+      "stem": "bilanc",
+      "weight": 5,
+      "kind": "artifact"
+    },
+    {
+      "stem": "dobit",
+      "weight": 4,
+      "kind": "topic"
+    },
+    {
+      "stem": "prihod",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "likvidn",
+      "weight": 5,
+      "kind": "topic"
+    },
+    {
+      "stem": "inflac",
+      "weight": 4,
+      "kind": "topic"
+    },
+    {
+      "stem": "bdp",
+      "weight": 5,
+      "kind": "topic"
+    },
+    {
+      "stem": "roe",
+      "weight": 5,
+      "kind": "artifact"
+    },
+    {
+      "stem": "roi",
+      "weight": 5,
+      "kind": "artifact"
+    },
+    {
+      "stem": "poslovanj",
+      "weight": 3,
+      "kind": "topic"
+    }
   ],
   "expectedSections": [
     {
       "id": "empirical_analysis",
       "labelHr": "Analiza financijskih podataka",
-      "matchStems": ["analiz", "rezultat", "pokazatelj", "poslovanj"],
-      "requiredFor": ["bachelor", "master", "specialist", "phd"]
+      "matchStems": [
+        "analiz",
+        "rezultat",
+        "pokazatelj",
+        "poslovanj"
+      ],
+      "requiredFor": [
+        "zavrsni_studija"
+      ]
     }
   ],
   "rules": [
@@ -33,7 +76,10 @@
       "discipline": "economics",
       "kind": "claim_needs_evidence",
       "scope": "chapter",
-      "phases": ["pisanje", "dorada"],
+      "phases": [
+        "pisanje",
+        "dorada"
+      ],
       "severity": "recommended",
       "titleHr": "Usporedi financijske pokazatelje kroz razdoblja",
       "messageHr": "Poglavlje sadrži financijske iznose ili postotke. Dodaj usporedbu s prethodnim razdobljem ili referentnom vrijednošću.",
@@ -42,14 +88,41 @@
       "predicate": {
         "op": "all",
         "rules": [
-          { "op": "contains_any_stem", "scope": "chapter", "stems": ["prihod", "dobit", "trosk", "bilanc", "roe", "roi"] },
-          { "op": "contains_unit", "scope": "chapter", "units": ["EUR", "%", "€"] },
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "prihod",
+              "dobit",
+              "trosk",
+              "bilanc",
+              "roe",
+              "roi"
+            ]
+          },
+          {
+            "op": "contains_unit",
+            "scope": "chapter",
+            "units": [
+              "EUR",
+              "%",
+              "€"
+            ]
+          },
           {
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
               "scope": "chapter",
-              "stems": ["uspored", "prethodn", "razdoblj", "trend", "porast", "pad", "godin"]
+              "stems": [
+                "uspored",
+                "prethodn",
+                "razdoblj",
+                "trend",
+                "porast",
+                "pad",
+                "godin"
+              ]
             }
           }
         ]
@@ -67,6 +140,10 @@
           "sampleChapterTitle": "Analiza poslovanja",
           "sampleText": "Ukupni prihod iznosi 450.000 EUR, što je porast od 12 % u odnosu na prethodno razdoblje."
         }
+      ],
+      "workTypes": [
+        "zavrsni_studija",
+        "seminarski"
       ]
     },
     {
@@ -76,7 +153,11 @@
       "discipline": "economics",
       "kind": "claim_needs_evidence",
       "scope": "chapter",
-      "phases": ["pisanje", "dorada", "pred_predaju"],
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
       "severity": "important",
       "titleHr": "Navedi izvor financijskih ili makroekonomskih podataka",
       "messageHr": "Poglavlje navodi financijske ili makroekonomske pokazatelje bez citiranog izvora (npr. FINA, DZS, HNB ili godišnje izvješće).",
@@ -85,10 +166,41 @@
       "predicate": {
         "op": "all",
         "rules": [
-          { "op": "contains_any_stem", "scope": "chapter", "stems": ["bdp", "inflac", "prihod", "dobit", "bilanc"] },
-          { "op": "citation_count_lt", "scope": "chapter", "value": 1 }
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "bdp",
+              "inflac",
+              "prihod",
+              "dobit",
+              "bilanc"
+            ]
+          },
+          {
+            "op": "citation_count_lt",
+            "scope": "chapter",
+            "value": 1
+          }
         ]
-      }
+      },
+      "workTypes": [
+        "zavrsni_studija",
+        "seminarski"
+      ],
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "BDP i inflacija rastu, prihod je veci."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "BDP raste prema izvoru DZS iz 2025. godine, inflacija je navedena s citatom."
+        }
+      ]
     }
-  ]
+  ],
+  "sample": true
 }
