@@ -476,3 +476,7 @@ Faza 3 je gotova kad je sve ovo istina i zapisano:
 - Biljeske izdanja v1 navode sto je u v1, sto namjerno nije i koja su poznata ogranicenja.
 
 Ako bilo koja stavka nije istina, Faza 3 nije gotova. Manji broj pravila uz sve stavke istinite bolji je od punog broja uz jednu laznu.
+
+## Dodatak 2026-12-28, pravila po vrsti rada
+
+Svaki paket iz COP-3.2 do COP-3.20 označava pravila po vrsti rada gdje se očekivanja razlikuju, na primjer opseg metode i literature kod seminarskog naspram doktorskog. Pravilo bez oznake vrste vrijedi za sve vrste. Pozitivan i negativan primjer provjeravaju i filtriranje po vrsti, ne samo sadržaj.

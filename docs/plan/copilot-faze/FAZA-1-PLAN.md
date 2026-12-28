@@ -430,3 +430,7 @@ Faza 1 je gotova kad sve stavke prolaze na spojenom mainu repozitorija ductura/.
 18. Dugovi za Fazu 2 i kasnije popisani su s vlasnikom i fazom rješavanja.
 
 Kad svih 18 stavki prođe, Faza 1 se zatvara i tek tada počinje detaljan plan i izvedba Faze 2.
+
+## Dodatak 2026-12-28, vrsta rada kao dimenzija
+
+Usporedba s Antigravityjevim radom pokazala je rupu: vrsta rada bila je spomenuta, ali ne kao dimenzija pravila. U Fazi 1 u ugovor ulazi WorkTypeId: seminar, zavrsni, diplomski, doktorski, ostalo. Očekivana poglavlja u paketu nose requiredFor po vrsti rada, a pravilo može vrijediti samo za neke vrste. Nepoznata vrsta rada znači general pravila bez obveznih poglavlja po vrsti, ne nagađanje. Tip i shema mijenjaju se u COP-1.5 i COP-1.6, ogledni paketi u COP-1.8 nose barem jedan primjer po vrsti rada.

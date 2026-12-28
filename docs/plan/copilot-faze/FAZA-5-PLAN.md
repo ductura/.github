@@ -419,3 +419,7 @@ Faza 5 je gotova kad sve stavke vrijede i dokazane su testom ili staging scenari
 - Desktop i mobitel prolaze iste scenarije, tipkanje ostaje glatko.
 - Dokumentacija za ustanovu, nastavnika, studenta i održavanje je objavljena.
 - Migracije, ključevi i produkcija imaju zasebna owner odobrenja Daniela, ili su jasno označeni kao neizvršeni.
+
+## Dodatak 2026-12-28, sinkronizacija odabira i oznaka za mentora
+
+Ako Daniel odluči za sinkronizaciju, Faza 5 dobiva zaseban zadatak: pohrana ručnog odabira područja, metodologije i prigušenih ruleId uz rad, bez teksta, naslova i sidra, uz privolu studenta i brisanje na zahtjev. Ako odluči za oznaku mentoru, mentor vidi samo naziv područja i vrstu rada, nikad smjernice, bodove ni prigušena pravila, i tek nakon provjere PRODUCT.md par. 5 i DPIA. Bez tih odluka ništa od toga se ne gradi.

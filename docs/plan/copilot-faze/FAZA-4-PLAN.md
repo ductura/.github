@@ -351,3 +351,7 @@ Faza 4 je gotova tek kad sve ovo vrijedi odjednom, na stagingu, ne samo u testov
 - Svi PR-ovi faze spojeni su zelenim CI, svaki vezan na #3688 i svoj COP-4.x zadatak.
 
 Tek tada Faza 4 prelazi u dovršene i otvara se Faza 5.
+
+## Dodatak 2026-12-28, mentor i sinkronizacija odabira
+
+Dvije odluke čekaju Daniela i ne upisuju se kao donesene. Prvo, vidi li mentor neutralnu oznaku odabranog područja rada, bez smjernica, bodova i prigušenih pravila. Prijedlog: u Fazi 4 ne vidi ništa, oznaka tek u Fazi 5 uz DPIA provjeru. Drugo, sinkronizira li se ručni odabir područja i prigušena pravila uz rad na poslužitelj, da student na drugom uređaju ne gubi odabir. Prijedlog: Faza 4 samo lokalno u IndexedDB, sinkronizacija kao zaseban zadatak Faze 5 uz privolu i bez teksta rada. Dok Daniel ne odluči, sučelje se gradi tako da obje odluke stanu bez promjene ugovora jezgre.

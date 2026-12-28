@@ -375,3 +375,7 @@ Faza 2 je gotova kad sve ovo vrijedi i zapisano je u zadnjem PR-u:
 9. Nepoznate stvari iz plana su ili razriješene čitanjem koda ili prenesene kao otvorena pitanja u Fazu 3, bez izmišljenog koda.
 
 Tek tada počinje Faza 3, sadržaj paketa pravila za general, 8 područja, 6 pilot-polja i metodologije.
+
+## Dodatak 2026-12-28, vrsta rada u jezgri
+
+CopilotInput nosi workType iz Faze 1. evaluateRules filtrira pravila i očekivana poglavlja po vrsti rada prije rangiranja, detectPhase uzima vrstu rada u obzir samo kroz ciljni opseg i očekivanu strukturu, ne kroz brzinu pisanja. Testni skup iz COP-2.11 mora imati barem jedan rad svake vrste, seminar, završni, diplomski i doktorski, i jedan s nepoznatom vrstom.
