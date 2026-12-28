@@ -1,0 +1,1226 @@
+{
+  "schemaVersion": "1.0",
+  "id": "computing",
+  "area": "tehnicke",
+  "version": "1.0.0",
+  "labelHr": "Računarstvo",
+  "keywords": [
+    {
+      "stem": "algoritam",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "arhitektur",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "bibliotek",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "evaluacij",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "isporuk",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "korisnic",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "korisnik",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "model",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "osobne podatke",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "osobni podaci",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "performans",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pogresk",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [],
+  "rules": [
+    {
+      "id": "com.functional_requirements",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Funkcijski zahtjevi",
+      "messageHr": "Zahtjeve sustava navedite kao provjerljive funkcije, a ne samo želje korisnika.",
+      "whyHr": "Tekst spominje zahtjeve, a ne nalazi se funkcijska formulacija.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "zahtjev"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "funkcij",
+                "korisnik moze",
+                "sustav mora"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zahtjevi su prikupljeni od korisnika."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zahtjevi su funkcijski: korisnik može dodati zapis, sustav mora ga spremiti."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "com.constraints_stated",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Ograničenja sustava",
+      "messageHr": "Navedite ograničenja: platformu, rok, proračun, tehnologiju ili podatke.",
+      "whyHr": "Tekst spominje sustav, a ne nalazi se ograničenje.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "sustav"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "ogranicenj",
+                "platform",
+                "rok",
+                "tehnologij"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Sustav je razvijen za školu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Sustav je razvijen za školu, ograničenje je platforma i rok izrade."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "com.architecture_rationale",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Arhitektura je obrazložena",
+      "messageHr": "Arhitekturu obrazložite razlozima, a ne samo slikom komponenata.",
+      "whyHr": "Tekst spominje arhitekturu, a ne nalazi se obrazloženje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "arhitektur"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "zato",
+                "razlog",
+                "odabrana je jer"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Arhitektura ima tri sloja."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Arhitektura ima tri sloja, odabrana je jer odvaja prikaz od podataka."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "com.algorithm_rationale",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Algoritam je obrazložen",
+      "messageHr": "Izbor algoritma obrazložite svojstvima ulaza i očekivanom veličinom podataka.",
+      "whyHr": "Tekst spominje algoritam, a ne nalazi se obrazloženje izbora.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "algoritam"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "odabran",
+                "ulaz",
+                "velicina podataka"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Algoritam sortira zapise po datumu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Algoritam je odabran jer je ulaz gotovo sortiran."
+        }
+      ]
+    },
+    {
+      "id": "com.alternative_considered",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Alternativa je razmotrena",
+      "messageHr": "Spomenite alternativu i zašto nije odabrana.",
+      "whyHr": "Tekst spominje rješenje, a ne nalazi se alternativa.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rjesenje"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "alternativ",
+                "druga mogucnost",
+                "nije odabrano"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rješenje koristi relacijsku bazu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rješenje koristi relacijsku bazu, alternativa dokumentne baze nije odabrano zbog upita."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "com.complexity_stated",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Složenost algoritma",
+      "messageHr": "Navedite vremensku ili prostornu složenost gdje je relevantna.",
+      "whyHr": "Tekst spominje složenost, a ne nalazi se oznaka reda veličine.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "slozenost"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "o(",
+                "log",
+                "linearna",
+                "kvadratna"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Složenost postupka je prihvatljiva."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Složenost postupka je O(n log n), gotovo linearna."
+        }
+      ]
+    },
+    {
+      "id": "com.performance_measurement_conditions",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Uvjeti mjerenja performansi",
+      "messageHr": "Uz mjerenje performansi navedite uređaj, podatke i broj ponavljanja.",
+      "whyHr": "Tekst spominje performanse, a ne nalaze se uvjeti mjerenja.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "performans"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "mjeren",
+                "uredaj",
+                "ponavljanj",
+                "sekund"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Performanse su dobre na testnim podacima."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Performanse su mjerene na istom uređaju, uz deset ponavljanja, u sekundama."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "com.testing_types",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Vrste testiranja",
+      "messageHr": "Opišite testiranje: jedinične, integracijske ili korisničke testove.",
+      "whyHr": "Tekst spominje testiranje, a ne nalazi se vrsta testa.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "testiranj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "jedinicn",
+                "integracijsk",
+                "korisnick",
+                "testovi pokrivaju"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Testiranje je provedeno prije predaje."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Testiranje je provedeno, jedinični i integracijski testovi pokrivaju glavne tokove."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "com.test_data_described",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Testni podaci",
+      "messageHr": "Opišite testne podatke: veličinu, podrijetlo i rubne slučajeve.",
+      "whyHr": "Tekst spominje testne podatke, a ne nalazi se opis.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "testni podaci",
+              "testnim podacima"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "rubni slucaj",
+                "velicina skupa",
+                "generiran"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Testni podaci korišteni su za provjeru."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Testni podaci, generirani skup s rubnim slučajevima, korišteni su za provjeru."
+        }
+      ]
+    },
+    {
+      "id": "com.evaluation_criterion_measurable",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Mjerljiv kriterij evaluacije",
+      "messageHr": "Kriterij evaluacije definirajte mjerljivo, brojkom ili jasnim pragom.",
+      "whyHr": "Tekst spominje evaluaciju, a ne nalazi se mjerljiv kriterij.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "evaluacij"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "tocnost",
+                "prag",
+                "postotak",
+                "kriterij"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Evaluacija je pokazala dobar rezultat."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Evaluacija je mjerila točnost, kriterij je prag od devedeset posto."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "com.reproducibility_versions",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Ponovljivost i verzije",
+      "messageHr": "Navedite verzije jezika, biblioteka i okruženja radi ponovljivosti pokusa.",
+      "whyHr": "Tekst spominje pokus, a ne nalaze se verzije.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pokus"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "verzij",
+                "okruzenj",
+                "bibliotek"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pokus je proveden na prijenosnom računalu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pokus je proveden uz navedene verzije biblioteka i okruženja."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "com.dataset_described",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Skup podataka je opisan",
+      "messageHr": "Skup podataka opišite izvorom, veličinom i podjelom na učenje i test.",
+      "whyHr": "Tekst spominje skup podataka, a ne nalazi se izvor ni podjela.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "skup podataka"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "izvor",
+                "podjela",
+                "ucenje i test",
+                "zapisa"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Skup podataka sadrži slike predmeta."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Skup podataka, izvor je javni repozitorij, ima podjelu na učenje i test."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "com.parameters_stated",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Parametri su navedeni",
+      "messageHr": "Navedite parametre modela ili postupka koji utječu na rezultat.",
+      "whyHr": "Tekst spominje model, a ne nalaze se parametri.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "model"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "parametr",
+                "hiperparametr",
+                "postavk"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Model je treniran na podacima."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Model je treniran uz navedene parametre i postavke učenja."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "com.security_authentication",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Sigurnost i prijava",
+      "messageHr": "Gdje sustav ima korisnike, opišite prijavu i ovlasti.",
+      "whyHr": "Tekst spominje korisnike, a ne nalazi se prijava ni ovlasti.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "korisnik",
+              "korisnic"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "prijav",
+                "ovlast",
+                "lozink",
+                "autentifikacij"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Korisnici pristupaju sustavu iz preglednika."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Korisnici se prijavljuju, prijava i ovlasti ovise o ulozi."
+        }
+      ]
+    },
+    {
+      "id": "com.privacy_personal_data",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Privatnost osobnih podataka",
+      "messageHr": "Gdje sustav obrađuje podatke ljudi, navedite koji se podaci čuvaju i zašto.",
+      "whyHr": "Tekst spominje osobne podatke, a ne nalazi se svrha čuvanja.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "osobni podaci",
+              "osobne podatke"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "svrh",
+                "cuvaju se",
+                "privatnost",
+                "gdpr"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Osobni podaci spremaju se u bazu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Osobni podaci čuvaju se samo za svrhu prijave, privatnost je opisana."
+        }
+      ]
+    },
+    {
+      "id": "com.limitations_computing",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Ograničenja i netestirano",
+      "messageHr": "Navedite ograničenja: što sustav ne radi, gdje puca i što nije testirano.",
+      "whyHr": "Tekst spominje sustav, a ne nalazi se ograničenje.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "sustav"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "ogranicenj",
+                "nije testirano",
+                "ne podrzava"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Sustav radi na svim preglednicima."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Sustav radi u preglednicima, ograničenje je da ne podržava rad bez mreže."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "com.error_handling",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Obrada pogrešaka",
+      "messageHr": "Opišite što se događa kod pogreške: poruku korisniku i zapis u dnevnik.",
+      "whyHr": "Tekst spominje pogrešku, a ne nalazi se obrada.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pogresk"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "poruka korisniku",
+                "dnevnik",
+                "obrada"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pogreška se može pojaviti pri spremanju."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pogreška pri spremanju prikazuje poruka korisniku i upisuje se u dnevnik."
+        }
+      ]
+    },
+    {
+      "id": "com.accessibility_ui",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "style_hint",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Pristupačnost sučelja",
+      "messageHr": "Kod korisničkog sučelja spomenite pristupačnost, na primjer tipkovnicu i kontrast.",
+      "whyHr": "Tekst spominje sučelje, a ne nalazi se pristupačnost.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "sucelj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "pristupacnost",
+                "tipkovnic",
+                "kontrast"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Sučelje je jednostavno za korištenje."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Sučelje je jednostavno, pristupačnost uključuje tipkovnicu i kontrast."
+        }
+      ]
+    },
+    {
+      "id": "com.deployment_environment",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Okruženje isporuke",
+      "messageHr": "Navedite gdje se sustav isporučuje i što je potrebno za pokretanje.",
+      "whyHr": "Tekst spominje isporuku, a ne nalazi se okruženje.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "isporuk"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "posluzitelj",
+                "okruzenje",
+                "pokretanj",
+                "docker"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Isporuka je planirana za kraj semestra."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Isporuka ide na poslužitelj, okruženje za pokretanje opisano je u uputama."
+        }
+      ]
+    },
+    {
+      "id": "com.library_licence",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "computing",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Licence biblioteka",
+      "messageHr": "Za korištene biblioteke navedite licencu, osobito ako se sustav dalje dijeli.",
+      "whyHr": "Tekst spominje biblioteku, a ne nalazi se licenca.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "bibliotek"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "licenc",
+                "mit",
+                "apache"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Biblioteka za grafikone korištena je u prikazu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Biblioteka za grafikone korištena je uz MIT licencu."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    }
+  ],
+  "nnFieldCode": "2.09",
+  "extends": "tehnicke"
+}

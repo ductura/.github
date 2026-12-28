@@ -1,0 +1,803 @@
+{
+  "schemaVersion": "1.0",
+  "id": "prirodne",
+  "area": "prirodne",
+  "version": "1.0.0",
+  "labelHr": "Prirodne znanosti",
+  "keywords": [
+    {
+      "stem": "eksperiment",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "graf",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "istrazivanj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "materijal",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "mjerenj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pokus",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "rasprav",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "rezultat",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "tretman",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "uzorak",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "varijabl",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "vrijednost",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [],
+  "rules": [
+    {
+      "id": "pri.hypothesis_or_question",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Hipoteza ili istraživačko pitanje",
+      "messageHr": "Navedi hipotezu ili istraživačko pitanje na koje pokus ili promatranje daje odgovor.",
+      "whyHr": "Prikazuje se jer istraživanje je spomenuto, ali nije pronađena hipoteza ni pitanje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "istrazivanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "hipotez",
+                "pitanj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Istraživanje prati promjene temperature u vodi."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Istraživanje prati promjene temperature u vodi. Hipoteza istraživanja glasi da temperatura raste s dubinom."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "pri.method_reproducible",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Metoda se može ponoviti",
+      "messageHr": "Opiši postupak i uvjete pokusa tako da ga drugi može ponoviti.",
+      "whyHr": "Prikazuje se jer pokus je spomenut, ali nije pronađen postupak, korak ni uvjet izvedbe.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pokus",
+              "eksperiment"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "postupak",
+                "korak",
+                "uvjet"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pokus je proveden u laboratoriju tijekom proljeća."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pokus je proveden u laboratoriju tijekom proljeća. Postupak pokusa opisan je korak po korak, s uvjetima mjerenja."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "pri.units_with_quantities",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Jedinica uz svaku veličinu",
+      "messageHr": "Uz svaku izmjerenu veličinu napiši mjernu jedinicu.",
+      "whyHr": "Prikazuje se jer tekst sadrži vrijednost ili mjerenje, ali nije pronađena jedinica.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "vrijednost",
+              "mjerenj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "jedinic",
+                "cm",
+                "mm",
+                "kg"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Izmjerena vrijednost iznosila je 12."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Izmjerena vrijednost iznosila je 12. Izmjerena vrijednost iznosila je 12 cm."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "pri.measurement_uncertainty",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Nesigurnost ili raspon mjerenja",
+      "messageHr": "Uz rezultat mjerenja navedi nesigurnost, raspon ili odstupanje ponovljenih mjerenja.",
+      "whyHr": "Prikazuje se jer mjerenje je spomenuto, ali nije pronađena nesigurnost, raspon ni odstupanje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "mjerenj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "nesigurn",
+                "raspon",
+                "odstupanj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Mjerenje je dalo vrijednost 12,4."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Mjerenje je dalo vrijednost 12,4. Mjerenje je dalo vrijednost 12,4 uz nesigurnost od 0,2."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "pri.sample_material_described",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Uzorak ili materijal je opisan",
+      "messageHr": "Opiši uzorak ili materijal: sastav, podrijetlo i količinu.",
+      "whyHr": "Prikazuje se jer uzorak ili materijal je spomenut, ali nije pronađen sastav, podrijetlo ni količina.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uzorak",
+              "materijal"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "sastav",
+                "podrijetlo",
+                "kolicin"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uzorak je stavljen u posudu i zagrijan."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uzorak je stavljen u posudu i zagrijan. Uzorak je opisan sastavom, podrijetlom i količinom."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "pri.result_interpretation_separated",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Rezultat odvojen od tumačenja",
+      "messageHr": "Najprije prikaži rezultat, a tumačenje iznesi odvojeno, u raspravi.",
+      "whyHr": "Prikazuje se jer rezultat je spomenut, ali nije pronađeno odvojeno tumačenje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rezultat"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "tumac",
+                "interpret",
+                "odvojen"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rezultat pokazuje porast temperature u posudi."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rezultat pokazuje porast temperature u posudi. Tumačenje rezultata izneseno je odvojeno, u raspravi."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "pri.discussion_literature_comparison",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "cross_section_link",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Usporedba s literaturom u raspravi",
+      "messageHr": "U raspravi usporedi svoj rezultat s prethodnim radovima iz literature.",
+      "whyHr": "Prikazuje se jer rasprava postoji, ali nije pronađena usporedba s literaturom.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rasprav"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "literatur",
+                "uspored",
+                "prethodn"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rasprava objašnjava zašto je temperatura rasla."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rasprava objašnjava zašto je temperatura rasla. Rasprava rezultat uspoređuje s prethodnim radovima iz literature."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "pri.natural_limitations",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Ograničenja navedena",
+      "messageHr": "Navedi ograničenja pokusa i uvjete pod kojima zaključak vrijedi.",
+      "whyHr": "Prikazuje se jer zaključak postoji, ali nije pronađeno ograničenje ni uvjet.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "zakljucak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "ogranic",
+                "uvjet"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zaključak kaže da temperatura uvijek raste."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zaključak kaže da temperatura uvijek raste. Zaključak navodi ograničenja i uvjete pod kojima vrijedi."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "pri.variables_defined",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Varijable su definirane",
+      "messageHr": "Definiraj varijable i oznake koje koristiš, s jedinicama gdje ih imaju.",
+      "whyHr": "Prikazuje se jer varijabla je spomenuta, ali nije pronađena definicija, oznaka ni jedinica.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "varijabl"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "defin",
+                "oznak",
+                "jedinic"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Varijabla raste tijekom pokusa."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Varijabla raste tijekom pokusa. Varijabla je definirana oznakom T i jedinicom stupnja."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "pri.graph_axes_units",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Osi grafa imaju oznake i jedinice",
+      "messageHr": "Osi grafa označi nazivom veličine i jedinicom.",
+      "whyHr": "Prikazuje se jer graf postoji, ali nije pronađena oznaka osi ni jedinica.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "graf"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "osi",
+                "jedinic",
+                "oznac"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Graf prikazuje promjenu tijekom vremena."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Graf prikazuje promjenu tijekom vremena. Osi grafa označene su nazivima veličina i jedinicama."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "pri.replicates_named",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Ponavljanja mjerenja su navedena",
+      "messageHr": "Navedi koliko je puta mjerenje ili pokus ponovljen.",
+      "whyHr": "Prikazuje se jer pokus ili mjerenje je spomenuto, ali nije pronađeno ponavljanje.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pokus",
+              "mjerenj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "ponov",
+                "ponavljanj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pokus je proveden u laboratoriju."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pokus je proveden u laboratoriju. Pokus je ponovljen pet puta, a mjerenje je svaki put zabilježeno."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "pri.control_comparison",
+      "version": "1.0.0",
+      "area": "prirodne",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Usporedba s kontrolom",
+      "messageHr": "Gdje pokus ima kontrolu ili usporedni uvjet, navedi je i usporedi rezultate.",
+      "whyHr": "Prikazuje se jer pokus ili tretman je spomenut, ali nije pronađena kontrola ni usporedni uvjet.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pokus",
+              "tretman"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "kontrol",
+                "usporedn"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Tretman je primijenjen na biljke u posudama."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Tretman je primijenjen na biljke u posudama. Kontrolna skupina bez tretmana služila je za usporedbu."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    }
+  ],
+  "extends": "general"
+}

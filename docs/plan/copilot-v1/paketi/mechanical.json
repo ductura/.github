@@ -1,0 +1,1220 @@
+{
+  "schemaVersion": "1.0",
+  "id": "mechanical",
+  "area": "tehnicke",
+  "version": "1.0.0",
+  "labelHr": "Strojarstvo",
+  "keywords": [
+    {
+      "stem": "crtez",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "dosjed",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "formul",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "konacni elementi",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "konacnih elemenata",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "materijal",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "model",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "norm",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "opterecen",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "opterecenje",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "otkazivanj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "proracun",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [],
+  "rules": [
+    {
+      "id": "mec.requirement_numeric",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Zahtjev je brojčan",
+      "messageHr": "Tehnički zahtjev definirajte brojkom, a ne samo opisom poput dovoljno čvrsto.",
+      "whyHr": "Tekst spominje zahtjev, a ne nalazi se brojčana vrijednost.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "zahtjev"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "kn",
+                "mpa",
+                "mm",
+                "kg",
+                "vrijednost od"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zahtjev je da konstrukcija bude dovoljno čvrsta."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zahtjev je nosivost, vrijednost od 12 kN."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "mec.requirement_unit",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Zahtjev ima jedinicu",
+      "messageHr": "Uz brojčani zahtjev navedite jedinicu mjere.",
+      "whyHr": "Tekst spominje opterećenje, a ne nalazi se jedinica.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "opterecen"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "kn",
+                "n ",
+                "mpa",
+                "jedinic"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Opterećenje iznosi 5000."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Opterećenje iznosi 5 kN."
+        }
+      ]
+    },
+    {
+      "id": "mec.calculation_assumptions",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Pretpostavke proračuna",
+      "messageHr": "Navedite ulazne pretpostavke proračuna, na primjer opterećenje, oslonce i pojednostavljenja.",
+      "whyHr": "Tekst spominje proračun, a ne nalaze se pretpostavke.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "proracun"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "pretpostav",
+                "pojednostav",
+                "oslon"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Proračun je proveden za gredu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Proračun je proveden za gredu uz pretpostavku zglobnih oslonaca."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "mec.material_designation",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Materijal ima oznaku",
+      "messageHr": "Materijal navedite oznakom, na primjer S235 ili C45, a ne samo nazivom čelik.",
+      "whyHr": "Tekst spominje materijal, a ne nalazi se oznaka.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "materijal"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "s235",
+                "c45",
+                "oznaka",
+                "en "
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Materijal konstrukcije je čelik."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Materijal konstrukcije je čelik oznaka S235."
+        }
+      ]
+    },
+    {
+      "id": "mec.standard_cited",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Norma je navedena",
+      "messageHr": "Gdje se koristi norma, navedite je oznakom i izdanjem.",
+      "whyHr": "Tekst spominje normu, a ne nalazi se oznaka norme.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "norm"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "hrn",
+                "en iso",
+                "iso ",
+                "din "
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Proračun je rađen prema normi."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Proračun je rađen prema normi HRN EN 1993."
+        }
+      ]
+    },
+    {
+      "id": "mec.result_vs_limit",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "cross_section_link",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Rezultat i dopuštena granica",
+      "messageHr": "Rezultat usporedite sa zahtjevom ili dopuštenom granicom.",
+      "whyHr": "Tekst spominje rezultat proračuna, a ne nalazi se granica.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rezultat proracuna"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "dopusten",
+                "granic",
+                "manje od",
+                "zadovoljava"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rezultat proračuna je naprezanje 140."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rezultat proračuna je naprezanje 140, manje od dopuštene granice."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "mec.safety_factor",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Faktor sigurnosti",
+      "messageHr": "Gdje je relevantno, navedite faktor sigurnosti i na što se primjenjuje.",
+      "whyHr": "Tekst spominje sigurnost konstrukcije, a ne nalazi se faktor.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "sigurnost konstrukcije"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "faktor",
+                "koeficijent sigurnosti"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Sigurnost konstrukcije provjerena je proračunom."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Sigurnost konstrukcije provjerena je, faktor sigurnosti iznosi 1,5."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "mec.validation_described",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Validacija je opisana",
+      "messageHr": "Opišite validaciju: pokus, usporedbu s analitičkim rješenjem ili mjerenje.",
+      "whyHr": "Tekst spominje validaciju, a ne nalazi se način provjere.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "validacij"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "pokus",
+                "mjerenj",
+                "analitick",
+                "usporedb"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Validacija modela provedena je na kraju."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Validacija modela provedena je usporedbom s mjerenjem."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "mec.simulation_vs_experiment",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Simulacija i eksperiment",
+      "messageHr": "Razlikujte što je simulacija, a što izmjereno u eksperimentu.",
+      "whyHr": "Tekst spominje simulaciju, a ne nalazi se razlikovanje od eksperimenta.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "simulacij"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "eksperiment",
+                "izmjereno",
+                "pokus"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Simulacija je dala progib od dva milimetra."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Simulacija je dala progib, a u eksperimentu je izmjereno slično."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "mec.drawing_labels",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Crtež ima oznake",
+      "messageHr": "Na crtežu ili shemi označite dijelove oznakama koje se koriste i u tekstu.",
+      "whyHr": "Tekst spominje crtež, a ne nalaze se oznake dijelova.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "crtez"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "oznak",
+                "pozicij",
+                "slika"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Crtež prikazuje sklop osovine."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Crtež prikazuje sklop osovine s oznakama pozicija."
+        }
+      ]
+    },
+    {
+      "id": "mec.drawing_scale_units",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Crtež ima mjerilo i jedinice",
+      "messageHr": "Uz crtež navedite mjerilo i jedinice kotiranja.",
+      "whyHr": "Tekst spominje shemu, a ne nalazi se mjerilo ni jedinica.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "shem"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "mjeril",
+                "mm",
+                "jedinic"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Shema prikazuje raspored ležajeva."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Shema prikazuje raspored ležajeva, mjerilo je 1:2, kote su u mm."
+        }
+      ]
+    },
+    {
+      "id": "mec.limitations_mechanical",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Ograničenja rješenja",
+      "messageHr": "Navedite ograničenja rješenja, na primjer temperaturni raspon, trošenje ili održavanje.",
+      "whyHr": "Tekst spominje rješenje, a ne nalazi se ograničenje.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rjesenje"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "ogranicenj",
+                "temperaturni raspon",
+                "trosenje"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rješenje je primjenjivo u proizvodnji."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rješenje je primjenjivo, ograničenje je temperaturni raspon rada."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "mec.load_case_defined",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Slučaj opterećenja",
+      "messageHr": "Definirajte slučaj opterećenja: vrstu, smjer i trajanje opterećenja.",
+      "whyHr": "Tekst spominje opterećenje, a ne nalazi se vrsta ni smjer.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "opterecenje"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "statick",
+                "dinamick",
+                "smjer",
+                "ciklic"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Opterećenje djeluje na vrh stupa."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Statičko opterećenje djeluje okomito, smjer je prema dolje."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "mec.boundary_conditions",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Rubni uvjeti",
+      "messageHr": "Navedite rubne uvjete modela, na primjer uklještenje, oslonce i slobodne rubove.",
+      "whyHr": "Tekst spominje model, a ne nalaze se rubni uvjeti.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "model"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "rubni uvjet",
+                "ukljesten",
+                "oslonac"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Model je izrađen u programu za analizu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Model je izrađen uz rubni uvjet uklještenja na bazi."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "mec.mesh_convergence",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Mreža i konvergencija",
+      "messageHr": "Kod metode konačnih elemenata navedite mrežu i provjeru konvergencije.",
+      "whyHr": "Tekst spominje konačne elemente, a ne nalazi se mreža ni konvergencija.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "konacnih elemenata",
+              "konacni elementi"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "mrez",
+                "konvergencij",
+                "elementa velicine"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Analiza konačnih elemenata dala je naprezanja."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Analiza konačnih elemenata, uz mrežu i provjeru konvergencije, dala je naprezanja."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "mec.tolerance_fit",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Tolerancije i dosjedi",
+      "messageHr": "Gdje dijelovi ulaze jedan u drugi, navedite tolerancije ili dosjed.",
+      "whyHr": "Tekst spominje dosjed, a ne nalazi se oznaka tolerancije.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "dosjed"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "tolerancij",
+                "h7",
+                "g6",
+                "zracnost"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Dosjed osovine odabran je prema iskustvu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Dosjed osovine H7/g6 odabran je uz toleranciju provrta."
+        }
+      ]
+    },
+    {
+      "id": "mec.operating_conditions",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Radni uvjeti",
+      "messageHr": "Navedite radne uvjete: temperaturu, tlak, brzinu vrtnje ili okolinu.",
+      "whyHr": "Tekst spominje rad stroja, a ne nalaze se radni uvjeti.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rad stroja"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "temperatur",
+                "tlak",
+                "brzina vrtnje",
+                "okolin"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rad stroja opisan je u poglavlju o pogonu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rad stroja opisan je uz temperaturu i brzinu vrtnje."
+        }
+      ]
+    },
+    {
+      "id": "mec.formula_symbols_defined",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Simboli u formuli",
+      "messageHr": "Simbole u formuli definirajte i navedite jedinicu svake veličine.",
+      "whyHr": "Tekst spominje formulu, a ne nalazi se definicija simbola.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "formul"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "simbol",
+                "gdje je",
+                "oznacava"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Formula daje moment savijanja grede."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Formula daje moment, gdje je simbol F sila u njutnima."
+        }
+      ]
+    },
+    {
+      "id": "mec.failure_mode",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Način otkazivanja",
+      "messageHr": "Spomenite mogući način otkazivanja dijela, na primjer zamor, izvijanje ili trošenje.",
+      "whyHr": "Tekst spominje otkazivanje, a ne nalazi se način ni mehanizam.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "otkazivanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "zamor",
+                "izvijanj",
+                "trosenj",
+                "lom"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Otkazivanje dijela spriječeno je dimenzioniranjem."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Otkazivanje zbog zamora materijala spriječeno je dimenzioniranjem."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "mec.maintenance_service_life",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "mechanical",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Održavanje i vijek trajanja",
+      "messageHr": "Navedite predviđeni vijek trajanja i osnovno održavanje sklopa.",
+      "whyHr": "Tekst spominje vijek, a ne nalazi se održavanje ni trajanje u godinama.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "vijek"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "odrzavanj",
+                "godina",
+                "sati rada"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Vijek sklopa procijenjen je u zaključku."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Vijek sklopa je deset godina uz redovito održavanje."
+        }
+      ]
+    }
+  ],
+  "nnFieldCode": "2.11",
+  "extends": "tehnicke"
+}

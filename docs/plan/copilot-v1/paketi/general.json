@@ -1,0 +1,1536 @@
+{
+  "schemaVersion": "1.0",
+  "id": "general",
+  "area": "general",
+  "version": "1.0.0",
+  "labelHr": "Opća akademska pravila",
+  "keywords": [
+    {
+      "stem": "analiz",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "bibliograf",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "citat",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "graf",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "istrazivanj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "kratic",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "naslov",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "navod",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "nikad",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "odlomak",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pad",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "poglavlj",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [],
+  "rules": [
+    {
+      "id": "gen.introduction_section",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Uvod kao zaseban dio",
+      "messageHr": "Dodaj uvod u kojem najavljuješ temu i smjer rada.",
+      "whyHr": "Prikazuje se jer tekst ima poglavlja, ali nije pronađen uvod.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "poglavlj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "uvod"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rad ima tri poglavlja o obrazovanju i tehnologiji."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rad ima tri poglavlja o obrazovanju i tehnologiji. Uvod najavljuje temu i smjer rada."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.introduction_goal",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Cilj ili pitanje u uvodu",
+      "messageHr": "U uvodu jasno navedi cilj, pitanje ili svrhu rada.",
+      "whyHr": "Prikazuje se jer uvod opisuje temu, ali u njemu nije pronađen cilj, pitanje ni svrha.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uvod"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "cilj",
+                "pitanj",
+                "svrh"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uvod opisuje temu rada i njezin kontekst."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uvod opisuje temu rada i njezin kontekst. Cilj rada naveden je u zadnjoj rečenici uvoda."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.body_section",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Razrada teme",
+      "messageHr": "Između uvoda i zaključka razradi temu analizom, raspravom ili prikazom građe.",
+      "whyHr": "Prikazuje se jer pronađeni su uvod i zaključak, ali nije pronađena razrada, analiza ni rasprava.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uvod",
+              "zakljucak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "razrad",
+                "analiz",
+                "rasprav"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uvod i zaključak uokviruju temu rada."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uvod i zaključak uokviruju temu rada. Razrada donosi analizu građe u tri dijela."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.conclusion_section",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Zaključak kao zaseban dio",
+      "messageHr": "Dodaj zaključak u kojem sažimaš što rad pokazuje.",
+      "whyHr": "Prikazuje se jer tekst ima poglavlja, ali nije pronađen zaključak.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "poglavlj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "zakljucak"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rad ima poglavlja o temi, građi i primjerima."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rad ima poglavlja o temi, građi i primjerima. Zaključak sažima što rad pokazuje."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.conclusion_answers_goal",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "cross_section_link",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Zaključak odgovara na cilj",
+      "messageHr": "U zaključku se vrati na cilj ili pitanje iz uvoda i daj odgovor koji proizlazi iz razrade.",
+      "whyHr": "Prikazuje se jer zaključak postoji, ali u njemu nije pronađen cilj, pitanje ni odgovor.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "zakljucak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "cilj",
+                "pitanj",
+                "odgovor"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zaključak ponavlja da je tema važna za društvo."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zaključak ponavlja da je tema važna za društvo. Zaključak daje odgovor na pitanje postavljeno u uvodu."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.bibliography_section",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Popis literature",
+      "messageHr": "Na kraju rada dodaj popis literature ili bibliografiju s djelima na koja se pozivaš.",
+      "whyHr": "Prikazuje se jer tekst sadrži citat, ali nije pronađen popis literature ni bibliografija.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "citat",
+              "navod"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "popis",
+                "bibliograf"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Citat je preuzet iz knjige o povijesti školstva."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Citat je preuzet iz knjige o povijesti školstva. Popis literature na kraju sadrži tu knjigu."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "gen.table_title",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Naslov tablice",
+      "messageHr": "Svakoj tablici dodaj broj i naslov koji kaže što tablica prikazuje.",
+      "whyHr": "Prikazuje se jer tablica postoji, ali uz nju nije pronađen naslov ni oznaka.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "tablic"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "naslov",
+                "oznak"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Tablica prikazuje rezultate po godinama."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Tablica prikazuje rezultate po godinama. Naslov tablice glasi Rezultati po godinama."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "gen.table_reference_in_text",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Uputa na tablicu u tekstu",
+      "messageHr": "U tekstu se pozovi na tablicu i ukratko reci što se iz nje vidi.",
+      "whyHr": "Prikazuje se jer tablica postoji, ali u tekstu nije pronađena uputa na ono što je u njoj prikazano.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "tablic"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "prikazan",
+                "vidljiv",
+                "naveden"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Tablica 1 sadrži vrijednosti za tri godine."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Tablica 1 sadrži vrijednosti za tri godine. Kao što je prikazano u tablici 1, vrijednosti rastu."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "gen.figure_title",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Naslov slike ili grafa",
+      "messageHr": "Svakoj slici i grafu dodaj broj i naslov koji kaže što prikazuju.",
+      "whyHr": "Prikazuje se jer slika ili graf postoji, ali uz nju nije pronađen naslov ni oznaka.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "slik",
+              "graf"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "naslov",
+                "oznak"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Slika prikazuje zgradu škole iz dvorišta."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Slika prikazuje zgradu škole iz dvorišta. Naslov slike glasi Zgrada škole iz dvorišta."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "gen.figure_reference_in_text",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Uputa na sliku u tekstu",
+      "messageHr": "U tekstu se pozovi na sliku ili graf i reci što čitatelj iz prikaza treba uočiti.",
+      "whyHr": "Prikazuje se jer slika ili graf postoji, ali u tekstu nije pronađena uputa na prikazano.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "slik",
+              "graf"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "prikazan",
+                "vidljiv",
+                "naveden"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Graf 2 sadrži krivulje za dvije skupine."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Graf 2 sadrži krivulje za dvije skupine. Na grafu 2 vidljivo je da se krivulje razdvajaju."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "gen.numeric_claim_source",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Brojka ima izvor",
+      "messageHr": "Uz tvrdnju s brojkom navedi izvor podataka ili djelo iz kojeg brojka dolazi.",
+      "whyHr": "Prikazuje se jer tekst sadrži postotak, ali nije pronađen izvor ni podatak na koji se brojka oslanja.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "postot",
+              "posto"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "izvor",
+                "prema podac",
+                "podac"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Udio je porastao na 40 posto."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Udio je porastao na 40 posto. Prema podacima iz navedenog izvora udio je porastao na 40 posto."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.numeric_claim_period",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Brojka ima razdoblje",
+      "messageHr": "Uz promjenu izraženu brojkom navedi razdoblje ili godine na koje se promjena odnosi.",
+      "whyHr": "Prikazuje se jer tekst navodi porast ili pad, ali nije pronađeno razdoblje ni godina.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "porast",
+              "pad"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "razdoblj",
+                "godin",
+                "izmedu"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Porast je iznosio deset posto."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Porast je iznosio deset posto. Porast je u razdoblju od 2020. do 2024. iznosio deset posto."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "gen.abbreviation_explained",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "style_hint",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Kratica objašnjena pri prvom pojavljivanju",
+      "messageHr": "Pri prvom pojavljivanju kratice napiši puno značenje, a kraticu stavi u zagradu.",
+      "whyHr": "Prikazuje se jer tekst sadrži kraticu, ali nije pronađeno njezino značenje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "kratic",
+              "skracenic"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "znac",
+                "puni naziv",
+                "odnosi se na"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "U radu se koristi kratica ISVU."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "U radu se koristi kratica ISVU. Kratica ISVU znači Informacijski sustav visokih učilišta."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.empty_chapter",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Poglavlje nije prazno",
+      "messageHr": "Poglavlje koje ima samo naslov dopuni tekstom ili ga spoji s drugim poglavljem.",
+      "whyHr": "Prikazuje se jer poglavlje postoji, ali nije pronađen tekst poglavlja ni odlomak.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "poglavlj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "tekst poglavlja",
+                "odlomak",
+                "sadrzi"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Poglavlje ima samo naslov i ništa drugo."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Poglavlje ima samo naslov i ništa drugo. Tekst poglavlja objašnjava građu u dva odlomka."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "gen.duplicate_chapter_titles",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Naslovi poglavlja se razlikuju",
+      "messageHr": "Ako dva poglavlja imaju isti naslov, preimenuj ih tako da se vidi razlika u sadržaju.",
+      "whyHr": "Prikazuje se jer tekst sadrži naslove, ali nije pronađena naznaka da se isti naslovi razlikuju ili preimenuju.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "naslov"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "razlik",
+                "preimen",
+                "drugacij"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Dva poglavlja imaju isti naslov Metode."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Dva poglavlja imaju isti naslov Metode. Naslovi poglavlja preimenovani su tako da se razlikuju."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "gen.intro_conclusion_shared_terms",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "cross_section_link",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Uvod i zaključak dijele ključne pojmove",
+      "messageHr": "Provjeri da se ključni pojmovi iz uvoda vraćaju u zaključku, kako bi rad činio cjelinu.",
+      "whyHr": "Prikazuje se jer pronađeni su uvod i zaključak, ali nije pronađen zajednički ključni pojam.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uvod",
+              "zakljucak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "kljucn",
+                "pojam",
+                "zajednic"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uvod govori o školama, a zaključak o bolnicama."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uvod govori o školama, a zaključak o bolnicama. Ključni pojam obrazovanja pojavljuje se u uvodu i u zaključku."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.placeholder_left",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Oznaka praznine u tekstu",
+      "messageHr": "Prije predaje ukloni oznake poput TODO ili XXX i popuni mjesto na koje se oznaka odnosi.",
+      "whyHr": "Prikazuje se jer tekst sadrži oznaku praznine, ali nije pronađena naznaka da je uklonjena ili popunjena.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "todo",
+              "xxx"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "uklon",
+                "popun",
+                "zatvor"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "U tekstu stoji oznaka TODO uz zadnji odlomak."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "U tekstu stoji oznaka TODO uz zadnji odlomak. Oznaka TODO uklonjena je nakon što je odlomak popunjen."
+        }
+      ]
+    },
+    {
+      "id": "gen.citation_reference_details",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Citat ima podatke o djelu",
+      "messageHr": "Uz citat navedi autora, godinu i stranicu ili drugu uputu propisanu uputama za rad.",
+      "whyHr": "Prikazuje se jer tekst sadrži citat, ali nije pronađen autor, godina ni stranica.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "citat"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "autor",
+                "godin",
+                "stranic"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Citat je umetnut bez podataka o djelu iz kojeg dolazi."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Citat je umetnut bez podataka o djelu iz kojeg dolazi. Uz citat navedeni su autor, godina i stranica."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.bibliography_entry_complete",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Zapis u popisu literature je potpun",
+      "messageHr": "Provjeri da zapis u popisu literature ima godinu i nakladnika ili izdavača gdje to vrsta djela traži.",
+      "whyHr": "Prikazuje se jer popis literature postoji, ali nije pronađena godina, nakladnik ni izdavač.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "popis",
+              "bibliograf"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "godin",
+                "nakladnik",
+                "izdavac"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Popis sadrži samo naslove djela."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Popis sadrži samo naslove djela. Popis uz svako djelo navodi godinu i nakladnika."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "gen.paragraph_topic_sentence",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "style_hint",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Odlomak najavljuje temu",
+      "messageHr": "Prva rečenica odlomka neka najavi temu odlomka, pa primjeri dolaze nakon najave.",
+      "whyHr": "Prikazuje se jer odlomak postoji, ali nije pronađena prva rečenica koja najavljuje temu odlomka.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "odlomak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "prva recenica",
+                "najav",
+                "tema odlomka"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Odlomak nabraja primjere bez ikakve uvodne rečenice."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Odlomak nabraja primjere bez ikakve uvodne rečenice. Prva rečenica odlomka najavljuje temu primjera koji slijede."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.strong_claim_evidence",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Snažna tvrdnja ima potporu",
+      "messageHr": "Tvrdnju sa riječima poput uvijek, nikad ili svi potkrijepi primjerom, dokazom ili izvorom, ili je ublaži.",
+      "whyHr": "Prikazuje se jer tekst sadrži snažnu tvrdnju, ali nije pronađen dokaz, primjer ni izvor.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uvijek",
+              "nikad",
+              "svi "
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "dokaz",
+                "primjer",
+                "izvor"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Svi studenti uvijek rade na isti način."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Svi studenti uvijek rade na isti način. Tvrdnja je potkrijepljena primjerom i izvorom iz literature."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.key_term_defined",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Ključni pojam je definiran",
+      "messageHr": "Ključni pojam koji koristiš kroz rad definiraj pri prvom pojavljivanju.",
+      "whyHr": "Prikazuje se jer tekst sadrži pojam, ali nije pronađena njegova definicija ni značenje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pojam"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "defin",
+                "znac",
+                "odred"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pojam održivosti koristi se u cijelom radu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pojam održivosti koristi se u cijelom radu. Pojam održivosti definiran je kao sposobnost dugoročnog održavanja."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "gen.approach_named",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Pristup radu je naveden",
+      "messageHr": "Navedi pristup ili metodu kojom si građu prikupio i obradio, pa makar u jednoj rečenici.",
+      "whyHr": "Prikazuje se jer tekst sadrži analizu ili istraživanje, ali nije pronađena metoda, postupak ni pristup.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "analiz",
+              "istrazivanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "metod",
+                "postupak",
+                "pristup"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Analiza obuhvaća tri škole u Zagrebu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Analiza obuhvaća tri škole u Zagrebu. Metoda analize i postupak prikupljanja građe opisani su u uvodu."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "gen.scope_and_limits",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Opseg zaključka je naveden",
+      "messageHr": "Navedi na što se zaključak odnosi i pod kojim uvjetima, kako tvrdnja ne bi bila šira od građe.",
+      "whyHr": "Prikazuje se jer tekst sadrži rezultat ili zaključak, ali nije pronađen opseg, ograničenje ni uvjet.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rezultat",
+              "zakljucak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "opseg",
+                "ogranic",
+                "uvjet"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rezultat se odnosi na sve škole u zemlji."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rezultat se odnosi na sve škole u zemlji. Opseg zaključka ograničen je na škole obuhvaćene građom."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    }
+  ]
+}

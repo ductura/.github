@@ -1,0 +1,1019 @@
+{
+  "schemaVersion": "1.0",
+  "id": "literature_review",
+  "area": "general",
+  "version": "1.0.0",
+  "labelHr": "Pregled literature",
+  "keywords": [
+    {
+      "stem": "iskljucen",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "literatur",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "nalaz",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "odabir radova",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pregled",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pretrazivanj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "radova",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "ukljucen",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "ukljuceni radovi",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "zakljucak",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [],
+  "rules": [
+    {
+      "id": "lit.review_question_stated",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Pitanje pregleda literature",
+      "messageHr": "Navedi istraživačko pitanje ili cilj pregleda na početku, tako da se vidi na što pregled odgovara.",
+      "whyHr": "U radu se spominje pregled, a ne nalazim pitanje ni cilj pregleda.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pregled"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "pitanj",
+                "cilj pregleda"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "U ovom pregledu literature uspoređuju se pristupi poučavanju čitanja."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pregled literature odgovara na istraživačko pitanje o pristupima poučavanju čitanja."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "pravni_akt/podnesak",
+        "seminarski",
+        "zavrsni_studija",
+        "znanstveni_clanak/pregledni"
+      ]
+    },
+    {
+      "id": "lit.eligibility_criteria",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Kriteriji uključivanja i isključivanja",
+      "messageHr": "Navedi kriterije po kojima su radovi uključeni ili isključeni iz pregleda.",
+      "whyHr": "U radu se spominje pregled, a ne nalazim kriterije uključivanja ni isključivanja.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pregled"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "kriterij",
+                "ukljucivanj",
+                "iskljucivanj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pregled obuhvaća radove o poučavanju čitanja u osnovnoj školi."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "U pregled su po kriterijima uključivanja ušli radovi o poučavanju čitanja, a radovi bez empirijskih podataka isključeni su po kriterijima isključivanja."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak/pregledni"
+      ]
+    },
+    {
+      "id": "lit.search_sources_named",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Izvori pretraživanja",
+      "messageHr": "Navedi baze ili druge izvore u kojima si pretraživao literaturu.",
+      "whyHr": "U radu se spominje pretraživanje, a ne nalazim navedene baze ni izvore pretraživanja.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pretrazivanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "baz",
+                "izvorima pretra"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pretraživanje literature provedeno je tijekom siječnja."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pretraživanje literature provedeno je u bazama Scopus i Web of Science."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak",
+        "seminarski",
+        "zavrsni_studija",
+        "znanstveni_clanak/pregledni"
+      ]
+    },
+    {
+      "id": "lit.search_terms_stated",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Pojmovi pretraživanja",
+      "messageHr": "Navedi ključne pojmove ili upit kojim si pretraživao literaturu.",
+      "whyHr": "U radu se spominje pretraživanje, a ne nalazim pojmove ni upit pretraživanja.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pretrazivanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "pojmov",
+                "kljucn",
+                "upit"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pretraživanje literature obavljeno je elektronički."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pretraživanje literature obavljeno je ključnim pojmovima čitanje i osnovna škola."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ]
+    },
+    {
+      "id": "lit.search_date_and_limits",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Datum i granice pretraživanja",
+      "messageHr": "Navedi datum pretraživanja i razdoblje ili druge granice koje si primijenio.",
+      "whyHr": "U radu se spominje pretraživanje, a ne nalazim datum, razdoblje ni granice pretraživanja.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pretrazivanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "datum",
+                "razdoblj",
+                "granic"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pretraživanje literature dalo je radove iz više zemalja."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pretraživanje literature obavljeno je na datum 10. siječnja i obuhvatilo je razdoblje od 2015. do 2025."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ]
+    },
+    {
+      "id": "lit.selection_process_described",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Postupak odabira radova",
+      "messageHr": "Opiši tko je i kako provjeravao radove pri odabiru, primjerice samostalno ili neovisno u paru.",
+      "whyHr": "U radu se spominje odabir radova, a ne nalazim opis neovisne provjere ni tko je odabir provodio.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "odabir radova"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "neovisn",
+                "provjeraval",
+                "u paru"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Odabir radova obavljen je nakon čitanja sažetaka."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Odabir radova obavila su dva neovisna provjeravatelja nakon čitanja sažetaka."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ],
+      "workTypes": [
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak/pregledni"
+      ]
+    },
+    {
+      "id": "lit.flow_numbers_reported",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Broj pronađenih i uključenih radova",
+      "messageHr": "Navedi koliko je zapisa pronađeno i koliko je radova na kraju uključeno u pregled.",
+      "whyHr": "U radu se spominju radovi, a ne nalazim broj pronađenih zapisa ni broj uključenih radova.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "radova"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "broj",
+                "pronaden",
+                "ukljuceno"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "U pregled je ušlo nekoliko radova o poučavanju čitanja."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pronađeno je 120 zapisa, a u pregled je uključeno 18 radova."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ]
+    },
+    {
+      "id": "lit.exclusion_reasons_given",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Razlozi isključivanja radova",
+      "messageHr": "Uz isključene radove navedi razloge isključivanja, barem skupno po skupinama.",
+      "whyHr": "U radu se spominje isključivanje radova, a ne nalazim razloge isključivanja.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "iskljucen"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "razlog",
+                "razloz"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Dio radova isključen je nakon čitanja punog teksta."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Dio radova isključen je nakon čitanja punog teksta, a razlozi isključivanja navedeni su u tablici."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ]
+    },
+    {
+      "id": "lit.included_studies_characteristics",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Obilježja uključenih radova",
+      "messageHr": "Prikaži obilježja uključenih radova, primjerice u tablici s uzorkom, metodom i glavnim nalazom.",
+      "whyHr": "U radu se spominju uključeni radovi, a ne nalazim tablicu ni obilježja tih radova.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "ukljuceni radovi"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "tablic",
+                "obiljezj",
+                "karakteristik"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uključeni radovi obrađuju različite dobne skupine učenika."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uključeni radovi prikazani su u tablici s obilježjima uzorka, metode i glavnog nalaza."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ]
+    },
+    {
+      "id": "lit.bias_or_quality_appraisal",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Procjena pristranosti ili kakvoće radova",
+      "messageHr": "Navedi kako si procijenio pristranost ili kakvoću uključenih radova, ili zašto to nisi radio.",
+      "whyHr": "U radu se spominju uključeni radovi, a ne nalazim procjenu pristranosti ni kakvoće.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "ukljucen"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "procjen",
+                "pristranost",
+                "kakvoc"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uključeni radovi uglavnom dolaze iz europskih škola."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Za uključene radove izrađena je procjena pristranosti i kakvoće prema unaprijed odabranom obrascu."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ],
+      "workTypes": [
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/magistarski",
+        "zavrsni_studija/doktorski",
+        "znanstveni_clanak/pregledni"
+      ]
+    },
+    {
+      "id": "lit.synthesis_not_listing",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "cross_section_link",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Sinteza umjesto nabrajanja",
+      "messageHr": "Usporedi nalaze radova međusobno i izdvoji zajedničke točke, umjesto prikazivanja svakog rada zasebno.",
+      "whyHr": "U radu se spominje pregled, a ne nalazim sintezu, usporedbu ni zajedničke nalaze.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pregled"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "sintez",
+                "uspored",
+                "zajednick"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pregled redom prikazuje svaki rad zasebno, od najstarijeg prema najnovijem."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pregled u sintezi uspoređuje zajedničke nalaze svih radova."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "lit.differences_between_findings",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Razlike među nalazima",
+      "messageHr": "Objasni razlike među nalazima radova, primjerice kontekstom, uzorkom ili metodom.",
+      "whyHr": "U radu se spominju nalazi, a ne nalazim objašnjenje razlika ni konteksta nalaza.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "nalaz"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "razlik",
+                "kontekst",
+                "heterogen"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Nalazi se međusobno ne slažu u svim točkama."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Razlike među nalazima objašnjene su kontekstom škola i dobi učenika."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ]
+    },
+    {
+      "id": "lit.gaps_in_literature",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Praznine u literaturi",
+      "messageHr": "Navedi što u dosadašnjoj literaturi nedostaje ili je slabo istraženo.",
+      "whyHr": "U radu se spominje literatura, a ne nalazim praznine ni neistražene dijelove teme.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "literatur"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "praznin",
+                "nedostaj",
+                "neistrazen"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Literatura o temi uglavnom dolazi iz osnovnih škola."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Praznina u literaturi odnosi se na učenike koji čitaju na drugom jeziku."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija"
+      ]
+    },
+    {
+      "id": "lit.review_limitations",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Ograničenja pregleda",
+      "messageHr": "Navedi ograničenja pregleda, primjerice izvore, jezik ili razdoblje koje si obuhvatio.",
+      "whyHr": "U radu se spominje pregled, a ne nalazim ograničenja pregleda.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pregled"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "ogranicenj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pregled pokazuje da se pristupi poučavanju čitanja razlikuju po zemljama."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Ograničenja pregleda odnose se na radove objavljene samo na engleskom jeziku."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ]
+    },
+    {
+      "id": "lit.conclusion_answers_question",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "cross_section_link",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Zaključak vezan uz pitanje pregleda",
+      "messageHr": "U zaključku odgovori na pitanje ili cilj postavljen na početku pregleda.",
+      "whyHr": "U radu se spominje zaključak, a ne nalazim vezu zaključka s pitanjem ni ciljem pregleda.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "zakljucak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "pitanj",
+                "cilj pregleda"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zaključak ističe važnost teme za nastavnu praksu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zaključak odgovara na pitanje pregleda i sažima nalaze po pristupima."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ]
+    },
+    {
+      "id": "lit.protocol_or_deviations",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Protokol pregleda i odstupanja",
+      "messageHr": "Navedi jesi li unaprijed imao protokol ili plan pregleda i jesi li od njega odstupao.",
+      "whyHr": "U radu se spominje pregled, a ne nalazim protokol, plan pregleda ni odstupanja od plana.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pregled"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "protokol",
+                "plan pregleda",
+                "odstupanj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pregled je proveden prema dogovoru s mentorom."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pregled je proveden prema protokolu, bez odstupanja od plana pregleda."
+        }
+      ],
+      "methodologies": [
+        "literature_review"
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/magistarski",
+        "zavrsni_studija/doktorski",
+        "znanstveni_clanak/pregledni"
+      ]
+    }
+  ],
+  "extends": "general"
+}

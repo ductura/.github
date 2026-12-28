@@ -1,0 +1,1254 @@
+{
+  "schemaVersion": "1.0",
+  "id": "psychology",
+  "area": "drustvene",
+  "version": "1.0.0",
+  "labelHr": "Psihologija",
+  "keywords": [
+    {
+      "stem": "etik",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "hipotez",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "iskljucen",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "iskljucivanj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "istrazivanj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "korelacij",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "p vrijednost",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "p-vrijednost",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "populacij",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "postupak",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pouzdanost",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "rasprav",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [],
+  "rules": [
+    {
+      "id": "psy.hypotheses_explicit",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Hipoteze su izričito navedene",
+      "messageHr": "Hipoteze navedite izričito prije metode, svaku zasebno.",
+      "whyHr": "Tekst spominje hipotezu, a ne nalazi se njezina formulacija.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "hipotez"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "glasi",
+                "ocekujemo",
+                "pretpostavlja se"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Hipoteza je spomenuta u uvodu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Hipoteza glasi da očekujemo viši rezultat u eksperimentalnoj skupini."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.sample_size",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Veličina uzorka",
+      "messageHr": "Navedite veličinu uzorka brojem sudionika.",
+      "whyHr": "Tekst spominje sudionike, a ne nalazi se njihov broj.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "sudionik",
+              "sudionic"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "n =",
+                "n=",
+                "ukupno",
+                "broj sudionika"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Sudionici su studenti psihologije."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Sudionici su studenti psihologije, ukupno 84 sudionika."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.sample_structure",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Struktura uzorka",
+      "messageHr": "Opišite strukturu uzorka, na primjer dob, spol i način regrutacije.",
+      "whyHr": "Tekst spominje uzorak, a ne nalazi se opis strukture.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uzorak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "dob",
+                "spol",
+                "regrut",
+                "godina zivota"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uzorak je prikupljen na fakultetu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uzorak je prikupljen na fakultetu, opisana je dob i spol sudionika."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.inclusion_criteria",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Kriteriji uključivanja",
+      "messageHr": "Navedite kriterije uključivanja sudionika u istraživanje.",
+      "whyHr": "Tekst spominje uključivanje, a ne nalaze se kriteriji.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "ukljucivanj",
+              "ukljuceni su"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "kriterij",
+                "uvjet za sudjelovanje"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uključivanje sudionika trajalo je mjesec dana."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uključivanje sudionika slijedilo je kriterij punoljetnosti."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.exclusion_criteria",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Kriteriji isključivanja",
+      "messageHr": "Navedite kriterije isključivanja i koliko je sudionika isključeno.",
+      "whyHr": "Tekst spominje isključivanje, a ne nalaze se kriteriji ni broj.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "iskljucivanj",
+              "iskljucen"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "kriterij",
+                "izostavljen",
+                "nepotpun"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Isključivanje podataka provedeno je prije analize."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Isključivanje podataka provedeno je po kriteriju nepotpunih odgovora."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.instrument_named",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Instrument je imenovan",
+      "messageHr": "Instrument ili skalu imenujte punim nazivom, a ne samo opisom.",
+      "whyHr": "Tekst spominje upitnik, a ne nalazi se naziv instrumenta.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "upitnik"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "skala",
+                "instrument",
+                "inventar"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Upitnik je ispunjen na početku sata."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Upitnik, odnosno skala samopoštovanja kao instrument, ispunjen je na početku."
+        }
+      ]
+    },
+    {
+      "id": "psy.instrument_source",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Izvor instrumenta",
+      "messageHr": "Navedite izvor instrumenta: autora, godinu i, ako postoji, hrvatsku prilagodbu.",
+      "whyHr": "Tekst spominje skalu, a ne nalazi se autor ni prilagodba.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "skal"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "autor",
+                "prilagodb",
+                "izvornik"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Skala mjeri anksioznost u ispitnoj situaciji."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Skala mjeri anksioznost, autor i hrvatska prilagodba navedeni su uz naziv."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.reliability_reported",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Pouzdanost instrumenta",
+      "messageHr": "Gdje je poznata, navedite pouzdanost instrumenta, na primjer Cronbachov alfa.",
+      "whyHr": "Tekst spominje pouzdanost, a ne nalazi se koeficijent.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pouzdanost"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "cronbach",
+                "alfa",
+                "koeficijent"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pouzdanost upitnika bila je zadovoljavajuća."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pouzdanost upitnika, Cronbachov alfa 0,86, bila je zadovoljavajuća."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.validity_mentioned",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Valjanost mjerenja",
+      "messageHr": "Spomenite što instrument mjeri i na temelju čega se to tvrdi.",
+      "whyHr": "Tekst spominje valjanost, a ne nalazi se obrazloženje.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "valjanost"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "konstrukt",
+                "sadrzajna",
+                "kriterijska"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Valjanost mjerenja pretpostavljena je unaprijed."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Valjanost mjerenja obrazložena je sadržajna valjanost konstrukta."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "psy.statistical_test_named",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Statistički test je imenovan",
+      "messageHr": "Imenujte statistički test kojim je hipoteza provjerena.",
+      "whyHr": "Tekst spominje statističku obradu, a ne nalazi se naziv testa.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "statistick"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "t-test",
+                "anova",
+                "hi-kvadrat",
+                "korelacij",
+                "regresij"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Statistička obrada provedena je u programu za analizu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Statistička obrada, t-test za nezavisne uzorke, provedena je u programu."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.effect_size",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Veličina učinka",
+      "messageHr": "Uz statističku značajnost navedite veličinu učinka.",
+      "whyHr": "Tekst spominje značajnost, a ne nalazi se veličina učinka.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "znacajnost",
+              "znacajn"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "velicina ucinka",
+                "cohen",
+                "eta",
+                "d ="
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Razlika je statistički značajna."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Razlika je statistički značajna, veličina učinka Cohenov d iznosi 0,5."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.exact_p_value",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Točna p vrijednost",
+      "messageHr": "Navedite točnu p vrijednost i razinu značajnosti, a ne samo da je rezultat značajan.",
+      "whyHr": "Tekst spominje p vrijednost, a ne nalazi se brojčana vrijednost.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "p vrijednost",
+              "p-vrijednost"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "p =",
+                "p=",
+                "p <",
+                "razina"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "P vrijednost bila je mala."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "P vrijednost iznosila je p = 0,032 uz razinu od pet posto."
+        }
+      ]
+    },
+    {
+      "id": "psy.discussion_each_hypothesis",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "cross_section_link",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Rasprava po hipotezama",
+      "messageHr": "U raspravi se vratite na svaku hipotezu i recite je li potvrđena.",
+      "whyHr": "Tekst spominje raspravu, a ne nalazi se osvrt na hipotezu.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rasprav"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "hipotez",
+                "potvrdjen",
+                "nije potvrdjen"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rasprava uspoređuje nalaze s literaturom."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rasprava se vraća na hipotezu i navodi je li potvrđena."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.limitations_psychology",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Ograničenja istraživanja",
+      "messageHr": "Navedite ograničenja, na primjer prigodni uzorak, samoprocjenu ili kratko praćenje.",
+      "whyHr": "Tekst spominje istraživanje, a ne nalazi se navod ograničenja.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "istrazivanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "ogranicenj",
+                "prigodni uzorak",
+                "samoprocjen"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Istraživanje je provedeno na studentima."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Istraživanje je provedeno na studentima, ograničenje je prigodni uzorak."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.informed_consent",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Informirani pristanak",
+      "messageHr": "Spomenite informirani pristanak sudionika i mogućnost odustajanja.",
+      "whyHr": "Tekst spominje sudionike, a ne nalazi se pristanak.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "sudionici su"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "pristanak",
+                "privol",
+                "odustajanj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Sudionici su ispunili upitnik u učionici."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Sudionici su dali informirani pristanak i mogli su odustati, odustajanje je bilo bez posljedica."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.anonymity_ethics",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Anonimnost i etika",
+      "messageHr": "Navedite kako su podaci anonimizirani i je li istraživanje imalo etičko odobrenje gdje je potrebno.",
+      "whyHr": "Tekst spominje etiku, a ne nalazi se anonimnost ni odobrenje.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "etik"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "anonim",
+                "odobrenje etickog",
+                "povjerljiv"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Etika istraživanja spomenuta je u metodi."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Etika istraživanja uključuje anonimnost podataka i odobrenje etičkog povjerenstva."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "psy.variables_operationalized",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Varijable su operacionalizirane",
+      "messageHr": "Definirajte kako je svaka varijabla mjerena, a ne samo kako se zove.",
+      "whyHr": "Tekst spominje varijablu, a ne nalazi se način mjerenja.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "varijabl"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "mjeren",
+                "operacionalizir",
+                "skor"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Varijabla stresa važna je za model."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Varijabla stresa mjerena je skorom na skali, operacionalizirana je zbrojem čestica."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.procedure_replicable",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Postupak se može ponoviti",
+      "messageHr": "Postupak opišite redom, tako da ga drugi istraživač može ponoviti.",
+      "whyHr": "Tekst spominje postupak, a ne nalazi se redoslijed koraka.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "postupak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "prvo",
+                "zatim",
+                "redoslijed",
+                "korak"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Postupak je proveden u laboratoriju."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Postupak je proveden u laboratoriju, prvo uputa, zatim zadatak."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "psy.correlation_language",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "style_hint",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Povezanost i uzročnost",
+      "messageHr": "Kod korelacijskog nacrta koristite jezik povezanosti, a ne uzročnosti.",
+      "whyHr": "Tekst spominje korelaciju, a ne nalazi se oprez u tumačenju.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "korelacij"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "povezanost",
+                "ne znaci uzrok",
+                "uzrocn"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Korelacija pokazuje da stres uzrokuje loš san."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Korelacija pokazuje povezanost stresa i sna, što ne znači uzrok."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski"
+      ]
+    },
+    {
+      "id": "psy.generalizability",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "psychology",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Poopćivost nalaza",
+      "messageHr": "Navedite na koju se populaciju nalazi mogu poopćiti, a na koju ne.",
+      "whyHr": "Tekst spominje populaciju, a ne nalazi se granica poopćavanja.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "populacij"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "poopc",
+                "generaliz",
+                "samo na"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Nalazi vrijede za populaciju studenata."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Nalazi se mogu poopćiti samo na populaciju studenata sličnih obilježja."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    }
+  ],
+  "nnFieldCode": "5.07",
+  "extends": "drustvene"
+}

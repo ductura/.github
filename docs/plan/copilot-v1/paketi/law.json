@@ -1,0 +1,1338 @@
+{
+  "schemaVersion": "1.0",
+  "id": "law",
+  "area": "drustvene",
+  "version": "1.0.0",
+  "labelHr": "Pravo",
+  "keywords": [
+    {
+      "stem": "cinjenic",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "citat",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "dokaz",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "doktrin",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "izmjen",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "odluka suda",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "odluku suda",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "podnesak",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pojam",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pravilnik",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pravno pitanje",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "presud",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [],
+  "rules": [
+    {
+      "id": "law.legal_question_stated",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Pravno pitanje je navedeno",
+      "messageHr": "Na početku jasno navedite pravno pitanje na koje rad odgovara.",
+      "whyHr": "Tekst spominje pravno pitanje kao temu, a ne nalazi se njegova formulacija.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pravno pitanje"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "glasi",
+                "postavlja se pitanje",
+                "pitanje je"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rad se bavi pravno pitanje naknade štete."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pravno pitanje glasi ima li oštećenik pravo na naknadu."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "law.norm_article_cited",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Norma je citirana s člankom",
+      "messageHr": "Normu navedite s člankom i stavkom, a ne samo nazivom propisa.",
+      "whyHr": "Tekst spominje zakon, a ne nalazi se članak.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "zakon"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "clanak",
+                "clank",
+                "cl.",
+                "stavak"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zakon uređuje odgovornost za štetu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zakon u članku 1045. uređuje odgovornost za štetu."
+        }
+      ]
+    },
+    {
+      "id": "law.publication_source",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "important",
+      "titleHr": "Izvor objave propisa",
+      "messageHr": "Uz propis navedite izvor objave, na primjer Narodne novine i broj izdanja.",
+      "whyHr": "Tekst spominje propis, a ne nalazi se izvor objave.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "propis"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "narodne novine",
+                "nn ",
+                "sluzbeni list"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Propis je stupio na snagu prošle godine."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Propis je objavljen u Narodne novine broj 12 i stupio je na snagu."
+        }
+      ]
+    },
+    {
+      "id": "law.amendment_version",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Verzija i izmjena propisa",
+      "messageHr": "Navedite koju verziju propisa koristite i je li bilo izmjena nakon razdoblja koje opisujete.",
+      "whyHr": "Tekst spominje izmjenu, a ne nalazi se verzija ni datum primjene.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "izmjen"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "verzij",
+                "primjenj",
+                "od dana"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Izmjena je promijenila pravilo o roku."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Izmjena se primjenjuje od dana stupanja na snagu, pa se koristi ta verzija."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "law.norm_vs_case_law",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Norma i sudska praksa",
+      "messageHr": "Razlikujte tekst norme od sudske prakse koja je tumači.",
+      "whyHr": "Tekst spominje sudsku praksu, a ne nalazi se razlikovanje od norme.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "sudske prakse",
+              "sudska praksa"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "norma propisuje",
+                "tekst norme",
+                "za razliku"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Sudska praksa kaže da je rok osam dana."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Tekst norme propisuje rok, a sudska praksa ga tumači uže."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "law.court_decision_case_number",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Odluka ima oznaku predmeta",
+      "messageHr": "Sudsku odluku navedite s oznakom predmeta, a ne samo nazivom suda.",
+      "whyHr": "Tekst spominje presudu, a ne nalazi se oznaka predmeta.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "presud"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "poslovni broj",
+                "oznaka predmeta",
+                "rev-",
+                "gz-",
+                "pz-"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Presuda je potvrdila prvostupanjsku odluku."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Presuda s oznakom predmeta Rev-123/2022 potvrdila je odluku."
+        }
+      ]
+    },
+    {
+      "id": "law.court_decision_date",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Odluka ima datum",
+      "messageHr": "Uz sudsku odluku navedite datum donošenja.",
+      "whyHr": "Tekst spominje odluku suda, a ne nalazi se datum.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "odluka suda",
+              "odluku suda"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "datum",
+                "od 12",
+                "donijeta"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Odluka suda važna je za tumačenje."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Odluka suda donijeta 12. ožujka, datum je naveden uz oznaku, važna je za tumačenje."
+        }
+      ]
+    },
+    {
+      "id": "law.interpretation_reasoned",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Tumačenje je obrazloženo",
+      "messageHr": "Tumačenje obrazložite metodom, na primjer jezičnom, sustavnom ili svrhovitom, a ne samo zaključkom.",
+      "whyHr": "Tekst spominje tumačenje, a ne nalazi se metoda obrazloženja.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "tumacen"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "jezicn",
+                "sustavn",
+                "svrhovit",
+                "metod"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Tumačenje vodi zaključku da rok teče od dostave."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Jezično i sustavno tumačenje vodi zaključku da rok teče od dostave."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "law.opposing_view",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Suprotno stajalište",
+      "messageHr": "Spomenite suprotno stajalište u literaturi ili praksi i zašto ga ne prihvaćate.",
+      "whyHr": "Tekst spominje stajalište, a ne nalazi se suprotno stajalište.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "stajalist"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "suprotn",
+                "drugacije smatra",
+                "protivno"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Stajalište autora je da je ugovor valjan."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Stajalište autora je da je ugovor valjan, suprotno stajalište obrazloženo je i odbačeno."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski"
+      ]
+    },
+    {
+      "id": "law.conclusion_answers_question",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "cross_section_link",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Zaključak odgovara na pitanje",
+      "messageHr": "U zaključku izravno odgovorite na pravno pitanje iz uvoda.",
+      "whyHr": "Tekst spominje zaključak, a ne nalazi se odgovor na pitanje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "zakljucak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "odgovor na pitanje",
+                "odgovara se",
+                "stoga je odgovor"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zaključak sažima izlaganje o ugovoru."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zaključak daje odgovor na pitanje i sažima izlaganje."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "law.legal_term_defined",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "style_hint",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Pravni pojam je definiran",
+      "messageHr": "Pravni pojam definirajte pri prvom pojavljivanju, uz izvor definicije.",
+      "whyHr": "Tekst spominje pojam, a ne nalazi se definicija.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pojam"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "definir",
+                "znaci",
+                "podrazumijev"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pojam ništetnosti koristi se u cijelom radu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pojam ništetnosti definiran je kao posljedica povrede propisa."
+        }
+      ]
+    },
+    {
+      "id": "law.hierarchy_of_norms",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Hijerarhija propisa",
+      "messageHr": "U argumentaciji poštujte hijerarhiju: ustav, zakon, podzakonski akt, pa tek onda praksa i literatura.",
+      "whyHr": "Tekst spominje pravilnik, a ne nalazi se odnos prema zakonu ni ustavu.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pravilnik"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "zakon",
+                "ustav",
+                "hijerarhij"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pravilnik uređuje visinu naknade."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pravilnik, u skladu sa zakonom i ustavom, uređuje visinu naknade."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "law.submission_parties",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Podnesak navodi stranke",
+      "messageHr": "U podnesku jasno navedite tko ga podnosi i na koga se odnosi, prema formalnim zahtjevima postupka.",
+      "whyHr": "Tekst spominje podnesak, a ne nalazi se navod podnositelja ni stranaka.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "podnesak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "podnositelj",
+                "stranke",
+                "tuzitelj",
+                "ovrhovoditelj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Podnesak se odnosi na spor o najmu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Podnesak podnositelja, uz navedene stranke, odnosi se na spor o najmu."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak"
+      ]
+    },
+    {
+      "id": "law.submission_request_clear",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Zahtjev u podnesku je jasan",
+      "messageHr": "U podnesku zahtjev formulirajte jasno i odvojeno od obrazloženja.",
+      "whyHr": "Tekst spominje zahtjev, a ne nalazi se jasna formulacija onoga što se traži.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "zahtjev"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "trazi se",
+                "predlaze se da",
+                "zahtijeva se"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zahtjev je opisan u obrazloženju."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zahtjev glasi: traži se poništenje odluke."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak"
+      ]
+    },
+    {
+      "id": "law.submission_facts_chronology",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Činjenice su kronološke",
+      "messageHr": "Činjenice u podnesku iznesite kronološki, s datumima događaja.",
+      "whyHr": "Tekst spominje činjenice, a ne nalazi se kronologija ni datum.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "cinjenic"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "kronolog",
+                "datum",
+                "dana "
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Činjenice pokazuju da je ugovor raskinut."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Činjenice kronološki, s datumom sklapanja i raskida, pokazuju tijek spora."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak"
+      ]
+    },
+    {
+      "id": "law.submission_evidence_listed",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Dokazi su popisani",
+      "messageHr": "Dokaze na koje se podnesak poziva popišite i označite kao priloge.",
+      "whyHr": "Tekst spominje dokaze, a ne nalazi se popis ni prilog.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "dokaz"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "prilog",
+                "popis",
+                "u privitku"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Dokazi potvrđuju navode iz podneska."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Dokazi su popisani kao prilog jedan i dva uz podnesak."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak"
+      ]
+    },
+    {
+      "id": "law.submission_date_signature",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Podnesak ima datum i potpis",
+      "messageHr": "Provjerite ima li podnesak mjesto, datum i potpis podnositelja.",
+      "whyHr": "Tekst spominje podnesak, a ne nalazi se datum ni potpis.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "podnesak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "potpis",
+                "datum",
+                "mjesto"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Podnesak je sastavljen za sud."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Podnesak je sastavljen za sud, s mjestom, datumom i potpisom."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak"
+      ]
+    },
+    {
+      "id": "law.deadline_source_cited",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Rok ima izvor",
+      "messageHr": "Ako navodite rok za žalbu ili tužbu, navedite propis i članak iz kojeg rok proizlazi.",
+      "whyHr": "Tekst spominje rok, a ne nalazi se izvor roka.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rok za"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "clanak",
+                "zakon",
+                "propis"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rok za žalbu je petnaest dana."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rok za žalbu od petnaest dana propisan je člankom zakona."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/zalba",
+        "pravni_akt/tuzba",
+        "pravni_akt/podnesak"
+      ]
+    },
+    {
+      "id": "law.quote_vs_paraphrase",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "style_hint",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Citat i parafraza",
+      "messageHr": "Označite što je doslovan citat norme, a što vaše prepričavanje.",
+      "whyHr": "Tekst spominje citat, a ne nalazi se oznaka doslovnosti.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "citat"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "doslovno",
+                "navodnici",
+                "prepric"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Citat norme naveden je u tekstu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Doslovno citat norme, u navodnici, odvojen je od prepričavanja."
+        }
+      ]
+    },
+    {
+      "id": "law.eu_vs_national_law",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Pravo Unije i nacionalno pravo",
+      "messageHr": "Razlikujte izvor iz prava Europske unije od nacionalnog propisa i navedite oboje točno.",
+      "whyHr": "Tekst spominje uredbu, a ne nalazi se navod Europske unije.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uredb"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "europske unije",
+                "eu ",
+                "direktiv"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uredba uređuje zaštitu podataka."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uredba Europske unije uređuje zaštitu podataka."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "law.doctrine_author_cited",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Doktrina ima autora",
+      "messageHr": "Stav pravne doktrine pripišite konkretnom autoru i djelu, a ne općenito literaturi.",
+      "whyHr": "Tekst spominje doktrinu, a ne nalazi se autor.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "doktrin"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "autor",
+                "prema ",
+                "u djelu"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Doktrina smatra da je rok prekluzivan."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Doktrina, prema autoru navedenom u djelu, smatra da je rok prekluzivan."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "law.entry_into_force",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "law",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "recommended",
+      "titleHr": "Stupanje na snagu",
+      "messageHr": "Navedite kada propis stupa na snagu i vrijede li prijelazne odredbe za vaš slučaj opisa.",
+      "whyHr": "Tekst spominje stupanje, a ne nalazi se prijelazna odredba ni datum.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "stupanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "prijelazn",
+                "na snagu dana",
+                "primjenjuje se od"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Stupanje propisa očekuje se uskoro."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Stupanje na snagu dana objave, uz prijelazne odredbe, navedeno je u tekstu."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    }
+  ],
+  "nnFieldCode": "5.02",
+  "extends": "drustvene"
+}

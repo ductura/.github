@@ -1,0 +1,812 @@
+{
+  "schemaVersion": "1.0",
+  "id": "tehnicke",
+  "area": "tehnicke",
+  "version": "1.0.0",
+  "labelHr": "Tehničke znanosti",
+  "keywords": [
+    {
+      "stem": "crtez",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "materijal",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "model",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "postrojenj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "postupak",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "proizvodnja",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "proracun",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "rezultat",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "rjesenj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "shema",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "simulacij",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "sustav",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [],
+  "rules": [
+    {
+      "id": "teh.technical_requirement_defined",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Tehnički zahtjev je definiran",
+      "messageHr": "Definiraj tehnički zahtjev ili problem koji rješenje mora zadovoljiti, s granicom gdje postoji.",
+      "whyHr": "Prikazuje se jer rješenje ili sustav je spomenut, ali nije pronađen zahtjev ni granica.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rjesenj",
+              "sustav"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "zahtjev",
+                "granic",
+                "mora zadovoljiti"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rješenje je izrađeno od čelika i plastike."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rješenje je izrađeno od čelika i plastike. Zahtjev za rješenje definiran je granicom opterećenja."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "teh.input_assumptions",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Ulazne pretpostavke su navedene",
+      "messageHr": "Navedi ulazne pretpostavke proračuna ili modela.",
+      "whyHr": "Prikazuje se jer proračun ili model je spomenut, ali nije pronađena pretpostavka ni ulazni podatak.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "proracun",
+              "model"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "pretpostavk",
+                "ulazn"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Proračun daje vrijednost naprezanja u nosaču."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Proračun daje vrijednost naprezanja u nosaču. Ulazne pretpostavke proračuna navedene su prije izračuna."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "teh.technical_units",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Jedinice uz veličine",
+      "messageHr": "Uz tehničke veličine napiši jedinice, primjerice mm, kN ili kW.",
+      "whyHr": "Prikazuje se jer tekst sadrži vrijednost ili veličinu, ali nije pronađena jedinica.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "vrijednost",
+              "velicin"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "jedinic",
+                "mm",
+                "kn",
+                "kw"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Vrijednost opterećenja iznosi 450."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Vrijednost opterećenja iznosi 450. Vrijednost opterećenja iznosi 450 kN."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "teh.norm_or_standard_cited",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Norma ili standard je naveden",
+      "messageHr": "Gdje se oslanjaš na normu ili standard, navedi njegovu oznaku.",
+      "whyHr": "Prikazuje se jer materijal ili postupak je spomenut, ali nije pronađena norma ni standard.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "materijal",
+              "postupak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "norm",
+                "standard"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Materijal je odabran prema tablici proizvođača."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Materijal je odabran prema tablici proizvođača. Materijal je odabran prema normi navedenoj uz tablicu."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "teh.result_vs_requirement",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "cross_section_link",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Rezultat uspoređen sa zahtjevom",
+      "messageHr": "Usporedi dobiveni rezultat sa zahtjevom ili dopuštenom granicom.",
+      "whyHr": "Prikazuje se jer rezultat je spomenut, ali nije pronađena usporedba sa zahtjevom ili granicom.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rezultat"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "zahtjev",
+                "granic",
+                "dopusten",
+                "uspored"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rezultat iznosi 380 u proračunu nosača."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rezultat iznosi 380 u proračunu nosača. Rezultat je uspoređen s dopuštenom granicom iz zahtjeva."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "teh.validation_described",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Validacija je opisana",
+      "messageHr": "Opiši kako je model ili rješenje provjereno mjerenjem, ispitivanjem ili usporedbom.",
+      "whyHr": "Prikazuje se jer model ili simulacija je spomenuta, ali nije pronađena validacija, ispitivanje ni provjera.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "model",
+              "simulacij"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "validacij",
+                "ispitivanj",
+                "mjerenj",
+                "provjer"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Model predviđa progib nosača pod opterećenjem."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Model predviđa progib nosača pod opterećenjem. Model je provjeren ispitivanjem i mjerenjem progiba."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "teh.solution_limitations",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Ograničenja rješenja su navedena",
+      "messageHr": "Navedi ograničenja rješenja i uvjete primjene.",
+      "whyHr": "Prikazuje se jer rješenje je spomenuto, ali nije pronađeno ograničenje ni uvjet primjene.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rjesenj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "ogranic",
+                "uvjet primjene"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rješenje radi u svim uvjetima rada."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rješenje radi u svim uvjetima rada. Ograničenja rješenja i uvjeti primjene navedeni su u zaključku."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "teh.safety_condition",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Sigurnosni uvjet je spomenut",
+      "messageHr": "Gdje uređaj ili postupak može ugroziti ljude, spomeni sigurnosni uvjet ili zaštitu.",
+      "whyHr": "Prikazuje se jer uređaj ili postrojenje je spomenuto, ali nije pronađen sigurnosni uvjet ni zaštita.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uredaj",
+              "postrojenj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "sigurnos",
+                "zastit",
+                "opasnost"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uređaj radi pod tlakom od šest bara."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uređaj radi pod tlakom od šest bara. Sigurnosni ventil štiti uređaj, a zaštita je opisana u uputi."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "teh.environmental_condition",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Okolišni uvjet je spomenut",
+      "messageHr": "Gdje proizvodnja ili rad stvara emisije ili otpad, spomeni okolišni uvjet.",
+      "whyHr": "Prikazuje se jer proizvodnja ili postrojenje je spomenuto, ali nije pronađen okolišni uvjet, emisija ni otpad.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "proizvodnja",
+              "postrojenj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "okolis",
+                "emisij",
+                "otpad"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Proizvodnja troši vodu i električnu energiju."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Proizvodnja troši vodu i električnu energiju. Emisije i otpad iz proizvodnje opisani su s okolišnim uvjetima."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "teh.input_data_source",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Izvor ulaznih podataka",
+      "messageHr": "Navedi odakle dolaze ulazni podaci proračuna.",
+      "whyHr": "Prikazuje se jer proračun je spomenut, ali nije pronađen izvor ni ulazni podatak.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "proracun"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "izvor",
+                "ulazn",
+                "podac"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Proračun koristi vrijednosti iz tablice."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Proračun koristi vrijednosti iz tablice. Ulazni podaci proračuna preuzeti su iz izvora navedenog uz tablicu."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "teh.drawing_labels_units",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Crtež ima oznake i jedinice",
+      "messageHr": "Na crtežu ili shemi označi dijelove i navedi jedinice mjera.",
+      "whyHr": "Prikazuje se jer crtež ili shema postoji, ali nije pronađena oznaka, jedinica ni legenda.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "crtez",
+              "shema"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "oznak",
+                "jedinic",
+                "legenda"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Crtež prikazuje nosač i oslonce."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Crtež prikazuje nosač i oslonce. Crtež ima oznake dijelova, legendu i jedinice mjera."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "teh.operating_conditions",
+      "version": "1.0.0",
+      "area": "tehnicke",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Uvjeti rada su navedeni",
+      "messageHr": "Navedi uvjete rada uređaja, primjerice temperaturu, tlak i opterećenje.",
+      "whyHr": "Prikazuje se jer uređaj je spomenut, ali nije pronađen uvjet rada, temperatura ni tlak.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uredaj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "uvjet",
+                "temperatur",
+                "tlak"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uređaj radi cijeli dan bez prekida."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uređaj radi cijeli dan bez prekida. Uvjeti rada uređaja, temperatura i tlak, navedeni su u opisu."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    }
+  ],
+  "extends": "general"
+}
