@@ -434,3 +434,7 @@ Kad svih 18 stavki prođe, Faza 1 se zatvara i tek tada počinje detaljan plan i
 ## Dodatak 2026-12-28, vrsta rada kao dimenzija
 
 Usporedba s Antigravityjevim radom pokazala je rupu: vrsta rada bila je spomenuta, ali ne kao dimenzija pravila. U Fazi 1 u ugovor ulazi WorkTypeId: seminar, zavrsni, diplomski, doktorski, ostalo. Očekivana poglavlja u paketu nose requiredFor po vrsti rada, a pravilo može vrijediti samo za neke vrste. Nepoznata vrsta rada znači general pravila bez obveznih poglavlja po vrsti, ne nagađanje. Tip i shema mijenjaju se u COP-1.5 i COP-1.6, ogledni paketi u COP-1.8 nose barem jedan primjer po vrsti rada.
+
+## Dodatak 2026-12-28, sve vrste radova i sve discipline
+
+Vrsta rada nije samo seminar, završni, diplomski i doktorski. Taksonomija u 2 razine iz dokumenta VRSTE-RADOVA-HR.md: 8 glavnih vrsta, kratki_kolegijski (esej, osvrt, referat, recenzija), pravni_akt (podnesak, tužba, žalba), seminarski, zavrsni_studija (završni, diplomski, specijalistički stručni, specijalistički poslijediplomski, magistarski, doktorski), znanstveni_clanak, prakticni (praksa, laboratorij, projekt, poslovni plan, tehnički projekt), prikazni (prezentacija, poster, portfolio), ostalo. Specijalistički ima dvije podvrste i ne spaja se u jednu. Vrsta se ne pogađa za obvezna pravila. Sve discipline: 8 područja pokrivaju sve fakultete od prvog dana, dubinska polja idu u valovima po mapi 135 prefiksa, svako polje NN 3/2024 dobiva vlasnika i redoslijed, ne ostaje bez plana. Rupe i nove ideje su u RUPE-AUDIT.md, USPOREDBA-INTERNET.md i NOVE-IDEJE.md u istoj mapi.
