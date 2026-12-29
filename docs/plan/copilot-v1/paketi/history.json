@@ -81,7 +81,7 @@
         "pred_predaju"
       ],
       "severity": "hint",
-      "titleHr": "Primarni i sekundarni izvori",
+      "titleHr": "Primarni i sekundarni povijesni izvori",
       "messageHr": "Razlikujte primarne izvore od sekundarne literature i označite ih tako u tekstu.",
       "whyHr": "Tekst spominje izvore, a ne nalazi se razlikovanje primarnih i sekundarnih.",
       "action": "show_structure_guide",
@@ -428,7 +428,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Tvrdnja ima uporiste",
       "messageHr": "Tvrdnju o prošlosti poduprite arhivskim ili bibliografskim uporistem.",
       "whyHr": "Tekst spominje tvrdnju, a ne nalazi se uporiste.",
@@ -484,7 +484,6 @@
       "kind": "style_hint",
       "scope": "chapter",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -599,7 +598,7 @@
       "area": "humanisticke",
       "discipline": "history",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -615,7 +614,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "zakljucak"
             ]
@@ -624,7 +623,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "pitanj",
                 "odgovor"
@@ -717,7 +716,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Arhivska signatura",
       "messageHr": "Arhivsko gradivo navedite signaturom: fond, kutija ili svežanj.",
       "whyHr": "Tekst spominje arhiv, a ne nalazi se signatura.",
@@ -891,7 +890,6 @@
       "kind": "style_hint",
       "scope": "chapter",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -1063,7 +1061,6 @@
       "kind": "style_hint",
       "scope": "chapter",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -1111,5 +1108,8 @@
     }
   ],
   "nnFieldCode": "6.04",
-  "extends": "humanisticke"
+  "extends": "humanisticke",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "0222"
 }

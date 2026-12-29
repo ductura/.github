@@ -51,7 +51,40 @@
       "kind": "topic"
     }
   ],
-  "expectedSections": [],
+  "expectedSections": [
+    {
+      "id": "work_or_performance_described",
+      "labelHr": "Rad ili izvedba je opisana",
+      "matchStems": [
+        "opis",
+        "trajanj",
+        "format"
+      ],
+      "requiredFor": [
+        "prikazni/umjetnicki_portfolio",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "intention_and_concept",
+      "labelHr": "Namjera i koncept su navedeni",
+      "matchStems": [
+        "namjer",
+        "koncept",
+        "idej"
+      ],
+      "requiredFor": [
+        "prikazni/umjetnicki_portfolio",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "umj.work_or_performance_described",
@@ -59,9 +92,8 @@
       "area": "umjetnicko",
       "discipline": "general",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -75,7 +107,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "izvedb",
               "djelo"
@@ -85,7 +117,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "opis",
                 "trajanj",
@@ -121,9 +153,8 @@
       "area": "umjetnicko",
       "discipline": "general",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -137,7 +168,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "projekt",
               "djelo"
@@ -147,7 +178,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "namjer",
                 "koncept",
@@ -244,7 +275,7 @@
       "area": "umjetnicko",
       "discipline": "general",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -260,7 +291,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "djelo"
             ]
@@ -269,7 +300,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "tradicij",
                 "uzor",
@@ -669,5 +700,8 @@
       ]
     }
   ],
-  "extends": "general"
+  "extends": "general",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "021"
 }

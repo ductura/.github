@@ -141,7 +141,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Zahtjev ima jedinicu",
       "messageHr": "Uz brojčani zahtjev navedite jedinicu mjere.",
       "whyHr": "Tekst spominje opterećenje, a ne nalazi se jedinica.",
@@ -255,7 +255,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Materijal ima oznaku",
       "messageHr": "Materijal navedite oznakom, na primjer S235 ili C45, a ne samo nazivom čelik.",
       "whyHr": "Tekst spominje materijal, a ne nalazi se oznaka.",
@@ -310,7 +310,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "important",
+      "severity": "hint",
       "titleHr": "Norma je navedena",
       "messageHr": "Gdje se koristi norma, navedite je oznakom i izdanjem.",
       "whyHr": "Tekst spominje normu, a ne nalazi se oznaka norme.",
@@ -359,7 +359,7 @@
       "area": "tehnicke",
       "discipline": "mechanical",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -375,7 +375,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "rezultat proracuna"
             ]
@@ -384,7 +384,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "dopusten",
                 "granic",
@@ -484,7 +484,7 @@
         "pred_predaju"
       ],
       "severity": "hint",
-      "titleHr": "Validacija je opisana",
+      "titleHr": "Validacija proračuna je opisana",
       "messageHr": "Opišite validaciju: pokus, usporedbu s analitičkim rješenjem ili mjerenje.",
       "whyHr": "Tekst spominje validaciju, a ne nalazi se način provjere.",
       "action": "open_checklist",
@@ -1216,5 +1216,8 @@
     }
   ],
   "nnFieldCode": "2.11",
-  "extends": "tehnicke"
+  "extends": "tehnicke",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "0715"
 }

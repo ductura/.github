@@ -66,7 +66,24 @@
       "kind": "topic"
     }
   ],
-  "expectedSections": [],
+  "expectedSections": [
+    {
+      "id": "technical_requirement_defined",
+      "labelHr": "Tehnički zahtjev je definiran",
+      "matchStems": [
+        "zahtjev",
+        "granic",
+        "mora zadovoljiti"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "teh.technical_requirement_defined",
@@ -74,9 +91,8 @@
       "area": "tehnicke",
       "discipline": "general",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -90,7 +106,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "rjesenj",
               "sustav"
@@ -100,7 +116,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "zahtjev",
                 "granic",
@@ -321,7 +337,7 @@
       "area": "tehnicke",
       "discipline": "general",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -337,7 +353,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "rezultat"
             ]
@@ -346,7 +362,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "zahtjev",
                 "granic",
@@ -808,5 +824,8 @@
       ]
     }
   ],
-  "extends": "general"
+  "extends": "general",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "07"
 }

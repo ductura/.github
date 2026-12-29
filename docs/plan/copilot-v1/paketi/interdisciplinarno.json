@@ -51,7 +51,38 @@
       "kind": "topic"
     }
   ],
-  "expectedSections": [],
+  "expectedSections": [
+    {
+      "id": "both_areas_named",
+      "labelHr": "Oba područja su imenovana",
+      "matchStems": [
+        "podrucj"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "reason_for_joining",
+      "labelHr": "Razlog spajanja je naveden",
+      "matchStems": [
+        "razlog",
+        "svrh",
+        "poveznic"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "int.both_areas_named",
@@ -59,9 +90,8 @@
       "area": "interdisciplinarno",
       "discipline": "general",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -75,7 +105,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "interdisciplin",
               "spoj"
@@ -85,7 +115,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "podrucj"
               ]
@@ -119,9 +149,8 @@
       "area": "interdisciplinarno",
       "discipline": "general",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -135,7 +164,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "spoj",
               "podrucj"
@@ -145,7 +174,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "razlog",
                 "svrh",
@@ -302,7 +331,7 @@
       "area": "interdisciplinarno",
       "discipline": "general",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -318,7 +347,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "zakljucak"
             ]
@@ -327,7 +356,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "oba",
                 "spoj",
@@ -605,7 +634,7 @@
       "area": "interdisciplinarno",
       "discipline": "general",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -621,7 +650,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "dio"
             ]
@@ -630,7 +659,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "integracij",
                 "povez",
@@ -661,5 +690,8 @@
       ]
     }
   ],
-  "extends": "general"
+  "extends": "general",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFNote": "Po kombinaciji polja, bez jedne oznake"
 }

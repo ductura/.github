@@ -939,5 +939,8 @@
       ]
     }
   ],
-  "extends": "general"
+  "extends": "general",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "09"
 }

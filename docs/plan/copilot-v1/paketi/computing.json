@@ -66,7 +66,22 @@
       "kind": "topic"
     }
   ],
-  "expectedSections": [],
+  "expectedSections": [
+    {
+      "id": "functional_requirements",
+      "labelHr": "Funkcijski zahtjevi",
+      "matchStems": [
+        "funkcij",
+        "korisnik moze",
+        "sustav mora"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "com.functional_requirements",
@@ -74,9 +89,8 @@
       "area": "tehnicke",
       "discipline": "computing",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -90,7 +104,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "zahtjev"
             ]
@@ -99,7 +113,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "funkcij",
                 "korisnik moze",
@@ -839,7 +853,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Sigurnost i prijava",
       "messageHr": "Gdje sustav ima korisnike, opišite prijavu i ovlasti.",
       "whyHr": "Tekst spominje korisnike, a ne nalazi se prijava ni ovlasti.",
@@ -895,7 +909,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Privatnost osobnih podataka",
       "messageHr": "Gdje sustav obrađuje podatke ljudi, navedite koji se podaci čuvaju i zašto.",
       "whyHr": "Tekst spominje osobne podatke, a ne nalazi se svrha čuvanja.",
@@ -1060,7 +1074,6 @@
       "kind": "style_hint",
       "scope": "chapter",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -1222,5 +1235,8 @@
     }
   ],
   "nnFieldCode": "2.09",
-  "extends": "tehnicke"
+  "extends": "tehnicke",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "0613"
 }

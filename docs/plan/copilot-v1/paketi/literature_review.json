@@ -56,7 +56,49 @@
       "kind": "topic"
     }
   ],
-  "expectedSections": [],
+  "expectedSections": [
+    {
+      "id": "review_question_stated",
+      "labelHr": "Pitanje pregleda literature",
+      "matchStems": [
+        "pitanj",
+        "cilj pregleda"
+      ],
+      "requiredFor": [
+        "kratki_kolegijski/esej",
+        "pravni_akt/podnesak",
+        "seminarski",
+        "zavrsni_studija",
+        "znanstveni_clanak/pregledni"
+      ]
+    },
+    {
+      "id": "gaps_in_literature",
+      "labelHr": "Praznine u literaturi",
+      "matchStems": [
+        "praznin",
+        "nedostaj",
+        "neistrazen"
+      ],
+      "requiredFor": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija"
+      ]
+    },
+    {
+      "id": "review_limitations",
+      "labelHr": "Ograničenja pregleda",
+      "matchStems": [
+        "ogranicenj"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija",
+        "znanstveni_clanak"
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "lit.review_question_stated",
@@ -64,9 +106,8 @@
       "area": "general",
       "discipline": "general",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -80,7 +121,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "pregled"
             ]
@@ -89,7 +130,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "pitanj",
                 "cilj pregleda"
@@ -663,7 +704,7 @@
       "area": "general",
       "discipline": "general",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -679,7 +720,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "pregled"
             ]
@@ -688,7 +729,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "sintez",
                 "uspored",
@@ -784,9 +825,8 @@
       "area": "general",
       "discipline": "general",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -800,7 +840,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "literatur"
             ]
@@ -809,7 +849,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "praznin",
                 "nedostaj",
@@ -846,9 +886,8 @@
       "area": "general",
       "discipline": "general",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -862,7 +901,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "pregled"
             ]
@@ -871,7 +910,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "ogranicenj"
               ]
@@ -901,7 +940,7 @@
       "area": "general",
       "discipline": "general",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -917,7 +956,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "zakljucak"
             ]
@@ -926,7 +965,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "pitanj",
                 "cilj pregleda"
@@ -1015,5 +1054,6 @@
       ]
     }
   ],
-  "extends": "general"
+  "countryId": "HR",
+  "languageId": "hr"
 }

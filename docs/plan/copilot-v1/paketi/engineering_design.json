@@ -66,7 +66,21 @@
       "kind": "topic"
     }
   ],
-  "expectedSections": [],
+  "expectedSections": [
+    {
+      "id": "engineering_limitations",
+      "labelHr": "Ograničenja i daljnji rad",
+      "matchStems": [
+        "ogranicenj",
+        "daljnji rad"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija",
+        "znanstveni_clanak"
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "eng.measurable_requirements",
@@ -144,7 +158,7 @@
         "pred_predaju"
       ],
       "severity": "hint",
-      "titleHr": "Ograničenja rješenja",
+      "titleHr": "Ograničenja inženjerskog rješenja",
       "messageHr": "Navedi ograničenja rješenja, primjerice prostor, masu, cijenu ili dostupne dijelove.",
       "whyHr": "U radu se spominje rješenje, a ne nalazim ograničenja ni uvjete rješenja.",
       "action": "open_checklist",
@@ -479,7 +493,7 @@
       "area": "tehnicke",
       "discipline": "general",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -495,7 +509,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "ispitivanj"
             ]
@@ -504,7 +518,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "zahtjev",
                 "zadovoljava"
@@ -884,7 +898,7 @@
       "area": "tehnicke",
       "discipline": "general",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -900,7 +914,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "prototip"
             ]
@@ -909,7 +923,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "dorad",
                 "poboljsanj",
@@ -941,9 +955,8 @@
       "area": "tehnicke",
       "discipline": "general",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -957,7 +970,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "rjesenj"
             ]
@@ -966,7 +979,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "ogranicenj",
                 "daljnji rad"
@@ -992,5 +1005,7 @@
       ]
     }
   ],
-  "extends": "general"
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "07"
 }

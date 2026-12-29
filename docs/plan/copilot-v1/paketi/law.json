@@ -66,7 +66,34 @@
       "kind": "topic"
     }
   ],
-  "expectedSections": [],
+  "expectedSections": [
+    {
+      "id": "legal_question_stated",
+      "labelHr": "Pravno pitanje je navedeno",
+      "matchStems": [
+        "glasi",
+        "postavlja se pitanje",
+        "pitanje je"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "submission_request_clear",
+      "labelHr": "Zahtjev u podnesku je jasan",
+      "matchStems": [
+        "trazi se",
+        "predlaze se da",
+        "zahtijeva se"
+      ],
+      "requiredFor": [
+        "pravni_akt/podnesak"
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "law.legal_question_stated",
@@ -74,9 +101,8 @@
       "area": "drustvene",
       "discipline": "law",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -90,7 +116,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "pravno pitanje"
             ]
@@ -99,7 +125,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "glasi",
                 "postavlja se pitanje",
@@ -139,7 +165,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "important",
+      "severity": "hint",
       "titleHr": "Norma je citirana s člankom",
       "messageHr": "Normu navedite s člankom i stavkom, a ne samo nazivom propisa.",
       "whyHr": "Tekst spominje zakon, a ne nalazi se članak.",
@@ -194,7 +220,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "important",
+      "severity": "hint",
       "titleHr": "Izvor objave propisa",
       "messageHr": "Uz propis navedite izvor objave, na primjer Narodne novine i broj izdanja.",
       "whyHr": "Tekst spominje propis, a ne nalazi se izvor objave.",
@@ -248,7 +274,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Verzija i izmjena propisa",
       "messageHr": "Navedite koju verziju propisa koristite i je li bilo izmjena nakon razdoblja koje opisujete.",
       "whyHr": "Tekst spominje izmjenu, a ne nalazi se verzija ni datum primjene.",
@@ -590,7 +616,7 @@
       "area": "drustvene",
       "discipline": "law",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -606,7 +632,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "zakljucak"
             ]
@@ -615,7 +641,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "odgovor na pitanje",
                 "odgovara se",
@@ -651,7 +677,6 @@
       "kind": "style_hint",
       "scope": "chapter",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -820,9 +845,8 @@
       "area": "drustvene",
       "discipline": "law",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -836,7 +860,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "zahtjev"
             ]
@@ -845,7 +869,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "trazi se",
                 "predlaze se da",
@@ -1054,7 +1078,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Rok ima izvor",
       "messageHr": "Ako navodite rok za žalbu ili tužbu, navedite propis i članak iz kojeg rok proizlazi.",
       "whyHr": "Tekst spominje rok, a ne nalazi se izvor roka.",
@@ -1109,7 +1133,6 @@
       "kind": "style_hint",
       "scope": "chapter",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -1285,7 +1308,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Stupanje na snagu",
       "messageHr": "Navedite kada propis stupa na snagu i vrijede li prijelazne odredbe za vaš slučaj opisa.",
       "whyHr": "Tekst spominje stupanje, a ne nalazi se prijelazna odredba ni datum.",
@@ -1334,5 +1357,8 @@
     }
   ],
   "nnFieldCode": "5.02",
-  "extends": "drustvene"
+  "extends": "drustvene",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "0421"
 }

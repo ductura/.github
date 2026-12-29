@@ -66,7 +66,24 @@
       "kind": "topic"
     }
   ],
-  "expectedSections": [],
+  "expectedSections": [
+    {
+      "id": "work_context",
+      "labelHr": "Kontekst djela ili razdoblja",
+      "matchStems": [
+        "kontekst",
+        "razdoblj",
+        "okolnost"
+      ],
+      "requiredFor": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "hum.corpus_defined",
@@ -379,9 +396,8 @@
       "area": "humanisticke",
       "discipline": "general",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -395,7 +411,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "djelo",
               "autor"
@@ -405,7 +421,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "kontekst",
                 "razdoblj",
@@ -502,7 +518,7 @@
       "area": "humanisticke",
       "discipline": "general",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -518,7 +534,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "zakljucak"
             ]
@@ -527,7 +543,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "pitanj",
                 "cilj"
@@ -801,5 +817,8 @@
       ]
     }
   ],
-  "extends": "general"
+  "extends": "general",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "02"
 }

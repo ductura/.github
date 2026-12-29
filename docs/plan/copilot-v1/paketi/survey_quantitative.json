@@ -56,7 +56,21 @@
       "kind": "topic"
     }
   ],
-  "expectedSections": [],
+  "expectedSections": [
+    {
+      "id": "survey_limitations",
+      "labelHr": "Ograničenja ankete",
+      "matchStems": [
+        "ogranicenj",
+        "poopcov"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija",
+        "znanstveni_clanak"
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "sur.population_defined",
@@ -185,7 +199,7 @@
         "pred_predaju"
       ],
       "severity": "important",
-      "titleHr": "Veličina uzorka",
+      "titleHr": "Veličina uzorka u anketi",
       "messageHr": "Navedi ukupan broj ispitanika koji su sudjelovali u anketi.",
       "whyHr": "U radu se spominju ispitanici, a ne nalazim ukupan broj ispitanika.",
       "action": "show_structure_guide",
@@ -929,9 +943,8 @@
       "area": "general",
       "discipline": "general",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -945,7 +958,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "anket"
             ]
@@ -954,7 +967,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "ogranicenj",
                 "poopcov"
@@ -980,5 +993,6 @@
       ]
     }
   ],
-  "extends": "general"
+  "countryId": "HR",
+  "languageId": "hr"
 }

@@ -66,7 +66,22 @@
       "kind": "topic"
     }
   ],
-  "expectedSections": [],
+  "expectedSections": [
+    {
+      "id": "hypotheses_explicit",
+      "labelHr": "Hipoteze su izričito navedene",
+      "matchStems": [
+        "glasi",
+        "ocekujemo",
+        "pretpostavlja se"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "psy.hypotheses_explicit",
@@ -74,9 +89,8 @@
       "area": "drustvene",
       "discipline": "psychology",
       "kind": "section_required",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -90,7 +104,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "hipotez"
             ]
@@ -99,7 +113,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "glasi",
                 "ocekujemo",
@@ -782,7 +796,7 @@
       "area": "drustvene",
       "discipline": "psychology",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -798,7 +812,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "rasprav"
             ]
@@ -807,7 +821,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "hipotez",
                 "potvrdjen",
@@ -1139,7 +1153,6 @@
       "kind": "style_hint",
       "scope": "chapter",
       "phases": [
-        "pisanje",
         "dorada",
         "pred_predaju"
       ],
@@ -1250,5 +1263,8 @@
     }
   ],
   "nnFieldCode": "5.07",
-  "extends": "drustvene"
+  "extends": "drustvene",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "0313"
 }

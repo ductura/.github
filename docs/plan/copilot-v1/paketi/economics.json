@@ -80,7 +80,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "important",
+      "severity": "hint",
       "titleHr": "Pokazatelj ima razdoblje",
       "messageHr": "Uz financijski pokazatelj navedite razdoblje na koje se odnosi.",
       "whyHr": "Tekst spominje pokazatelj, a ne nalazi se navod razdoblja ni godine.",
@@ -140,7 +140,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Iznos ima valutu",
       "messageHr": "Uz iznos navedite valutu i, gdje je potrebno, jedinicu poput tisuća ili milijuna.",
       "whyHr": "Tekst spominje iznos, a ne nalazi se oznaka valute.",
@@ -195,7 +195,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "important",
+      "severity": "hint",
       "titleHr": "Tablica ima izvor podataka",
       "messageHr": "Ispod tablice s financijskim podacima navedite izvor, na primjer godišnje izvješće, FINA-u ili DZS.",
       "whyHr": "Tekst spominje tablicu s podacima, a ne nalazi se navod izvora.",
@@ -310,7 +310,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Postotak ima osnovicu",
       "messageHr": "Uz postotak navedite osnovicu, to jest od čega je postotak izračunat.",
       "whyHr": "Tekst spominje postotak, a ne nalazi se osnovica izračuna.",
@@ -424,7 +424,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Ograničenja podataka",
       "messageHr": "Navedite ograničenja podataka, na primjer nepotpunost, kašnjenje objave ili promjenu metodologije.",
       "whyHr": "Tekst spominje podatke, a ne nalazi se navod ograničenja.",
@@ -483,7 +483,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Nominalno i realno",
       "messageHr": "Gdje je relevantno, razlikujte nominalnu od realne vrijednosti, to jest učinak inflacije.",
       "whyHr": "Tekst spominje nominalnu vrijednost, a ne nalazi se realna vrijednost ni inflacija.",
@@ -596,7 +596,7 @@
       "area": "drustvene",
       "discipline": "economics",
       "kind": "cross_section_link",
-      "scope": "chapter",
+      "scope": "work",
       "phases": [
         "pisanje",
         "dorada",
@@ -612,7 +612,7 @@
         "rules": [
           {
             "op": "contains_any_stem",
-            "scope": "chapter",
+            "scope": "work",
             "stems": [
               "zakljucak"
             ]
@@ -621,7 +621,7 @@
             "op": "not",
             "rule": {
               "op": "contains_any_stem",
-              "scope": "chapter",
+              "scope": "work",
               "stems": [
                 "pokazatelj",
                 "likvidnost",
@@ -662,7 +662,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Indeks cijena ima bazu",
       "messageHr": "Uz indeks cijena navedite bazno razdoblje i koji se indeks koristi.",
       "whyHr": "Tekst spominje indeks cijena, a ne nalazi se bazno razdoblje.",
@@ -717,7 +717,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Stopa rasta ima učestalost",
       "messageHr": "Uz stopu rasta navedite je li godišnja, kvartalna ili mjesečna i je li sezonski prilagođena.",
       "whyHr": "Tekst spominje stopu rasta, a ne nalazi se učestalost ni prilagodba.",
@@ -827,7 +827,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Datum preuzimanja podataka",
       "messageHr": "Navedite kada su podaci preuzeti, jer se statističke serije naknadno revidiraju.",
       "whyHr": "Tekst spominje bazu podataka, a ne nalazi se datum preuzimanja.",
@@ -1001,7 +1001,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Dobit je definirana",
       "messageHr": "Navedite koju dobit pratite, na primjer bruto, operativnu ili neto dobit.",
       "whyHr": "Tekst spominje dobit, a ne nalazi se vrsta dobiti.",
@@ -1056,7 +1056,7 @@
         "dorada",
         "pred_predaju"
       ],
-      "severity": "recommended",
+      "severity": "hint",
       "titleHr": "Tečaj ima izvor i datum",
       "messageHr": "Uz tečaj navedite izvor i datum, na primjer tečajnu listu Hrvatske narodne banke.",
       "whyHr": "Tekst spominje tečaj, a ne nalazi se izvor ni datum tečaja.",
@@ -1219,5 +1219,8 @@
     }
   ],
   "nnFieldCode": "5.01",
-  "extends": "drustvene"
+  "extends": "drustvene",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "0311"
 }
