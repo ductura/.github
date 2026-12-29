@@ -1,0 +1,945 @@
+{
+  "schemaVersion": "1.0",
+  "id": "drustvene",
+  "area": "drustvene",
+  "version": "1.0.0",
+  "labelHr": "Društvene znanosti",
+  "keywords": [
+    {
+      "stem": "instrument",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "intervju",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "ispitani",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "istrazivanj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "podatak",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pojam",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "rezultat",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "upitnik",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "uzorak",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "varijabl",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "zakljucak",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [
+    {
+      "id": "research_question_social",
+      "labelHr": "Istraživačko pitanje je navedeno",
+      "matchStems": [
+        "pitanj"
+      ],
+      "requiredFor": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "hypothesis_social",
+      "labelHr": "Hipoteza je navedena",
+      "matchStems": [
+        "hipotez",
+        "ocekivanj"
+      ],
+      "requiredFor": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "dru.research_question_social",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "work",
+      "phases": [
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Istraživačko pitanje je navedeno",
+      "messageHr": "Navedi istraživačko pitanje na koje rad odgovara.",
+      "whyHr": "Prikazuje se jer istraživanje je spomenuto, ali nije pronađeno pitanje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "work",
+            "stems": [
+              "istrazivanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "work",
+              "stems": [
+                "pitanj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Istraživanje prati navike studenata u Zagrebu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Istraživanje prati navike studenata u Zagrebu. Istraživačko pitanje navedeno je u uvodu istraživanja."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "dru.hypothesis_social",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "work",
+      "phases": [
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Hipoteza je navedena",
+      "messageHr": "Gdje istraživanje provjerava odnos među pojavama, navedi hipotezu ili očekivanje.",
+      "whyHr": "Prikazuje se jer istraživanje je spomenuto, ali nije pronađena hipoteza ni očekivanje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "work",
+            "stems": [
+              "istrazivanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "work",
+              "stems": [
+                "hipotez",
+                "ocekivanj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Istraživanje uspoređuje dvije skupine ispitanika."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Istraživanje uspoređuje dvije skupine ispitanika. Hipoteza istraživanja navedena je prije opisa metode."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "dru.concepts_defined_social",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Pojmovi su definirani",
+      "messageHr": "Definiraj ključne pojmove onako kako ih koristiš u radu.",
+      "whyHr": "Prikazuje se jer pojam je spomenut, ali nije pronađena definicija ni značenje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pojam"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "defin",
+                "znac"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pojam povjerenja koristi se u cijelom radu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pojam povjerenja koristi se u cijelom radu. Pojam povjerenja definiran je prema literaturi u uvodu."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "dru.method_described_social",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Metoda je opisana",
+      "messageHr": "Opiši metodu i postupak prikupljanja podataka.",
+      "whyHr": "Prikazuje se jer istraživanje je spomenuto, ali nije pronađena metoda, postupak ni pristup.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "istrazivanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "metod",
+                "postupak",
+                "pristup"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Istraživanje obuhvaća studente triju fakulteta."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Istraživanje obuhvaća studente triju fakulteta. Metoda i postupak istraživanja opisani su u posebnom poglavlju."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "dru.sample_described_social",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Uzorak je opisan",
+      "messageHr": "Opiši uzorak: veličinu i strukturu ispitanika.",
+      "whyHr": "Prikazuje se jer ispitanici su spomenuti, ali nije pronađen uzorak, veličina ni struktura.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "ispitani"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "uzorak",
+                "velicin",
+                "struktur"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Ispitanici su odgovarali na pitanja u učionici."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Ispitanici su odgovarali na pitanja u učionici. Uzorak ispitanika opisan je veličinom i strukturom."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "dru.population_and_sampling",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Populacija i odabir uzorka",
+      "messageHr": "Navedi populaciju i način odabira uzorka.",
+      "whyHr": "Prikazuje se jer uzorak je spomenut, ali nije pronađena populacija, odabir ni način odabira.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uzorak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "populacij",
+                "odabir",
+                "nacin"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uzorak čine studenti završne godine."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uzorak čine studenti završne godine. Populacija i način odabira uzorka navedeni su u metodi."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "dru.instrument_named",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Instrument je naveden",
+      "messageHr": "Imenuj instrument, upitnik ili skalu i navedi njezin izvor.",
+      "whyHr": "Prikazuje se jer upitnik ili instrument je spomenut, ali nije pronađen izvor ni skala.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "upitnik",
+              "instrument"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "izvor",
+                "skal"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Upitnik je podijeljen ispitanicima na satu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Upitnik je podijeljen ispitanicima na satu. Instrument je imenovan, a izvor skale naveden je uz upitnik."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "dru.data_source_social",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Izvor podataka je naveden",
+      "messageHr": "Navedi izvor podataka i kako su podaci prikupljeni.",
+      "whyHr": "Prikazuje se jer podatak je spomenut, ali nije pronađen izvor, način prikupljanja ni baza.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "podatak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "izvor",
+                "prikupljen",
+                "baz"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Podatak pokazuje porast broja studenata."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Podatak pokazuje porast broja studenata. Izvor podataka i baza iz koje su podaci prikupljeni navedeni su u tekstu."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "dru.data_vs_interpretation",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Podatak odvojen od tumačenja",
+      "messageHr": "Najprije prikaži podatak ili rezultat, a tumačenje iznesi odvojeno.",
+      "whyHr": "Prikazuje se jer rezultat je spomenut, ali nije pronađeno odvojeno tumačenje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rezultat"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "tumac",
+                "interpret",
+                "odvojen"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rezultat pokazuje da većina ispitanika bira prvi odgovor."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rezultat pokazuje da većina ispitanika bira prvi odgovor. Tumačenje rezultata izneseno je odvojeno od prikaza podataka."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "dru.social_limitations",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Ograničenja su navedena",
+      "messageHr": "Navedi ograničenja istraživanja i na koga se zaključak može odnositi.",
+      "whyHr": "Prikazuje se jer zaključak postoji, ali nije pronađeno ograničenje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "zakljucak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "ogranic"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zaključak se odnosi na sve studente u zemlji."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zaključak se odnosi na sve studente u zemlji. Ograničenja zaključka navedena su u zadnjem poglavlju."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "dru.conclusion_tied_to_question",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "cross_section_link",
+      "scope": "work",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Zaključak vezan uz pitanje",
+      "messageHr": "U zaključku odgovori na istraživačko pitanje iz uvoda.",
+      "whyHr": "Prikazuje se jer zaključak postoji, ali nije pronađeno pitanje, cilj ni odgovor.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "work",
+            "stems": [
+              "zakljucak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "work",
+              "stems": [
+                "pitanj",
+                "cilj",
+                "odgovor"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zaključak ponavlja da je tema važna."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zaključak ponavlja da je tema važna. Zaključak daje odgovor na pitanje iz uvoda."
+        }
+      ],
+      "workTypes": [
+        "pravni_akt/podnesak",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "dru.consent_anonymity",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Privola i anonimnost sudionika",
+      "messageHr": "Gdje rad uključuje ispitanike ili intervjue, spomeni privolu i anonimnost.",
+      "whyHr": "Prikazuje se jer ispitanici ili intervju su spomenuti, ali nije pronađena privola, anonimnost ni etički uvjet.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "ispitani",
+              "intervju"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "privol",
+                "anonimn",
+                "etick"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Ispitanici su razgovarali s istraživačem u učionici."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Ispitanici su razgovarali s istraživačem u učionici. Privola ispitanika i anonimnost intervjua navedeni su u metodi."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "dru.operationalisation",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Varijabla je mjerljivo određena",
+      "messageHr": "Navedi kako se varijabla mjeri u tvom istraživanju.",
+      "whyHr": "Prikazuje se jer varijabla je spomenuta, ali nije pronađeno mjerenje, operacionalizacija ni definicija.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "varijabl"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "mjer",
+                "operacionaliz",
+                "defin"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Varijabla raste s godinama studija."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Varijabla raste s godinama studija. Varijabla je definirana i mjerena ljestvicom od pet stupnjeva."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "dru.alternative_explanation",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Drugo moguće objašnjenje",
+      "messageHr": "Spomeni drugo moguće objašnjenje rezultata gdje ga građa dopušta.",
+      "whyHr": "Prikazuje se jer rezultat je spomenut, ali nije pronađeno alternativno objašnjenje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "rezultat"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "alternativ",
+                "objasnjenj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rezultat pokazuje razliku među skupinama ispitanika."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rezultat pokazuje razliku među skupinama ispitanika. Alternativno objašnjenje rezultata raspravljeno je u raspravi."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    }
+  ],
+  "extends": "general",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFNote": "03, 04 i 01 po polju, vidi taxonomy/isced-f.json"
+}

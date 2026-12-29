@@ -1,0 +1,1226 @@
+{
+  "schemaVersion": "1.0",
+  "id": "economics",
+  "area": "drustvene",
+  "version": "1.0.0",
+  "labelHr": "Ekonomija",
+  "keywords": [
+    {
+      "stem": "anket",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "baza podataka",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "baze podataka",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "dobit",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "graf",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "indeks",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "indeks cijen",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "iznos",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "nominaln",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "podac",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pokazatelj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "postot",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [],
+  "rules": [
+    {
+      "id": "eco.indicator_has_period",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Pokazatelj ima razdoblje",
+      "messageHr": "Uz financijski pokazatelj navedite razdoblje na koje se odnosi.",
+      "whyHr": "Tekst spominje pokazatelj, a ne nalazi se navod razdoblja ni godine.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pokazatelj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "razdobl",
+                "godin",
+                "kvartal",
+                "mjesec"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pokazatelj likvidnosti iznosi 1,8."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pokazatelj likvidnosti u razdoblju od 2021. do 2023. iznosi 1,8."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "eco.amount_has_currency",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Iznos ima valutu",
+      "messageHr": "Uz iznos navedite valutu i, gdje je potrebno, jedinicu poput tisuća ili milijuna.",
+      "whyHr": "Tekst spominje iznos, a ne nalazi se oznaka valute.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "iznos"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "eur",
+                "kun",
+                "dolar",
+                "valut"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Iznos prihoda bio je 250.000."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Iznos prihoda bio je 250.000 eura."
+        }
+      ]
+    },
+    {
+      "id": "eco.financial_table_source",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Tablica ima izvor podataka",
+      "messageHr": "Ispod tablice s financijskim podacima navedite izvor, na primjer godišnje izvješće, FINA-u ili DZS.",
+      "whyHr": "Tekst spominje tablicu s podacima, a ne nalazi se navod izvora.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "tablic"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "izvor",
+                "fina",
+                "dzs",
+                "izvjesc"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Tablica 1 prikazuje prihode i rashode poduzeća."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Tablica 1 prikazuje prihode i rashode, izvor je godišnje izvješće poduzeća."
+        }
+      ]
+    },
+    {
+      "id": "eco.trend_compared",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Trend je uspoređen",
+      "messageHr": "Trend usporedite s prethodnim razdobljem ili s tržištem, a ne samo opišite smjer.",
+      "whyHr": "Tekst spominje trend, a ne nalazi se usporedba.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "trend"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "uspored",
+                "prethodn",
+                "trzist",
+                "u odnosu"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Trend prodaje je rastući."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Trend prodaje rastući je u odnosu na prethodnu godinu."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "eco.percent_has_base",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Postotak ima osnovicu",
+      "messageHr": "Uz postotak navedite osnovicu, to jest od čega je postotak izračunat.",
+      "whyHr": "Tekst spominje postotak, a ne nalazi se osnovica izračuna.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "postot"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "osnovic",
+                "od ukupn",
+                "od svih",
+                "udio u"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rast od 12 postotaka zabilježen je lani."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rast od 12 postotaka od ukupnih prihoda zabilježen je lani."
+        }
+      ]
+    },
+    {
+      "id": "eco.forecast_assumptions",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Prognoza ima pretpostavke",
+      "messageHr": "Uz prognozu navedite pretpostavke na kojima se temelji.",
+      "whyHr": "Tekst spominje prognozu, a ne nalaze se pretpostavke.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "prognoz"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "pretpostav",
+                "scenarij",
+                "uz uvjet"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Prognoza kaže da će prodaja rasti."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Prognoza, uz pretpostavku stabilnih cijena, kaže da će prodaja rasti."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "eco.data_limitations",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Ograničenja podataka",
+      "messageHr": "Navedite ograničenja podataka, na primjer nepotpunost, kašnjenje objave ili promjenu metodologije.",
+      "whyHr": "Tekst spominje podatke, a ne nalazi se navod ograničenja.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "podac"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "ogranicenj",
+                "nedostat",
+                "nepotpun"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Podaci pokazuju pad nezaposlenosti."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Podaci pokazuju pad nezaposlenosti, uz ograničenje nepotpunog obuhvata."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "eco.nominal_vs_real",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Nominalno i realno",
+      "messageHr": "Gdje je relevantno, razlikujte nominalnu od realne vrijednosti, to jest učinak inflacije.",
+      "whyHr": "Tekst spominje nominalnu vrijednost, a ne nalazi se realna vrijednost ni inflacija.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "nominaln"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "realn",
+                "inflacij",
+                "deflator"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Nominalni BDP porastao je za pet posto."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Nominalni BDP porastao je, a realni rast nakon inflacije bio je manji."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "eco.company_sample_described",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Uzorak poduzeća je opisan",
+      "messageHr": "Opišite uzorak poduzeća ili ispitanika: koliko ih je, kako su odabrani i iz kojeg sektora.",
+      "whyHr": "Tekst spominje uzorak, a ne nalazi se opis odabira ni veličine.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uzorak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "odabran",
+                "odabir",
+                "sektor",
+                "broj poduzeca"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Uzorak čine mala poduzeća."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Uzorak čine 40 poduzeća odabranih iz sektora trgovine."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "eco.conclusion_linked_indicators",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "cross_section_link",
+      "scope": "work",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Zaključak vezan uz pokazatelje",
+      "messageHr": "Zaključak povežite s pokazateljima iz razrade, a ne samo s općim dojmom.",
+      "whyHr": "Tekst spominje zaključak, a ne nalazi se poveznica na pokazatelj.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "work",
+            "stems": [
+              "zakljucak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "work",
+              "stems": [
+                "pokazatelj",
+                "likvidnost",
+                "profitabilnost",
+                "zaduz"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zaključak je da poduzeće posluje dobro."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zaključak je da poduzeće posluje dobro, što pokazuju pokazatelji likvidnosti."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "eco.inflation_index_base",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Indeks cijena ima bazu",
+      "messageHr": "Uz indeks cijena navedite bazno razdoblje i koji se indeks koristi.",
+      "whyHr": "Tekst spominje indeks cijena, a ne nalazi se bazno razdoblje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "indeks cijen",
+              "indeks"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "bazn",
+                "osnovn godin",
+                "potrosack"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Indeks cijena porastao je na 112."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Indeks potrošačkih cijena, uz baznu godinu 2015., porastao je na 112."
+        }
+      ]
+    },
+    {
+      "id": "eco.growth_rate_frequency",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "numeric_has_unit",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Stopa rasta ima učestalost",
+      "messageHr": "Uz stopu rasta navedite je li godišnja, kvartalna ili mjesečna i je li sezonski prilagođena.",
+      "whyHr": "Tekst spominje stopu rasta, a ne nalazi se učestalost ni prilagodba.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "stopa rasta"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "godisnj",
+                "kvartaln",
+                "mjesecn",
+                "sezonsk"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Stopa rasta iznosila je tri posto."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Godišnja stopa rasta, sezonski prilagođena, iznosila je tri posto."
+        }
+      ]
+    },
+    {
+      "id": "eco.chart_axis_unit",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "artifact_has_explanation",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Graf ima jedinice na osima",
+      "messageHr": "Na grafu označite što svaka os prikazuje i u kojoj jedinici.",
+      "whyHr": "Tekst spominje graf, a ne nalazi se oznaka osi ni jedinice.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "graf"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "os ",
+                "osi",
+                "jedinic",
+                "eur"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Graf prikazuje kretanje prodaje."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Graf prikazuje prodaju, na osi y su tisuće eura."
+        }
+      ]
+    },
+    {
+      "id": "eco.data_vintage",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Datum preuzimanja podataka",
+      "messageHr": "Navedite kada su podaci preuzeti, jer se statističke serije naknadno revidiraju.",
+      "whyHr": "Tekst spominje bazu podataka, a ne nalazi se datum preuzimanja.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "baze podataka",
+              "baza podataka"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "preuzet",
+                "pristupljen",
+                "revizij"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Podaci su uzeti iz baze podataka zavoda."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Podaci su uzeti iz baze podataka zavoda, preuzeti 3. studenoga."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    },
+    {
+      "id": "eco.correlation_not_causation",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Korelacija nije uzročnost",
+      "messageHr": "Ako podaci pokazuju povezanost, nemojte je bez dodatnog obrazloženja opisivati kao uzrok.",
+      "whyHr": "Tekst spominje uzrok, a ne nalazi se obrazloženje uzročne veze.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "uzrok",
+              "uzrocn"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "uzrocn",
+                "mehanizam",
+                "kontroln"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Veći marketing uzrok je većeg prihoda."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Veći marketing povezan je s prihodom, a uzročni mehanizam objašnjen je kontrolom cijene."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski"
+      ]
+    },
+    {
+      "id": "eco.market_share_defined",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Tržišni udio ima tržište",
+      "messageHr": "Uz tržišni udio definirajte tržište: proizvod, područje i razdoblje.",
+      "whyHr": "Tekst spominje tržišni udio, a ne nalazi se definicija tržišta.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "trzizni udio",
+              "trzisni udio"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "definir",
+                "podrucj",
+                "segment"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Tržišni udio poduzeća je 30 posto."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Tržišni udio poduzeća na segmentu maloprodaje u Hrvatskoj je 30 posto."
+        }
+      ]
+    },
+    {
+      "id": "eco.profit_defined",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Dobit je definirana",
+      "messageHr": "Navedite koju dobit pratite, na primjer bruto, operativnu ili neto dobit.",
+      "whyHr": "Tekst spominje dobit, a ne nalazi se vrsta dobiti.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "dobit"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "neto",
+                "bruto",
+                "operativn",
+                "ebitda"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Dobit je porasla u promatranoj godini."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Neto dobit porasla je u promatranoj godini."
+        }
+      ]
+    },
+    {
+      "id": "eco.exchange_rate_source",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Tečaj ima izvor i datum",
+      "messageHr": "Uz tečaj navedite izvor i datum, na primjer tečajnu listu Hrvatske narodne banke.",
+      "whyHr": "Tekst spominje tečaj, a ne nalazi se izvor ni datum tečaja.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "tecaj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "hnb",
+                "narodna banka",
+                "tecajna lista"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Tečaj eura korišten je za preračun."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Tečaj eura uzet je s tečajne liste HNB-a za taj datum."
+        }
+      ]
+    },
+    {
+      "id": "eco.survey_response_rate",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Anketa ima odaziv",
+      "messageHr": "Kod ankete navedite broj poslanih upitnika i stopu odaziva.",
+      "whyHr": "Tekst spominje anketu, a ne nalazi se odaziv.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "anket"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "odaziv",
+                "poslanih upitnika",
+                "ispitanik"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Anketa je provedena među poduzetnicima."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Anketa je provedena među poduzetnicima, odaziv je bio 62 posto."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija/diplomski",
+        "zavrsni_studija/zavrsni"
+      ]
+    },
+    {
+      "id": "eco.recommendation_costs",
+      "version": "1.0.0",
+      "area": "drustvene",
+      "discipline": "economics",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Preporuka ima trošak",
+      "messageHr": "Preporuku popratite procjenom troška i očekivanog učinka, a ne samo željenim smjerom.",
+      "whyHr": "Tekst spominje preporuku, a ne nalazi se trošak ni učinak.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "preporuk"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "trosak",
+                "troskov",
+                "ucinak",
+                "isplativ"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Preporuka je ulaganje u novu opremu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Preporuka je ulaganje u opremu, trošak je procijenjen, a učinak opisan."
+        }
+      ],
+      "workTypes": [
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "zavrsni_studija/diplomski"
+      ]
+    }
+  ],
+  "nnFieldCode": "5.01",
+  "extends": "drustvene",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "0311"
+}

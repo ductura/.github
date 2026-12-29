@@ -1,0 +1,824 @@
+{
+  "schemaVersion": "1.0",
+  "id": "humanisticke",
+  "area": "humanisticke",
+  "version": "1.0.0",
+  "labelHr": "Humanističke znanosti",
+  "keywords": [
+    {
+      "stem": "analiz",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "autor",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "citat",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "djelo",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "izdanj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "izvor",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "pojam",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "prijevod",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "razdoblj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "tekst",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "tumacenj",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "zakljucak",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [
+    {
+      "id": "work_context",
+      "labelHr": "Kontekst djela ili razdoblja",
+      "matchStems": [
+        "kontekst",
+        "razdoblj",
+        "okolnost"
+      ],
+      "requiredFor": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "hum.corpus_defined",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Izvor ili korpus je definiran",
+      "messageHr": "Navedi izvor, korpus ili građu koju analiziraš i kako si je odabrao.",
+      "whyHr": "Prikazuje se jer tekst ili djelo je spomenuto, ali nije pronađen korpus, izvor ni odabir.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "tekst",
+              "djelo"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "korpus",
+                "izvor",
+                "odabir"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Tekst govori o gradu u devetnaestom stoljeću."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Tekst govori o gradu u devetnaestom stoljeću. Korpus tekstova i odabir izvora navedeni su u uvodu."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "hum.reading_method_named",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Metoda čitanja ili analize",
+      "messageHr": "Navedi metodu čitanja ili analize kojom pristupaš građi.",
+      "whyHr": "Prikazuje se jer analiza je spomenuta, ali nije pronađena metoda, čitanje ni pristup.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "analiz"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "metod",
+                "citanj",
+                "pristup"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Analiza prati likove kroz tri poglavlja romana."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Analiza prati likove kroz tri poglavlja romana. Metoda čitanja i pristup analizi opisani su u uvodu."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "hum.concepts_defined_humanities",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Pojmovi su definirani",
+      "messageHr": "Definiraj ključne pojmove onako kako ih koristiš u tumačenju.",
+      "whyHr": "Prikazuje se jer pojam je spomenut, ali nije pronađena definicija ni značenje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "pojam"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "defin",
+                "znac"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Pojam ironije koristi se u cijeloj analizi."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Pojam ironije koristi se u cijeloj analizi. Pojam ironije definiran je prema navedenoj literaturi."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "hum.quote_edition_page",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Citat ima izdanje i stranicu",
+      "messageHr": "Uz citat navedi izdanje i stranicu iz koje citat dolazi.",
+      "whyHr": "Prikazuje se jer citat je spomenut, ali nije pronađeno izdanje, stranica ni godina.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "citat"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "izdanj",
+                "stranic",
+                "godin"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Citat je preuzet iz romana bez podataka o knjizi."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Citat je preuzet iz romana bez podataka o knjizi. Uz citat navedeni su izdanje, godina i stranica."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "hum.quotation_vs_interpretation",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Navod odvojen od tumačenja",
+      "messageHr": "Odvoji navod iz izvora od vlastitog tumačenja navoda.",
+      "whyHr": "Prikazuje se jer citat je spomenut, ali nije pronađeno odvojeno tumačenje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "citat"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "tumac",
+                "interpret",
+                "odvojen"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Citat glasi da grad spava pod snijegom."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Citat glasi da grad spava pod snijegom. Tumačenje citata izneseno je odvojeno od samog navoda."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "hum.work_context",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "work",
+      "phases": [
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Kontekst djela ili razdoblja",
+      "messageHr": "Navedi kontekst djela ili razdoblja u kojem je nastalo.",
+      "whyHr": "Prikazuje se jer djelo ili autor je spomenut, ali nije pronađen kontekst, razdoblje ni okolnost.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "work",
+            "stems": [
+              "djelo",
+              "autor"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "work",
+              "stems": [
+                "kontekst",
+                "razdoblj",
+                "okolnost"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Djelo je napisano u malom gradu uz rijeku."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Djelo je napisano u malom gradu uz rijeku. Kontekst razdoblja i okolnosti nastanka djela opisani su u uvodu."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "hum.opposing_interpretation",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "claim_needs_evidence",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Suprotno tumačenje je spomenuto",
+      "messageHr": "Gdje postoji suprotno tumačenje, spomeni ga i reci zašto se tvoje od njega razlikuje.",
+      "whyHr": "Prikazuje se jer tumačenje je spomenuto, ali nije pronađeno suprotno ni alternativno tumačenje.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "tumacenj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "suprotn",
+                "drugacij",
+                "alternativ"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Tumačenje kaže da je lik slobodan od početka."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Tumačenje kaže da je lik slobodan od početka. Suprotno tumačenje navedeno je i uspoređeno s ovim čitanjem."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "hum.conclusion_tied_humanities",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "cross_section_link",
+      "scope": "work",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Zaključak vezan uz pitanje",
+      "messageHr": "U zaključku se vrati na pitanje ili cilj iz uvoda.",
+      "whyHr": "Prikazuje se jer zaključak postoji, ali nije pronađeno pitanje ni cilj.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "work",
+            "stems": [
+              "zakljucak"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "work",
+              "stems": [
+                "pitanj",
+                "cilj"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Zaključak ponavlja da je roman vrijedan čitanja."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Zaključak ponavlja da je roman vrijedan čitanja. Zaključak odgovara na pitanje postavljeno u uvodu."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "hum.period_delimited",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Razdoblje je označeno godinama",
+      "messageHr": "Označi razdoblje godinama ili stoljećem i granicama koje si odabrao.",
+      "whyHr": "Prikazuje se jer razdoblje je spomenuto, ali nije pronađena godina, stoljeće ni granica.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "razdoblj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "godin",
+                "stoljec",
+                "granic"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Razdoblje je obilježeno promjenama u gradu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Razdoblje je obilježeno promjenama u gradu. Razdoblje je označeno godinama i granicama odabranog stoljeća."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "hum.primary_secondary_sources",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "method_checklist",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Primarni i sekundarni izvori",
+      "messageHr": "Razlikuj primarne izvore od sekundarne literature o njima.",
+      "whyHr": "Prikazuje se jer izvor je spomenut, ali nije pronađena razlika primarnog i sekundarnog izvora.",
+      "action": "open_checklist",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "izvor"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "primarn",
+                "sekundarn",
+                "razlik"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Izvor je pismo napisano u vrijeme događaja."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Izvor je pismo napisano u vrijeme događaja. Primarni izvor razlikuje se od sekundarne literature o događaju."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    },
+    {
+      "id": "hum.translation_note",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Napomena o prijevodu",
+      "messageHr": "Gdje koristiš prijevod, navedi izvornik, prevoditelja ili napomenu o prijevodu.",
+      "whyHr": "Prikazuje se jer prijevod je spomenut, ali nije pronađen izvornik, prevoditelj ni napomena.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "prijevod"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "izvornik",
+                "prevoditelj",
+                "napomen"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Prijevod pjesme donesen je u cijelosti u radu."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Prijevod pjesme donesen je u cijelosti u radu. Uz prijevod navedeni su izvornik i prevoditelj, s napomenom o izboru riječi."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    },
+    {
+      "id": "hum.edition_identified",
+      "version": "1.0.0",
+      "area": "humanisticke",
+      "discipline": "general",
+      "kind": "consistency",
+      "scope": "chapter",
+      "phases": [
+        "pisanje",
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Izdanje je identificirano",
+      "messageHr": "Identificiraj izdanje koje koristiš: urednika, nakladnika i godinu.",
+      "whyHr": "Prikazuje se jer izdanje je spomenuto, ali nije pronađen urednik, nakladnik ni godina.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "chapter",
+            "stems": [
+              "izdanj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "chapter",
+              "stems": [
+                "urednik",
+                "nakladnik",
+                "godin"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Izdanje romana ima tristo stranica i pogovor."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Izdanje romana ima tristo stranica i pogovor. Izdanje je identificirano urednikom, nakladnikom i godinom."
+        }
+      ],
+      "workTypes": [
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski",
+        "znanstveni_clanak"
+      ]
+    }
+  ],
+  "extends": "general",
+  "countryId": "HR",
+  "languageId": "hr",
+  "iscedFCode": "02"
+}
