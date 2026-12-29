@@ -9,7 +9,7 @@ Ovo je **jedan izvor istine** za smjer razvoja Ducture. Detalji su u prilozima; 
 
 Mijenja se samo kroz PR u ovom repozitoriju. U `main` ulazi tek na Danielov „Spoji n”.
 
-Master plan 5.0 ([`DUCTURA-MASTER-PLAN-5.0.md`](DUCTURA-MASTER-PLAN-5.0.md)) objedinjeni je strateški, proizvodni i izvršni dokument. Ovaj `PLAN.md` ostaje izvor istine, specijalizirani planovi ostaju izvori detaljnih zahtjeva, a opseg pilota ovim se ne širi.
+Master plan 5.0 ([`DUCTURA-MASTER-PLAN-5.0.md`](DUCTURA-MASTER-PLAN-5.0.md)) nakon Danielova spajanja postaje jedini glavni plan Ducture. Do spajanja ovaj `PLAN.md` ostaje izvor istine. Nakon spajanja `PLAN.md` i specijalizirani planovi ostaju izvori detalja i povijesti, ne konkurentski glavni planovi, a opseg pilota ovim se ne širi.
 
 ## 1. Cilj
 
