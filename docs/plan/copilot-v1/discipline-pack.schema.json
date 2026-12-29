@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ductura.org/schemas/copilot/discipline-pack-v1.schema.json",
   "title": "Ductura Copilot DisciplinePack v1",
-  "description": "Deklarativni, verzionirani paket akademskih pravila bez izvršnog koda i bez AI ovisnosti.",
+  "description": "Deklarativni, verzionirani paket akademskih pravila bez izvršnog koda i bez AI ovisnosti. Kanonska taksonomija vrsta radova: 8 glavnih vrsta s podvrstama, taxonomy/vrste-radova.json. Svjetski ugovor: countryId, languageId, iscedFCode uz nacionalnu nnFieldCode.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -38,8 +38,8 @@
     },
     "nnFieldCode": {
       "type": "string",
-      "pattern": "^[1-9]\\.[0-9]{2}$",
-      "description": "Službena oznaka znanstvenog polja prema Pravilniku NN 3/2024 (npr. 5.01)."
+      "pattern": "^[1-7]\\.[0-9]{2}$",
+      "description": "Sluzbena oznaka znanstvenog polja NN 3/2024 cl.3 (1.01 do 6.11) ili interdisciplinarnog cl.7 (7.01 do 7.04). Umjetnicko podrucje cl.5-6 nema jednu oznaku tog oblika, dio i polje nose se u taxonomy/nn-3-2024.json."
     },
     "version": {
       "type": "string",
@@ -81,7 +81,8 @@
             ]
           }
         }
-      }
+      },
+      "uniqueItems": true
     },
     "expectedSections": {
       "type": "array",
@@ -109,7 +110,8 @@
             "items": {
               "type": "string",
               "minLength": 2
-            }
+            },
+            "uniqueItems": true
           },
           "requiredFor": {
             "type": "array",
@@ -157,10 +159,12 @@
                 "ostalo/ostalo",
                 "ostalo/nepoznato"
               ]
-            }
+            },
+            "uniqueItems": true
           }
         }
-      }
+      },
+      "uniqueItems": true
     },
     "rules": {
       "type": "array",
@@ -170,6 +174,27 @@
     },
     "sample": {
       "type": "boolean"
+    },
+    "countryId": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 paket zemlje, Hrvatska HR. Jezgra ne zna zemlju, paket je podatak."
+    },
+    "languageId": {
+      "enum": [
+        "hr",
+        "en"
+      ],
+      "description": "Jezik poruka i stemova paketa. hr prvi, en ugovor za engleske radove, stemovi u valu Faze 3."
+    },
+    "iscedFCode": {
+      "type": "string",
+      "pattern": "^(00|01|02|03|04|05|06|07|08|09|10)([0-9]{1,2})?$",
+      "description": "ISCED-F 2013 oznaka, siroko polje 2 znamenke ili detaljno 4. Nacionalna oznaka ostaje nnFieldCode."
+    },
+    "iscedFNote": {
+      "type": "string",
+      "maxLength": 300
     }
   },
   "$defs": {
@@ -230,7 +255,8 @@
               "software_artifact",
               "artistic_research"
             ]
-          }
+          },
+          "uniqueItems": true
         },
         "kind": {
           "enum": [
@@ -261,7 +287,8 @@
               "dorada",
               "pred_predaju"
             ]
-          }
+          },
+          "uniqueItems": true
         },
         "severity": {
           "enum": [
@@ -287,7 +314,8 @@
           "items": {
             "type": "string",
             "minLength": 3
-          }
+          },
+          "uniqueItems": true
         },
         "action": {
           "enum": [
@@ -327,7 +355,8 @@
                 "type": "string"
               }
             }
-          }
+          },
+          "uniqueItems": true
         },
         "workTypes": {
           "type": "array",
@@ -375,7 +404,19 @@
               "ostalo/ostalo",
               "ostalo/nepoznato"
             ]
-          }
+          },
+          "uniqueItems": true
+        },
+        "languageId": {
+          "enum": [
+            "hr",
+            "en"
+          ]
+        },
+        "iscedFCode": {
+          "type": "string",
+          "pattern": "^(00|01|02|03|04|05|06|07|08|09|10)([0-9]{1,2})?$",
+          "description": "ISCED-F 2013 oznaka, siroko polje 2 znamenke ili detaljno 4. Nacionalna oznaka ostaje nnFieldCode."
         }
       }
     },

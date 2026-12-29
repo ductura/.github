@@ -10,5 +10,12 @@ Stvarne odluke:
 Otvorene odluke, nisu donesene:
 - Vidi li mentor neutralnu oznaku podrucja rada.
 - Sinkronizira li se rucni odabir i prigusena pravila uz rad na server.
-- Prefiksi s vise podrucja: prijedlog general do rucnog odabira studenta.
+- Prefiksi s vise podrucja: general do rucnog odabira studenta, provjereno 2026-12-29, vidi dolje.
 - Prvih 5 kandidata za sljedeci val polja po mapi prefiksa.
+
+- 2026-12-29 Daniel: 227 od 302 pravila Faze 3 s oznakom za provjeru ostaje
+  hint u v1. Ne dizu se na recommended ni important dok se ne upise tocan
+  izvor s dokumentom i stavkom; vidi paketi/BILJESKE-IZDANJA-v1.md.
+- 2026-12-29: 26 nejasnih Lekta prefiksa provjereno po sluzbenom izvoru
+  ustanove, 5 dodijeljeno podrucju, 21 ostaje general s razlogom, nejasno 0.
+  Mapa: taxonomy/lekta-prefiksi-mapa.json i .md.

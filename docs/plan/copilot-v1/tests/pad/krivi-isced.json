@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0",
+  "id": "general",
+  "area": "general",
+  "version": "1.0.0",
+  "labelHr": "Opća pravila",
+  "countryId": "HR",
+  "languageId": "hr",
+  "keywords": [
+    {
+      "stem": "analiz",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "bibliograf",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [
+    {
+      "id": "introduction_section",
+      "labelHr": "Uvod kao zaseban dio",
+      "matchStems": [
+        "uvod"
+      ],
+      "requiredFor": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "gen.introduction_section",
+      "version": "1.0.0",
+      "area": "general",
+      "discipline": "general",
+      "kind": "section_required",
+      "scope": "work",
+      "phases": [
+        "dorada",
+        "pred_predaju"
+      ],
+      "severity": "hint",
+      "titleHr": "Uvod kao zaseban dio",
+      "messageHr": "Dodaj uvod u kojem najavljuješ temu i smjer rada.",
+      "whyHr": "Prikazuje se jer tekst ima poglavlja, ali nije pronađen uvod.",
+      "action": "show_structure_guide",
+      "predicate": {
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "work",
+            "stems": [
+              "poglavlj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "work",
+              "stems": [
+                "uvod"
+              ]
+            }
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "pozitivan",
+          "expectTriggered": true,
+          "sampleText": "Rad ima tri poglavlja o obrazovanju i tehnologiji."
+        },
+        {
+          "name": "negativan",
+          "expectTriggered": false,
+          "sampleText": "Rad ima tri poglavlja o obrazovanju i tehnologiji. Uvod najavljuje temu i smjer rada."
+        }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    }
+  ],
+  "sample": true,
+  "iscedFCode": "99"
+}

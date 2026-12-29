@@ -1,202 +1,97 @@
 {
   "schemaVersion": "1.0",
-  "sample": true,
-  "id": "law",
-  "area": "drustvene",
+  "id": "general",
+  "area": "general",
   "version": "1.0.0",
-  "labelHr": "Pravo",
+  "labelHr": "Opća pravila",
+  "countryId": "HR",
+  "languageId": "hr",
   "keywords": [
     {
-      "stem": "zakon",
-      "weight": 5,
+      "stem": "analiz",
+      "weight": 3,
       "kind": "topic"
     },
     {
-      "stem": "clanak",
-      "weight": 5,
-      "kind": "artifact"
-    },
-    {
-      "stem": "presud",
-      "weight": 5,
-      "kind": "artifact"
-    },
-    {
-      "stem": "sudsk",
-      "weight": 4,
+      "stem": "bibliograf",
+      "weight": 3,
       "kind": "topic"
     }
   ],
   "expectedSections": [
     {
-      "id": "pravno_pitanje",
-      "labelHr": "Pravno pitanje",
+      "id": "introduction_section",
+      "labelHr": "Uvod kao zaseban dio",
       "matchStems": [
-        "pitanj",
-        "problem"
+        "uvod"
       ],
       "requiredFor": [
+        "kratki_kolegijski/esej",
+        "seminarski",
         "zavrsni_studija",
-        "pravni_akt"
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
       ]
     }
   ],
   "rules": [
     {
-      "id": "law.norma_bez_clanka",
+      "id": "gen.introduction_section",
       "version": "1.0.0",
-      "area": "drustvene",
-      "discipline": "law",
-      "kind": "claim_needs_evidence",
-      "scope": "chapter",
-      "phases": [
-        "pisanje",
-        "dorada"
-      ],
-      "severity": "recommended",
-      "titleHr": "Citiraj propis s clankom",
-      "messageHr": "Poglavlje spominje zakon bez clanka i izvora objave. Dodaj clanaki Narodne novine.",
-      "action": "verify_source",
-      "predicate": {
-        "op": "all",
-        "rules": [
-          {
-            "op": "contains_any_stem",
-            "scope": "chapter",
-            "stems": [
-              "zakon",
-              "propis"
-            ]
-          },
-          {
-            "op": "not",
-            "rule": {
-              "op": "contains_any_stem",
-              "scope": "chapter",
-              "stems": [
-                "clanak",
-                "cl.",
-                "nn"
-              ]
-            }
-          }
-        ]
-      },
-      "workTypes": [
-        "zavrsni_studija",
-        "pravni_akt"
-      ],
-      "examples": [
-        {
-          "name": "pozitivan",
-          "expectTriggered": true,
-          "sampleText": "Prema zakonu poslodavac mora postupiti."
-        },
-        {
-          "name": "negativan",
-          "expectTriggered": false,
-          "sampleText": "Prema clanku 10. Zakona, NN 1/2024, poslodavac mora postupiti."
-        }
-      ]
-    },
-    {
-      "id": "law.praksa_bez_oznake",
-      "version": "1.0.0",
-      "area": "drustvene",
-      "discipline": "law",
-      "kind": "claim_needs_evidence",
-      "scope": "chapter",
-      "phases": [
-        "pisanje",
-        "dorada"
-      ],
-      "severity": "recommended",
-      "titleHr": "Navedi oznaku sudske odluke",
-      "messageHr": "Spominje se sudska praksa bez oznake predmeta i datuma odluke.",
-      "whyHr": "Prikazano jer poglavlje spominje presudu bez oznake predmeta.",
-      "action": "verify_source",
-      "predicate": {
-        "op": "all",
-        "rules": [
-          {
-            "op": "contains_any_stem",
-            "scope": "chapter",
-            "stems": [
-              "presud",
-              "sudsk"
-            ]
-          },
-          {
-            "op": "not",
-            "rule": {
-              "op": "contains_any_stem",
-              "scope": "chapter",
-              "stems": [
-                "poslovni broj",
-                "rev-",
-                "gzz",
-                "datum"
-              ]
-            }
-          }
-        ]
-      },
-      "workTypes": [
-        "zavrsni_studija",
-        "pravni_akt"
-      ],
-      "examples": [
-        {
-          "name": "pozitivan",
-          "expectTriggered": true,
-          "sampleText": "Sud je u presudi zauzeo stav."
-        },
-        {
-          "name": "negativan",
-          "expectTriggered": false,
-          "sampleText": "Presuda Rev-123/2024 od 1. sijecnja 2024. zauzima stav, poslovni broj je naveden."
-        }
-      ]
-    },
-    {
-      "id": "law.zakljucak_pitanje",
-      "version": "1.0.0",
-      "area": "drustvene",
-      "discipline": "law",
-      "kind": "cross_section_link",
+      "area": "general",
+      "discipline": "general",
+      "kind": "section_required",
       "scope": "work",
       "phases": [
-        "pisanje",
-        "dorada"
+        "dorada",
+        "pred_predaju"
       ],
-      "severity": "recommended",
-      "titleHr": "Zakljucak odgovara na pravno pitanje",
-      "messageHr": "Provjeri odgovara li zakljucak na pravno pitanje iz uvoda.",
-      "whyHr": "Prikazano jer rad ima uvod i zakljucak, a veza pitanja i odgovora nije prepoznata.",
-      "action": "jump",
+      "severity": "hint",
+      "titleHr": "Uvod kao zaseban dio",
+      "messageHr": "Dodaj uvod u kojem najavljuješ temu i smjer rada.",
+      "action": "show_structure_guide",
       "predicate": {
-        "op": "has_section",
-        "matchStems": [
-          "zakljucak"
+        "op": "all",
+        "rules": [
+          {
+            "op": "contains_any_stem",
+            "scope": "work",
+            "stems": [
+              "poglavlj"
+            ]
+          },
+          {
+            "op": "not",
+            "rule": {
+              "op": "contains_any_stem",
+              "scope": "work",
+              "stems": [
+                "uvod"
+              ]
+            }
+          }
         ]
       },
-      "workTypes": [
-        "zavrsni_studija"
-      ],
       "examples": [
         {
           "name": "pozitivan",
           "expectTriggered": true,
-          "sampleText": "Zakljucak: odgovor je potvrdan."
+          "sampleText": "Rad ima tri poglavlja o obrazovanju i tehnologiji."
         },
         {
           "name": "negativan",
           "expectTriggered": false,
-          "sampleText": "Uvod bez zakljucka."
+          "sampleText": "Rad ima tri poglavlja o obrazovanju i tehnologiji. Uvod najavljuje temu i smjer rada."
         }
+      ],
+      "workTypes": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
       ]
     }
   ],
-  "nnFieldCode": "5.02",
-  "extends": "drustvene"
+  "sample": true
 }

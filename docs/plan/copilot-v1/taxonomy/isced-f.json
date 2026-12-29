@@ -1,0 +1,180 @@
+{
+  "izvor": "ISCED-F 2013, UNESCO-UIS; široka polja provjerena na Eurostat Statistics Explained",
+  "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=International_Standard_Classification_of_Education_(ISCED)",
+  "provjereno": "2026-12-29",
+  "sirokaPolja": {
+    "00": "Generic programmes and qualifications",
+    "01": "Education",
+    "02": "Arts and humanities",
+    "03": "Social sciences, journalism and information",
+    "04": "Business, administration and law",
+    "05": "Natural sciences, mathematics and statistics",
+    "06": "Information and Communication Technologies",
+    "07": "Engineering, manufacturing and construction",
+    "08": "Agriculture, forestry, fisheries and veterinary",
+    "09": "Health and welfare",
+    "10": "Services"
+  },
+  "preslikavanjePodrucja": [
+    {
+      "area": "general",
+      "iscedFCode": null,
+      "razlog": "Opća pravila nemaju polje obrazovanja."
+    },
+    {
+      "area": "prirodne",
+      "iscedFCode": "05"
+    },
+    {
+      "area": "tehnicke",
+      "iscedFCode": "07",
+      "napomena": "Računarstvo je iznimka, 0613, jer je ICT zasebno široko polje 06."
+    },
+    {
+      "area": "biomedicina",
+      "iscedFCode": "09"
+    },
+    {
+      "area": "biotehnicke",
+      "iscedFCode": "08",
+      "napomena": "Prehrambena tehnologija i biotehnologija mogu pasti i u 07/05 po programu, paket polja nosi vlastitu oznaku."
+    },
+    {
+      "area": "drustvene",
+      "iscedFCode": null,
+      "razlog": "Nema jedno široko polje: ekonomija i psihologija i sociologija su 03, pravo i poslovna administracija 04, pedagogija 01. Ranija oznaka 03 za cijelo područje je uklonjena, oznaka ide na paket polja."
+    },
+    {
+      "area": "humanisticke",
+      "iscedFCode": "02"
+    },
+    {
+      "area": "umjetnicko",
+      "iscedFCode": "021",
+      "napomena": "Uže polje Arts unutar 02, ne cijelo 02 jer humanističke znanosti dijele 02."
+    },
+    {
+      "area": "interdisciplinarno",
+      "iscedFCode": null,
+      "razlog": "Ovisi o kombinaciji, ranija oznaka 03 uklonjena."
+    }
+  ],
+  "paketi": [
+    {
+      "id": "general",
+      "iscedFCode": null,
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "prirodne",
+      "iscedFCode": "05",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "tehnicke",
+      "iscedFCode": "07",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "biomedicina",
+      "iscedFCode": "09",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "biotehnicke",
+      "iscedFCode": "08",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "drustvene",
+      "iscedFCode": null,
+      "languageId": "hr",
+      "countryId": "HR",
+      "iscedFNote": "03, 04 i 01 po polju, vidi taxonomy/isced-f.json"
+    },
+    {
+      "id": "humanisticke",
+      "iscedFCode": "02",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "umjetnicko",
+      "iscedFCode": "021",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "interdisciplinarno",
+      "iscedFCode": null,
+      "languageId": "hr",
+      "countryId": "HR",
+      "iscedFNote": "Po kombinaciji polja, bez jedne oznake"
+    },
+    {
+      "id": "economics",
+      "iscedFCode": "0311",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "law",
+      "iscedFCode": "0421",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "psychology",
+      "iscedFCode": "0313",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "mechanical",
+      "iscedFCode": "0715",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "history",
+      "iscedFCode": "0222",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "computing",
+      "iscedFCode": "0613",
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "literature_review",
+      "iscedFCode": null,
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "survey_quantitative",
+      "iscedFCode": null,
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "qualitative_interview",
+      "iscedFCode": null,
+      "languageId": "hr",
+      "countryId": "HR"
+    },
+    {
+      "id": "engineering_design",
+      "iscedFCode": "07",
+      "languageId": "hr",
+      "countryId": "HR"
+    }
+  ]
+}
