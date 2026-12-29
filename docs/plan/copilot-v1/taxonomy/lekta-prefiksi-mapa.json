@@ -5,18 +5,18 @@
     "ukupnoDatoteka": 496,
     "ukupnoPrefiksa": 138,
     "poPodrucju": {
-      "umjetnicko": 8,
+      "umjetnicko": 9,
       "biotehnicke": 6,
       "tehnicke": 28,
-      "drustvene": 36,
+      "drustvene": 38,
       "prirodne": 10,
-      "general": 26,
-      "biomedicina": 14,
-      "humanisticke": 10
+      "general": 21,
+      "humanisticke": 12,
+      "biomedicina": 14
     },
     "sDisciplinom": 23,
-    "nejasno": 26,
-    "napomena": "Stvarno izbrojeno 496 datoteka i 138 prefiksa, ne 493 i 135 iz ranijeg plana. Prefiks je dio imena prije prve crtice."
+    "nejasno": 0,
+    "napomena": "Stvarno izbrojeno 496 datoteka i 138 prefiksa, ne 493 i 135 iz ranijeg plana. Prefiks je dio imena prije prve crtice. 2026-12-29 svih 26 nejasnih provjereno po sluzbenom izvoru ustanove: 5 dodijeljeno podrucju (evtos i mvi humanisticke, mapu umjetnicko, vkjs i sociologija.json drustvene), 21 ostaje general s razlogom (vise podrucja ili pomocni paket), nejasno 0."
   },
   "redci": [
     {
@@ -112,8 +112,9 @@
       "brojPaketa": 1,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+      "sigurnost": "provjereno-general",
+      "razlog": "nije ustanova, pomocni paket Lekte za citiranje, ne dodjeljuje se podrucje",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "cps",
@@ -182,10 +183,12 @@
     {
       "prefiks": "evtos",
       "brojPaketa": 2,
-      "area": "general",
+      "area": "humanisticke",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "jednoznacno",
+      "razlog": "Evandeosko teolosko veleuciliste u Osijeku, prijediplomski i diplomski studij teologije",
+      "izvor": "https://www.etvos.hr/nastavni-kalendar/",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "fazos",
@@ -504,16 +507,19 @@
       "brojPaketa": 2,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Istarsko veleuciliste: mehatronika (tehnicke) i menadzment u gastronomiji i kreativni menadzment (drustvene), student bira podrucje",
+      "izvor": "https://www.iv.hr/wp-content/uploads/2026/10/Informacijski-paket_2026-2027.pdf",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "izjave",
       "brojPaketa": 1,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+      "sigurnost": "provjereno-general",
+      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "kbf",
@@ -598,10 +604,12 @@
     {
       "prefiks": "mapu",
       "brojPaketa": 2,
-      "area": "general",
+      "area": "umjetnicko",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "jednoznacno",
+      "razlog": "Muzicka akademija u Puli, studiji glazbene pedagogije, solo pjevanja, klavira i klasicne harmonike",
+      "izvor": "https://mapu.unipu.hr/mapu/o_akademiji/odsjeci/odsjek_studija_glazbene_pedagogije",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "math",
@@ -656,8 +664,10 @@
       "brojPaketa": 3,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Medimursko veleuciliste u Cakovcu: racunarstvo i odrzivi razvoj (tehnicke) i menadzment turizma i sporta (drustvene)",
+      "izvor": "https://www.mev.hr/wp-content/uploads/2026/09/Odluka-o-visini-i-nacinu-placanja-skolarine-za-naredne-godine-studija.pdf",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "mfpu",
@@ -672,8 +682,10 @@
       "brojPaketa": 2,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Fakultet znanosti o moru u Splitu, djelatnost u biotehnickim i prirodnim znanostima, student bira podrucje",
+      "izvor": "https://more.unist.hr/o-nama/11",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "muza",
@@ -686,26 +698,31 @@
     {
       "prefiks": "mvi",
       "brojPaketa": 3,
-      "area": "general",
+      "area": "humanisticke",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "jednoznacno",
+      "razlog": "Sveucilisni centar za protestantsku teologiju Matija Vlacic Ilirik, studij Protestantska teologija",
+      "izvor": "https://mvi.unizg.hr/wp-content/uploads/2026/02/Strategija-razvoja-i-Akcijski-plan-realizacije-Strategije-razvoja-SCPT-MVI.pdf",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "naslovnice",
       "brojPaketa": 1,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+      "sigurnost": "provjereno-general",
+      "razlog": "nije ustanova, pomocni paket Lekte za naslovnice, ne dodjeljuje se podrucje",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "oss",
       "brojPaketa": 3,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Sveucilisni odjel za strucne studije u Splitu: elektronika, elektroenergetika, strojarstvo, racunarstvo (tehnicke) i racunovodstvo i financije, menadzment trgovine i turizma (drustvene)",
+      "izvor": "https://www.oss.unist.hr/LinkClick.aspx?fileticket=6wq856jeeRs%3d&tabid=1956&portalid=0&language=en-US",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "ozs",
@@ -808,8 +825,9 @@
       "brojPaketa": 1,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+      "sigurnost": "provjereno-general",
+      "razlog": "pomocni paket Lekte, naziv sam ne odreduje ustanovu ni polje jednoznacno, ostaje general",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "rgnf",
@@ -862,18 +880,21 @@
     {
       "prefiks": "sociologija.json",
       "brojPaketa": 1,
-      "area": "general",
+      "area": "drustvene",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+      "sigurnost": "jednoznacno",
+      "razlog": "datoteka bez crtice, naziv je disciplina sociologija, drustvene znanosti NN 3/2024 podrucje 5",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "sois",
       "brojPaketa": 5,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Sveuciliste obrane i sigurnosti Dr. Franjo Tudman: vojno inzenjerstvo i vojno pomorstvo (tehnicke) i vojno vodenje i upravljanje (drustvene)",
+      "izvor": "https://www.sois-ft.hr/_news/38824/Odluka_o visini upisnine i skolarine u akademskoj godini 2026._2027..pdf",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "sumfak",
@@ -896,8 +917,9 @@
       "brojPaketa": 1,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "nije ustanova, pomocni paket Lekte, ne dodjeljuje se podrucje"
+      "sigurnost": "provjereno-general",
+      "razlog": "pomocni paket Lekte, naziv moze znaciti trgovinu (ekonomija) ili trgovacko pravo, ostaje general",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "ttf",
@@ -952,32 +974,40 @@
       "brojPaketa": 12,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Sveuciliste u Dubrovniku, cijela ustanova: pomorstvo, ekonomija, elektrotehnika i racunarstvo, ekologija, mediji, konzervacija, sestrinstvo, povijest",
+      "izvor": "https://www.unidu.hr/ponuda-strucne-prakse/",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "unin",
       "brojPaketa": 7,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Sveuciliste Sjever, cijela ustanova: tehnicke, biomedicina, drustvene i umjetnicko podrucje",
+      "izvor": "https://www.unin.hr/popis-studijskih-programa/",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "unisb",
       "brojPaketa": 8,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Sveuciliste u Slavonskom Brodu, cijela ustanova: strojarstvo, biotehnicki, tehnicki i drustveno-humanisticki odjeli",
+      "izvor": "https://www.unisb.hr/uprava/sreferada/",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "unizd",
       "brojPaketa": 34,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Sveuciliste u Zadru, cijela ustanova, 28 odjela od arheologije i ekonomije do pomorstva, psihologije i zdravstvenih studija",
+      "izvor": "https://zverinac.unizd.hr/odjeli-i-centri/",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "vef",
@@ -992,24 +1022,30 @@
       "brojPaketa": 2,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Veleuciliste Marko Marulic u Kninu: poljoprivreda krsa i prehrambena tehnologija (biotehnicke) i trgovinsko poslovanje i poduzetnistvo (drustvene)",
+      "izvor": "https://www.veleknin.hr/wp-content/uploads/2024/07/STRATEGIJA-RAZVITKA-VELEUCILISTA-2025.-2029.-FINAL-OK.pdf",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "veleri",
       "brojPaketa": 2,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Veleuciliste u Rijeci: ekonomija, informatika, elektrotehnika, sigurnost na radu, promet, telematika, biotehnologija, agroturizam",
+      "izvor": "https://www.veleri.hr/hr/veleuciliste-danas",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "vevu",
       "brojPaketa": 3,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Veleuciliste Lavoslav Ruzicka u Vukovaru: fizioterapija (biomedicina) i trgovina, menadzment u trgovini, upravni studij (drustvene)",
+      "izvor": "https://www.vevu.hr/?g=3&i=138",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "vguk",
@@ -1024,16 +1060,20 @@
       "brojPaketa": 1,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Veleuciliste Hrvatsko zagorje Krapina: informatika i prometna logistika (tehnicke) i operativni menadzment (drustvene)",
+      "izvor": "https://www.vhzk.hr/Uploads/Documents/pravilnik_o_studiranju.pdf",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "vkjs",
       "brojPaketa": 3,
-      "area": "general",
+      "area": "drustvene",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "jednoznacno",
+      "razlog": "Veleuciliste kriminalistike i javne sigurnosti, studij Kriminalistika, polje sigurnosne i obrambene znanosti",
+      "izvor": "https://kriminalistika.gov.hr/",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "vnt",
@@ -1080,8 +1120,10 @@
       "brojPaketa": 11,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Veleuciliste u Karlovcu: strojarstvo, mehatronika, sigurnost i zastita (tehnicke), prehrambena tehnologija i lovstvo (biotehnicke), poduzetnistvo u turizmu (drustvene)",
+      "izvor": "https://www.vuka.hr/_news/17179/Natjecaj_upis_2025-2026-prijediplomski studiji.pdf",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "vus",
@@ -1096,16 +1138,20 @@
       "brojPaketa": 3,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Veleuciliste u Virovitici: racunarstvo i elektrotehnika (tehnicke) i menadzment i poduzetnistvo (drustvene)",
+      "izvor": "https://stem.vuv.hr/?term=7",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "vvg",
       "brojPaketa": 2,
       "area": "general",
       "discipline": null,
-      "sigurnost": "nejasno",
-      "razlog": "vise podrucja ili cijela ustanova, student bira podrucje"
+      "sigurnost": "provjereno-vise-podrucja",
+      "razlog": "Veleuciliste Velika Gorica: motorna vozila, odrzavanje zrakoplova i racunalnih sustava (tehnicke), ocna optika i optometrija, upravljanje u kriznim uvjetima i krizni menadzment",
+      "izvor": "https://vvg.hr/app/uploads/2026/07/VODIC-ZA-STUDENTE-AKADEMSKA-2026-2027-1.pdf",
+      "provjereno": "2026-12-29"
     },
     {
       "prefiks": "zsem",

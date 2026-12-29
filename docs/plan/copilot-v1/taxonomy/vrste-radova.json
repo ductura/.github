@@ -1,0 +1,100 @@
+{
+  "kanonska": true,
+  "datum": "2026-12-29",
+  "izvor": "workspace/ductura/funkcije/copilot-vrste-radova-hr-2026-12-28.md, odjeljak 6",
+  "pravilo": "Jedna taksonomija svugdje: glavna vrsta nosi strukturu i opseg, podvrsta posebna pravila. Vrijednost u paketima je glavna ili glavna/podvrsta. Nepoznato je ostalo/nepoznato i znaci general pravila bez nagadanja. Vrsta se ne pogada za obvezna pravila.",
+  "zastarjele": [
+    {
+      "oblik": "5 vrijednosti seminar, zavrsni, diplomski, doktorski, ostalo",
+      "gdje": "copilot-faza-1-plan dodatak vrsta rada kao dimenzija; copilot-faza-2-plan dodatak vrsta rada u jezgri; copilot-rupe-audit R-01 kao opis rupe"
+    },
+    {
+      "oblik": "8 ravnih vrijednosti esej, seminar, podnesak, specijalisticki, zavrsni, diplomski, doktorski, ostalo",
+      "gdje": "copilot-usporedba-internet tablica rupa i prijedlog redoslijeda"
+    },
+    {
+      "oblik": "8 glavnih s oko 21 podvrstom, skraceni popisi u zagradama",
+      "gdje": "copilot-faza-1-plan dodatak sve vrste radova i sve discipline"
+    }
+  ],
+  "glavne": [
+    {
+      "id": "kratki_kolegijski",
+      "podvrste": [
+        "esej",
+        "referat",
+        "podnesak_osvrt",
+        "recenzija",
+        "prijevod_komentar"
+      ]
+    },
+    {
+      "id": "pravni_akt",
+      "podvrste": [
+        "podnesak",
+        "tuzba",
+        "zalba",
+        "pravno_misljenje"
+      ]
+    },
+    {
+      "id": "seminarski",
+      "podvrste": [
+        "seminarski",
+        "kriticki_prikaz"
+      ]
+    },
+    {
+      "id": "zavrsni_studija",
+      "podvrste": [
+        "zavrsni",
+        "diplomski",
+        "specijalisticki_strucni",
+        "specijalisticki_poslijediplomski",
+        "magistarski",
+        "doktorski"
+      ]
+    },
+    {
+      "id": "znanstveni_clanak",
+      "podvrste": [
+        "izvorni",
+        "pregledni",
+        "strucni",
+        "prikaz_slucaja_medicinski",
+        "studija_slucaja"
+      ]
+    },
+    {
+      "id": "prakticni",
+      "podvrste": [
+        "izvjestaj_prakse",
+        "dnevnik_prakse",
+        "projektni_zadatak",
+        "laboratorijski_izvjestaj",
+        "tehnicki_projekt",
+        "poslovni_plan"
+      ]
+    },
+    {
+      "id": "prikazni",
+      "podvrste": [
+        "prezentacija",
+        "poster",
+        "umjetnicki_portfolio"
+      ]
+    },
+    {
+      "id": "ostalo",
+      "podvrste": [
+        "ostalo",
+        "nepoznato"
+      ]
+    }
+  ],
+  "napomene": [
+    "Podnesak postoji dvaput namjerno i razlicito: kratki_kolegijski/podnesak_osvrt je akademski osvrt, pravni_akt/podnesak je procesni akt.",
+    "Specijalisticki ima dvije podvrste jer postoje specijalisticki diplomski strucni studij i poslijediplomski specijalisticki studij.",
+    "Magistarski ostaje radi starih pravilnika, novi radovi ga ne biraju."
+  ]
+}

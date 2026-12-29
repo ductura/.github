@@ -7,6 +7,9 @@
  * Razina 1 taksonomije prema Pravilniku o znanstvenim i interdisciplinarnim
  * područjima, poljima i granama (NN 3/2024).
  */
+import type { CountryId, IscedFCode, LanguageId } from "./svijet";
+export type { CountryId, IscedFCode, LanguageId, NationalFieldCode, WorldPackFields } from "./svijet";
+
 export type ScientificAreaId =
   | "general"            // zajednička akademska pravila (vrijede za sve radove)
   | "prirodne"           // 1.xx Prirodne znanosti
@@ -145,6 +148,10 @@ export type DisciplinePack = {
   readonly area: ScientificAreaId;
   /** Službena oznaka polja prema Pravilniku NN 3/2024 (npr. "5.01"). */
   readonly nnFieldCode?: string;
+  readonly countryId?: CountryId;
+  readonly languageId?: LanguageId;
+  readonly iscedFCode?: IscedFCode;
+  readonly iscedFNote?: string;
   readonly version: string; // semver
   readonly labelHr: string;
   /** Ako je navedeno, nasljeđuje pravila roditeljskog paketa (npr. krovnog područja). */

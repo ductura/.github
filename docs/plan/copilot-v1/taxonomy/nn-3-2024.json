@@ -1,92 +1,451 @@
 {
-  "izvor": "Pravilnik o znanstvenim i interdisciplinarnim podrucjima, poljima i granama, NN 3/2024, https://narodne-novine.nn.hr/clanci/sluzbeni/2024_01_3_69.html",
-  "napomena": "Oznake pilot-polja preuzete iz plana Faze 1 i README-a PR-a 330, provjera u sluzbenom tekstu za provjeru pri sljedecem prolazu.",
+  "izvor": "Pravilnik o znanstvenim i interdisciplinarnim područjima, poljima i granama te umjetničkom području, poljima i granama, Narodne novine 3/2024, članak 69",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_01_3_69.html",
+  "provjereno": "2026-12-29 u službenom tekstu, članci 2, 3, 5, 6 i 7",
+  "napomena": "Ranija napomena za provjeru uklonjena. Psychology je 5.07 po NN 3/2024, stari NN 118/2009 imao je 5.06. Umjetničko područje nema jednu brojčanu oznaku oblika x.yy: čl.5-6 dijele ga na 10 dijelova i polja unutar dijela (npr. kazališna umjetnost 1.01 Gluma), što se sudara s oznakama prirodnih znanosti, pa se umjetnički dio i polje nose odvojeno, ne kao nnFieldCode.",
   "podrucja": [
     {
       "id": "general",
-      "labelHr": "Opca akademska pravila",
-      "nnCode": null
+      "labelHr": "Opća akademska pravila",
+      "nnCode": null,
+      "iscedFCode": null
     },
     {
       "id": "prirodne",
       "labelHr": "Prirodne znanosti",
-      "nnCode": "1"
+      "nnCode": "1",
+      "iscedFCode": "05"
     },
     {
       "id": "tehnicke",
-      "labelHr": "Tehnicke znanosti",
-      "nnCode": "2"
+      "labelHr": "Tehničke znanosti",
+      "nnCode": "2",
+      "iscedFCode": "07"
     },
     {
       "id": "biomedicina",
       "labelHr": "Biomedicina i zdravstvo",
-      "nnCode": "3"
+      "nnCode": "3",
+      "iscedFCode": "09"
     },
     {
       "id": "biotehnicke",
-      "labelHr": "Biotehnicke znanosti",
-      "nnCode": "4"
+      "labelHr": "Biotehničke znanosti",
+      "nnCode": "4",
+      "iscedFCode": "08"
     },
     {
       "id": "drustvene",
-      "labelHr": "Drustvene znanosti",
-      "nnCode": "5"
+      "labelHr": "Društvene znanosti",
+      "nnCode": "5",
+      "iscedFCode": null
     },
     {
       "id": "humanisticke",
-      "labelHr": "Humanisticke znanosti",
-      "nnCode": "6"
+      "labelHr": "Humanističke znanosti",
+      "nnCode": "6",
+      "iscedFCode": "02"
     },
     {
       "id": "umjetnicko",
-      "labelHr": "Umjetnicko podrucje",
+      "labelHr": "Umjetničko područje",
       "nnCode": null,
-      "napomena": "Bez brojcanog oblika 1.xx do 6.xx u planu, za provjeru u izvoru."
+      "iscedFCode": "021"
     },
     {
       "id": "interdisciplinarno",
-      "labelHr": "Interdisciplinarno podrucje",
-      "nnCode": null,
-      "napomena": "Kombinacija podrucja, bez jedne oznake."
+      "labelHr": "Interdisciplinarno područje",
+      "nnCode": "7",
+      "iscedFCode": null
     }
+  ],
+  "polja": [
+    {
+      "nnFieldCode": "1.01",
+      "labelHr": "Matematika",
+      "nnAreaCode": "1"
+    },
+    {
+      "nnFieldCode": "1.02",
+      "labelHr": "Fizika",
+      "nnAreaCode": "1"
+    },
+    {
+      "nnFieldCode": "1.03",
+      "labelHr": "Geologija",
+      "nnAreaCode": "1"
+    },
+    {
+      "nnFieldCode": "1.04",
+      "labelHr": "Kemija",
+      "nnAreaCode": "1"
+    },
+    {
+      "nnFieldCode": "1.05",
+      "labelHr": "Biologija",
+      "nnAreaCode": "1"
+    },
+    {
+      "nnFieldCode": "1.06",
+      "labelHr": "Geofizika",
+      "nnAreaCode": "1"
+    },
+    {
+      "nnFieldCode": "1.07",
+      "labelHr": "Geografija",
+      "nnAreaCode": "1"
+    },
+    {
+      "nnFieldCode": "1.08",
+      "labelHr": "Interdisciplinarne prirodne znanosti",
+      "nnAreaCode": "1"
+    },
+    {
+      "nnFieldCode": "2.01",
+      "labelHr": "Arhitektura i urbanizam",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.02",
+      "labelHr": "Brodogradnja",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.03",
+      "labelHr": "Elektrotehnika",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.04",
+      "labelHr": "Geodezija",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.05",
+      "labelHr": "Građevinarstvo",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.06",
+      "labelHr": "Grafička tehnologija",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.07",
+      "labelHr": "Kemijsko inženjerstvo",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.08",
+      "labelHr": "Metalurgija",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.09",
+      "labelHr": "Računarstvo",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.10",
+      "labelHr": "Rudarstvo, nafta i geološko inženjerstvo",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.11",
+      "labelHr": "Strojarstvo",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.12",
+      "labelHr": "Tehnologija prometa i transport",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.13",
+      "labelHr": "Tekstilna tehnologija",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.14",
+      "labelHr": "Zrakoplovstvo, raketna i svemirska tehnika",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.15",
+      "labelHr": "Temeljne tehničke znanosti",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "2.16",
+      "labelHr": "Interdisciplinarne tehničke znanosti",
+      "nnAreaCode": "2"
+    },
+    {
+      "nnFieldCode": "3.01",
+      "labelHr": "Temeljne medicinske znanosti",
+      "nnAreaCode": "3"
+    },
+    {
+      "nnFieldCode": "3.02",
+      "labelHr": "Kliničke medicinske znanosti",
+      "nnAreaCode": "3"
+    },
+    {
+      "nnFieldCode": "3.03",
+      "labelHr": "Javno zdravstvo i zdravstvena zaštita",
+      "nnAreaCode": "3"
+    },
+    {
+      "nnFieldCode": "3.04",
+      "labelHr": "Veterinarska medicina",
+      "nnAreaCode": "3"
+    },
+    {
+      "nnFieldCode": "3.05",
+      "labelHr": "Dentalna medicina",
+      "nnAreaCode": "3"
+    },
+    {
+      "nnFieldCode": "3.06",
+      "labelHr": "Farmacija",
+      "nnAreaCode": "3"
+    },
+    {
+      "nnFieldCode": "4.01",
+      "labelHr": "Poljoprivreda",
+      "nnAreaCode": "4"
+    },
+    {
+      "nnFieldCode": "4.02",
+      "labelHr": "Šumarstvo",
+      "nnAreaCode": "4"
+    },
+    {
+      "nnFieldCode": "4.03",
+      "labelHr": "Drvna tehnologija",
+      "nnAreaCode": "4"
+    },
+    {
+      "nnFieldCode": "4.04",
+      "labelHr": "Biotehnologija",
+      "nnAreaCode": "4"
+    },
+    {
+      "nnFieldCode": "4.05",
+      "labelHr": "Prehrambena tehnologija",
+      "nnAreaCode": "4"
+    },
+    {
+      "nnFieldCode": "4.06",
+      "labelHr": "Nutricionizam",
+      "nnAreaCode": "4"
+    },
+    {
+      "nnFieldCode": "4.07",
+      "labelHr": "Interdisciplinarne biotehničke znanosti",
+      "nnAreaCode": "4"
+    },
+    {
+      "nnFieldCode": "5.01",
+      "labelHr": "Ekonomija",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.02",
+      "labelHr": "Pravo",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.03",
+      "labelHr": "Politologija",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.04",
+      "labelHr": "Informacijske znanosti",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.05",
+      "labelHr": "Komunikacijske znanosti",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.06",
+      "labelHr": "Sociologija",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.07",
+      "labelHr": "Psihologija",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.08",
+      "labelHr": "Pedagogija",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.09",
+      "labelHr": "Edukacijsko-rehabilitacijske znanosti",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.10",
+      "labelHr": "Logopedija",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.11",
+      "labelHr": "Kineziologija",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.12",
+      "labelHr": "Demografija",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.13",
+      "labelHr": "Socijalne djelatnosti",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "5.14",
+      "labelHr": "Interdisciplinarne društvene znanosti",
+      "nnAreaCode": "5"
+    },
+    {
+      "nnFieldCode": "6.01",
+      "labelHr": "Filozofija",
+      "nnAreaCode": "6"
+    },
+    {
+      "nnFieldCode": "6.02",
+      "labelHr": "Teologija",
+      "nnAreaCode": "6"
+    },
+    {
+      "nnFieldCode": "6.03",
+      "labelHr": "Filologija",
+      "nnAreaCode": "6"
+    },
+    {
+      "nnFieldCode": "6.04",
+      "labelHr": "Povijest",
+      "nnAreaCode": "6"
+    },
+    {
+      "nnFieldCode": "6.05",
+      "labelHr": "Povijest umjetnosti",
+      "nnAreaCode": "6"
+    },
+    {
+      "nnFieldCode": "6.06",
+      "labelHr": "Znanost o umjetnosti",
+      "nnAreaCode": "6"
+    },
+    {
+      "nnFieldCode": "6.07",
+      "labelHr": "Arheologija",
+      "nnAreaCode": "6"
+    },
+    {
+      "nnFieldCode": "6.08",
+      "labelHr": "Etnologija i antropologija",
+      "nnAreaCode": "6"
+    },
+    {
+      "nnFieldCode": "6.09",
+      "labelHr": "Religijske znanosti",
+      "nnAreaCode": "6"
+    },
+    {
+      "nnFieldCode": "6.10",
+      "labelHr": "Kroatologija",
+      "nnAreaCode": "6"
+    },
+    {
+      "nnFieldCode": "6.11",
+      "labelHr": "Interdisciplinarne humanističke znanosti",
+      "nnAreaCode": "6"
+    },
+    {
+      "nnFieldCode": "7.01",
+      "labelHr": "Obrazovne znanosti",
+      "nnAreaCode": "7"
+    },
+    {
+      "nnFieldCode": "7.02",
+      "labelHr": "Sigurnosne i obrambene znanosti",
+      "nnAreaCode": "7"
+    },
+    {
+      "nnFieldCode": "7.03",
+      "labelHr": "Kognitivne znanosti",
+      "nnAreaCode": "7"
+    },
+    {
+      "nnFieldCode": "7.04",
+      "labelHr": "Projektni menadžment",
+      "nnAreaCode": "7"
+    }
+  ],
+  "umjetnickiDijelovi": [
+    "1 Kazališna umjetnost",
+    "2 Filmska umjetnost",
+    "3 Glazbena umjetnost",
+    "4 Likovne umjetnosti",
+    "5 Primijenjena umjetnost",
+    "6 Plesna umjetnost i umjetnost pokreta",
+    "7 Arhitektura",
+    "8 Dizajn",
+    "9 Književnost",
+    "10 Interdisciplinarno umjetničko područje"
   ],
   "pilotPolja": [
     {
       "id": "economics",
       "labelHr": "Ekonomija",
       "area": "drustvene",
-      "nnFieldCode": "5.01"
+      "nnFieldCode": "5.01",
+      "iscedFCode": "0311"
     },
     {
       "id": "law",
       "labelHr": "Pravo",
       "area": "drustvene",
-      "nnFieldCode": "5.02"
+      "nnFieldCode": "5.02",
+      "iscedFCode": "0421"
     },
     {
       "id": "psychology",
       "labelHr": "Psihologija",
       "area": "drustvene",
       "nnFieldCode": "5.07",
+      "iscedFCode": "0313",
       "napomena": "NN 3/2024 je 5.07, stari NN 118/2009 bio je 5.06, ne ispravljati natrag."
     },
     {
       "id": "mechanical",
       "labelHr": "Strojarstvo",
       "area": "tehnicke",
-      "nnFieldCode": "2.11"
+      "nnFieldCode": "2.11",
+      "iscedFCode": "0715"
     },
     {
       "id": "history",
       "labelHr": "Povijest",
       "area": "humanisticke",
-      "nnFieldCode": "6.04"
+      "nnFieldCode": "6.04",
+      "iscedFCode": "0222"
     },
     {
       "id": "computing",
-      "labelHr": "Racunarstvo",
+      "labelHr": "Računarstvo",
       "area": "tehnicke",
-      "nnFieldCode": "2.09"
+      "nnFieldCode": "2.09",
+      "iscedFCode": "0613"
     }
   ]
 }

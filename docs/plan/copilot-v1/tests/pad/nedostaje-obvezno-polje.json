@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "id": "general",
+  "area": "general",
+  "version": "1.0.0",
+  "labelHr": "Opća pravila",
+  "countryId": "HR",
+  "languageId": "hr",
+  "keywords": [
+    {
+      "stem": "analiz",
+      "weight": 3,
+      "kind": "topic"
+    },
+    {
+      "stem": "bibliograf",
+      "weight": 3,
+      "kind": "topic"
+    }
+  ],
+  "expectedSections": [
+    {
+      "id": "introduction_section",
+      "labelHr": "Uvod kao zaseban dio",
+      "matchStems": [
+        "uvod"
+      ],
+      "requiredFor": [
+        "kratki_kolegijski/esej",
+        "seminarski",
+        "zavrsni_studija",
+        "zavrsni_studija/specijalisticki_strucni",
+        "zavrsni_studija/specijalisticki_poslijediplomski"
+      ]
+    }
+  ],
+  "sample": true
+}
