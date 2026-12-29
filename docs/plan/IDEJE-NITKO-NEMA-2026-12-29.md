@@ -1,0 +1,2 @@
+# Ideje kojih nema nitko, prilog Master planu 5.0
+Danielove odluke 29.12.2026. Dodaju se ideje kojih nema izričito u kodu ni planu ili su samo djelomične: 2 tvrdnja nosi dokaz, 5 mentor vidi zastoj, 6 citiranje nalazi točnu stranicu u priloženom PDF-u izvora, 7 tablica provjerava zbrojeve postoke i zaključak, 8 prilagodba rada pravilima drugog fakulteta, 10 zapis provjere vezan uz hash točne verzije predaje. Ideje 1, 3, 4 i 9 već su u planovima, treba ih prihvatiti na stagingu. Provjera uživo dok se piše, miran nalaz, ispravak odmah, bez AI postotka i presude.
