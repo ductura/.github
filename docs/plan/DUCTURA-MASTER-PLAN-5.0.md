@@ -27,6 +27,10 @@
 | Izvršni red | _raspored/red.json |
 | Registar | docs/plan/reprodukcija-i-editor/registar.jsonl |
 
+## Prilozi
+
+- [Dio 1: 40 nužnih stavki i A01 do A10 do 15.1.2027.](MASTER-5-DIO-1-40-STAVKI.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+
 ---
 
 # SADRŽAJ
