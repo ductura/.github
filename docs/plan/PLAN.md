@@ -9,6 +9,8 @@ Ovo je **jedan izvor istine** za smjer razvoja Ducture. Detalji su u prilozima; 
 
 Mijenja se samo kroz PR u ovom repozitoriju. U `main` ulazi tek na Danielov „Spoji n”.
 
+Master plan 5.0 ([`DUCTURA-MASTER-PLAN-5.0.md`](DUCTURA-MASTER-PLAN-5.0.md)) nakon Danielova spajanja postaje jedini glavni plan Ducture. Do spajanja ovaj `PLAN.md` ostaje izvor istine. Nakon spajanja `PLAN.md` i specijalizirani planovi ostaju izvori detalja i povijesti, ne konkurentski glavni planovi, a opseg pilota ovim se ne širi.
+
 ## 1. Cilj
 
 Pilot na fakultetu s probom stvarnog toka **22. 2. 2027.**: student piše u editoru Ducture → verzije se sinkroniziraju i potvrđuju na poslužitelju → predaja → nastavnik vidi predaju, komentira i daje povratnu informaciju; ocjena se upisuje u Merlinu (NF-5, PG-10). Samo izmišljeni podaci do pravnog mišljenja i DPIA.
