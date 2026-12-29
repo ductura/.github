@@ -355,3 +355,97 @@ Tek tada Faza 4 prelazi u dovršene i otvara se Faza 5.
 ## Dodatak 2026-12-28, mentor i sinkronizacija odabira
 
 Dvije odluke čekaju Daniela i ne upisuju se kao donesene. Prvo, vidi li mentor neutralnu oznaku odabranog područja rada, bez smjernica, bodova i prigušenih pravila. Prijedlog: u Fazi 4 ne vidi ništa, oznaka tek u Fazi 5 uz DPIA provjeru. Drugo, sinkronizira li se ručni odabir područja i prigušena pravila uz rad na poslužitelj, da student na drugom uređaju ne gubi odabir. Prijedlog: Faza 4 samo lokalno u IndexedDB, sinkronizacija kao zaseban zadatak Faze 5 uz privolu i bez teksta rada. Dok Daniel ne odluči, sučelje se gradi tako da obje odluke stanu bez promjene ugovora jezgre.
+
+## Dodatak 2026-12-28, zadaci iz audita rupa, dio B
+
+Zadaci iz audita rupa od 2026-12-28, dio B, upisani 2026-12-28 uz Danielovo odobrenje. Izvor: copilot-rupe-audit-2026-12-28.md, rupe R-04, R-05, R-08, R-11, R-12, R-13, R-19, R-28 i R-29. Redoslijed zatvaranja iz audita: prije pilota idu R-04, R-05, R-08 i R-19. Oznaka za mentora i sinkronizacija odabira ostaju Danielove odluke iz dodatka ove faze i ne upisuju se kao donesene.
+
+### COP-4.8 Pravna odgovornost za savjet, ograda u kartici i uvjetima (R-04)
+
+Faza: 4. Važnost: visoka. Izvor: audit rupa R-04.
+
+Opis: Nijedna faza ne kaže što ako student slijedi smjernicu i rad mu bude odbijen, ili smjernica proturječi uputi mentora. U karticu i u uvjete ulazi tekst ograde da su upute fakulteta i mentora iznad Copilota. Pravna provjera teksta prije pilota. Oznaka za mentora i dalje je Danielova odluka iz dodatka ove faze, ovaj zadatak je ne uvodi. Prije pilota.
+
+Vlasnik: izvođač Faze 4, tekst pravno provjeren i odobren od Daniela.
+
+Kriterij gotovosti: Kartica i uvjeti nose ogradu, pravna provjera zapisana prije pilota, student vidi ogradu bez otvaranja postavki.
+
+### COP-4.9 Testiranje s pravim studentima (R-05)
+
+Faza: 4. Važnost: visoka. Izvor: audit rupa R-05.
+
+Opis: Faza 2 ima 30 izmišljenih radova, Faza 4 E2E testove, a testa s pravim studentima nema, ni broja, ni privole, ni kriterija prolaza. Izmisljeni radovi ne pokazuju buku ni razumijevanje kartica. Radi se pilot test s najmanje 10 studenata iz 3 polja, mjeri se razumijevanje kartica i prigušivanje, uz privolu i GDPR osnovu. Prije pilota.
+
+Vlasnik: Daniel odobrava test i privolu, provodi izvođač Faze 4.
+
+Kriterij gotovosti: Najmanje 10 studenata iz 3 polja prošlo je test uz zapisanu privolu, rezultati razumijevanja i prigušivanja zapisani su s kriterijem prolaza, nalazi su zadaci ili prihvaćen dug.
+
+### COP-4.10 Što ako student ignorira sve, gašenje po radu (R-08)
+
+Faza: 4. Važnost: visoka. Izvor: audit rupa R-08.
+
+Opis: Plan ima prigušivanje i najviše 3 kartice, ali nema odgovora na potpuno ignoriranje ni na isključivanje cijelog Copilota. Ako se ne može ugasiti, studenti ga mrze, ako se ugasi zauvijek, fakultet pita zašto plaća. Uvodi se gašenje po radu jednim klikom, tiho podsjećanje samo pred predaju, bez kažnjavanja i bez dojave mentoru. Prije pilota.
+
+Vlasnik: izvođač Faze 4.
+
+Kriterij gotovosti: Student jednim klikom gasi Copilot za rad, podsjećanje se javlja samo pred predaju, mentor ništa ne vidi, test pokriva gašenje i ponovno uključenje.
+
+### COP-4.11 Grupni rad (R-11)
+
+Faza: 4. Važnost: srednja. Izvor: audit rupa R-11.
+
+Opis: Nijedna faza ne kaže čiji je odabir područja i prigušivanje u grupnom radu. Odabir područja i metodologije je po radu, prigušivanje je po studentu, bez postotka doprinosa.
+
+Vlasnik: izvođač Faze 4.
+
+Kriterij gotovosti: U grupnom radu odabir vrijedi za rad, prigušenje jednog studenta ne gasi kartice drugom, nigdje se ne računa postotak doprinosa, dokazano testom.
+
+### COP-4.12 Pristupačnost izvan osnova (R-12)
+
+Faza: 4. Važnost: srednja. Izvor: audit rupa R-12.
+
+Opis: COP-4.7 ima aria-expanded i fokus, ali nema čitača zaslona na hrvatskom, kontrasta kartica ni smanjenog kretanja. Prije pilota radi se provjera s čitačem zaslona, kontrastom kartica i postavkom smanjenog kretanja.
+
+Vlasnik: izvođač Faze 4.
+
+Kriterij gotovosti: Kartica prolazi provjeru čitačem zaslona na hrvatskom, kontrast prolazi mjerenje, smanjeno kretanje gasi animacije kartice, nalazi zapisani.
+
+### COP-4.13 Offline i slaba mreža, pad workera ili IndexedDB (R-13)
+
+Faza: 4. Važnost: srednja. Izvor: audit rupa R-13.
+
+Opis: Faza 5 ima rad bez mreze za pakete, Faza 4 ne kaže ponašanje kad worker ili IndexedDB ne radi. Copilot se tada tiho gasi bez greške studentu i bez utjecaja na editor i spremanje.
+
+Vlasnik: izvođač Faze 4.
+
+Kriterij gotovosti: Test s ugašenim IndexedDB i test s padom workera: editor radi kao bez Copilota, student ne vidi grešku, spremanje nije dirano.
+
+### COP-4.14 GDPR i DPIA za lokalnu pohranu (R-19)
+
+Faza: 4. Važnost: srednja. Izvor: audit rupa R-19.
+
+Opis: Faza 5 spominje DPIA za server, a lokalni IndexedDB i sinkronizacija odabira nemaju pravnu osnovu ni rok brisanja. Radi se zapis obrade za lokalnu pohranu i brisanje odabira s brisanjem rada. Sinkronizacija odabira na poslužitelj i dalje je Danielova odluka iz dodatka ove faze i bez nje se ne gradi. Prije pilota.
+
+Vlasnik: izvođač Faze 4, zapis obrade pravno provjeren.
+
+Kriterij gotovosti: Zapis obrade postoji za lokalnu pohranu, brisanje rada briše odabir i prigušena pravila, test brisanja prolazi, sinkronizacija nije izgradena bez Danielove odluke.
+
+### COP-4.15 Izvoz i ispis smjernica (R-28)
+
+Faza: 4. Važnost: niska. Izvor: audit rupa R-28.
+
+Opis: Student ne može izvesti popis smjernica za konzultacije. Uvodi se kopiranje popisa smjernica u tekst, bez slanja mentoru iz aplikacije.
+
+Vlasnik: izvođač Faze 4.
+
+Kriterij gotovosti: Kopirani tekst sadrži vidljive smjernice bez bodova i bez prigušenih pravila, radi na mobitelu i desktopu.
+
+### COP-4.16 Tamna tema i veličina slova (R-29)
+
+Faza: 4. Važnost: niska. Izvor: audit rupa R-29.
+
+Opis: COP-4.7 ne spominje temu editora. Kartica prati temu editora, tamnu i svijetlu, i velicinu slova editora.
+
+Vlasnik: izvođač Faze 4.
+
+Kriterij gotovosti: Kartica u tamnoj i svijetloj temi i na većoj velicini slova ostaje čitljiva, kontrast iz COP-4.12 i dalje prolazi.

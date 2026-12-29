@@ -1,5 +1,7 @@
 # Ductura Copilot, Faza 1: detaljan plan izvedbe
 
+> **Zastarjele taksonomije vrsta radova u ovom dokumentu, 2026-12-29.** Dodatak s 5 vrijednosti (seminar, zavrsni, diplomski, doktorski, ostalo) i dodatak s 8 glavnih i skraćenim popisima podvrsta ne vrijede. Kanonska je 8 glavnih s 33 podvrste iz copilot-vrste-radova-hr-2026-12-28.md odjeljak 6, strojno taxonomy/vrste-radova.json.
+
 Datum: 2026-12-28
 Status: plan za izvedbu, ništa iz ovog dokumenta još nije napravljeno osim onoga što je navedeno u odjeljku 2
 Izvorni zadatak: Institution_front_web_chrome#3688
@@ -438,3 +440,47 @@ Usporedba s Antigravityjevim radom pokazala je rupu: vrsta rada bila je spomenut
 ## Dodatak 2026-12-28, sve vrste radova i sve discipline
 
 Vrsta rada nije samo seminar, završni, diplomski i doktorski. Taksonomija u 2 razine iz dokumenta VRSTE-RADOVA-HR.md: 8 glavnih vrsta, kratki_kolegijski (esej, osvrt, referat, recenzija), pravni_akt (podnesak, tužba, žalba), seminarski, zavrsni_studija (završni, diplomski, specijalistički stručni, specijalistički poslijediplomski, magistarski, doktorski), znanstveni_clanak, prakticni (praksa, laboratorij, projekt, poslovni plan, tehnički projekt), prikazni (prezentacija, poster, portfolio), ostalo. Specijalistički ima dvije podvrste i ne spaja se u jednu. Vrsta se ne pogađa za obvezna pravila. Sve discipline: 8 područja pokrivaju sve fakultete od prvog dana, dubinska polja idu u valovima po mapi 135 prefiksa, svako polje NN 3/2024 dobiva vlasnika i redoslijed, ne ostaje bez plana. Rupe i nove ideje su u RUPE-AUDIT.md, USPOREDBA-INTERNET.md i NOVE-IDEJE.md u istoj mapi.
+
+## Dodatak 2026-12-28, zadaci iz audita rupa, dio B
+
+Zadaci iz audita rupa od 2026-12-28, dio B, upisani 2026-12-28 uz Danielovo odobrenje. Izvor: copilot-rupe-audit-2026-12-28.md, rupe R-01, R-06, R-22 i R-31. Redoslijed zatvaranja iz audita: prije koda Faze 1 idu R-01, R-06 i R-22.
+
+### COP-1.13 Vrste radova izvan četiri (R-01)
+
+Faza: 1. Važnost: visoka. Izvor: audit rupa R-01.
+
+Opis: Dodatak o vrsti rada ima samo seminar, završni, diplomski, doktorski i ostalo. Nedostaju specijalistički rad, esej, podnesak, stručni izvještaj, projektni rad, prikaz slučaja, recenzija, prijevod s komentarom, umjetnički rad s obrazloženjem, laboratorijski izvještaj i grupni rad. Fakulteti zadaju upravo te oblike, a pravila za diplomski rad na eseju stvaraju lažne alarme. Popis vrsta uzima se iz Lekta paketa i pravilnika fakulteta, u skladu s taksonomijom od 8 glavnih vrsta iz dodatka ovog plana, i WorkTypeId se proširuje prije zaključavanja tipova u COP-1.5. Prije koda Faze 1.
+
+Vlasnik: izvođač Faze 1, popis vrsta potvrđuje Daniel.
+
+Kriterij gotovosti: WorkTypeId i shema iz COP-1.5 i COP-1.6 sadrže sve vrste s popisa, svaka vrsta ima izvor u Lekta paketu ili pravilniku, nepoznata vrsta i dalje znači general pravila bez nagađanja, validator i testovi prolaze.
+
+### COP-1.14 Engleski radovi na hrvatskim fakultetima (R-06)
+
+Faza: 1. Važnost: visoka. Izvor: audit rupa R-06.
+
+Opis: Planovi pretpostavljaju hrvatski tekst, stemove i whyHr. Studiji na engleskom i radovi na engleskom nisu spomenuti, a dio fakulteta prodaje studije na engleskom i tamo bi Copilot šutio ili griješio. Jezik rada ulazi kao dimenzija ugovora: languageId s vrijednostima hr i en. Engleski stemovi i pravila rade se tek u valu Faze 3, u Fazi 1 samo ugovor. Prije koda Faze 1.
+
+Vlasnik: izvođač Faze 1.
+
+Kriterij gotovosti: Ugovor tipova i shema nose languageId hr i en, ogledni paket prolazi validator s obje vrijednosti, a plan Faze 3 ima val za engleske stemove ili zapisan dug s vlasnikom.
+
+### COP-1.15 Sukob pravila fakulteta i Copilota, redoslijed prednosti (R-22)
+
+Faza: 1. Važnost: srednja. Izvor: audit rupa R-22.
+
+Opis: Faza 5 gasi pravilo po kolegiju, ali sukob krovnog pravila i pravilnika fakulteta u Fazama 1 do 4 nije riješen. U ugovor se upisuje redoslijed prednosti: zadatak, fakultet, polje, područje, general. Niže pravilo koje proturječi višem ne prikazuje se studentu. Prije koda Faze 1.
+
+Vlasnik: izvođač Faze 1, redoslijed potvrđuje Daniel.
+
+Kriterij gotovosti: Redoslijed prednosti zapisan je u ugovoru i dokumentaciji, test s proturječnim pravilima dviju razina pokazuje samo više pravilo, validator odbija paket bez razine prednosti.
+
+### COP-1.16 Održavanje mape 135 prefiksa (R-31)
+
+Faza: 1. Važnost: niska. Izvor: audit rupa R-31.
+
+Opis: Mapa prefiksa radi se jednom, a fakulteti se spajaju i mijenjaju naziv. Uvodi se godišnja provjera mape skriptom: usporedba s Lekta paketima i popisom ustanova, razlike se zapisuju kao zadaci, ne popravljaju tiho.
+
+Vlasnik: izvođač Faze 1, godišnji pregled ima imenovanog vlasnika u README-u mape.
+
+Kriterij gotovosti: Skripta jednom naredbom ispisuje nove, nestale i preimenovane prefikse, prvi godišnji pregled ima datum i vlasnika zapisanog u README-u mape.
