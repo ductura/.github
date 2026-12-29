@@ -79,3 +79,4 @@ Pružatelj i trošak AI razine 3 prije gradnje E31. Prag tihog znaka i proračun
 ## Izlaz 22.2.2027.
 
 Jedan zapis: verzije, test cijelog toka, Danielova provjera na telefonu, E01 do E34 rezultat po poslu, P0 popis, blokade s vlasnikom i rokom, odluka o probi na fakultetu. Bez jednog ukupnog postotka dovršenosti.
+
