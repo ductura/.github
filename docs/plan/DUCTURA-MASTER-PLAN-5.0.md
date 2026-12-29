@@ -30,6 +30,7 @@
 ## Prilozi
 
 - [Dio 1: 40 nužnih stavki i A01 do A10 do 15.1.2027.](MASTER-5-DIO-1-40-STAVKI.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+- [Dio 2: editor](MASTER-5-DIO-2-EDITOR.md) — izvršna razrada editora ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
 
 ---
 
