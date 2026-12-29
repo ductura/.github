@@ -1,7 +1,9 @@
 # Plan skripti i automatizacije za uštedu tokena
 
+> Pravilo od 29.12.2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima. Vanjski rokovi natječaja, konferencija i HZZ-a ostaju.
+
 Datum: 29.12.2026.
-Izvor: MASTER-5-OPERATIVNI-RED-ZADATAKA.md, 467 zadataka, 126 do 15.1.2027., 217 do 22.2.2027., 124 poslije.
+Izvor: MASTER-5-OPERATIVNI-RED-ZADATAKA.md, 467 zadataka, 126 u prvom valu, 217 u drugom valu, 124 poslije.
 
 Cilj: model ne radi mehanički posao. Skripta skuplja, broji, uspoređuje i provjerava. Model dobiva samo sažetak i sporne slučajeve.
 
@@ -79,8 +81,8 @@ Cilj: model ne radi mehanički posao. Skripta skuplja, broji, uspoređuje i prov
 
 ## Redoslijed gradnje
 
-1. Tjedan do 15.1.: red-parse, red-status, pr-stanje, ci-uzrok, staging-sha, dokaz-paket. Najveća ušteda odmah, operativni red i PR valovi.
-2. Do 22.2.: replay-vjernost, log-rupe, citatnice, referenca-dohvat, tablice-provjera, mobilno-snimke, pristupacnost.
+1. Tjedan u prvom valu: red-parse, red-status, pr-stanje, ci-uzrok, staging-sha, dokaz-paket. Najveća ušteda odmah, operativni red i PR valovi.
+2. Do drugi val: replay-vjernost, log-rupe, citatnice, referenca-dohvat, tablice-provjera, mobilno-snimke, pristupacnost.
 3. Poslije: tvrdnje-izvlacenje s jakim modelom samo za sporno, tokeni-izvjestaj, registar i mail sažeci.
 
 ## Mjerenje uštede
