@@ -101,3 +101,4 @@ Faze rada izvedene ili student bira, prije R05 do 27.1. Konačni vizualni prikaz
 ## Izlaz 22.2.2027.
 
 Jedan zapis: verzije i SHA kombinacija, test vjernosti i test cijelog toka rezultat, Danielova provjera na telefonu, R01 do R36 rezultat po poslu, P0 popis, blokade s vlasnikom i rokom, demonstracija Pokaži nastanak ovog odlomka prolaz ili pad, odluka o probi na fakultetu. Bez jednog ukupnog postotka dovršenosti i bez tvrdnje da je prag znaka izmjeren.
+
