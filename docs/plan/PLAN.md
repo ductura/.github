@@ -1219,6 +1219,14 @@ Za svaki ekran i svaku ulogu sve četiri faze G84 čine jedan nalog. Prije rada 
 
 Prije spajanja priloži parove snimki i rezultate za ista stanja, dimenzije i usporedive sintetičke podatke prema G84. Provjeri male i velike mobitele, uspravni i položeni tablet, računalo i prijelomne širine. Svako odstupanje mora biti riješeno ili izričito prihvaćeno uz razlog. Dok dokaz nedostaje, prijavi zapreku i ostavi PR otvoren. Nakon zelenog CI-ja, svih propisanih pregleda i ovlaštenog spajanja ponovi provjeru na stvarnom mainu. Zabilježi provjereni SHA i ishod. Kod odstupanja ponovno otvori isti zadatak.
 
+### G86 Jedna sesija objavljuje provjerene izmjene
+
+Za sve repozitorije, uloge i faze Ducture vrijedi isto pravilo. Na početku u zadatku ili opisu PR-a zabilježi odgovornu sesiju, granu i početni SHA. Samo ta sesija objavljuje izmjene na granu i vodi spajanje. Ostale sesije mogu paralelno pregledavati, testirati i pripremati odvojene zakrpe. Pri predaji zabilježi novog nositelja i zadnji SHA prije nastavka.
+
+1. Objedini zakrpe lokalno. Na objedinjenu verziju primijeni ciljane testove, provjere tipova i primjenjive integracijske i vizualne provjere iz G84 i G85. Ispravi nalaze prije objave. Zabilježi rezultate i sve što se moglo provjeriti samo u CI-ju.
+2. Neposredno prije objave provjeri vrh grane. Ako se promijenio, uskladi izmjene i ponovi pogođene provjere. Pošalji cijeli provjereni skup jednim pushom po grani. Pusti puni CI da završi bez međupusheva.
+3. Ako je potreban novi popravak, prikupi sve nalaze iz istog pokretanja, ispravi ih zajedno i ponovi lokalne provjere prije jedne objedinjene dopune. Za prolaznu grešku infrastrukture ponovi pogođeni posao na istom SHA-u bez praznog commita. Sačuvaj sve obvezne provjere i preglede. Spoji samo odobrenu i provjerenu reviziju te provjeri rezultat na mainu.
+
 ## 12.2. Studentska početna stranica
 
 Redoslijed važnosti:
