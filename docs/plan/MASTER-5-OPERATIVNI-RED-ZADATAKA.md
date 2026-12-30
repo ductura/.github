@@ -644,7 +644,7 @@ Izvor: MASTER-5-DIO-9-TVRTKA-HZZ-NOVAC.md (63 zadatka) i MASTER-5-DIO-10-SIGURNO
 
 Dana 30. prosinca 2026. na spojenom frontu prošli su [CI s E2E testovima](https://github.com/ductura/Aplication_front/actions/runs/52684609835/job/163046627915), [ci-ok](https://github.com/ductura/Aplication_front/actions/runs/52684609835/job/163047224766) i [CodeQL](https://github.com/ductura/Aplication_front/actions/runs/52684608339). Prethodni A01 evidentira se zasebno u [#358](https://github.com/ductura/.github/pull/358).
 
-Na svježoj lokalnoj bazi operater je kroz Chromium, simulator prijave, TOTP, virtualni WebAuthn ključ i BFF otvorio sintetičku ustanovu. SRV je vratio 201. Testni posrednik zadržao je odgovor 12,5 s. Od klika do 502 prošlo je 6247 ms, a platformni poslužitelj zatvorio je vezu nakon 10013 ms. Ponovno slanje istog obrasca vratilo je 409. Odabirom „Pokušaj ponovno” status je bio 200 uz isti zahtjev i isti ID ustanove na SRV-u.
+Na svježoj lokalnoj bazi operater je kroz Chromium, simulator prijave, TOTP, virtualni WebAuthn ključ i BFF otvorio sintetičku ustanovu. SRV je vratio 201. Testni posrednik bio je konfiguriran za odgodu odgovora od 12,5 s. Od klika do 502 prošlo je 6247 ms, a platformni poslužitelj zatvorio je vezu nakon 10013 ms. Ponovno slanje istog obrasca vratilo je 409. Odabirom „Pokušaj ponovno” status je bio 200 uz isti zahtjev i isti ID ustanove na SRV-u.
 
 Prije oporavka prikazan je jedan pokušaj, nakon osvježavanja dva i stanje „aktivna”. Provjerena je jedna ustanova s 13 računa. Operatorski API odbio je pristup bez WebAuthna. Ponovljeno imenovanje prvog administratora ostavilo je jednu važeću ulogu. Revizijski trag sadrži jedno otvaranje i jedno imenovanje.
 
