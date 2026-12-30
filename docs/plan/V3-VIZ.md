@@ -1,5 +1,7 @@
 # V3 vizualni paritet: plan
 
+Za usporedbu uzmi uzorak usklađen s aktualnim pravilima (§5–7). Ako starija snimka proturječi [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji), evidentiraj razliku i ispravi referencu prije usporedbe. Sačuvaj pragove i provjere u nastavku.
+
 Stanje 23. 11. 2026. Snimka Claude Doca (https://claude.ai/artifact/42ZpGSuVfoDsXX1jNRxBHG); ova datoteka je mjerodavna kopija u repou.
 
 ## Cilj i kriterij gotovosti
