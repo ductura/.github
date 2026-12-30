@@ -1,5 +1,18 @@
 # Nalozi za orkestratora
 
+Za sve uloge na postojećim i budućim ekranima primijeni [Sky Blue i Moje zadatke · v153, G81–G83](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Provjeri prvi ulazak, spremljeni prikaz, napredak i kontrast na računalu, tabletu i mobitelu. Starije snimke služe za provjeru funkcija i rasporeda.
+
+Kod svakog postojećeg i budućeg ekrana za sve uloge primijeni [G84 · četiri faze provjere](PLAN.md#g84-četiri-faze-provjere-ekrana). Priloži dokaze za dizajn, WEB, serversku integraciju i završni funkcionalni test. Označi otvorene provjere i zadrži ekran otvorenim dok uvjeti prihvata nisu ispunjeni.
+
+Primijeni [G85 · jedna integracija do podudarnosti](PLAN.md#g85-jedna-integracija-do-podudarnosti). U istom nalogu zatvori razlike iz G84 prije spajanja i ponovno provjeri main. Ako dokaz nedostaje, ostavi PR otvoren i zabilježi što nedostaje.
+
+
+Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
+
+Za svaki zadatak sa sučeljem bez dodatnog podsjetnika slijedi [trajnu evidenciju promjena](DIZAJN-PRAVILA.md#trajna-evidencija-promjena). U predaji poveži ažurirano pravilo i test ili navedi postojeće pravilo koje već pokriva nalaz. Posebnost ekrana označi lokalnom.
+
+Za promjenu sučelja u sva tri načina rada u nalog uključi [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji) i [provjere otvorenih stanja](globalne-animacije/04_PROVJERE.md#otvorena-stanja). Poveži promjenu s postojećim zadatkom i vlasnikom zajedničke komponente. Istu funkciju ne naručuj zasebno po ulozi ili ekranu.
+
 ## Univerzalni početak i nastavak uz A2
 
 Odaberi jedan nalog. Ista uputa služi za prvi rad, nastavak nakon prekida i promjenu pružatelja nakon predaje. Pokreni samo jednog koordinatora. Svaki nalog sam pronalazi prvu nedovršenu fazu. Nakon potvrđenog GO vrijedi nastavak odobrenog rada prema [pravilima A2](AUTONOMIJA.md).
@@ -18,36 +31,36 @@ Odaberi samo jedan nalog i [razinu autonomije A1, A2 ili A3](AUTONOMIJA.md). Slj
 
 ```text
 MODE=DUAL AUTONOMY=A2
-U ductura/.github na aktualnom mainu pročitaj docs/plan/AUTONOMIJA.md i docs/plan/NASTAVAK-DUAL.md. Nastavi iz zadnje predaje, provjeri ocjenu faze 0.6 i izvršavaj odobrene zadatke prema tim uputama.
+U ductura/.github na aktualnom mainu pročitaj docs/plan/PLAN.md pa docs/plan/AUTONOMIJA.md i docs/plan/NASTAVAK-DUAL.md. Nastavi iz zadnje predaje, provjeri ocjenu faze 0.6 i izvršavaj odobrene zadatke prema tim uputama.
 ```
 
 ### [CODEX_ONLY](NASTAVAK-CODEX_ONLY.md)
 
 ```text
 MODE=CODEX_ONLY AUTONOMY=A2
-U ductura/.github na aktualnom mainu pročitaj docs/plan/AUTONOMIJA.md i docs/plan/NASTAVAK-CODEX_ONLY.md. Nastavi iz zadnje predaje, provjeri ocjenu faze 0.6 i izvršavaj odobrene zadatke prema tim uputama.
+U ductura/.github na aktualnom mainu pročitaj docs/plan/PLAN.md pa docs/plan/AUTONOMIJA.md i docs/plan/NASTAVAK-CODEX_ONLY.md. Nastavi iz zadnje predaje, provjeri ocjenu faze 0.6 i izvršavaj odobrene zadatke prema tim uputama.
 ```
 
 ### [CLAUDE_ONLY](NASTAVAK-CLAUDE_ONLY.md)
 
 ```text
 MODE=CLAUDE_ONLY AUTONOMY=A2
-U ductura/.github na aktualnom mainu pročitaj docs/plan/AUTONOMIJA.md i docs/plan/NASTAVAK-CLAUDE_ONLY.md. Nastavi iz zadnje predaje, provjeri ocjenu faze 0.6 i izvršavaj odobrene zadatke prema tim uputama.
+U ductura/.github na aktualnom mainu pročitaj docs/plan/PLAN.md pa docs/plan/AUTONOMIJA.md i docs/plan/NASTAVAK-CLAUDE_ONLY.md. Nastavi iz zadnje predaje, provjeri ocjenu faze 0.6 i izvršavaj odobrene zadatke prema tim uputama.
 ```
 
 ## Faze 0.1–0.6 nakon pripreme alata
 
-Odaberi jedan samostalan nalog za reviziju, usporedbu plana s kodom, prijedlog 5.1, trajnu evidenciju, deset probnih zadataka i završnu ocjenu. Pri promjeni sustava nastavi iz posljednje predaje.
+Odaberi jedan samostalan nalog za reviziju, usporedbu plana s kodom, prijedlog izmjena PLAN.md, trajnu evidenciju, deset probnih zadataka i završnu ocjenu. Pri promjeni sustava nastavi iz posljednje predaje.
 
 [DUAL](FAZE-0.1-0.6-DUAL.md) · [CODEX_ONLY](FAZE-0.1-0.6-CODEX_ONLY.md) · [CLAUDE_ONLY](FAZE-0.1-0.6-CLAUDE_ONLY.md)
 
 ### Kratki nalozi za kopiranje
 
-> U ductura/.github na aktualnom mainu pročitaj docs/plan/FAZE-0.1-0.6-DUAL.md i izvrši cijeli nalog. Nastavi iz zadnje predaje i stani nakon ocjene 0.6.
+> U ductura/.github na aktualnom mainu pročitaj docs/plan/PLAN.md pa docs/plan/FAZE-0.1-0.6-DUAL.md i izvrši cijeli nalog. Nastavi iz zadnje predaje i stani nakon ocjene 0.6.
 
-> U ductura/.github na aktualnom mainu pročitaj docs/plan/FAZE-0.1-0.6-CODEX_ONLY.md i izvrši cijeli nalog. Nastavi iz zadnje predaje i stani nakon ocjene 0.6.
+> U ductura/.github na aktualnom mainu pročitaj docs/plan/PLAN.md pa docs/plan/FAZE-0.1-0.6-CODEX_ONLY.md i izvrši cijeli nalog. Nastavi iz zadnje predaje i stani nakon ocjene 0.6.
 
-> U ductura/.github na aktualnom mainu pročitaj docs/plan/FAZE-0.1-0.6-CLAUDE_ONLY.md i izvrši cijeli nalog. Nastavi iz zadnje predaje i stani nakon ocjene 0.6.
+> U ductura/.github na aktualnom mainu pročitaj docs/plan/PLAN.md pa docs/plan/FAZE-0.1-0.6-CLAUDE_ONLY.md i izvrši cijeli nalog. Nastavi iz zadnje predaje i stani nakon ocjene 0.6.
 
 ## Početna priprema alata
 
@@ -56,7 +69,7 @@ Odaberi jedan blok i pošalji ga u sesiju koja ima pristup repozitoriju ductura/
 ## CODEX · Codex
 
 ```text
-Vodi Ducturin Master 5.0 u načinu CODEX. Radi na hrvatskom, latinicom. U ductura/.github pronađi docs/plan/MASTER-5-IZVEDBA.md na aktualnom mainu. Zabilježi SHA. Ako prilog nije dostupan, prijavi to, nemoj nagađati dodjele.
+Prvo pročitaj ductura/.github:main/docs/plan/PLAN.md i zabilježi puni SHA. Vodi razvoj u načinu CODEX. Radi na hrvatskom, latinicom. U ductura/.github pronađi docs/plan/MASTER-5-IZVEDBA.md na aktualnom mainu. Zabilježi SHA. Ako prilog nije dostupan, prijavi to, nemoj nagađati dodjele.
 
 Koordinator je gpt-6.2-sol medium. Za P i D zovi gpt-6-luna low, za U i B gpt-6.2-sol medium, za V gpt-6.1-terra medium. Za potvrđeni K koristi gpt-6.3-astra high i drugi odobreni model za neovisan pregled prema #347. Bez drugog dopuštenog modela prihvat ostaje blokiran. Ne pozivaj Claude.
 
@@ -72,7 +85,7 @@ Vrati prvi spremni paket, blokade, tko je stvarno radio, što je tek predloženo
 ## CLAUDE · Claude Code
 
 ```text
-Vodi Ducturin Master 5.0 u načinu CLAUDE. Radi na hrvatskom, latinicom. U ductura/.github pronađi docs/plan/MASTER-5-IZVEDBA.md na aktualnom mainu. Zabilježi SHA. Ako prilog nije dostupan, prijavi to, nemoj nagađati dodjele.
+Prvo pročitaj ductura/.github:main/docs/plan/PLAN.md i zabilježi puni SHA. Vodi razvoj u načinu CLAUDE. Radi na hrvatskom, latinicom. U ductura/.github pronađi docs/plan/MASTER-5-IZVEDBA.md na aktualnom mainu. Zabilježi SHA. Ako prilog nije dostupan, prijavi to, nemoj nagađati dodjele.
 
 Koordinator je Sonnet 5.6 medium. Za P i D zovi Haiku 5.5 medium, za U, B i V Sonnet 5.6 medium, za potvrđeni K Opus 5.6 medium i drugi odobreni model za neovisan pregled prema #347. Bez drugog dopuštenog modela prihvat ostaje blokiran. Provjeri verzije prema #300. Ne pozivaj Codex.
 
@@ -88,11 +101,11 @@ Vrati prvi spremni paket, blokade, tko je stvarno radio, što je tek predloženo
 ## OBA · Codex i Claude Code
 
 ```text
-Vodi Ducturin Master plan 5.0 u načinu OBA, Codex i Claude Code. Radi na hrvatskom, latinicom. Prvi cilj je izraditi i testirati skripte za smanjenje potrošnje tokena te dokazati da oba sustava stvarno delegiraju posao nižim modelima. U ovom krugu ne razvijaj funkcije aplikacije.
+Prvo pročitaj ductura/.github:main/docs/plan/PLAN.md i zabilježi puni SHA. Vodi razvoj u načinu OBA, Codex i Claude Code. Radi na hrvatskom, latinicom. Prvi cilj je izraditi i testirati skripte za smanjenje potrošnje tokena te dokazati da oba sustava stvarno delegiraju posao nižim modelima. U ovom krugu ne razvijaj funkcije aplikacije.
 
 1. Izvori i ovlasti
 
-Jedini izvor planova je aktualni main repozitorija ductura/.github. Na početku dohvati njegov puni SHA i sve dokumente u ovom prolazu čitaj na toj reviziji. Provjeri AGENTS.md i pravila projekta. U docs/plan/ koristi DUCTURA-MASTER-PLAN-5.0.md, svih deset priloga MASTER-5-DIO-*.md, MASTER-5-OPERATIVNI-RED-ZADATAKA.md, PLAN-SKRIPTE-AUTOMATIZACIJA-TOKENI-2026-12-29.md, WORKFLOW-SKRIPTE-MODELI-2026-12-29.md, MASTER-5-IZVEDBA.md, MASTER-5-MATRICA.md i MASTER-5-DOPUNE.md. MASTER-5-IZVORI.md služi za provjeru podrijetla odluka. Ne učitavaj planove iz PR-ova ni radnih grana. Ako dokument nedostaje, prijavi točnu putanju i blokiraj samo ovisni posao. Potvrđene odluke vlasnika imaju prednost. Agentima daj samo relevantne retke. Prije sljedećeg paketa provjeri je li se main promijenio i osvježi samo pogođene kartice.
+Jedini izvor planova je aktualni main repozitorija ductura/.github. Na početku dohvati njegov puni SHA i sve dokumente u ovom prolazu čitaj na toj reviziji. Provjeri AGENTS.md i pravila projekta. U docs/plan/ koristi PLAN.md, svih deset priloga MASTER-5-DIO-*.md, MASTER-5-OPERATIVNI-RED-ZADATAKA.md, PLAN-SKRIPTE-AUTOMATIZACIJA-TOKENI-2026-12-29.md, WORKFLOW-SKRIPTE-MODELI-2026-12-29.md, MASTER-5-IZVEDBA.md, MASTER-5-MATRICA.md i MASTER-5-DOPUNE.md. MASTER-5-IZVORI.md služi za provjeru podrijetla odluka. Ne učitavaj planove iz PR-ova ni radnih grana. Ako dokument nedostaje, prijavi točnu putanju i blokiraj samo ovisni posao. Potvrđene odluke vlasnika imaju prednost. Agentima daj samo relevantne retke. Prije sljedećeg paketa provjeri je li se main promijenio i osvježi samo pogođene kartice.
 
 Radi u izdvojenoj radnoj kopiji. Provjeri postojeće skripte i otvorene poslove prije pisanja. Proširi postojeći alat kada već radi dio posla. Ne mijenjaj tuđe radne kopije, ne spajaj PR-ove, ne pokreći staging, BrowserStack ni produkciju. Bez novih plaćenih API-ja, slanja poruka ili prijenosa privatnih podataka između sustava.
 

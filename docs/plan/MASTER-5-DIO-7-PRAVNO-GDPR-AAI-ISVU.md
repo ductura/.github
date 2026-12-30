@@ -2,7 +2,7 @@
 
 > Pravilo od 29.12.2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima. Vanjski rokovi natječaja, konferencija i HZZ-a ostaju.
 
-Prilog Master planu 5.0, jedinom glavnom planu. Ne širi opseg i nije zaseban plan. Razrađuje točke 24 i 25 Master plana 5.0, prve kontrolne točke i druga kontrolna točka iz točke 31, odluke C16, C23 i D7 iz točke 37 te plan C16 i C23 od 29.12.2026.
+Prilog uz [PLAN.md](PLAN.md), razrada Mastera 5.0. Ne širi opseg i nije zaseban plan. Razrađuje točke 24 i 25 Master plana 5.0, prve kontrolne točke i druga kontrolna točka iz točke 31, odluke C16, C23 i D7 iz točke 37 te plan C16 i C23 od 29.12.2026.
 
 Temelj: dokumenti u mapi pravno (c16-c23-plan-2026-12-29, gdpr-dpia-nacrt, dokumentacija-za-fakultet, klasifikacija-eu-akt-o-ui-ju, napomena-provjera-plagijata-nije-visokorizicna, osnivanje-doo-odluke, eracun-od-2027) i istraživanja aai-isvu-istrazivanje-2026-12-24 i sigurnost-gdpr-istrazivanje-2026-12-24. Ovo nije pravni savjet. Konačne pravne zaključke daje odvjetnik, DPIA dovršava fakultet sa svojim službenikom za zaštitu podataka.
 

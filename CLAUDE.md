@@ -1,5 +1,7 @@
 # ductura/.github: pravila za AI agente
 
+Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
+
 Tanki adapter. Pravila rada su u [docs/pravila/CLAUDE.md](docs/pravila/CLAUDE.md) (kopija, ne uređuje se ovdje), red posla u [docs/plan/PLAN.md](docs/plan/PLAN.md), a nalog za sesije u oblaku u [docs/plan/OBLAK-NALOG.md](docs/plan/OBLAK-NALOG.md).
 
 ## Štednja (trajno pravilo)

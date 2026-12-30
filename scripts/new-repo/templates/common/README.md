@@ -1,6 +1,6 @@
 # %%name%%
 
-Repozitorij organizacije Ductura. Zajednički plan je u [planu migracije](https://github.com/ductura/.github/blob/main/docs/plan/PLAN-MIGRACIJE.md).
+Repozitorij organizacije Ductura. Zajednički plan je u [PLAN.md](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md).
 
 ## Pravila
 

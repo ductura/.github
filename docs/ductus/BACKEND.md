@@ -4,7 +4,7 @@ Verzija 0.3 · 3. 10. 2026. · Odgovorna osoba: Daniel Rišavi · Status: PRIJED
 
 Ovaj dokument zamjenjuje otvoreni D-08. Izvori: dokument "Pisač: Backend arhitektura i vizija vNext" (dalje vNext), tri istraživanja (hosting, potpisi i vrijeme, prijava i ovlasti), `ARCHITECTURE.md` v0.2, te dva neovisna pregleda (arhitektonsko-sigurnosni i provjera činjenica na primarnim izvorima). **Verzija 0.1 imala je pogrešku koja je mijenjala preporuku: Scaleway Managed PostgreSQL nema PITR ni na jednom tipu čvora** (provjereno u službenom repozitoriju dokumentacije `scaleway/docs-content`, commit od 2. 10. 2026.). Ova verzija to ispravlja i ugrađuje ostale nalaze pregleda (šest kritičnih, 19 važnih). Cijene su s datumom 3. 10. 2026.; gdje nešto nije potvrđeno s primarnog izvora, piše NEPROVJERENO.
 
-Ovaj indeks povezuje povijesne tehničke specifikacije. [Kanonski plan Ducture](../plan/PLAN-MIGRACIJE.md) vodi obveze, redoslijed i prihvat.
+Ovaj indeks povezuje povijesne tehničke specifikacije. [Kanonski plan Ducture](../plan/PLAN.md) vodi obveze, redoslijed i prihvat.
 
 ## 1. Sažetak odluke
 

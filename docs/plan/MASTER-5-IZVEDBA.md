@@ -8,7 +8,7 @@ Prijedlog za odluku vlasnika · 30. prosinca 2026. · Samo plan razvoja aplikaci
 
 ## Što vrijedi kad se planovi razilaze
 
-[PLAN.md](PLAN.md) određuje prijelaz nakon spajanja #336, dok [Master](DUCTURA-MASTER-PLAN-5.0.md) još nosi oznaku prijedloga. Za raspored koristiti Master 5.0, potvrđene odluke vlasnika i detaljne kriterije iz njegovih priloga. Starije planove čuvati za detalje. Kad je odluka proturječna, izdvojiti samo sporni kriterij za vlasnika. Ovaj prilog ne mijenja ovlasti ni status prihvata. Datumi u strateškim dokumentima označavaju kontrolne točke. Po #344 i #345 rad napreduje po ovisnostima. Vanjske uvjete, najraniji dopušteni početak i stvarne rokove zadržati.
+[PLAN.md](PLAN.md) određuje prioritete i redoslijed. Starije planove čuvati za detalje. Kad je odluka proturječna, izdvojiti samo sporni kriterij za vlasnika. Ovaj prilog ne mijenja ovlasti ni status prihvata. Datumi u strateškim dokumentima označavaju kontrolne točke. Po #344 i #345 rad napreduje po ovisnostima. Vanjske uvjete, najraniji dopušteni početak i stvarne rokove zadržati.
 
 Osnova su spojeni planski dokumenti i povezane odluke u ductura/.github između 17. i 30. prosinca prema vremenu Zagreba, do snimke 895ce0ba. U užem razdoblju 29. i 30. prosinca to su #332, #334, #336, #337, #338, #340, #342, #343, #344, #345 i #349. Otvoreni prijedlozi, implementacije, promjene ovisnosti i CI popravci nisu izvor novih odluka. Ovo je pregled planova. Za tvrdnju o ponašanju aplikacije treba zaseban dokaz.
 

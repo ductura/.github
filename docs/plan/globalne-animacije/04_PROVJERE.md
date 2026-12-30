@@ -1,5 +1,7 @@
 # Provjere na stvarnom sučelju
 
+Za sve uloge na postojećim i budućim ekranima primijeni [Sky Blue i Moje zadatke · v153, G81–G83](../DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Provjeri prvi ulazak, spremljeni prikaz, napredak i kontrast na računalu, tabletu i mobitelu. Starije snimke služe za provjeru funkcija i rasporeda.
+
 Ovo su scenariji za buduću provedbu. Za svaki primjenjiv scenarij priloži stvarni rezultat na testiranom SHA. Nedostupnu provjeru označi **NEPROVJERENO** i navedi razlog. Kod nepostojeće kontrole navedi zašto se scenarij ne primjenjuje. Ne dodaj funkciju samo kako bi se mogao snimiti efekt.
 
 ## Uvjeti usporedbe
@@ -92,3 +94,18 @@ Postojeći `pnpm --filter @ductura/app run reference:report` pokreni uz propisan
 ## Dokaz u postojećem IZVJEŠTAJU
 
 Zabilježi poveznicu na vizualni ugovor, repo, granu, puni base i testirani HEAD, način posluživanja, naredbe, rezultate i matricu uređaja. Priloži usporedbu referenca / prije / poslije, snimku redovnog i smanjenog načina, odstupanja po regijama i neizvedene provjere. Navedi koji su retci iz karte provjereni uživo, koje pokriva samo test zajedničke komponente i koji su ostali bez dokaza. Za preostalu razliku napiši jedan sljedeći korak i nositelja. Ne pretvaraj ovu tablicu u novi statusni registar.
+
+## Otvorena stanja
+
+Dopuna G03, G06 i M07 za [zajedničke obrasce](../DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). U WEB-u iste provjere pokreni na zajedničkoj komponenti i na stvarnoj ruti za svaku primjenjivu ulogu. Uz postojeće širine uključi 390, 768, 1024 i 1440 CSS px te neposredno ispod i iznad prijeloma. Na 320 px provjeri najdulji naziv i otvorenu tipkovnicu. Zabilježi temu, širinu, način unosa, SHA i ishod. Odvoji simulaciju od fizičkog uređaja.
+
+| Provjera | Radnja i očekivani rezultat |
+|---|---|
+| G03a | Upiši upit, prijeđi preko opcije pa izađi. Izbor i pohrana ostaju isti. Potvrdi dodirom i tipkovnicom. Broj, filtrirani sadržaj i oznaka odabira odgovaraju. Čišćenje filtara čuva poredak. |
+| G03b | Promijeni svaki dostupni raspored, sažmi skupine i rotiraj tablet. Brojke ostaju poravnane. Nema rezanja naziva, izlaska iz zaslona ni pokrivanja donje radnje. |
+| G06a | U obje teme izmjeri kontrast početne i završne radnje na stvarnoj podlozi. U Mojim recenzijama zasebno provjeri „Predaj mentoru na pregled” i „Da, pošalji”. Otvaranje i odustajanje ne šalju zahtjev za predaju. |
+| G06b | U izborniku „Više” otvori potvrdu odbacivanja skice. Tab i Shift+Tab ostaju u modalnoj potvrdi. Escape zadržava skicu i vraća fokus. Ponovi uz neuspjelo spremanje odgovora. |
+| M07a | Iz proširenog rada vrati se na odabrani odlomak. Provjeri običnu rečenicu „Odlomak 2 dobro objašnjava primjer.” u općem komentaru. Cijeli tekst mora ostati vidljiv. |
+| M07b | U testnom okruženju ukloni obrađeni zapis iz trenutačnog filtra nakon uspješne predaje. Povratak čuva upit i popis. Sljedeća recenzija ne smije se sama otvoriti. |
+
+Za izgled priloži snimku otvorenog stanja. Za fokus, spremanje i povratak priloži rezultat testa. Nepokriven slučaj ostaje otvoren. Provjere na oglednim podacima ne potvrđuju spremanje na poslužitelju.

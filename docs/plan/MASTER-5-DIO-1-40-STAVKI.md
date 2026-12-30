@@ -1,6 +1,6 @@
 # Master 5, dio 1: 40 nužnih stavki i A01 do A10 do 15.1.2027.
 
-Temelj: Master plan 5.0, jedini glavni plan, spojen u ductura/.github PR #336. Rekonstrukcija 40 stavki odobrena je 29.12.2026. kao novi službeni popis, stari popis od 24.11.2026. ne vrijedi. Ovaj dokument ne širi opseg, razrađuje izvedbu do tehničke kontrolne točke.
+Temelj: [PLAN.md](PLAN.md), u koji je uključen Master 5.0, spojen u ductura/.github PR #336. Rekonstrukcija 40 stavki odobrena je 29.12.2026. kao novi službeni popis, stari popis od 24.11.2026. ne vrijedi. Ovaj dokument ne širi opseg, razrađuje izvedbu do tehničke kontrolne točke.
 
 Kriterij prolaza u petak 15.1.2027.: aktualan ci-ok na zamrznutoj kombinaciji, V1 i V2 formalno zatvoreni, A01 do A10 deset od deset na stvarnom stogu, 40 od 40 stavki potvrđenih, nula poznatih P0 u nužnom toku, predaja, mentorstvo i oporavak potvrđeni, preostale blokade zapisane. Ako kriterij ne prođe, zapisuje se točno što ne prolazi. Rok se ne pomiče tiho i opseg se ne smanjuje bez Danielove odluke.
 

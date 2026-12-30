@@ -1,10 +1,12 @@
 # Autonomni razvoj Ducture · MODE=CODEX_ONLY
 
+Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
+
 Preuzmi vođenje odobrenog razvoja cijele Ducture nakon faze 0.6. Radi na hrvatskom, latinicom. Za ovaj nalog vrijedi samo MODE=CODEX_ONLY. Pročitaj [pravila A1–A3](AUTONOMIJA.md) s iste revizije i primijeni AUTONOMY iz korisnikove poruke. Ako ih ne možeš pročitati, ne spajaj promjene.
 
 ## 1. Učitaj samo potrebno stanje
 
-Dohvati aktualni main repozitorija ductura/.github. Zapiši puni SHA i s te revizije čitaj dokumente u docs/plan/. Provjeri primjenjiva pravila u AGENTS.md, CLAUDE.md, docs/pravila/ i ciljnim repozitorijima. Za raspored koristi DUCTURA-MASTER-PLAN-5.0.md, njegovih deset priloga, MASTER-5-OPERATIVNI-RED-ZADATAKA.md, MASTER-5-IZVEDBA.md, MASTER-5-MATRICA.md, MASTER-5-DOPUNE.md i WORKFLOW-SKRIPTE-MODELI-2026-12-29.md. Na DUCTURA-MASTER-PLAN-5.1.md prijeđi tek kad je vlasnik prihvatio tu verziju. Ne uvodi konkurentski red.
+Dohvati aktualni main repozitorija ductura/.github. Zapiši puni SHA i s te revizije čitaj dokumente u docs/plan/. Provjeri primjenjiva pravila u AGENTS.md, CLAUDE.md, docs/pravila/ i ciljnim repozitorijima. Za raspored koristi PLAN.md, njegovih deset priloga, MASTER-5-OPERATIVNI-RED-ZADATAKA.md, MASTER-5-IZVEDBA.md, MASTER-5-MATRICA.md, MASTER-5-DOPUNE.md i WORKFLOW-SKRIPTE-MODELI-2026-12-29.md. Novu verziju PLAN.md primijeni tek nakon vlasnikova odobrenja i spajanja u main. Ne uvodi konkurentski red.
 
 Pronađi zadnju predaju, DUCTURA-AUTONOMOUS-READINESS.md, rezultate faza 0.1–0.6 i mjerodavnu privatnu evidenciju. Odsutnost privatnih podataka na GitHubu ne znači da posao nije izvršen. Provjeri rezervacije, postojeće grane, otvorene PR-ove, CI, koordinaciju i promjene SHA od zadnjeg rada. Ne ponavljaj valjano dovršene zadatke.
 
