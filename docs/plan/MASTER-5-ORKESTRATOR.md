@@ -1,5 +1,15 @@
 # Nalozi za orkestratora
 
+## Univerzalni početak i nastavak uz A2
+
+Odaberi jedan nalog. Ista uputa služi za prvi rad, nastavak nakon prekida i promjenu pružatelja nakon predaje. Pokreni samo jednog koordinatora. Svaki nalog sam pronalazi prvu nedovršenu fazu. Nakon potvrđenog GO vrijedi nastavak odobrenog rada prema [pravilima A2](AUTONOMIJA.md).
+
+| Način | Kratki nalog za kopiranje |
+|---|---|
+| [Codex i Claude Code](A2-DUAL.md) | `Izvrši ductura/.github:main/docs/plan/A2-DUAL.md` |
+| [Samo Codex](A2-CODEX_ONLY.md) | `Izvrši ductura/.github:main/docs/plan/A2-CODEX_ONLY.md` |
+| [Samo Claude Code](A2-CLAUDE_ONLY.md) | `Izvrši ductura/.github:main/docs/plan/A2-CLAUDE_ONLY.md` |
+
 ## Nastavak nakon faze 0.6
 
 Odaberi samo jedan nalog i [razinu autonomije A1, A2 ili A3](AUTONOMIJA.md). Sljedeći primjeri koriste A2. Razinu možeš promijeniti u nalogu. A2 dopušta spajanje samo unaprijed odobrenih niskorizičnih promjena nakon svih provjera. Bez takvog odobrenja posao ostaje u nacrtu.
