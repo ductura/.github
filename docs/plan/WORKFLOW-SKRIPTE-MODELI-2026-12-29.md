@@ -2,14 +2,14 @@
 
 > Pravilo: zadaci nemaju datumske rokove. Radi se po redoslijedu, prioritetu, ovisnostima i valovima. Vanjski rokovi natječaja, konferencija, HZZ-a i dogovorenih kontakata ostaju vanjski rokovi i ne ulaze u ovaj red kao obećanje završetka.
 
-Izvori: Master plan 5.0, operativni red od 467 zadataka, plan skripti od 25 skripti i analiza workflowa. Operativni red ima 126 zadataka u valu 1, 217 u valu 2 i 124 u valu 3. Ovaj dokument ne mijenja opseg proizvoda. On određuje kako se svaki zadatak priprema, gradi, provjerava i zatvara uz što manje tokena i bez gubitka kvalitete.
+Izvori: Master plan 5.0, operativni red od 467 zadataka, plan skripti od 27 skripti i analiza workflowa. Operativni red ima 126 zadataka u valu 1, 217 u valu 2 i 124 u valu 3. Ovaj dokument ne mijenja opseg proizvoda. On određuje kako se svaki zadatak priprema, gradi, provjerava i zatvara uz što manje tokena i bez gubitka kvalitete.
 
 ## 1. Glavno pravilo
 
 1. Skripta prvo. Sve što se može brojati, uspoređivati, raščlanjivati, dohvaćati po pravilu ili provjeravati testom radi skripta, ne model.
 2. Jeftin model drugo. Haiku low čisti, razvrstava i sažima izlaz skripte kad oblik nije potpuno deterministički.
 3. Graditelj treće. Sonnet ili Sol gradi jedan jasno omeđen zadatak, jedan PR.
-4. Jak model zadnje. Opus ili Astra planira nejasno, recenzija kritično i rješava zaglavljeno. Fable samo kad Opus zapne na dugom teškom zadatku.
+4. Jak model zadnje. Opus ili Astra planira nejasno, pregledava kritične promjene i rješava zaglavljeno. Fable samo kad Opus zapne na dugom teškom zadatku.
 5. Daniel odlučuje o slanju, trošenju, potpisivanju, produkciji, tajnama, cijenama i pravnim obvezama. Skripta i model to ne rade sami.
 
 Cilj mjerenja: model vidi najviše 10 posto stavki koje skripta obradi. Ostalo prolazi deterministički ili pada s jasnim razlogom i dokazom.
@@ -32,7 +32,7 @@ Pravilo promjene:
 - Model se mijenja kad s punim kontekstom i dovoljnim effortom i dalje daje pogrešan zaključak.
 - Effort se spušta ili model pojeftinjuje kad je zadatak jasan, malen i provjerljiv testom.
 - Max effort nije zadani način rada. Koristi se rijetko, uz zapis zašto xhigh nije dovoljan.
-- Isti model ne recenzija vlastiti kritični PR. Graditelj Sonnet ili Sol, recenzent Opus ili Astra. Graditelj Opus, recenzent Astra, i obrnuto.
+- Isti model ne recenzira vlastiti kritični PR. Graditelj Sonnet ili Sol, recenzent Opus ili Astra. Graditelj Opus, recenzent Astra, i obrnuto.
 
 ## 3. Životni ciklus zadatka
 
@@ -154,6 +154,10 @@ Pravila fakulteta primjenjuju se automatski, bez predloška koji student bira, i
 
 ## 6. Redoslijed gradnje skripti
 
+Prije gradnje provjeriti postojeće alate i snimiti početnu potrošnju na istom sintetičkom uzorku. Uvesti minimalno mjerenje od prvog koraka. Usporediti isti posao s karticom i bez nje, uključujući potrošnju koordinatora i svih podagenata. Potpuni izvještaj dolazi u drugom koraku. Staging se za razvoj alata zamjenjuje lokalnim primjerom ulaza bez pristupa servisu.
+
+Prije raspodjele provjeriti stvarno delegiranje. Svaki uključeni sustav mora vratiti zaseban ID izvršenja, traženi i potvrđeni model iz metapodataka sustava te rezultat kratkog zadatka s poznatim odgovorom. Izjava modela nije potvrda. Ako nedostaje identitet izvršitelja, označiti NEPOTVRĐENO. Bez tihog prebacivanja na jači model. Ako potrošnja nije dostupna, zapisati NEIZMJERENO.
+
 1. Prvo `red-parse.py`, `red-status.py`, `pr-stanje.mjs`, `ci-uzrok.mjs`, `staging-sha.mjs`, `dokaz-paket.py`. Najveća ušteda je vođenje 467 zadataka, PR valovi i CI logovi.
 2. Zatim `tokeni-izvjestaj.py`, da se ušteda mjeri, a ne tvrdi.
 3. Zatim `replay-vjernost.py`, `log-rupe.py`, `mobilno-snimke.mjs`, `pristupacnost.mjs`.
@@ -214,7 +218,7 @@ Ne piši novi plan proizvoda. Ne dodaj funkcije. Ne mijenjaj prioritete valova b
 
 1. Koji zadaci iz vala 1 zapravo blokiraju ostale, a koji su u valu 1 bez potrebe?
 2. Koje ovisnosti u operativnom redu nedostaju ili su krive, posebno server prije klijenta, ugovor, evidencija i ovlasti?
-3. Koje skripte treba graditi prije ostalih i koje od 25 skripti ne vrijede gradnje?
+3. Koje skripte treba graditi prije ostalih i koje od 27 skripti ne vrijede gradnje?
 4. Gdje model i dalje čita previše, a skripta ili kartica konteksta može to ukloniti?
 5. Koji zadaci su preveliki za jedan PR i kako ih točno suziti?
 6. Koji model i effort je pogrešno dodijeljen, preskup ili preslab za rizik zadatka?

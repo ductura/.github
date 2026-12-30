@@ -31,6 +31,16 @@
 
 - [Dio 1: 40 nužnih stavki i A01 do A10 do 15.1.2027.](MASTER-5-DIO-1-40-STAVKI.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
 - [Dio 2: editor](MASTER-5-DIO-2-EDITOR.md) — izvršna razrada editora ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+- [Dio 3: Replay i evidencija](MASTER-5-DIO-3-REPLAY-EVIDENCIJA.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+- [Dio 4: citiranje i Lekta](MASTER-5-DIO-4-CITIRANJE-LEKTA.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+- [Dio 5: mentorstvo i ocjenjivanje](MASTER-5-DIO-5-MENTORSTVO-OCJENJIVANJE.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+- [Dio 6: mobilno i pristupačnost](MASTER-5-DIO-6-MOBILNO-PRISTUPACNOST.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+- [Dio 7: pravno, GDPR, AAI, ISVU](MASTER-5-DIO-7-PRAVNO-GDPR-AAI-ISVU.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+- [Dio 8: pilot i prodaja fakultetima](MASTER-5-DIO-8-PILOT-PRODAJA.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+- [Dio 9: tvrtka, HZZ i novac](MASTER-5-DIO-9-TVRTKA-HZZ-NOVAC.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+- [Dio 10: sigurnost i pouzdanost](MASTER-5-DIO-10-SIGURNOST-POUZDANOST.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+- [Programski jezici za Ducturu](PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md) — prilog Master planu 5.0. Odluka integracije: TypeScript ostaje glavni, Bun za skripte i testove, Python za podatke, Rust samo za izmjereni vrući modul, Blood samo alat sa strane, ne u produkciju.
+- [Test svih programskih jezika, Blood i Rattle](TEST-BLOOD-RATTLE-2026-12-29.md) — prilog Master planu 5.0, izmjereni test na istim zadacima, Blood najbrži ali pre-alpha, Rattle nije pokrenut.
 
 ---
 
