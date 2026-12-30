@@ -122,6 +122,18 @@ Dana 30. prosinca 2026. provjereni su oporavak nakon odbijanja i sinkronizacija 
 | SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
 | Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
 
+### M5-08 · A06 nakon ponovnog pokretanja SRV-a
+
+Dana 30. prosinca 2026. lokalni test VS-1 zaustavio je SRV signalom SIGTERM, provjerio nedostupnost i pokrenuo isti program. PID se promijenio s 55639 na 57625. Student se ponovno prijavio preko Preloadera u novom kontekstu Chromiuma bez lokalnog dnevnika. Identifikator dokumenta, revizija 1, tekst i neovisno izračunani SHA-256 primljenih bajtova ostali su jednaki. Lokalni test zatvorio je uvodni vodič i koristio dulja čekanja. Sve izvorne provjere ostale su uključene.
+
+Na istoj trojci [Sistem 52678452855](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52678452855) potvrđuje zaseban prolaz s promjenom PID-a s 5402 na 7565 i četiri jednake vrijednosti za reviziju 19. U [artefaktu sistem-1](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52678452855/artifacts/18211286391) prošlo je svih 13 tvrdnji VS-1 i pet scenarija. Izvorni `vs-run.json` ima SHA-256 `51e9c021f90f75b8d2ded2ff61d685ccc26a02f86d3bb613324be2768b22e461`. Zapis u WEB-u iz #3850 prethodi izmjeni SRV-a #2189 i ostaje neizmijenjen.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
 ## Sažetak po valu
 
 - u prvom valu: 46 zadataka
