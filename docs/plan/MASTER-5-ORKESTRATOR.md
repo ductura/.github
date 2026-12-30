@@ -1,11 +1,11 @@
 # Tri naloga za orkestratora
 
-Odaberi jedan blok i pošalji ga u sesiju koja ima pristup ovoj grani. Svaki je samostalan. Prva dva naloga služe planiranju. Nalog OBA obuhvaća izradu i provjeru alata. Tekst ne instalira modele i ne otvara vezu između računa.
+Odaberi jedan blok i pošalji ga u sesiju koja ima pristup repozitoriju ductura/.github. Svaki je samostalan. Prva dva naloga služe planiranju. Nalog OBA obuhvaća izradu i provjeru alata. Tekst ne instalira modele i ne otvara vezu između računa.
 
 ## CODEX · Codex
 
 ```text
-Vodi Ducturin Master 5.0 u načinu CODEX. Radi na hrvatskom, latinicom. U ductura/.github pronađi docs/plan/MASTER-5-IZVEDBA.md na grani docs/master-5-tri-nacina-20261230 ili na mainu ako je sadržaj već spojen. Zabilježi SHA. Ako prilog nije dostupan, prijavi to, nemoj nagađati dodjele.
+Vodi Ducturin Master 5.0 u načinu CODEX. Radi na hrvatskom, latinicom. U ductura/.github pronađi docs/plan/MASTER-5-IZVEDBA.md na aktualnom mainu. Zabilježi SHA. Ako prilog nije dostupan, prijavi to, nemoj nagađati dodjele.
 
 Koordinator je gpt-6.2-sol medium. Za P i D zovi gpt-6-luna low, za U i B gpt-6.2-sol medium, za V gpt-6.1-terra medium. Za potvrđeni K koristi gpt-6.3-astra high i drugi odobreni model za neovisan pregled prema #347. Bez drugog dopuštenog modela prihvat ostaje blokiran. Ne pozivaj Claude.
 
@@ -21,7 +21,7 @@ Vrati prvi spremni paket, blokade, tko je stvarno radio, što je tek predloženo
 ## CLAUDE · Claude Code
 
 ```text
-Vodi Ducturin Master 5.0 u načinu CLAUDE. Radi na hrvatskom, latinicom. U ductura/.github pronađi docs/plan/MASTER-5-IZVEDBA.md na grani docs/master-5-tri-nacina-20261230 ili na mainu ako je sadržaj već spojen. Zabilježi SHA. Ako prilog nije dostupan, prijavi to, nemoj nagađati dodjele.
+Vodi Ducturin Master 5.0 u načinu CLAUDE. Radi na hrvatskom, latinicom. U ductura/.github pronađi docs/plan/MASTER-5-IZVEDBA.md na aktualnom mainu. Zabilježi SHA. Ako prilog nije dostupan, prijavi to, nemoj nagađati dodjele.
 
 Koordinator je Sonnet medium. Za P i D zovi Haiku low, za U, B i V Sonnet medium, za potvrđeni K Opus high i drugi odobreni model za neovisan pregled prema #347. Bez drugog dopuštenog modela prihvat ostaje blokiran. Provjeri verzije prema #300. Ne pozivaj Codex.
 
@@ -41,7 +41,7 @@ Vodi Ducturin Master plan 5.0 u načinu OBA, Codex i Claude Code. Radi na hrvats
 
 1. Izvori i ovlasti
 
-U ductura/.github provjeri aktualni main, AGENTS.md i pravila projekta. Koristi docs/plan/DUCTURA-MASTER-PLAN-5.0.md, dijelove 1–10 usklađene kroz #339 i #340, MASTER-5-OPERATIVNI-RED-ZADATAKA.md, PLAN-SKRIPTE-AUTOMATIZACIJA-TOKENI-2026-12-29.md i WORKFLOW-SKRIPTE-MODELI-2026-12-29.md iz #347. Iz #351 uzmi MASTER-5-IZVEDBA.md, MASTER-5-MATRICA.md i MASTER-5-DOPUNE.md. Dok je #351 nacrt, čitaj ih na grani docs/master-5-tri-nacina-20261230 kao prijedlog. Zabilježi SHA izvora. Za sukob s potvrđenim odlukama primijeni potvrđene odluke. Nemoj učitavati cijele dokumente u svaki razgovor.
+Jedini izvor planova je aktualni main repozitorija ductura/.github. Na početku dohvati njegov puni SHA i sve dokumente u ovom prolazu čitaj na toj reviziji. Provjeri AGENTS.md i pravila projekta. U docs/plan/ koristi DUCTURA-MASTER-PLAN-5.0.md, svih deset priloga MASTER-5-DIO-*.md, MASTER-5-OPERATIVNI-RED-ZADATAKA.md, PLAN-SKRIPTE-AUTOMATIZACIJA-TOKENI-2026-12-29.md, WORKFLOW-SKRIPTE-MODELI-2026-12-29.md, MASTER-5-IZVEDBA.md, MASTER-5-MATRICA.md i MASTER-5-DOPUNE.md. MASTER-5-IZVORI.md služi za provjeru podrijetla odluka. Ne učitavaj planove iz PR-ova ni radnih grana. Ako dokument nedostaje, prijavi točnu putanju i blokiraj samo ovisni posao. Potvrđene odluke vlasnika imaju prednost. Agentima daj samo relevantne retke. Prije sljedećeg paketa provjeri je li se main promijenio i osvježi samo pogođene kartice.
 
 Radi u izdvojenoj radnoj kopiji. Provjeri postojeće skripte i otvorene poslove prije pisanja. Proširi postojeći alat kada već radi dio posla. Ne mijenjaj tuđe radne kopije, ne spajaj PR-ove, ne pokreći staging, BrowserStack ni produkciju. Bez novih plaćenih API-ja, slanja poruka ili prijenosa privatnih podataka između sustava.
 
@@ -69,7 +69,7 @@ Svaki alat mora imati dokumentiran ulaz i izlaz, test uspjeha i pogreške, primj
 
 5. Obvezne provjere
 
-Za snimku iz #351 očekuj 467 jedinstvenih zadataka i izvorne valove 126/217/124. Razlikuj Replay 3-R01 od poslovnog 9-R01 i nalaza COP/R-01. Testiraj raspone, nepoznati ID, cikluse E10/E31 i 7-P13/8-P14, sedam izravnih ovisnosti o kasnijem valu i devet pogođenih završetaka. Jasno odvoji izvorni red od prijedloga ispravka. Ako se izvor promijenio, prikaži razliku i nemoj prisilno vraćati stare brojeve.
+Za početnu snimku plana očekuj 467 jedinstvenih zadataka i izvorne valove 126/217/124. Razlikuj Replay 3-R01 od poslovnog 9-R01 i nalaza COP/R-01. Testiraj raspone, nepoznati ID, cikluse E10/E31 i 7-P13/8-P14, sedam izravnih ovisnosti o kasnijem valu i devet pogođenih završetaka. Jasno odvoji izvorni red od prijedloga ispravka. Ako se izvor promijenio, prikaži razliku i nemoj prisilno vraćati stare brojeve.
 
 Spojen PR bez dokaza ostaje nepotvrđen. Promjena SHA poništava vezani dokaz. Provjeri zastarjelu predmemoriju, sukob putanja, dvostruku rezervaciju, nedostupan CI log i nedostupnu potrošnju. Isti nepromijenjeni ulaz pri ponovljenoj provjeri mora proizvesti nula novih modelskih poziva.
 
