@@ -668,6 +668,24 @@ Dana 30. prosinca 2026. provjereni su oporavak nakon odbijanja i sinkronizacija 
 | SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
 | Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
 
+### M5-14 · Novi tekstni radovi V5 i očuvanje V4
+
+Dana 30. prosinca 2026. provjeren je kandidat [WEB #3862](https://github.com/ductura/Institution_front_web_chrome/pull/3862) na osnovi `620c0ce02f6de1ddab92163f2e543450b732e9dd`. Dok se PR ne spoji i provjera ne ponovi na spojenom kodu, M5-14 ostaje otvoren.
+
+Pri lokalnoj izgradnji WEB-a posljednja promjena bila je ažuriranje SHA-a SRV-a u sistemskim testovima. SRV [#2192](https://github.com/ductura/Institution_server/pull/2192) promijenio je samo test prijave. Izvršni kod obiju aplikacija ostao je jednak.
+
+U lokalnom Chromiumu student je kliknuo „Započni rad”. Zahtjev `evidence/open` s `start: true` i `maxWorkSchemaVersion: 5` stvorio je V5 u reviziji 0. Dohvat pravila vratio je isti ID rada. Spremanje je potvrdilo reviziju 1 u formatu `ductus-edit-steps-v5`. Nakon ponovnog učitavanja dodani se tekst pojavio jednom.
+
+Ponovno otvaranje triju V4 radova uz podršku za V5 zadržalo je njihove verzije i otiske. Jedan je ostao u reviziji 0, a dva u reviziji 1. U lokalnoj bazi otisci dvaju potonjih radova, četiriju revizija, dviju potvrda spremanja, predaje i njezine potvrde ostali su jednaki. Studentski dohvat vratio je istu potvrđenu predaju.
+
+Za „Nastavi pisati u Ducturi” iz Lekte test sučelja provjerava redoslijed otvaranja, dohvata pravila i uvoza. Gubitak odgovora pri otvaranju zaustavlja uvoz. Ova provjera koristi simulirane odgovore.
+
+| Repozitorij | Provjereni SHA |
+|---|---|
+| [WEB #3862](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52803675448) | `1fc6e9627b3bf5e1b0e5c69cab5bcc3c7170ea45` |
+| SRV main | `4d4f87a62c8e0ed2fbdc41bb33d92a544897fb0c` |
+| Preloader main | `eeb56e6d8d2eb68875cb0a6df42172c8bad2ccbc` |
+
 ### M5-08 · A06 nakon ponovnog pokretanja SRV-a
 
 Dana 30. prosinca 2026. lokalni test VS-1 zaustavio je SRV signalom SIGTERM, provjerio nedostupnost i pokrenuo isti program. PID se promijenio s 55639 na 57625. Student se ponovno prijavio preko Preloadera u novom kontekstu Chromiuma bez lokalnog dnevnika. Identifikator dokumenta, revizija 1, tekst i neovisno izračunani SHA-256 primljenih bajtova ostali su jednaki. Lokalni test zatvorio je uvodni vodič i koristio dulja čekanja. Sve izvorne provjere ostale su uključene.
