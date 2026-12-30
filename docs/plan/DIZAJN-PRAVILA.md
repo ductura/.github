@@ -216,3 +216,15 @@ Ovaj odjeljak vrijedi za postojeće i buduće ekrane. Pri svakoj doradi ili preg
 | 30. 12. 2026. | Aktivna glavna radnja ostaje čitljiva nakon promjene tipa gumba. | Svi višekoračni obrasci u obje teme | G06a | Uočeno na studentskim recenzijama v150. Potvrditi po komponenti u WEB-u. |
 | 30. 12. 2026. | Potvrda gubitka skice zadržava fokus i vraća ga na okidač. | Svi obrasci sa skicom | G06b | Uočeno na studentskim recenzijama v150. Potvrditi u WEB-u. |
 | 30. 12. 2026. | Očuvaj sadržaj i identitet zapisa pri povratku. | Čitanje rada i popisi kojima se mijenja sastav | M07a, M07b | Provjeriti primjenjive rute WEB-a. |
+
+### G84 · Provjera od prototipa do stvarnog rada
+
+Za sve uloge vrijede [četiri faze iz kanonskog plana](PLAN.md#g84-četiri-faze-provjere-ekrana). U kartici ekrana poveži svaku relevantnu radnju s dokazom. Zapiši odvojeno što je viđeno u prototipu, što na WEB-u i što je potvrdio stvarni server s bazom.
+
+1. Usporedi prototip i isporučeni WEB na istim širinama i stanjima. Provjeri podatke, raspored i dostupnost radnji.
+2. Popiši gumbe i prečace. Za svaki provjeri stvarnu radnju, lokalni učinak ili poziv i odgovor API-ja. Provjeri i izostanak nedopuštenih operacija.
+3. Provjeri stvarno spremanje, ponovno učitavanje, točnost podataka i zaštitu od dvostrukog slanja.
+4. Odvoji dvije sesije i provjeri drugi uređaj, zastarjelu izmjenu i podatke koji trebaju ostati lokalni. Navedi je li potrebno osvježavanje.
+5. Provjeri razmjenu između uloga u oba smjera, primjerice zahtjev, povlačenje, odluku nastavnika i novi rok vidljiv studentu.
+6. Provjeri pogreške, gubitak veze, prikaz nespremljenog stanja i oporavak bez gubitka ili dupliciranja podataka.
+7. Ponovi tok na stvarnom serveru i PostgreSQL-u s migracijama u izoliranom okruženju. Navedi simulirane vanjske usluge i stvarno ispitane uređaje. U dokaz ne uključuj tajne ni osobne podatke.
