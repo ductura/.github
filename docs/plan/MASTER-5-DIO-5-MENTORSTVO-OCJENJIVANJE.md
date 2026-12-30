@@ -35,7 +35,7 @@ S01 orkestracija i red, S02 vizualni editor i mobilno, S03 jezgra editora, S04 s
 
 ## Redoslijed rada
 
-- Do prva kontrolna točka nužno mentorstvo za tehničku kontrolnu točku: dio 1 stavke 26 i 27, pregled rada i kartica Mentor, demo nastavnik s kolegijima, opći komentar, rubrika s kriterijima na stagingu. Kriterij točke traži potvrđeno mentorstvo i potvrđenu predaju, nula P0 u nužnom toku.
+- Do prve kontrolne točke provjeriti nužni dio mentorstva iz plana – dio 1 stavke 26 i 27, pregled rada i kartica Mentor, demo nastavnik s kolegijima, opći komentar, rubrika s kriterijima na stagingu. Kriterij točke traži potvrđeno mentorstvo i potvrđenu predaju, nula P0 u nužnom toku.
 - zatvoren tok ocjene: izrada rubrike, ljestvica 1 do 5, bodovanje, nacrt i objava, student vidi bodove po kriteriju. To je F0 jezgra ocjenjivanja, 13 funkcija.
 - val mentorstva iz izvršnog plana: pregled promjena od zadnjeg čitanja, komentari do zatvaranja, prijedlozi izmjena, dorada, povijest odlomka kroz runde.
 - brzina nastavnika i proba: red ocjenjivanja, banka komentara na hrvatskom, skupna objava, izvoz za Merlin i ISVU tablicu, mobilno ocjenjivanje, pristupačnost, generalna proba, zamrzavanje kandidata. Fakultetska proba druga kontrolna točka
@@ -150,7 +150,7 @@ Pilot jezgra ocjenjivanja ostaje 36 funkcija, F0 i F1. F0: 1, 2, 3, 5, 6, 8, 9, 
 - Skriveni kriteriji, promjena rubrike usred zadatka bez nove verzije i obavijesti.
 - Anonimno i dvostruko ocjenjivanje, kalibracija i vršnjačko recenziranje prije kraja pilota, osim uz novu Danielovu odluku.
 - Obećanje LTI veze s Merlinom ili veze s ISVU-om prije dogovora, testa i ugovora. Za pilot je izvoz u tablicu.
-- Novi poslovi koji odvuku kapacitet od zatvorenog toka ocjene u drugom valu Mentorstvo ima 9 posto kapaciteta od 16.1. u drugom valu prema Master planu, pa redoslijed u ovom prilogu nije popis želja nego red.
+- Novi poslovi koji odvuku kapacitet od zatvorenog toka ocjene u drugom valu. Mentorstvo ima 9 posto kapaciteta u drugom valu prema Master planu, pa redoslijed u ovom prilogu nije popis želja nego red.
 
 ## Najveći rizici
 
@@ -172,8 +172,8 @@ Pilot jezgra ocjenjivanja ostaje 36 funkcija, F0 i F1. F0: 1, 2, 3, 5, 6, 8, 9, 
 - Prag tihog znaka i proračun lažnih znakova prije pilota, M39, i oblik izvoza evidencije, M46.
 - Rok zadržavanja loga, predaje i ocjena, M49, prije pravih studentskih podataka.
 
-## Izlaz prvog vala i druga kontrolna točka
+## Izlaz prvog vala i druge kontrolne točke
 
-prva kontrolna točka jedan zapis: M01, M03, M07, M22, M24 i M47 rezultat po poslu, E2E mentor-kartica i teacher-work-review, P0 popis, blokade s vlasnikom i rokom. Mentorstvo potvrđeno ili točno zapisano što ne prolazi.
+Prva kontrolna točka traži jedan zapis koji obuhvaća M01, M03, M07, M22, M24 i M47 rezultat po poslu, E2E mentor-kartica i teacher-work-review, P0 popis, blokade s vlasnikom i rokom. Mentorstvo potvrđeno ili točno zapisano što ne prolazi.
 
-druga kontrolna točka jedan zapis: verzije, test cijelog toka iz M50, Danielova provjera na telefonu, M01 do M36 rezultat po poslu, pilot jezgra 36 od 36 ili točno što nedostaje, vrijeme ocjenjivanja po radu, P0 popis, blokade s vlasnikom i rokom, odluka o fakultetskoj probi i pilotu. Bez jednog ukupnog postotka dovršenosti.
+Druga kontrolna točka traži jedan zapis koji obuhvaća verzije, test cijelog toka iz M50, Danielova provjera na telefonu, M01 do M36 rezultat po poslu, pilot jezgra 36 od 36 ili točno što nedostaje, vrijeme ocjenjivanja po radu, P0 popis, blokade s vlasnikom i rokom, odluka o fakultetskoj probi i pilotu. Bez jednog ukupnog postotka dovršenosti.
