@@ -1192,6 +1192,23 @@ Zadržati podloge Papir i grafit. Za akcente, napredak i zajedničke obrasce pri
 
 Ne izvoditi opći redizajn koji bi zaustavio nužan razvoj funkcija.
 
+### G84 Četiri faze provjere ekrana
+
+Za svaki postojeći i budući ekran vodi zaseban zapis po ulozi i korisničkom toku. Isto vrijedi za izmjene postojećih ekrana u svim načinima rada. Četiri faze opisuju dokaze potrebne za prihvat ekrana. Zadržava se postojeći redoslijed razvoja i provjera iz plana.
+
+| Faza | Što se provjerava | Dokaz za prihvat |
+|---|---|---|
+| 1. Dizajn | Što korisnik radi, koje podatke vidi i kako izgleda svako primjenjivo stanje. Koristi Moje zadatke i G81–G83 kao uzor. | Verzija prototipa ili odobrena specifikacija, prikaz na računalu, tabletu i mobitelu te popis opravdanih odstupanja. |
+| 2. WEB implementacija | Usporedi prikaz i ponašanje stvarnog WEB-a s uzorom. Provjeri radnje, izbornike, rute, tipkovnicu, dodir, povratak i očuvanje odabira. | Putanja, uloga, WEB SHA, testovi i usporedba na ciljanim širinama. Evidentiraj sve razlike. |
+| 3. Serverska integracija | Za svaku radnju odredi je li lokalna, privremena ili poslužiteljska. Za poslužiteljske radnje provjeri ugovor, ovlasti, stvarni upis i ponovno čitanje sa servera i PostgreSQL-a te sukob verzija. | SHA servera, stanje migracija, operacije i dokaz iz izoliranog stoga sa sintetičkim podacima. Za potpuno lokalnu radnju navedi razlog, mjesto pohrane i očekivano ponašanje na drugom uređaju. |
+| 4. Završno funkcionalno testiranje | Prođi cijeli tok od prijave do provjerenog ishoda. Obradi uloge, drugi uređaj, prekid veze i oporavak gdje su primjenjivi. | Poveznica na izvršenje, rezultat svakog scenarija, prijavljene razlike i ponovljena provjera nakon popravka na završnoj reviziji. |
+
+**Oznaka „100 % završeno” odnosi se samo na pojedini ekran** kad sve četiri faze imaju dokaz, sve primjenjive provjere prolaze i nema neriješenih odstupanja koja priječe prihvat. Prototip, lažni odgovori ili sam zeleni CI ne dokazuju cjelovitost. Ne pripisuj dokaze drugoj ulozi ili drugoj verziji. Zastarjeli dokaz ponovno provjeri nakon promjene relevantnog koda, ugovora ili dizajna. Za postojeće ekrane bez dokaza upiši „neprovjereno”. Ne izračunavaj ukupni postotak proizvoda.
+
+U postojeću karticu zadatka upiši ekran, ulogu, rutu, fazu, scenarij, uređaj ili simuliranu širinu, očekivani i stvarni rezultat, revizije, dokaz i preostali posao. Stanja su „neprovjereno”, „u provjeri”, „prošlo”, „nije prošlo” i „blokirano”. Oznaku „nije primjenjivo” obrazloži za pojedinu provjeru. Ne izostavljaj fazu.
+
+Za Moje zadatke i usporedive ekrane obuhvati sedam provjera iz [pravila dizajna i prihvata](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji).
+
 ## 12.2. Studentska početna stranica
 
 Redoslijed važnosti:
