@@ -108,6 +108,20 @@ Izvori: MASTER-5-DIO-1-40-STAVKI.md (40 stavki) i MASTER-5-DIO-2-EDITOR.md (E01 
 | E33 | Izvoz evidencije uz dodatnu potvrdu | Izvoz evidencije s tragom u dnevniku | S09, S07 | Sol | high | E24, oblik izvoza od Daniela | Izvoz traži dodatnu potvrdu, svaki izvoz u dnevniku koji student vidi | 2 |
 | E34 | Brisanje računa i zadržavanje predaje | PR #3775 prije pravih podataka | S09, S04 | Sol | xhigh | M5-12, pravila zadržavanja | Pravila zapisana i provedena, predaja zadržana prema pravilu, obrisani račun ne otvara rad | 2 |
 
+### M5-13 · OS-1 i M5-07 · A05 na lokalnom stogu
+
+Dana 30. prosinca 2026. provjereni su oporavak nakon odbijanja i sinkronizacija studentskog rada u Chromiumu uz lokalni simulator prijave. Provjera ovlasti M5-06 evidentira se zasebno u [#360](https://github.com/ductura/.github/pull/360).
+
+**M5-13.** Test je promijenio samo odlaznu kopiju dokumenta. Nakon stvarnog odgovora SRV-a 422 novi unos ostao je u uređivaču i IndexedDB-u na širinama 390 i 1320 CSS piksela. Sučelje je označilo grešku i objasnilo mogućnosti nastavka. Nakon odabira „Zadrži moj tekst” SRV je prihvatio izmjenu, a tekst je ostao nakon osvježavanja. Za revizije 1 i 2 provjerene su potpisane potvrde i oznake da dio koraka pisanja nije zaprimljen. Zasebno preuzimanje teksta i fizički mobitel nisu provjereni.
+
+**M5-07.** Prije prosljeđivanja svakog zahtjeva test je pročitao lokalni unos u IndexedDB-u. Ponovljena prva transakcija vratila je `duplicate` za istu reviziju 5. Dok se čekala potvrda novije izmjene, zakašnjeli odgovor za reviziju 5 ostavio je prikaz „Sinkroniziram”. Tek nakon odgovora za reviziju 6 prikazano je „Spremljeno na poslužitelju”. Novi kontekst bez prethodnog dnevnika prikazao je obje izmjene po jednom, ispravnim redom. Oba identifikatora transakcija odgovarala su po jednoj potpisanoj potvrdi u bazi.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
 ## Sažetak po valu
 
 - u prvom valu: 46 zadataka
@@ -650,17 +664,3 @@ S01 je 30. prosinca 2026. u 02:41 UTC provjerio zaštitu grane `main` i rezultat
 | SRV | `1c02728b67098419d984e565ce808345ad6c4b1f` | [ci-ok prošao](https://github.com/ductura/Institution_server/actions/runs/52517982773/job/162483954571) |
 
 Nakon promjene bilo koje glave ili pravila zaštite ponovno provjeriti V1. M5-02 traži zaseban dokaz V2 na aktualnoj trojci WEB, SRV i Preloader.
-
-### M5-13 · OS-1 i M5-07 · A05 na lokalnom stogu
-
-Dana 30. prosinca 2026. provjereni su oporavak nakon odbijanja i sinkronizacija studentskog rada u Chromiumu uz lokalni simulator prijave. Provjera ovlasti M5-06 evidentira se zasebno u [#360](https://github.com/ductura/.github/pull/360).
-
-**M5-13.** Test je promijenio samo odlaznu kopiju dokumenta. Nakon stvarnog odgovora SRV-a 422 novi unos ostao je u uređivaču i IndexedDB-u na širinama 390 i 1320 CSS piksela. Sučelje je označilo grešku i objasnilo mogućnosti nastavka. Nakon odabira „Zadrži moj tekst” SRV je prihvatio izmjenu, a tekst je ostao nakon osvježavanja. Za revizije 1 i 2 provjerene su potpisane potvrde i oznake da dio koraka pisanja nije zaprimljen. Zasebno preuzimanje teksta i fizički mobitel nisu provjereni.
-
-**M5-07.** Prije prosljeđivanja svakog zahtjeva test je pročitao lokalni unos u IndexedDB-u. Ponovljena prva transakcija vratila je `duplicate` za istu reviziju 5. Dok se čekala potvrda novije izmjene, zakašnjeli odgovor za reviziju 5 ostavio je prikaz „Sinkroniziram”. Tek nakon odgovora za reviziju 6 prikazano je „Spremljeno na poslužitelju”. Novi kontekst bez prethodnog dnevnika prikazao je obje izmjene po jednom, ispravnim redom. Oba identifikatora transakcija odgovarala su po jednoj potpisanoj potvrdi u bazi.
-
-| Repozitorij | Provjereni SHA grane `main` |
-|---|---|
-| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
-| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
-| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
