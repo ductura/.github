@@ -228,3 +228,13 @@ Za sve uloge vrijede [četiri faze iz kanonskog plana](PLAN.md#g84-četiri-faze-
 5. Provjeri razmjenu između uloga u oba smjera, primjerice zahtjev, povlačenje, odluku nastavnika i novi rok vidljiv studentu.
 6. Provjeri pogreške, gubitak veze, prikaz nespremljenog stanja i oporavak bez gubitka ili dupliciranja podataka.
 7. Ponovi tok na stvarnom serveru i PostgreSQL-u s migracijama u izoliranom okruženju. Navedi simulirane vanjske usluge i stvarno ispitane uređaje. U dokaz ne uključuj tajne ni osobne podatke.
+
+### G85 · Usporedba prije spajanja
+
+Uz [G85](PLAN.md#g85-jedna-integracija-do-podudarnosti) vodi po jedan redak za svaku kombinaciju uloge, stanja i širine.
+
+| Uzor i snimka | WEB SHA i snimka | Radnja i učinak | Razlika i rješenje | Ponovni test | main SHA i dokaz |
+|---|---|---|---|---|---|
+| Verzija, uloga, podaci, širina | Isti prikaz i veličina | UI, API ili uređaj | Otvoreno, riješeno ili odobrena iznimka | Poveznica na rezultat | Potvrda nakon spajanja |
+
+Obuhvati početno, prazno, otvoreno i učitano stanje, pogrešku, dugi sadržaj i povratak. Provjeri dodir, tipkovnicu, pomicanje i dostupnost glavne radnje. Izdvoji promjenjive datume i podatke u usporedbi bez skrivanja pogrešaka rasporeda. Sačuvaj pokrivenost testova i ograničenja opsega.

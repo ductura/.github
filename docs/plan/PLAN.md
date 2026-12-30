@@ -1213,6 +1213,12 @@ U postojeću karticu zadatka upiši ekran, ulogu, rutu, fazu, scenarij, uređaj 
 
 Za Moje zadatke i usporedive ekrane obuhvati sedam provjera iz [pravila dizajna i prihvata](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji).
 
+### G85 Jedna integracija do podudarnosti
+
+Za svaki ekran i svaku ulogu sve četiri faze G84 čine jedan nalog. Prije rada zabilježi odobrenu verziju, stanja, očekivane radnje i izuzete dijelove. U istom nalogu implementiraj, testiraj, usporedi, ispravi razlike i ponavljaj provjere do prihvata. Tehnički ovisne izmjene mogu imati više povezanih PR-ova. Ne odgađaj poznate razlike za sljedeću fazu i ne mijenjaj uzor da bi se uklonila razlika.
+
+Prije spajanja priloži parove snimki i rezultate za ista stanja, dimenzije i usporedive sintetičke podatke prema G84. Provjeri male i velike mobitele, uspravni i položeni tablet, računalo i prijelomne širine. Svako odstupanje mora biti riješeno ili izričito prihvaćeno uz razlog. Dok dokaz nedostaje, prijavi zapreku i ostavi PR otvoren. Nakon zelenog CI-ja, svih propisanih pregleda i ovlaštenog spajanja ponovi provjeru na stvarnom mainu. Zabilježi provjereni SHA i ishod. Kod odstupanja ponovno otvori isti zadatak.
+
 ## 12.2. Studentska početna stranica
 
 Redoslijed važnosti:

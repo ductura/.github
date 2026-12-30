@@ -4,6 +4,9 @@ Za sve uloge na postojećim i budućim ekranima primijeni [Sky Blue i Moje zadat
 
 Kod svakog postojećeg i budućeg ekrana za sve uloge primijeni [G84 · četiri faze provjere](PLAN.md#g84-četiri-faze-provjere-ekrana). Priloži dokaze za dizajn, WEB, serversku integraciju i završni funkcionalni test. Označi otvorene provjere i zadrži ekran otvorenim dok uvjeti prihvata nisu ispunjeni.
 
+Primijeni [G85 · jedna integracija do podudarnosti](PLAN.md#g85-jedna-integracija-do-podudarnosti). U istom nalogu zatvori razlike iz G84 prije spajanja i ponovno provjeri main. Ako dokaz nedostaje, ostavi PR otvoren i zabilježi što nedostaje.
+
+
 Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
 
 Za svaki zadatak sa sučeljem bez dodatnog podsjetnika slijedi [trajnu evidenciju promjena](DIZAJN-PRAVILA.md#trajna-evidencija-promjena). U predaji poveži ažurirano pravilo i test ili navedi postojeće pravilo koje već pokriva nalaz. Posebnost ekrana označi lokalnom.
