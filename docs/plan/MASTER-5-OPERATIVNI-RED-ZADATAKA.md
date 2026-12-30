@@ -638,6 +638,32 @@ Izvor: MASTER-5-DIO-9-TVRTKA-HZZ-NOVAC.md (63 zadatka) i MASTER-5-DIO-10-SIGURNO
 | SP54 | ISO 27001 ISMS u laganom obliku, pa certifikacija ili SOC 2 kad prihod nosi, SIG-38. Godišnji… | 1 PR: sp54-iso-27001-isms-u | S09, S01 | Opus | medium | SP46 | Politike s vlasnikom i pregledom, evidencija incidenata, izvještaji po godini. Uvjet: Nakon pilota | 3 |
 | SP55 | Rast izvan Hrvatske po ćelijama, SIG-88 | 1 PR: sp55-rast-izvan-hrvatske-po | S09, S01 | Opus | high | SP44 | Procjena po državi zapisana prije ulaska, zasebna DPIA prije gradnje desktopa. Uvjet: Nakon pilota | 3 |
 
+## Provjera ulaska u ustanovu na lokalnom stogu
+
+### M5-04 · A02 nakon spajanja [Aplication_front #40](https://github.com/ductura/Aplication_front/pull/40)
+
+Dana 30. prosinca 2026. na spojenom frontu prošli su [CI s E2E testovima](https://github.com/ductura/Aplication_front/actions/runs/52684609835/job/163046627915), [ci-ok](https://github.com/ductura/Aplication_front/actions/runs/52684609835/job/163047224766) i [CodeQL](https://github.com/ductura/Aplication_front/actions/runs/52684608339). Prethodni A01 evidentira se zasebno u [#358](https://github.com/ductura/.github/pull/358).
+
+Na svježoj lokalnoj bazi operater je kroz Chromium, simulator prijave, TOTP, virtualni WebAuthn ključ i BFF otvorio sintetičku ustanovu. SRV je vratio 201. Testni posrednik zadržao je odgovor 12,5 s. Od klika do 502 prošlo je 6247 ms, a platformni poslužitelj zatvorio je vezu nakon 10013 ms. Ponovno slanje istog obrasca vratilo je 409. Odabirom „Pokušaj ponovno” status je bio 200 uz isti zahtjev i isti ID ustanove na SRV-u.
+
+Prije oporavka prikazan je jedan pokušaj, nakon osvježavanja dva i stanje „aktivna”. Provjerena je jedna ustanova s 13 računa. Operatorski API odbio je pristup bez WebAuthna. Ponovljeno imenovanje prvog administratora ostavilo je jednu važeću ulogu. Revizijski trag sadrži jedno otvaranje i jedno imenovanje.
+
+### M5-05 · A03 na istoj ustanovi
+
+Simulator je potvrdio issuer, povratak kroz isti edge i zasebne sesije administratora i studenta. Prije prijave ruta `/api/v1/me` vratila je 401, a nakon prijave 200 s odgovarajućom ustanovom. Studentska pripadnost potvrđena je prije upisa. Uloga studenta pojavila se tek nakon pripreme članstva u testnom kolegiju.
+
+Prijava je dostupna. Ustanova nema konfiguriranu domenu evidencije, objektno spremište ni ključ potpisa. Pokušaj otvaranja rada za pripremljeni zadatak vratio je 503 bez stvaranja dokumenta. Ustanova nije operativno spremna za radove. Stvarni AAI@EduHr nije odobren ni dovršen.
+
+| Zajedničke verzije za A02 i A03 | SHA grane `main` |
+|---|---|
+| Aplication_front | `efd259b694391a8ee7c5675e49d25a756a6ca2c4` |
+| Aplication_server | `23915304856bbbfcd66e3dba51a707a6637efa05` |
+| Institution_front_web_chrome | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| Institution_server | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
+Pri promjeni verzija ili konfiguracije ponoviti provjere.
+
 ## Evidencija provjera
 
 ### M5-01 · V1 potvrđen na provjerenim verzijama
