@@ -2,9 +2,9 @@
 
 > Pravilo od 29.12.2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima. Vanjski rokovi natječaja, konferencija i HZZ-a ostaju.
 
-Prilog Master planu 5.0, jedinom glavnom planu. Razrađuje poglavlje 23, Mobilno iskustvo i pristupačnost, i povezane stavke iz poglavlja 12, 18, 19, 22, 26, 27, 28, 31, 32, 33, 35, 36, 37 i 39. Ne širi opseg i nije zaseban plan. Ako se ovaj prilog i Master plan 5.0 razlikuju, vrijedi Master plan 5.0 i Danielova dokumentirana odluka.
+Prilog uz [PLAN.md](PLAN.md), razrada Mastera 5.0. Razrađuje poglavlje 23, Mobilno iskustvo i pristupačnost, i povezane stavke iz poglavlja 12, 18, 19, 22, 26, 27, 28, 31, 32, 33, 35, 36, 37 i 39. Ne širi opseg i nije zaseban plan. Ako se ovaj prilog i Master plan 5.0 razlikuju, vrijedi Master plan 5.0 i Danielova dokumentirana odluka.
 
-Temelji: DUCTURA-MASTER-PLAN-5.0.md od 29.12.2026., MASTER-5-IZVRSNI-PLAN.md, MASTER-5-DIO-1-40-STAVKI.md, MASTER-5-DIO-2-EDITOR.md, pregled-implementacije-2026-12-23.md, editor-pregled-student-2026-12-24.md, standard-ogledni-rad.md od 17.12.2026., sigurnost-gdpr-istrazivanje-2026-12-24.md stavke SIG-56 i SIG-75, logovi-proces-mock-poboljsanja-2026-12-24.md i fokus-prodajni-proizvod-2026-12-29.md.
+Temelji: PLAN.md od 29.12.2026., MASTER-5-IZVRSNI-PLAN.md, MASTER-5-DIO-1-40-STAVKI.md, MASTER-5-DIO-2-EDITOR.md, pregled-implementacije-2026-12-23.md, editor-pregled-student-2026-12-24.md, standard-ogledni-rad.md od 17.12.2026., sigurnost-gdpr-istrazivanje-2026-12-24.md stavke SIG-56 i SIG-75, logovi-proces-mock-poboljsanja-2026-12-24.md i fokus-prodajni-proizvod-2026-12-29.md.
 
 Kontrolne točke: prva kontrolna točka tehnička spremnost nužnog toka, druga kontrolna točka proba na fakultetu, ljetni semestar 2027. prvi formalni pilot. Rok u tablici završava dokazom na stagingu i, gdje je navedeno, na stvarnom uređaju. Spojen PR nije prihvaćen posao. Jedan zadatak, jedan PR, zelen CI, najviše dva PR-a po integracijskom valu, jedan vlasnik kritičnog modula.
 

@@ -1,6 +1,6 @@
 # Master 5, dio 2: editor
 
-Prilog Master planu 5.0, jedinom glavnom planu. Ne širi opseg i nije zaseban plan. Temelj: plan editora i reprodukcije od 29.12.2026., ovdje samo editor dio, poslovi 23 do 56 tog plana. Reprodukcija je dio 3.
+Prilog uz [PLAN.md](PLAN.md), razrada Mastera 5.0. Ne širi opseg i nije zaseban plan. Temelj: plan editora i reprodukcije od 29.12.2026., ovdje samo editor dio, poslovi 23 do 56 tog plana. Reprodukcija je dio 3.
 
 Danielova odluka: prvo sučelje, editor vrhunski sa svim opcijama, reprodukcija vrhunska, sve ostalo dodaci. Gotovo tek kad radi na stagingu i Daniel vidi na mobitelu. Jedan zadatak, jedan PR, zelen CI, neovisan pregled za prijavu, ovlasti, evidenciju, predaju i CI. Bez AI postotka, bez presude, student vidi isto što i nastavnik. Spojeno nije prihvaćeno.
 
