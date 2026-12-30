@@ -134,6 +134,21 @@ Na istoj trojci [Sistem 52678452855](https://github.com/ductura/Institution_fron
 | SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
 | Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
 
+### M5-09 · A07 nakon gubitka odgovora
+
+Dana 30. prosinca 2026. lokalni Chromium prekinuo je vezu nakon što je SRV obradio izmjenu. Tekst je ostao u uređivaču i IndexedDB-u. Student je vidio „Spremljeno na uređaju. Čekamo potvrdu poslužitelja.” Ponovljeni zahtjevi imali su isti identifikator transakcije i isti SHA-256 tijela zahtjeva.
+
+- Uz neposredni potpis prvi je zahtjev vratio 200 `committed`, a ponovljeni 200 `duplicate` za reviziju 1.
+- Uz odgođeni potpis SRV je za reviziju 3 vratio 202 `pending_signature`. Radnik je pokrenut nakon provjere nepotpisanog zapisa. U prvom prolazu potpisao je isti zapis. Ponovljeni zahtjev potom je vratio 200 `duplicate` s potpisanom potvrdom.
+
+U oba prolaza baza je sadržavala po jednu konačnu potvrdu za svaku izmjenu. Nastavak pisanja dao je zasebne revizije 2 i 4. Novi kontekst bez prethodnog dnevnika prikazao je oba unosa po jednom i ispravnim redom. Prošao je i 71 test uređivača. Provjera završne predaje pripada M5-10.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
 ## Sažetak po valu
 
 - u prvom valu: 46 zadataka
