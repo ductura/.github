@@ -108,61 +108,6 @@ Izvori: MASTER-5-DIO-1-40-STAVKI.md (40 stavki) i MASTER-5-DIO-2-EDITOR.md (E01 
 | E33 | Izvoz evidencije uz dodatnu potvrdu | Izvoz evidencije s tragom u dnevniku | S09, S07 | Sol | high | E24, oblik izvoza od Daniela | Izvoz traži dodatnu potvrdu, svaki izvoz u dnevniku koji student vidi | 2 |
 | E34 | Brisanje računa i zadržavanje predaje | PR #3775 prije pravih podataka | S09, S04 | Sol | xhigh | M5-12, pravila zadržavanja | Pravila zapisana i provedena, predaja zadržana prema pravilu, obrisani račun ne otvara rad | 2 |
 
-### M5-10 · A08 predaja odabrane verzije rada
-
-Dana 30. prosinca 2026. student je u lokalnom Chromiumu izričito odabrao potvrđenu reviziju 1 dok je noviji tekst čekao sinkronizaciju. Nakon predaje rad je bio zaključan, a noviji je tekst ostao u IndexedDB-u. Otisak dokumenta podudarao se s potpisanom potvrdom, nastavničkim dohvatom i zapisom u bazi. Provjera potpisa Ed25519 prošla je.
-
-Nastavnički prikaz i oba DOCX izvoza sadržavali su oba odlomka revizije 1 bez lokalnog dodatka. Izvozi sa zadanom i izričito odabranom verzijom bili su bajtno jednaki. PDF ruta bez pretvarača vratila je 503. Uz lokalni LibreOffice vratila je 200 i isti sadržaj. Gotenberg i PDF/A ostaju neprovjereni.
-
-Ponavljanje iste predaje vratilo je 200 i istu potvrdu. Zahtjev za drugu reviziju odbijen je s 409 `already_requested`. Prije i poslije ponavljanja te nakon restarta SRV-a baza je sadržavala jedan zahtjev, jednu predaju i jednu potvrdu za taj zadatak.
-
-| Repozitorij | Provjereni SHA grane `main` |
-|---|---|
-| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
-| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
-| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
-
-### M5-13 · OS-1 i M5-07 · A05 na lokalnom stogu
-
-Dana 30. prosinca 2026. provjereni su oporavak nakon odbijanja i sinkronizacija studentskog rada u Chromiumu uz lokalni simulator prijave. Provjera ovlasti M5-06 evidentira se zasebno u [#360](https://github.com/ductura/.github/pull/360).
-
-**M5-13.** Test je promijenio samo odlaznu kopiju dokumenta. Nakon stvarnog odgovora SRV-a 422 novi unos ostao je u uređivaču i IndexedDB-u na širinama 390 i 1320 CSS piksela. Sučelje je označilo grešku i objasnilo mogućnosti nastavka. Nakon odabira „Zadrži moj tekst” SRV je prihvatio izmjenu, a tekst je ostao nakon osvježavanja. Za revizije 1 i 2 provjerene su potpisane potvrde i oznake da dio koraka pisanja nije zaprimljen. Zasebno preuzimanje teksta i fizički mobitel nisu provjereni.
-
-**M5-07.** Prije prosljeđivanja svakog zahtjeva test je pročitao lokalni unos u IndexedDB-u. Ponovljena prva transakcija vratila je `duplicate` za istu reviziju 5. Dok se čekala potvrda novije izmjene, zakašnjeli odgovor za reviziju 5 ostavio je prikaz „Sinkroniziram”. Tek nakon odgovora za reviziju 6 prikazano je „Spremljeno na poslužitelju”. Novi kontekst bez prethodnog dnevnika prikazao je obje izmjene po jednom, ispravnim redom. Oba identifikatora transakcija odgovarala su po jednoj potpisanoj potvrdi u bazi.
-
-| Repozitorij | Provjereni SHA grane `main` |
-|---|---|
-| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
-| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
-| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
-
-### M5-08 · A06 nakon ponovnog pokretanja SRV-a
-
-Dana 30. prosinca 2026. lokalni test VS-1 zaustavio je SRV signalom SIGTERM, provjerio nedostupnost i pokrenuo isti program. PID se promijenio s 55639 na 57625. Student se ponovno prijavio preko Preloadera u novom kontekstu Chromiuma bez lokalnog dnevnika. Identifikator dokumenta, revizija 1, tekst i neovisno izračunani SHA-256 primljenih bajtova ostali su jednaki. Lokalni test zatvorio je uvodni vodič i koristio dulja čekanja. Sve izvorne provjere ostale su uključene.
-
-Na istoj trojci [Sistem 52678452855](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52678452855) potvrđuje zaseban prolaz s promjenom PID-a s 5402 na 7565 i četiri jednake vrijednosti za reviziju 19. U [artefaktu sistem-1](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52678452855/artifacts/18211286391) prošlo je svih 13 tvrdnji VS-1 i pet scenarija. Izvorni `vs-run.json` ima SHA-256 `51e9c021f90f75b8d2ded2ff61d685ccc26a02f86d3bb613324be2768b22e461`. Zapis u WEB-u iz #3850 prethodi izmjeni SRV-a #2189 i ostaje neizmijenjen.
-
-| Repozitorij | Provjereni SHA grane `main` |
-|---|---|
-| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
-| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
-| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
-
-### M5-09 · A07 nakon gubitka odgovora
-
-Dana 30. prosinca 2026. lokalni Chromium prekinuo je vezu nakon što je SRV obradio izmjenu. Tekst je ostao u uređivaču i IndexedDB-u. Student je vidio „Spremljeno na uređaju. Čekamo potvrdu poslužitelja.” Ponovljeni zahtjevi imali su isti identifikator transakcije i isti SHA-256 tijela zahtjeva.
-
-- Uz neposredni potpis prvi je zahtjev vratio 200 `committed`, a ponovljeni 200 `duplicate` za reviziju 1.
-- Uz odgođeni potpis SRV je za reviziju 3 vratio 202 `pending_signature`. Radnik je pokrenut nakon provjere nepotpisanog zapisa. U prvom prolazu potpisao je isti zapis. Ponovljeni zahtjev potom je vratio 200 `duplicate` s potpisanom potvrdom.
-
-U oba prolaza baza je sadržavala po jednu konačnu potvrdu za svaku izmjenu. Nastavak pisanja dao je zasebne revizije 2 i 4. Novi kontekst bez prethodnog dnevnika prikazao je oba unosa po jednom i ispravnim redom. Prošao je i 71 test uređivača. Provjera završne predaje pripada M5-10.
-
-| Repozitorij | Provjereni SHA grane `main` |
-|---|---|
-| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
-| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
-| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
-
 ## Sažetak po valu
 
 - u prvom valu: 46 zadataka
@@ -692,6 +637,63 @@ Izvor: MASTER-5-DIO-9-TVRTKA-HZZ-NOVAC.md (63 zadatka) i MASTER-5-DIO-10-SIGURNO
 | SP53 | Zaštita od automatizacije u produkciji tek nakon mjerenja na pravim sesijama uz privolu i… | 1 PR: sp53-zastita-od-automatizacije-u | S09, S12 | Opus | medium | SP52 | Lažno pozitivni na poštenim načinima unosa mjereni i niski prije puštanja. Uvjet: Nakon pilota | 3 |
 | SP54 | ISO 27001 ISMS u laganom obliku, pa certifikacija ili SOC 2 kad prihod nosi, SIG-38. Godišnji… | 1 PR: sp54-iso-27001-isms-u | S09, S01 | Opus | medium | SP46 | Politike s vlasnikom i pregledom, evidencija incidenata, izvještaji po godini. Uvjet: Nakon pilota | 3 |
 | SP55 | Rast izvan Hrvatske po ćelijama, SIG-88 | 1 PR: sp55-rast-izvan-hrvatske-po | S09, S01 | Opus | high | SP44 | Procjena po državi zapisana prije ulaska, zasebna DPIA prije gradnje desktopa. Uvjet: Nakon pilota | 3 |
+
+## Dokazi za editor, sinkronizaciju i predaju
+
+### M5-10 · A08 predaja odabrane verzije rada
+
+Dana 30. prosinca 2026. student je u lokalnom Chromiumu izričito odabrao potvrđenu reviziju 1 dok je noviji tekst čekao sinkronizaciju. Nakon predaje rad je bio zaključan, a noviji je tekst ostao u IndexedDB-u. Otisak dokumenta podudarao se s potpisanom potvrdom, nastavničkim dohvatom i zapisom u bazi. Provjera potpisa Ed25519 prošla je.
+
+Nastavnički prikaz i oba DOCX izvoza sadržavali su oba odlomka revizije 1 bez lokalnog dodatka. Izvozi sa zadanom i izričito odabranom verzijom bili su bajtno jednaki. PDF ruta bez pretvarača vratila je 503. Uz lokalni LibreOffice vratila je 200 i isti sadržaj. Gotenberg i PDF/A ostaju neprovjereni.
+
+Ponavljanje iste predaje vratilo je 200 i istu potvrdu. Zahtjev za drugu reviziju odbijen je s 409 `already_requested`. Prije i poslije ponavljanja te nakon restarta SRV-a baza je sadržavala jedan zahtjev, jednu predaju i jednu potvrdu za taj zadatak.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
+### M5-13 · OS-1 i M5-07 · A05 na lokalnom stogu
+
+Dana 30. prosinca 2026. provjereni su oporavak nakon odbijanja i sinkronizacija studentskog rada u Chromiumu uz lokalni simulator prijave. Provjera ovlasti M5-06 evidentira se zasebno u [#360](https://github.com/ductura/.github/pull/360).
+
+**M5-13.** Test je promijenio samo odlaznu kopiju dokumenta. Nakon stvarnog odgovora SRV-a 422 novi unos ostao je u uređivaču i IndexedDB-u na širinama 390 i 1320 CSS piksela. Sučelje je označilo grešku i objasnilo mogućnosti nastavka. Nakon odabira „Zadrži moj tekst” SRV je prihvatio izmjenu, a tekst je ostao nakon osvježavanja. Za revizije 1 i 2 provjerene su potpisane potvrde i oznake da dio koraka pisanja nije zaprimljen. Zasebno preuzimanje teksta i fizički mobitel nisu provjereni.
+
+**M5-07.** Prije prosljeđivanja svakog zahtjeva test je pročitao lokalni unos u IndexedDB-u. Ponovljena prva transakcija vratila je `duplicate` za istu reviziju 5. Dok se čekala potvrda novije izmjene, zakašnjeli odgovor za reviziju 5 ostavio je prikaz „Sinkroniziram”. Tek nakon odgovora za reviziju 6 prikazano je „Spremljeno na poslužitelju”. Novi kontekst bez prethodnog dnevnika prikazao je obje izmjene po jednom, ispravnim redom. Oba identifikatora transakcija odgovarala su po jednoj potpisanoj potvrdi u bazi.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
+### M5-08 · A06 nakon ponovnog pokretanja SRV-a
+
+Dana 30. prosinca 2026. lokalni test VS-1 zaustavio je SRV signalom SIGTERM, provjerio nedostupnost i pokrenuo isti program. PID se promijenio s 55639 na 57625. Student se ponovno prijavio preko Preloadera u novom kontekstu Chromiuma bez lokalnog dnevnika. Identifikator dokumenta, revizija 1, tekst i neovisno izračunani SHA-256 primljenih bajtova ostali su jednaki. Lokalni test zatvorio je uvodni vodič i koristio dulja čekanja. Sve izvorne provjere ostale su uključene.
+
+Na istoj trojci [Sistem 52678452855](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52678452855) potvrđuje zaseban prolaz s promjenom PID-a s 5402 na 7565 i četiri jednake vrijednosti za reviziju 19. U [artefaktu sistem-1](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52678452855/artifacts/18211286391) prošlo je svih 13 tvrdnji VS-1 i pet scenarija. Izvorni `vs-run.json` ima SHA-256 `51e9c021f90f75b8d2ded2ff61d685ccc26a02f86d3bb613324be2768b22e461`. Zapis u WEB-u iz #3850 prethodi izmjeni SRV-a #2189 i ostaje neizmijenjen.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
+### M5-09 · A07 nakon gubitka odgovora
+
+Dana 30. prosinca 2026. lokalni Chromium prekinuo je vezu nakon što je SRV obradio izmjenu. Tekst je ostao u uređivaču i IndexedDB-u. Student je vidio „Spremljeno na uređaju. Čekamo potvrdu poslužitelja.” Ponovljeni zahtjevi imali su isti identifikator transakcije i isti SHA-256 tijela zahtjeva.
+
+- Uz neposredni potpis prvi je zahtjev vratio 200 `committed`, a ponovljeni 200 `duplicate` za reviziju 1.
+- Uz odgođeni potpis SRV je za reviziju 3 vratio 202 `pending_signature`. Radnik je pokrenut nakon provjere nepotpisanog zapisa. U prvom prolazu potpisao je isti zapis. Ponovljeni zahtjev potom je vratio 200 `duplicate` s potpisanom potvrdom.
+
+U oba prolaza baza je sadržavala po jednu konačnu potvrdu za svaku izmjenu. Nastavak pisanja dao je zasebne revizije 2 i 4. Novi kontekst bez prethodnog dnevnika prikazao je oba unosa po jednom i ispravnim redom. Prošao je i 71 test uređivača. Provjera završne predaje pripada M5-10.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
 
 ## Provjera ulaska u ustanovu na lokalnom stogu
 

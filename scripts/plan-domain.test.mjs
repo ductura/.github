@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { normalize } from "./plan-text.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const PLAN_DOCS = ["docs/plan/PLAN-MIGRACIJE.md"];
+const PLAN_DOCS = ["docs/plan/PLAN.md", "docs/plan/PLAN-MIGRACIJE.md"];
 const REJECTED = ["c" + "fd", "to" + "p"]; // spelled apart so this file never names them
 
 

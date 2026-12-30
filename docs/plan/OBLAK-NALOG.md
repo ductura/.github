@@ -1,6 +1,8 @@
 # Zajednički nalog za pisca u oblaku
 
-Orkestrator sesiji šalje samo ulogu, zadatke, datoteke i granu. Sve ostalo je ovdje i ne ponavlja se u nalogu. Pravila Ducture (`docs/pravila/CLAUDE.md`) imaju prednost.
+Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
+
+Orkestrator sesiji šalje SHA plana, stavku, ulogu, zadatke, datoteke i granu. Sve ostalo je ovdje i ne ponavlja se u nalogu. Pravila Ducture (`docs/pravila/CLAUDE.md`) imaju prednost.
 
 ## Štednja
 1. Prvo provjeri kodom: `git grep` i `git log origin/main --oneline -- <putanja>`. Što već postoji, zapiši u PR kao `datoteka:redak` i ne gradi ponovno.
