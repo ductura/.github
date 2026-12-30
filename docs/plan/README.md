@@ -2,7 +2,7 @@
 
 **Kanonski plan: [PLAN.md](PLAN.md)** — cilj, vrata, kontrolne točke, redoslijed i odluke na jednoj stranici.
 
-- [Detaljni plan i pravila](PLAN-MIGRACIJE.md)
+- [Tehnička specifikacija migracije i katalog zahtjeva](PLAN-MIGRACIJE.md)
 - [Najbolja reprodukcija i najbolji editor: plan svega, uz istodobno pisanje (ZADATAK)](PLAN-REPRODUKCIJA-I-EDITOR.md)
 - [Prijava AAI@EduHr i podaci iz ISVU-a: plan (ZADATAK)](PLAN-PRIJAVA-ISVU.md)
 - [Sigurnost, zaštita podataka i AI: zadaci iz odluka od 24. 12. 2026. (ZADATAK)](PLAN-SIGURNOST.md)
@@ -24,7 +24,7 @@
 
 Izmjene se pregledavaju kroz PR u ovom repozitoriju; u `main` ulaze na vlasnikov „Spoji n”.
 
-Kopije plana u drugim repozitorijima i kod orkestratora samo su snimke; uređuje se samo ovdje (PLAN.md, odjeljak 10).
+Kopije plana u drugim repozitorijima i kod orkestratora samo su snimke; uređuje se samo ovdje (PLAN.md, odjeljak 12).
 - [Analitika za ustanovu i nastavnika: što postoji, što smije i prijedlog zadataka (PRIJEDLOG)](ANALITIKA-USTANOVA-ISTR.md)
 - [Provjera podudarnosti: plan po fazama (ZADATAK)](PLAN-PODUDARNOST.md)
 - [Provjera podudarnosti s izvorima: analiza tri dokumenta, provjera tvrdnji i prijedlog uz D-260 (PRIJEDLOG)](PROVJERA-PODUDARNOSTI-ISTR.md)
