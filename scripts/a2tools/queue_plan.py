@@ -18,7 +18,7 @@ State is optional, local JSON:
      "blocked": {"M5-38": "waiting for CI access"}}
 Accepted records require a nonempty proof reference. Technical acceptance also
 requires a nonempty set of full Git SHAs. Every recorded SHA must match the
-corresponding current SHA. M5-01 specifically requires WEB and SRV. A condition confirmation
+corresponding current SHA. M5-01 specifically requires WEB and SRV. M5-02 also requires PRELOADER. A condition confirmation
 covers the complete set of reported conditions for that card. External gates
 use an accepted record with its own proof. The tool does not verify references,
 assign work, or write queue state. Ready means the card is eligible for work
@@ -36,7 +36,7 @@ import sys
 
 
 VERSION = "1.0"
-REQUIRED_SHA_COMPONENTS = {"M5-01": {"WEB", "SRV"}}
+REQUIRED_SHA_COMPONENTS = {"M5-01": {"WEB", "SRV"}, "M5-02": {"WEB", "SRV", "PRELOADER"}}
 
 
 def default_queue():

@@ -71,6 +71,17 @@ class SourceQueueTests(unittest.TestCase):
         self.assertIn("M5-01", selection["accepted"])
         self.assertIn("M5-02", selection["ready"])
 
+        state["tasks"]["M5-02"] = accepted(shas=dict(state["current_shas"]))
+        selection = make_report(self.queue, "proposed", state=state)["selection"]
+        self.assertNotIn("M5-02", selection["accepted"])
+        state["current_shas"]["Preloader"] = "3" * 40
+        state["tasks"]["M5-02"]["shas"]["Preloader"] = "3" * 40
+        selection = make_report(self.queue, "proposed", state=state)["selection"]
+        self.assertIn("M5-02", selection["accepted"])
+        state["current_shas"]["Preloader"] = "4" * 40
+        selection = make_report(self.queue, "proposed", state=state)["selection"]
+        self.assertNotIn("M5-02", selection["accepted"])
+
     def test_source_and_proposal_are_separate(self):
         source = self.report["source"]
         proposed = self.proposed["proposed"]
