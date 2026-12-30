@@ -650,3 +650,17 @@ S01 je 30. prosinca 2026. u 02:41 UTC provjerio zaštitu grane `main` i rezultat
 | SRV | `1c02728b67098419d984e565ce808345ad6c4b1f` | [ci-ok prošao](https://github.com/ductura/Institution_server/actions/runs/52517982773/job/162483954571) |
 
 Nakon promjene bilo koje glave ili pravila zaštite ponovno provjeriti V1. M5-02 traži zaseban dokaz V2 na aktualnoj trojci WEB, SRV i Preloader.
+
+### M5-06 · A04 potvrđen za tri uloge na lokalnom stogu
+
+Dana 30. prosinca 2026. Chromium je uz lokalni simulator prijave otvorio „Moje zadatke” studentu, „Moje kolegije” nastavniku i „Pregled ustanove” administratoru ustanove. Prethodna provjera A03 evidentira se zasebno u [#359](https://github.com/ductura/.github/pull/359).
+
+Svaka uloga pokušala je otvoriti po dvije tuđe rute uz upit i fragment. Svih šest pokušaja vratilo je korisnika na njegov početni ekran. Navigacija nije nudila te poveznice. Dopuštene duboke poveznice sačuvale su prefiks, upit i fragment. Sve tri uloge dobile su prikaz „Nemate ovlasti za ovaj prikaz” za operatorska mjerila i HTTP 403 na `/api/v1/ops/pilot-metrics`.
+
+Za svaku ulogu preglednik je zadržao dohvat radi provjere učitavanja te simulirao prazan rezultat i pogrešku 503. Nakon odabira „Pokušaj ponovno” lokalni SRV vratio je 200. Nastavniku su vraćena četiri kolegija, a administratoru se prikazao broj dvaju potvrđenih nastavnika. Dokaz obuhvaća navedene rute i početne ekrane. Izolacija između ustanova provjerava se zasebno u M5-11.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
