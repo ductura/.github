@@ -1,6 +1,17 @@
 # Zajednički nalog za pisca u oblaku
 
-Orkestrator sesiji šalje samo ulogu, zadatke, datoteke i granu. Sve ostalo je ovdje i ne ponavlja se u nalogu. Pravila Ducture (`docs/pravila/CLAUDE.md`) imaju prednost.
+Za sve uloge na postojećim i budućim ekranima primijeni [Sky Blue i Moje zadatke · v153, G81–G83](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Provjeri prvi ulazak, spremljeni prikaz, napredak i kontrast na računalu, tabletu i mobitelu. Starije snimke služe za provjeru funkcija i rasporeda.
+
+Kod svakog postojećeg i budućeg ekrana za sve uloge primijeni [G84 · četiri faze provjere](PLAN.md#g84-četiri-faze-provjere-ekrana). Priloži dokaze za dizajn, WEB, serversku integraciju i završni funkcionalni test. Označi otvorene provjere i zadrži ekran otvorenim dok uvjeti prihvata nisu ispunjeni.
+
+Primijeni [G85 · jedna integracija do podudarnosti](PLAN.md#g85-jedna-integracija-do-podudarnosti). U istom nalogu zatvori razlike iz G84 prije spajanja i ponovno provjeri main. Ako dokaz nedostaje, ostavi PR otvoren i zabilježi što nedostaje.
+
+
+Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
+
+Orkestrator sesiji šalje SHA plana, stavku, ulogu, zadatke, datoteke i granu. Sve ostalo je ovdje i ne ponavlja se u nalogu. Pravila Ducture (`docs/pravila/CLAUDE.md`) imaju prednost.
+
+Za svaki zadatak sa sučeljem bez dodatnog podsjetnika slijedi [trajnu evidenciju promjena](DIZAJN-PRAVILA.md#trajna-evidencija-promjena). U predaji poveži ažurirano pravilo i test ili navedi postojeće pravilo koje već pokriva nalaz. Posebnost ekrana označi lokalnom.
 
 ## Štednja
 1. Prvo provjeri kodom: `git grep` i `git log origin/main --oneline -- <putanja>`. Što već postoji, zapiši u PR kao `datoteka:redak` i ne gradi ponovno.
@@ -19,7 +30,8 @@ Povezani testovi (`pnpm exec vitest related --run`), `pnpm run tekst:lint`, `pnp
 - Mijenjaš samo datoteke iz naloga. Ne diraš `packages/ui`, ugovor ni migracije ako nalog to izričito ne kaže.
 - Fali li polje ili ruta, ne izmišljaj: javi BLOK s točnim poljem i nastavi sljedećim zadatkom.
 - Podatak bez rute smije ostati na uređaju samo postojećim obrascem po korisniku koji se briše pri odjavi.
-- Izgled slijedi [izgled-a/README.md](izgled-a/README.md) i slike u toj mapi; prije predaje usporedi svoju snimku s uzorkom. Bočna traka se ne mijenja.
+- Primijeni [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji) i [provjere otvorenih stanja](globalne-animacije/04_PROVJERE.md#otvorena-stanja). Usporedi i tablet. Ako zajednička komponenta treba promjenu izvan naloga, zabilježi ovisnost umjesto lokalne kopije.
+- Ostatak izgleda slijedi [izgled-a/README.md](izgled-a/README.md) i slike u toj mapi; prije predaje usporedi svoju snimku s uzorkom. Bočna traka se ne mijenja.
 - Uz svaku vidljivu promjenu idu snimke prije i poslije u `docs/snimke/<zadatak>/`: cijeli ekran u ljusci, 1440 i 390 px, obje teme, dvostruka oštrina, izmišljeni i popunjeni podaci. Daniel ih gleda.
 - Zakazane zadatke i poruke drugim sesijama ne stvaraš.
 

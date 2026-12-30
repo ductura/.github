@@ -1,5 +1,7 @@
 # Ovlasti orkestratora nakon faze 0.6
 
+Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
+
 Odaberi jedan način izvršenja i jednu razinu. MODE određuje raspodjelu modela. AUTONOMY određuje najveći dopušteni opseg rada. Ovaj dokument ne pokreće agenta, ne dodjeljuje pristup i ne uključuje automatsko spajanje.
 
 | Razina | Što orkestrator radi sam | Kada traži odluku |

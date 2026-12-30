@@ -2,9 +2,9 @@
 
 > Pravilo od 29.12.2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima. Vanjski rokovi natječaja, konferencija i HZZ-a ostaju.
 
-Prilog Master planu 5.0, jedinom glavnom planu. Ne širi opseg i nije zaseban plan. Razrađuje poglavlje 17, F6 Mentorstvo i nastavničko iskustvo, poglavlje 18, Predaja, dorada i vrednovanje, i nastavničku početnu stranicu iz poglavlja 12.3. Povezan je s dijelom 1, 40 nužnih stavki u prvom valu, i dijelom 2, editor, posebno poslovima E26 do E34. Reprodukcija nastanka rada je zaseban dio i ovdje se koristi samo kao ulaz u pregled i ocjenu.
+Prilog uz [PLAN.md](PLAN.md), razrada Mastera 5.0. Ne širi opseg i nije zaseban plan. Razrađuje poglavlje 17, F6 Mentorstvo i nastavničko iskustvo, poglavlje 18, Predaja, dorada i vrednovanje, i nastavničku početnu stranicu iz poglavlja 12.3. Povezan je s dijelom 1, 40 nužnih stavki u prvom valu, i dijelom 2, editor, posebno poslovima E26 do E34. Reprodukcija nastanka rada je zaseban dio i ovdje se koristi samo kao ulaz u pregled i ocjenu.
 
-Temelj: DUCTURA-MASTER-PLAN-5.0.md, MASTER-5-IZVRSNI-PLAN.md, MASTER-5-DIO-1-40-STAVKI.md, MASTER-5-DIO-2-EDITOR.md, ocjenjivanje-rubrika-istrazivanje-2026-12-24.md s 416 numeriranih funkcija i pilot jezgrom od 36 funkcija, editor-pregled-nastavnik-2026-12-24.md i grupni-rad-istrazivanje-2026-12-24.md. Brojevi funkcija ocjenjivanja u zagradama odnose se na to istraživanje.
+Temelj: PLAN.md, MASTER-5-IZVRSNI-PLAN.md, MASTER-5-DIO-1-40-STAVKI.md, MASTER-5-DIO-2-EDITOR.md, ocjenjivanje-rubrika-istrazivanje-2026-12-24.md s 416 numeriranih funkcija i pilot jezgrom od 36 funkcija, editor-pregled-nastavnik-2026-12-24.md i grupni-rad-istrazivanje-2026-12-24.md. Brojevi funkcija ocjenjivanja u zagradama odnose se na to istraživanje.
 
 ## Pravila koja vrijede za cijeli dio
 

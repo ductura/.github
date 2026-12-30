@@ -5,7 +5,7 @@
 Datum: 2026-12-28
 Status: plan za izvedbu, ništa iz ovog dokumenta još nije napravljeno osim onoga što je navedeno u odjeljku 2
 Izvorni zadatak: Institution_front_web_chrome#3688
-Glavni plan: DUCTURA-COPILOT.md
+Specifikacija: [DUCTURA-COPILOT.md](../DUCTURA-COPILOT.md) uz [PLAN.md](../PLAN.md)
 Repozitorij Faze 1: ductura/.github, grana docs/ductura-copilot-plan, PR #330
 
 Napomena o putanjama: u PR-u #330 datoteke su navedene kao copilot-v1/README.md, copilot-v1/types.ts, copilot-v1/discipline-pack.schema.json i copilot-v1/examples/economics.sample.json, uz DUCTURA-COPILOT.md. Točna putanja od korijena repozitorija ductura/.github u ovom planu nije provjerena i označena je za provjeru u zadatku COP-1.1. Svi zadaci u nastavku pišu putanju od mape u kojoj stoji DUCTURA-COPILOT.md, pa se prije prvog commita ta putanja jednom potvrdi i onda se više ne mijenja bez posebnog PR-a.
@@ -43,7 +43,7 @@ Prema opisu PR-a ductura/.github#330, grana docs/ductura-copilot-plan, već je p
 
 | Datoteka | Sadržaj prema opisu PR-a | Stanje provjere |
 | --- | --- | --- |
-| DUCTURA-COPILOT.md | Glavni plan s dvorazinskim modelom i 135 fakulteta iz Lekta paketa | Sadržaj pročitan iz učitane kopije 2026-12-28 |
+| DUCTURA-COPILOT.md | Specifikacija s dvorazinskim modelom i 135 fakulteta iz Lekta paketa | Sadržaj pročitan iz učitane kopije 2026-12-28 |
 | copilot-v1/README.md | Objašnjenje taksonomije NN 3/2024 i veze na Lekta pakete | Za provjeru u repozitoriju |
 | copilot-v1/types.ts | ScientificAreaId, PilotDisciplineId, MethodologyId, RulePredicate, CopilotRule, DisciplinePack, CopilotOutput, ManualOverride | Za provjeru u repozitoriju |
 | copilot-v1/discipline-pack.schema.json | JSON Schema draft 2020-12 za deklarativna pravila bez eval | Za provjeru u repozitoriju |

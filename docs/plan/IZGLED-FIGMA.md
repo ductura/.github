@@ -1,5 +1,9 @@
 # Plan izgleda aplikacije: Figma izgled, sve funkcije s localhosta
 
+Za sve uloge na postojećim i budućim ekranima primijeni [Sky Blue i Moje zadatke · v153, G81–G83](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Provjeri prvi ulazak, spremljeni prikaz, napredak i kontrast na računalu, tabletu i mobitelu. Starije snimke služe za provjeru funkcija i rasporeda.
+
+**Primjena danas.** Zadrži inventar funkcija i prava pristupa. Za izgled vrijede §5–7 u [pravilima dizajna](DIZAJN-PRAVILA.md). Staklo iz izvornog nacrta pripada samo odabranom izgledu Staklo. Za otvorena stanja primijeni [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji).
+
 Nacrt, 27. 11. 2026. Design Studio.
 
 **Cilj (vlasnik, 27. 11.):** cijela aplikacija dobiva izgled iz Figme „Ductura – popis ekrana po valovima” (VbHBDniZLi9LAIzpYsTLUz) i staklo, a zadržava sve funkcije koje danas ima na localhostu. Ono što Figma ne prikazuje nije uklonjeno; samo nije nacrtano.

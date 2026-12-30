@@ -2,7 +2,7 @@
 
 > Pravilo od 29.12.2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima. Vanjski rokovi natječaja, konferencija i HZZ-a ostaju.
 
-Prilog Master planu 5.0, jedinom glavnom planu. Ne širi opseg i nije zaseban plan. Temelj: Master plan 5.0 poglavlja 4.3, 19, 20, 25.3 i 26.4, plan editora i reprodukcije od 29.12.2026. poslovi 57 do 92, logovi-proces dokumenti i plan implementacije logova od 24.12.2026. Editor je dio 2, 40 nužnih stavki dio 1.
+Prilog uz [PLAN.md](PLAN.md), razrada Mastera 5.0. Ne širi opseg i nije zaseban plan. Temelj: Master plan 5.0 poglavlja 4.3, 19, 20, 25.3 i 26.4, plan editora i reprodukcije od 29.12.2026. poslovi 57 do 92, logovi-proces dokumenti i plan implementacije logova od 24.12.2026. Editor je dio 2, 40 nužnih stavki dio 1.
 
 Danielova odluka: prvo sučelje, editor vrhunski sa svim opcijama, reprodukcija vrhunska, sve ostalo dodaci. Gotovo tek kad radi na stagingu i Daniel vidi na mobitelu. Jedan zadatak, jedan PR, zelen CI, neovisan pregled za prijavu, ovlasti, evidenciju, predaju i CI. Spojeno nije prihvaćeno.
 

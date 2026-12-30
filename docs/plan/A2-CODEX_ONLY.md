@@ -1,5 +1,7 @@
 # Samo Codex · od faze 0 do završetka odobrenog razvoja
 
+Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
+
 MODE=CODEX_ONLY
 AUTONOMY=A2
 
@@ -23,7 +25,7 @@ Za ovaj univerzalni nalog faza 0 uključuje stvarnu izradu i testiranje potrebni
 
 Izvrši [faze 0.1–0.6](FAZE-0.1-0.6-CODEX_ONLY.md) samo u preostalom opsegu. Poštuj zabranu spajanja tijekom pripreme i probnog paketa. Pri promjeni načina provjeri delegiranje za novi način bez ponavljanja već dokazanih zadataka.
 
-Za ovaj nalog korisnikov zahtjev za izvršenje unaprijed odobrava prijelaz iz 0.6 u 0.7 nakon valjanog GO za odabrani način. Time je zadovoljena odluka o nastavku na toj kontrolnoj točki. Ne traži novi prompt za svaku fazu. To ne odobrava prijedlog plana 5.1, proširenje opsega, spajanje pojedinih PR-ova ili prelazak drugih vlasničkih kontrolnih točaka.
+Za ovaj nalog korisnikov zahtjev za izvršenje unaprijed odobrava prijelaz iz 0.6 u 0.7 nakon valjanog GO za odabrani način. Time je zadovoljena odluka o nastavku na toj kontrolnoj točki. Ne traži novi prompt za svaku fazu. To ne odobrava izmjene PLAN.md, proširenje opsega, spajanje pojedinih PR-ova ili prelazak drugih vlasničkih kontrolnih točaka.
 
 - GO uz potvrđene preduvjete. Odmah primijeni [nalog za nastavak](NASTAVAK-CODEX_ONLY.md) i obrađuj spremne odobrene pakete do završetka razvoja.
 - CONDITIONAL GO. Riješi uvjete i radi samo izričito dopuštene neovisne poslove. Ponovi procjenu prije proširenja rada.

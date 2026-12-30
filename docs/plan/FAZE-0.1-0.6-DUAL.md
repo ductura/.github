@@ -1,12 +1,14 @@
 # Faze 0.1–0.6 · MODE=DUAL
 
+Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
+
 Preuzmi vođenje razvoja Ducture nakon faze 0. Izvrši svih šest faza u nastavku i izvijesti na hrvatskom, latinicom. Ovaj je nalog samostalan. U jednoj sesiji koristi samo odabrani način rada.
 
 ## Početak i nastavak rada
 
 Dohvati aktualni main repozitorija ductura/.github i zabilježi puni SHA. Za isti paket čitaj planove s te revizije. Provjeri primjenjiva pravila, uključujući AGENTS.md i CLAUDE.md gdje postoje. U docs/plan/ pronađi sljedeće izvore.
 
-- DUCTURA-MASTER-PLAN-5.0.md i svih deset MASTER-5-DIO-*.md
+- PLAN.md i svih deset MASTER-5-DIO-*.md
 - MASTER-5-OPERATIVNI-RED-ZADATAKA.md i MASTER-5-MATRICA.md
 - MASTER-5-IZVEDBA.md, MASTER-5-DOPUNE.md i MASTER-5-IZVORI.md
 - PLAN-SKRIPTE-AUTOMATIZACIJA-TOKENI-2026-12-29.md i WORKFLOW-SKRIPTE-MODELI-2026-12-29.md
@@ -41,13 +43,13 @@ Za svaku stavku odaberi stanje NEPROVJERENO, NIJE_ZAPOCETO, DJELOMICNO, IMPLEMEN
 
 Izradi FAZA-0.2-CODEBASE-AUDIT.md, task-coverage.json, repository-inventory.json, missing-requirements.json i existing-evidence.json.
 
-## Faza 0.3 — Prijedlog Master plana 5.1
+## Faza 0.3 — Prijedlog izmjena PLAN.md
 
 Provjeri početnu snimku od 467 stavki u valovima 126/217/124. Ako se izvor promijenio, objasni razliku. Provjeri devet ponovljenih oznaka, cikluse E10/E31 i 7-P13/8-P14, sedam izravnih ovisnosti o kasnijim valovima i devet pogođenih završetaka. Razlikuj 3-R01, 9-R01 i COP/R-01. Ne zanemari tekstualne uvjete, odobrenja ni vanjske rokove. Razradi 45 početno označenih velikih zadataka i nove prevelike zadatke. Izdvoji samo preostali dio djelomičnih poslova. Poveži duplikate i zajedničke dokaze bez gubitka izvornih zahtjeva. Potvrdi graf ovisnosti između repozitorija, kritični put i neovisne linije rada.
 
 Za svaki izvedivi zadatak navedi trajni i izvorni ID, cilj i korisnički rezultat, repozitorij i putanje, granice opsega, ovisnosti, prioritet, val, rizik, izvođača, model, effort, dopuštenu alternativu, recenzenta, opseg konteksta, pozitivne i negativne testove, kriterije prihvata, dokaz, povratak na prethodno stanje i uvjet eskalacije. Sačuvaj mapiranje za DUAL, CODEX_ONLY i CLAUDE_ONLY. Izvršavaj samo odabrani način.
 
-Izradi DUCTURA-MASTER-PLAN-5.1.md, execution-plan.json, dependency-graph.json, model-routing.json, critical-path.md i parallel-workstreams.md. Verzija 5.1 ostaje prijedlog do odluke vlasnika. Ne prepisuj potvrđeni plan.
+Pripremi prijedlog izmjena docs/plan/PLAN.md za PR bez zasebne verzionirane datoteke. Izradi execution-plan.json, dependency-graph.json, model-routing.json, critical-path.md i parallel-workstreams.md. Izmjena ostaje prijedlog do odluke vlasnika. Ne prepisuj potvrđeni plan.
 
 ## Faza 0.4 — Trajna evidencija i predaja
 
@@ -90,7 +92,7 @@ Za svaki probni posao izvijesti o trajanju, pozivima i stvarnim modelima, ulazni
 
 Ciljevi probe su nula izgubljenih izmjena, dvostrukih implementacija, lažnih prihvata i neovlaštenih promjena, dokazi za sve izvršene zadatke, svi kritični poslovi neovisno pregledani i uspješan oporavak nakon prekida. Provjeri je li barem 80 % standardnih implementacija obavljeno nižim ili srednjim modelima, najviše 10 % mehaničkih stavki poslano modelima i je li potrošnja mjerljivo manja bez pada kvalitete. Navedi brojnik i nazivnik. To su ciljevi za provjeru, ne pretpostavljeni rezultati.
 
-Izradi DUCTURA-AUTONOMOUS-READINESS.md s ocjenom GO, CONDITIONAL GO ili NO-GO, dokazima i blokadama. Ne izdavati bezuvjetni GO ako nisu potvrđeni integritet evidencije, stvarno delegiranje odabranog načina ili potrebne provjere. Vrati rezultate svih faza, pokrivenost i ograničenja pregleda, broj preostalih jedinstvenih zadataka, prijedlog 5.1, stanje evidencije, deset probnih rezultata, PR-ove i CI, potrošnju i izmjerenu uštedu po modelima, prvi sljedeći val i kratki prompt za nastavak.
+Izradi DUCTURA-AUTONOMOUS-READINESS.md s ocjenom GO, CONDITIONAL GO ili NO-GO, dokazima i blokadama. Ne izdavati bezuvjetni GO ako nisu potvrđeni integritet evidencije, stvarno delegiranje odabranog načina ili potrebne provjere. Vrati rezultate svih faza, pokrivenost i ograničenja pregleda, broj preostalih jedinstvenih zadataka, prijedlog izmjena PLAN.md, stanje evidencije, deset probnih rezultata, PR-ove i CI, potrošnju i izmjerenu uštedu po modelima, prvi sljedeći val i kratki prompt za nastavak.
 
 ## Granice rada
 
