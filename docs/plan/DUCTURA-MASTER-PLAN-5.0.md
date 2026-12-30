@@ -39,6 +39,8 @@
 - [Dio 8: pilot i prodaja fakultetima](MASTER-5-DIO-8-PILOT-PRODAJA.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
 - [Dio 9: tvrtka, HZZ i novac](MASTER-5-DIO-9-TVRTKA-HZZ-NOVAC.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
 - [Dio 10: sigurnost i pouzdanost](MASTER-5-DIO-10-SIGURNOST-POUZDANOST.md) — izvršna razrada ovoga plana, dio Master plana 5.0, nije zaseban glavni plan.
+- [Programski jezici za Ducturu](PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md) — prilog Master planu 5.0. Odluka integracije: TypeScript ostaje glavni, Bun za skripte i testove, Python za podatke, Rust samo za izmjereni vrući modul, Blood samo alat sa strane, ne u produkciju.
+- [Test svih programskih jezika, Blood i Rattle](TEST-BLOOD-RATTLE-2026-12-29.md) — prilog Master planu 5.0, izmjereni test na istim zadacima, Blood najbrži ali pre-alpha, Rattle nije pokrenut.
 
 ---
 

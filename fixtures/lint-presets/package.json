@@ -22,7 +22,7 @@
   },
   "pnpm": {
     "overrides": {
-      "minimatch": "11.0.12",
+      "minimatch": "11.0.25",
       "cross-spawn": "7.1.2"
     }
   }
