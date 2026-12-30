@@ -1,6 +1,6 @@
-# Ductura — kanonski plan razvoja, integracije i objave
+# Tehnička specifikacija migracije i katalog zahtjeva
 
-Ovo je glavni plan za cijeli proizvod. Redoslijed i uvjete prolaza određuju ovdje opisane faze. Linear vodi izvršne zadatke, GitHub nosi izmjene i dokaze, a `_raspored/red.json` služi postojećem orkestratoru za dodjele. Prihvaćene odluke, Ustav, ugovori, inventari ekrana i auditi ostaju izvori zahtjeva i dokaza. Datirani opisi u donjim poglavljima daju povijesni kontekst. Aktualne odluke i prilozi zadataka imaju prednost nad starijim procjenama i putanjama.
+[PLAN.md](PLAN.md) određuje opseg, prioritete i uvjete prolaza. Ovdje ostaju tehnički zahtjevi, oznake zadataka, ugovori i dokazi. Stari rasporedi, nalozi, grane i procjene opisuju vrijeme nastanka. Odluke se primjenjuju uz provjeru kasnijih izmjena prema §12 plana. Linear vodi izvršne zadatke, GitHub nosi izmjene i dokaze, a `_raspored/red.json` služi postojećem orkestratoru za dodjele. Prihvaćene odluke, Ustav, ugovori, inventari ekrana i auditi ostaju izvori zahtjeva i dokaza. Datirani opisi u donjim poglavljima daju povijesni kontekst. Aktualne odluke i prilozi zadataka imaju prednost nad starijim procjenama i putanjama.
 
 **Cilj** je pouzdan proizvod u kojem se student prijavi, otvori svoj rad, piše, spremi, ponovno otvori istu potvrđenu reviziju, preda je i nastavniku prikaže upravo tu predaju. Pilot uključuje sigurnu administraciju ustanove, izolaciju računa, oporavak podataka i pristupačnost. Razvoj se nastavlja prema svim funkcionalnim cjelinama iz poglavlja „Funkcionalni opseg proizvoda”.
 
