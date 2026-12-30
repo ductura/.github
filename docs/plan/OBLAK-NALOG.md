@@ -1,5 +1,7 @@
 # Zajednički nalog za pisca u oblaku
 
+Za svaki zadatak sa sučeljem bez dodatnog podsjetnika slijedi [trajnu evidenciju promjena](DIZAJN-PRAVILA.md#trajna-evidencija-promjena). U predaji poveži ažurirano pravilo i test ili navedi postojeće pravilo koje već pokriva nalaz. Posebnost ekrana označi lokalnom.
+
 Orkestrator sesiji šalje samo ulogu, zadatke, datoteke i granu. Sve ostalo je ovdje i ne ponavlja se u nalogu. Pravila Ducture (`docs/pravila/CLAUDE.md`) imaju prednost.
 
 ## Štednja

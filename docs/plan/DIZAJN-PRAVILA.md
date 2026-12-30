@@ -191,3 +191,18 @@ Dopuna od 30. prosinca 2026. Vrijedi za studenta, nastavnika i administratora u 
 ### Prihvat
 
 U opisu promjene poveži [provjere za otvorena stanja](globalne-animacije/04_PROVJERE.md#otvorena-stanja) s postojećim testovima. Novi ekran navodi samo posebnosti i opravdana odstupanja. Snimka prototipa nije dokaz da WEB ima istu funkciju. Ova pravila ne mijenjaju tok predaje, API ni red provedbe.
+
+### Trajna evidencija promjena
+
+Ovaj odjeljak vrijedi za postojeće i buduće ekrane. Pri svakoj doradi ili pregledu sučelja izvršitelj sam provjerava može li se nalaz ponoviti na još jednom ekranu ili u drugoj ulozi. Ne čeka poseban podsjetnik vlasnika.
+
+1. Pronađi postojeće pravilo i test. Ako je ponašanje već opisano, dopuni njegov test ili dokaz. Ako nedostaje, dopuni odgovarajući odjeljak ovog dokumenta i poveži provjeru iz skupine G03, G06 ili M07. Posebnost samo jednog ekrana ostaje u planu tog ekrana.
+2. U istom radnom zadatku uz promjenu WEB-a pripremi povezani PR u `ductura/.github` za novu zajedničku odluku. U opisu oba PR-a navedi poveznice, obuhvat, uloge i scenarij provjere. Ako zapis nije moguć, u predaji označi otvorenu stavku i razlog. Ne stvaraj duplikat ako je isti zadatak već otvoren.
+3. Provjeri postojeće ekrane koji koriste istu komponentu. Evidentiraj gdje je provedeno i gdje tek treba primijeniti. Nove ekrane provjeri prije prihvata. Starije proturječno pravilo izričito ograniči ili označi zamijenjenim. Promjenu odobrenog smjera prvo označi kao prijedlog.
+4. Uz rezultat provjere zabilježi datum, odluku, područje primjene, zamijenjeno pravilo ako postoji, test i stanje provedbe. Razlikuj plan, prototip i provjerenu aplikaciju. Usklađenje dokumentacije samo po sebi ne zatvara zadatak u WEB-u.
+
+| Datum | Odluka | Obuhvat | Provjera | Stanje |
+|---|---|---|---|---|
+| 30. 12. 2026. | Aktivna glavna radnja ostaje čitljiva nakon promjene tipa gumba. | Svi višekoračni obrasci u obje teme | G06a | Uočeno na studentskim recenzijama v150. Potvrditi po komponenti u WEB-u. |
+| 30. 12. 2026. | Potvrda gubitka skice zadržava fokus i vraća ga na okidač. | Svi obrasci sa skicom | G06b | Uočeno na studentskim recenzijama v150. Potvrditi u WEB-u. |
+| 30. 12. 2026. | Očuvaj sadržaj i identitet zapisa pri povratku. | Čitanje rada i popisi kojima se mijenja sastav | M07a, M07b | Provjeriti primjenjive rute WEB-a. |

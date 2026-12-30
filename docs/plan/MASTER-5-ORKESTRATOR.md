@@ -1,5 +1,7 @@
 # Nalozi za orkestratora
 
+Za svaki zadatak sa sučeljem bez dodatnog podsjetnika slijedi [trajnu evidenciju promjena](DIZAJN-PRAVILA.md#trajna-evidencija-promjena). U predaji poveži ažurirano pravilo i test ili navedi postojeće pravilo koje već pokriva nalaz. Posebnost ekrana označi lokalnom.
+
 Za promjenu sučelja u sva tri načina rada u nalog uključi [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji) i [provjere otvorenih stanja](globalne-animacije/04_PROVJERE.md#otvorena-stanja). Poveži promjenu s postojećim zadatkom i vlasnikom zajedničke komponente. Istu funkciju ne naručuj zasebno po ulozi ili ekranu.
 
 ## Univerzalni početak i nastavak uz A2
