@@ -642,13 +642,13 @@ Izvor: MASTER-5-DIO-9-TVRTKA-HZZ-NOVAC.md (63 zadatka) i MASTER-5-DIO-10-SIGURNO
 
 ### M5-11 · A09 izolacija ustanova i uloga
 
-Dana 30. prosinca 2026. lokalni Chromium provjerio je dvije sintetičke ustanove u oba smjera. Svaka je imala studenta, nastavnika koji je ujedno mentor i administratora s drugim faktorom. Izravne poveznice na strani zadatak i mentorski rad nisu otvorile sadržaj. Adresa s tuđom oznakom ustanove vratila je korisnika u vlastiti prostor.
+Dana 30. prosinca 2026. u lokalnom Chromiumu provjerena su čitanja između dviju sintetičkih ustanova u oba smjera. Svaka je imala studenta, nastavnika koji je ujedno mentor i administratora s drugim faktorom. Izravne poveznice na strani zadatak i mentorski rad nisu otvorile sadržaj. Adresa s tuđom oznakom ustanove vratila je korisnika u vlastiti prostor.
 
-Strani kolegij, zadatak, mentorstvo i ključni datumi vratili su 404. Pregled predaja vratio je 200 s praznim popisom, dok je ovlašteni nastavnik vidio jednog studenta. Upiti kao `ductus_app` za svih šest računa vratili su nula stranih redaka. Unutar iste ustanove drugi student nije mogao otvoriti tuđi zadatak, a drugi nastavnik nije mogao čitati tuđe mentorstvo.
+Strani kolegij, zadatak, mentorstvo i ključni datumi vratili su 404. Pregled predaja vratio je 200 s praznim popisom, dok je ovlašteni nastavnik vidio jednog studenta. Upiti kao `ductus_app` za svih šest računa vratili su nula stranih redaka za četiri provjerene vrste zapisa. Unutar iste ustanove drugi student nije mogao otvoriti tuđi zadatak, a drugi nastavnik nije mogao čitati tuđe mentorstvo.
 
-Administrator nije mogao potvrditi ni ukinuti ulogu nastavnika druge ustanove. Nakon ukidanja ovlasti drugom nastavniku vlastite ustanove u aktivnoj je sjednici nestala uloga, a poveznica na kolegije prikazala je čekanje potvrde. Ponovna potvrda vratila je ulogu. Prijenos nositeljstva ostaje zasebna provjera M5-16.
+Administrator ustanove A pokušao je potvrditi i ukinuti ulogu nastavnika ustanove B. Potvrda je vratila 404, a ukidanje 200 uz `revoked: false`. Obrnuti smjer tih dviju radnji nije provjeren. Nakon ukidanja ovlasti drugom nastavniku ustanove A u aktivnoj je sjednici nestala uloga, a poveznica na kolegije prikazala je čekanje potvrde. Ponovna potvrda vratila je ulogu. Provjera mentorstva obuhvaća navedena čitanja. Prijenos nositeljstva ostaje zasebna provjera M5-16.
 
-| Repozitorij | Provjereni SHA grane `main` |
+| Repozitorij | SHA grane `main` pri lokalnoj provjeri 30. prosinca 2026. |
 |---|---|
 | WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
 | SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
