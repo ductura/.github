@@ -108,6 +108,20 @@ Izvori: MASTER-5-DIO-1-40-STAVKI.md (40 stavki) i MASTER-5-DIO-2-EDITOR.md (E01 
 | E33 | Izvoz evidencije uz dodatnu potvrdu | Izvoz evidencije s tragom u dnevniku | S09, S07 | Sol | high | E24, oblik izvoza od Daniela | Izvoz traži dodatnu potvrdu, svaki izvoz u dnevniku koji student vidi | 2 |
 | E34 | Brisanje računa i zadržavanje predaje | PR #3775 prije pravih podataka | S09, S04 | Sol | xhigh | M5-12, pravila zadržavanja | Pravila zapisana i provedena, predaja zadržana prema pravilu, obrisani račun ne otvara rad | 2 |
 
+### M5-13 · OS-1 i M5-07 · A05 na lokalnom stogu
+
+Dana 30. prosinca 2026. provjereni su oporavak nakon odbijanja i sinkronizacija studentskog rada u Chromiumu uz lokalni simulator prijave. Provjera ovlasti M5-06 evidentira se zasebno u [#360](https://github.com/ductura/.github/pull/360).
+
+**M5-13.** Test je promijenio samo odlaznu kopiju dokumenta. Nakon stvarnog odgovora SRV-a 422 novi unos ostao je u uređivaču i IndexedDB-u na širinama 390 i 1320 CSS piksela. Sučelje je označilo grešku i objasnilo mogućnosti nastavka. Nakon odabira „Zadrži moj tekst” SRV je prihvatio izmjenu, a tekst je ostao nakon osvježavanja. Za revizije 1 i 2 provjerene su potpisane potvrde i oznake da dio koraka pisanja nije zaprimljen. Zasebno preuzimanje teksta i fizički mobitel nisu provjereni.
+
+**M5-07.** Prije prosljeđivanja svakog zahtjeva test je pročitao lokalni unos u IndexedDB-u. Ponovljena prva transakcija vratila je `duplicate` za istu reviziju 5. Dok se čekala potvrda novije izmjene, zakašnjeli odgovor za reviziju 5 ostavio je prikaz „Sinkroniziram”. Tek nakon odgovora za reviziju 6 prikazano je „Spremljeno na poslužitelju”. Novi kontekst bez prethodnog dnevnika prikazao je obje izmjene po jednom, ispravnim redom. Oba identifikatora transakcija odgovarala su po jednoj potpisanoj potvrdi u bazi.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
 ## Sažetak po valu
 
 - u prvom valu: 46 zadataka
@@ -638,7 +652,57 @@ Izvor: MASTER-5-DIO-9-TVRTKA-HZZ-NOVAC.md (63 zadatka) i MASTER-5-DIO-10-SIGURNO
 | SP54 | ISO 27001 ISMS u laganom obliku, pa certifikacija ili SOC 2 kad prihod nosi, SIG-38. Godišnji… | 1 PR: sp54-iso-27001-isms-u | S09, S01 | Opus | medium | SP46 | Politike s vlasnikom i pregledom, evidencija incidenata, izvještaji po godini. Uvjet: Nakon pilota | 3 |
 | SP55 | Rast izvan Hrvatske po ćelijama, SIG-88 | 1 PR: sp55-rast-izvan-hrvatske-po | S09, S01 | Opus | high | SP44 | Procjena po državi zapisana prije ulaska, zasebna DPIA prije gradnje desktopa. Uvjet: Nakon pilota | 3 |
 
+## Provjera ulaska u ustanovu na lokalnom stogu
+
+### M5-04 · A02 nakon spajanja [Aplication_front #40](https://github.com/ductura/Aplication_front/pull/40)
+
+Dana 30. prosinca 2026. na spojenom frontu prošli su [CI s E2E testovima](https://github.com/ductura/Aplication_front/actions/runs/52684609835/job/163046627915), [ci-ok](https://github.com/ductura/Aplication_front/actions/runs/52684609835/job/163047224766) i [CodeQL](https://github.com/ductura/Aplication_front/actions/runs/52684608339). Prethodni A01 evidentira se zasebno u [#358](https://github.com/ductura/.github/pull/358).
+
+Na svježoj lokalnoj bazi operater je kroz Chromium, simulator prijave, TOTP, virtualni WebAuthn ključ i BFF otvorio sintetičku ustanovu. SRV je vratio 201. Testni posrednik bio je konfiguriran za odgodu odgovora od 12,5 s. Od klika do 502 prošlo je 6247 ms, a platformni poslužitelj zatvorio je vezu nakon 10013 ms. Ponovno slanje istog obrasca vratilo je 409. Odabirom „Pokušaj ponovno” status je bio 200 uz isti zahtjev i isti ID ustanove na SRV-u.
+
+Prije oporavka prikazan je jedan pokušaj, nakon osvježavanja dva i stanje „aktivna”. Provjerena je jedna ustanova s 13 računa. Operatorski API odbio je pristup bez WebAuthna. Ponovljeno imenovanje prvog administratora ostavilo je jednu važeću ulogu. Revizijski trag sadrži jedno otvaranje i jedno imenovanje.
+
+### M5-05 · A03 na istoj ustanovi
+
+Simulator je potvrdio issuer, povratak kroz isti edge i zasebne sesije administratora i studenta. Prije prijave ruta `/api/v1/me` vratila je 401, a nakon prijave 200 s odgovarajućom ustanovom. Studentska pripadnost potvrđena je prije upisa. Uloga studenta pojavila se tek nakon pripreme članstva u testnom kolegiju.
+
+Prijava je dostupna. Ustanova nema konfiguriranu domenu evidencije, objektno spremište ni ključ potpisa. Pokušaj otvaranja rada za pripremljeni zadatak vratio je 503 bez stvaranja dokumenta. Ustanova nije operativno spremna za radove. Stvarni AAI@EduHr nije odobren ni dovršen.
+
+| Zajedničke verzije za A02 i A03 | SHA grane `main` |
+|---|---|
+| Aplication_front | `efd259b694391a8ee7c5675e49d25a756a6ca2c4` |
+| Aplication_server | `23915304856bbbfcd66e3dba51a707a6637efa05` |
+| Institution_front_web_chrome | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| Institution_server | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
+Pri promjeni verzija ili konfiguracije ponoviti provjere.
+
 ## Evidencija provjera
+
+### M5-03 · A01 nakon spajanja SRV [#2189](https://github.com/ductura/Institution_server/pull/2189)
+
+Ulaz kroz Preloader provjeren je 30. prosinca 2026. na lokalnom stogu s PostgreSQL-om i simulatorom prijave. Na spojenom SRV-u prošao je [ci-ok](https://github.com/ductura/Institution_server/actions/runs/52677761225/job/163025984598). Evidencija M5-02 predložena je zasebno u [#356](https://github.com/ductura/.github/pull/356).
+
+| Repozitorij | SHA grane `main` |
+|---|---|
+| Institution_front_web_chrome | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| Institution_server | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+| Institution_web_mobile | `797789714f85c7469dbdaa6b6f40b4cea5a40626` |
+| Desktop_windows | `c772447078f0261295212916855b236c4c91dffb` |
+| Desktop_macos | `cd1a0be5db1bf7a33eaa0cb5e59b8eb198576767` |
+
+- Zadana konfiguracija prošla je 11/11 provjera. Web radi, nedostupan mobilni cilj vraća korisnika na web, a prazan manifest ne nudi preuzimanja.
+- Uz lokalno uključeno odredište u Preloaderu i neizmijenjeni SRV prošlo je 8/8 provjera. Chromium je za telefon (390 px) i iPad s desktop identitetom i dodirom (1024 px) nakon prijave dobio HTTP 303 izravno na `/app/mobile` i prikaz „Moji zadaci”. Provjeren je i ručni odabir weba.
+- Uz privremeni lokalni manifest prošlo je 8/8 provjera. Tri preuzimanja kroz preglednik odgovaraju dvama artefaktima. Test je odbio izmijenjene bajtove i provjerio da nema gumba za Windows ARM64. Paketi nisu instalirani ni objavljeni.
+
+| Paket iz GitHub Actions | SHA-256 preuzetih bajtova |
+|---|---|
+| [Ductura-macOS.dmg](https://github.com/ductura/Desktop_macos/actions/runs/51664633888/artifacts/17801285299) | `17d0d9f6c73ee21fb5ab3db162cea32576c3b563947dd5dc1405a1848459bb96` |
+| [Ductura-Setup-x64.exe](https://github.com/ductura/Desktop_windows/actions/runs/51662622864/artifacts/17800340241) | `59b1231cecd915304b6f7bcb9b75be11e5a439e287dcb039d2177c4ff094688c` |
+
+A01 vrijedi za navedene verzije i konfiguracije. Mobilni cilj i popunjeni manifest ostaju lokalne testne postavke. Pri promjeni verzije ili konfiguracije ponoviti provjeru.
 
 ### M5-01 · V1 potvrđen na provjerenim verzijama
 
@@ -651,16 +715,22 @@ S01 je 30. prosinca 2026. u 02:41 UTC provjerio zaštitu grane `main` i rezultat
 
 Nakon promjene bilo koje glave ili pravila zaštite ponovno provjeriti V1. M5-02 traži zaseban dokaz V2 na aktualnoj trojci WEB, SRV i Preloader.
 
-### M5-06 · A04 potvrđen za tri uloge na lokalnom stogu
+### M5-02 · V2 nakon spajanja dokaznog PR-a
 
-Dana 30. prosinca 2026. Chromium je uz lokalni simulator prijave otvorio „Moje zadatke” studentu, „Moje kolegije” nastavniku i „Pregled ustanove” administratoru ustanove. Prethodna provjera A03 evidentira se zasebno u [#359](https://github.com/ductura/.github/pull/359).
+[PR #3850](https://github.com/ductura/Institution_front_web_chrome/pull/3850) spojen je 30. prosinca 2026. u WEB `main`. [Sistem 52665053801](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52665053801) prošao je sva tri dijela na sljedećim verzijama.
 
-Svaka uloga pokušala je otvoriti po dvije tuđe rute uz upit i fragment. Svih šest pokušaja vratilo je korisnika na njegov početni ekran. Navigacija nije nudila te poveznice. Dopuštene duboke poveznice sačuvale su prefiks, upit i fragment. Sve tri uloge dobile su prikaz „Nemate ovlasti za ovaj prikaz” za operatorska mjerila i HTTP 403 na `/api/v1/ops/pilot-metrics`.
-
-Za svaku ulogu preglednik je zadržao dohvat radi provjere učitavanja te simulirao prazan rezultat i pogrešku 503. Nakon odabira „Pokušaj ponovno” lokalni SRV vratio je 200. Nastavniku su vraćena četiri kolegija, a administratoru se prikazao broj dvaju potvrđenih nastavnika. Dokaz obuhvaća navedene rute i početne ekrane. Izolacija između ustanova provjerava se zasebno u M5-11.
-
-| Repozitorij | Provjereni SHA grane `main` |
+| Komponenta | Testirani SHA |
 |---|---|
-| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
-| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| WEB | `3c5ec0752e49f57f4a96f9c96446f6956a83fa68` |
+| SRV | `1c02728b67098419d984e565ce808345ad6c4b1f` |
 | Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
+[Datoteka vs-run.json](https://github.com/ductura/Institution_front_web_chrome/blob/c26ffb73ae00b8cda6274024e931ec64d491ef7d/e2e/vs-run/vs-run.json) bajt po bajt odgovara [artefaktu sistem-1](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52665053801/artifacts/18205782874). SHA-256 datoteke je `ecb822746122286b6d31b2c24b87e6a9623b8333dfc9a30366b8fe6be6627694`.
+
+Zapis sadrži `ok: true`, svih 13 tvrdnji VS-1 i svih pet uspješnih scenarija. Poslužitelj se ponovno pokrenuo (PID 6122 → 8818). U novom kontekstu preglednika bez lokalnog dnevnika podudaraju se ID dokumenta, revizija, tekst i hash prije i poslije ponovnog pokretanja.
+
+[Usporedba WEB-a](https://github.com/ductura/Institution_front_web_chrome/compare/3c5ec0752e49f57f4a96f9c96446f6956a83fa68...c26ffb73ae00b8cda6274024e931ec64d491ef7d) potvrđuje da je commit `c26ffb73ae00b8cda6274024e931ec64d491ef7d` promijenio samo `e2e/vs-run/vs-run.json`. Takav dokazni commit čuva valjanost V2. Promjena koda bilo koje od tri komponente traži novi dokaz.
+
+[CI nakon spajanja](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52670302670) u sva tri dijela posla Sistem koristi Preloader s grane `migracija/nextjs` (`0a8fd6768916f46ec16c34a1a6e2845f73468512`). [Zapis iz tog pokretanja](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52670302670/artifacts/18207574718) potvrđuje zasebnu kombinaciju. Za Preloader `main` vrijedi izvorni dokaz iz pokretanja 52665053801.
+
+Nakon spajanja ponovno je potvrđen V1. Na zaštićenim granama `main` obvezni `ci-ok` prošao je za [WEB c26ffb73](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52670302670/job/163010159179) i [SRV 1c02728b](https://github.com/ductura/Institution_server/actions/runs/52517982773/job/162483954571).
