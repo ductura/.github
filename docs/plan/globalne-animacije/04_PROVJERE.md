@@ -1,5 +1,7 @@
 # Provjere na stvarnom sučelju
 
+Za sve uloge na postojećim i budućim ekranima primijeni [Sky Blue i Moje zadatke · v153, G81–G83](../DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Provjeri prvi ulazak, spremljeni prikaz, napredak i kontrast na računalu, tabletu i mobitelu. Starije snimke služe za provjeru funkcija i rasporeda.
+
 Ovo su scenariji za buduću provedbu. Za svaki primjenjiv scenarij priloži stvarni rezultat na testiranom SHA. Nedostupnu provjeru označi **NEPROVJERENO** i navedi razlog. Kod nepostojeće kontrole navedi zašto se scenarij ne primjenjuje. Ne dodaj funkciju samo kako bi se mogao snimiti efekt.
 
 ## Uvjeti usporedbe
