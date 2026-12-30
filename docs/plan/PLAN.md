@@ -29,6 +29,8 @@ Od 29. 11. 2026. poslužitelj i web razvijaju se na `main`. Migracijske grane `m
 | Učitavanje aplikacije | `Preloader` | — (zadnji u `main`) |
 
 
+Domena proizvoda je `ductura.org` (DAN-954).
+
 Za granice administracije, institucionalnih servisa, klijenata i zajedničkog koda vidi [odgovornosti](PLAN-MIGRACIJE.md#arhitektura-i-granice-rada) i poglavlje 5 razrade.
 
 ## 4. Faze i ovisnosti
@@ -40,6 +42,8 @@ F0–F11 iz poglavlja 9 razrade označavaju razvojne cjeline. Stare oznake migra
 Najprije provjeri zelenu bazu i V2 na aktualnim revizijama. Zatim ukloni blokade stvarnog toka A01–A10 i dovrši 40 nužnih stavki. Za 40 stavki vrijedi rekonstrukcija od 29. 12. u [dijelu 1](MASTER-5-DIO-1-40-STAVKI.md). Ostale 73 stavke ostaju u pilotu. Editor i reprodukcija imaju prednost prema §5a. Za prioritete P0–P4 vidi poglavlje 8 razrade.
 
 [Operativni red](MASTER-5-OPERATIVNI-RED-ZADATAKA.md) čuva ID-eve, uvjete i dokaze. [Matrica](MASTER-5-MATRICA.md) predlaže raspodjelu istih zadataka. Lokalni `_raspored/red.json` služi dodjeli. Ne mijenjaj status na temelju same matrice ili spojenog PR-a.
+
+Prije probe provjeri P-1, P-D1…P-D8 i nužne NF stavke. Preostale stavke iz `02c` isporučuj tijekom pilota. Za ED-42 i ED-43 prvo uskladi SRV-ED42-PRIJEDLOZI i SRV-ED43-DORADA-POSALJI s ugovorom, zatim poveži WEB. Na svakoj kontrolnoj točki provjeri kapacitet prema stvarno spojenom radu.
 
 ### 5a. Red za sesije u oblaku (Daniel, 26. 12. 2026.: „Može da”)
 
@@ -213,6 +217,8 @@ Kontrolne točke su 15. 1. 2027. za tehničku provjeru i 22. 2. 2027. za fakulte
 
 U svakom načinu rada provjeri [ovlasti](AUTONOMIJA.md), [upute](MASTER-5-ORKESTRATOR.md), rezervacije i zadnju predaju. Prenesi SHA plana, stavku i ID svakom izvršitelju. Jedna dodjela ima jednog vlasnika. Pravila A2 i postojeće granice odobrenja ostaju na snazi. Samo čitanje plana ne pokreće rad.
 
+Graditelj provjerava V2 pri svakoj promjeni toka. Za slobodne zadatke u oblaku vrijedi gornja granica od 40 pisaca uz sve uže granice odabranog načina rada. Spremne promjene traže zelenu bazu, ci-ok, primjenjivi pregled i odobrenje. Dokaze dopisuj iza zadnje tablice zadataka kako bi brojevi redaka u matrici ostali točni.
+
 ## 11. Kazalo specifikacija
 
 Deset dijelova povezanih u [prilozima](#prilozi) razrađuju zadatke. Za R01–R09 u redu razlikuj dio 3 (Replay) i dio 9 (računovodstvo) po odjeljku. U matrici koriste 3-R i 9-R. Prefiksi redom pripadaju dijelovima navedenima u tablici. Za dodatne specifikacije vidi [kazalo](README.md).
@@ -234,7 +240,7 @@ Deset dijelova povezanih u [prilozima](#prilozi) razrađuju zadatke. Za R01–R0
 
 Posljednja izričita odluka Daniela o predmetu ima prednost, zatim ovaj plan. Prilozi razrađuju prihvaćene zahtjeve. Ne mijenjaju samostalno opseg, prioritete, faze ili prihvat. Ideje, istraživanja i [povijest](arhiva/README.md) ne odobravaju rad. Kod nerazriješenog sukoba izdvoji spornu stavku i zatraži odluku prije njezine provedbe.
 
-Novu vrstu posla poveži sa stavkom plana ili prvo predloži dopunu PR-om prije prve dodjele. Sam prijedlog ne daje dodatne ovlasti. Verziju mijenjaj unutar ove datoteke. U main ulazi tek na Danielov „Spoji n”. Ažuriraj odluke i kontrolne točke u istom PR-u. Rokove u §8 piši punim datumom. Kopije u drugim repozitorijima i kod orkestratora služe samo za čitanje.
+Novu vrstu posla poveži sa stavkom plana ili prvo predloži dopunu PR-om prije prve dodjele. Sam prijedlog ne daje dodatne ovlasti. Verziju mijenjaj unutar ove datoteke. U main ulazi tek na Danielov „Spoji n”. Ažuriraj odluke i kontrolne točke u istom PR-u. Rokove u §8 piši punim datumom. Kopije u drugim repozitorijima i kod orkestratora služe samo za čitanje. Za provjeru starih snimki koristi se `node _raspored/sinkro-plan.mjs --provjeri`. Prije osvježavanja potvrdi da izvor odgovara ovoj putanji.
 
 # Razrada Mastera 5.0
 

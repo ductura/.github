@@ -1,6 +1,8 @@
 # .github
 Plan, odluke, pravila, prototipovi i postavke alata Ducture
 
+Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
+
 [Vizualni alati i početna provjera](tools/visual/README.md)
 
 ## Provjere

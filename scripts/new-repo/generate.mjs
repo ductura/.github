@@ -27,9 +27,9 @@ export const CANONICAL = [
   ["DECISIONS.md", `${DUCTUS}/docs/DECISIONS.md`, "prihvaćene odluke"],
   ["PRODUCT.md", `${DUCTUS}/docs/PRODUCT.md`, "pravila proizvoda (§5)"],
   [
-    "PLAN-MIGRACIJE.md",
-    "https://github.com/ductura/.github/blob/main/docs/plan/PLAN-MIGRACIJE.md",
-    "mjesto ovog repoa",
+    "PLAN.md",
+    "https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md",
+    "prije razvoja pročitaj na aktualnom mainu, zabilježi puni SHA, stavku plana i ID zadatka",
   ],
 ];
 
