@@ -688,3 +688,23 @@ S01 je 30. prosinca 2026. u 02:41 UTC provjerio zaštitu grane `main` i rezultat
 | SRV | `1c02728b67098419d984e565ce808345ad6c4b1f` | [ci-ok prošao](https://github.com/ductura/Institution_server/actions/runs/52517982773/job/162483954571) |
 
 Nakon promjene bilo koje glave ili pravila zaštite ponovno provjeriti V1. M5-02 traži zaseban dokaz V2 na aktualnoj trojci WEB, SRV i Preloader.
+
+### M5-02 · V2 nakon spajanja dokaznog PR-a
+
+[PR #3850](https://github.com/ductura/Institution_front_web_chrome/pull/3850) spojen je 30. prosinca 2026. u WEB `main`. [Sistem 52665053801](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52665053801) prošao je sva tri dijela na sljedećim verzijama.
+
+| Komponenta | Testirani SHA |
+|---|---|
+| WEB | `3c5ec0752e49f57f4a96f9c96446f6956a83fa68` |
+| SRV | `1c02728b67098419d984e565ce808345ad6c4b1f` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
+[Datoteka vs-run.json](https://github.com/ductura/Institution_front_web_chrome/blob/c26ffb73ae00b8cda6274024e931ec64d491ef7d/e2e/vs-run/vs-run.json) bajt po bajt odgovara [artefaktu sistem-1](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52665053801/artifacts/18205782874). SHA-256 datoteke je `ecb822746122286b6d31b2c24b87e6a9623b8333dfc9a30366b8fe6be6627694`.
+
+Zapis sadrži `ok: true`, svih 13 tvrdnji VS-1 i svih pet uspješnih scenarija. Poslužitelj se ponovno pokrenuo (PID 6122 → 8818). U novom kontekstu preglednika bez lokalnog dnevnika podudaraju se ID dokumenta, revizija, tekst i hash prije i poslije ponovnog pokretanja.
+
+[Usporedba WEB-a](https://github.com/ductura/Institution_front_web_chrome/compare/3c5ec0752e49f57f4a96f9c96446f6956a83fa68...c26ffb73ae00b8cda6274024e931ec64d491ef7d) potvrđuje da je commit `c26ffb73ae00b8cda6274024e931ec64d491ef7d` promijenio samo `e2e/vs-run/vs-run.json`. Takav dokazni commit čuva valjanost V2. Promjena koda bilo koje od tri komponente traži novi dokaz.
+
+[CI nakon spajanja](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52670302670) u sva tri dijela posla Sistem koristi Preloader s grane `migracija/nextjs` (`0a8fd6768916f46ec16c34a1a6e2845f73468512`). [Zapis iz tog pokretanja](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52670302670/artifacts/18207574718) potvrđuje zasebnu kombinaciju. Za Preloader `main` vrijedi izvorni dokaz iz pokretanja 52665053801.
+
+Nakon spajanja ponovno je potvrđen V1. Na zaštićenim granama `main` obvezni `ci-ok` prošao je za [WEB c26ffb73](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52670302670/job/163010159179) i [SRV 1c02728b](https://github.com/ductura/Institution_server/actions/runs/52517982773/job/162483954571).
