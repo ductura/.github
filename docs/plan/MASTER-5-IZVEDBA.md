@@ -72,15 +72,15 @@ U registru reprodukcije i editora na pregledanoj verziji postoji 1.921 redak. St
 
 | Profil i broj | Samo Codex | Samo Claude | Zajedno | Granica |
 |---|---|---|---|---|
-| P · 17 | L low | Ha low | L low | Provjera dokaza i dijagnostika. Odluke o integraciji ostaju vlasniku. |
-| D · 143 | L low | Ha low | L low | Izvadak iz odobrenog materijala i popis nedostajućih činjenica. Bez odluke ili slanja. |
+| P · 17 | L low | Ha medium | L low | Provjera dokaza i dijagnostika. Odluke o integraciji ostaju vlasniku. |
+| D · 143 | L low | Ha medium | L low | Izvadak iz odobrenog materijala i popis nedostajućih činjenica. Bez odluke ili slanja. |
 | U · 89 | S medium | Sn medium | Sn medium | Sučelje i ponašanje editora |
 | B · 12 | S medium | Sn medium | S medium | Logika, neprivilegirani alati i testovi |
 | V · 32 | T medium | Sn medium | T medium | Vizualna provjera i pristupačnost. Ručni dokaz daje osoba. |
-| K · 127 | A high | O high | O high | Samo kritična promjena nakon pripreme. Neovisan pregled u zajedničkom načinu radi A high. |
+| K · 127 | A high | O medium | O medium | Samo kritična promjena nakon pripreme. Neovisan pregled u zajedničkom načinu radi A high. |
 | H · 47 | osoba | osoba | osoba | Vlasnik, ovlašteni stručnjak ili stvarni korisnik |
 
-L = `gpt-6-luna`, S = `gpt-6.2-sol`, T = `gpt-6.1-terra`, A = `gpt-6.3-astra`. Ha = Claude Haiku, Sn = Claude Sonnet, O = Claude Opus. Za Sn i O slijediti odobrenu verziju 5.6 iz #300 ako je dostupna. Prije prve dodjele utvrditi stvarni ID, dopušten napor i pristup za svaku ulogu. Alias ne jamči verziju. Ako nema odgovarajućeg modela, blokirati samo taj posao i predložiti zamjenu. Način rada vrijedi samo uz odobrenje pripadajuće politike modela. Ne zaobilaziti stroža pravila projekta.
+L = `gpt-6-luna`, S = `gpt-6.2-sol`, T = `gpt-6.1-terra`, A = `gpt-6.3-astra`. Ha = Claude Haiku 5.5, Sn = Claude Sonnet 5.6, O = Claude Opus 5.6. Za sva tri vrijedi medium prema odluci vlasnika. Ova odluka ima prednost nad starijim zadanim postavkama modela u #347. Prije prve dodjele utvrditi stvarni ID, dopušten napor i pristup za svaku ulogu. Alias ne jamči verziju. Ako nema odgovarajućeg modela, blokirati samo taj posao i predložiti zamjenu. Način rada vrijedi samo uz odobrenje pripadajuće politike modela. Ne zaobilaziti stroža pravila projekta.
 
 **Orkestrator** je S medium u Codexu i zajedničkom načinu, Sn medium u Claudeu. Ako je početni razgovor već na Astri, poslati jednu kratku predaju koordinatoru S i ne vraćati mu rutinski promet. Bez mogućnosti izbora modela prikazati ograničenje. Za K najprije deterministička provjera, zatim L ili Ha za izdvajanje nepoznatog. S ili Sn može pripremiti izoliran primjer. Tek potvrđena kritična promjena ide A ili O. Prema #347 za pregled K potreban je drugi odobreni model. Ako u odabranom sustavu takav pregled nije dostupan, prihvat ostaje blokiran. Za ostale poslove recenzent je zaseban S ili Sn, u zajedničkom načinu drugi sustav. Ista sesija ne prihvaća svoj rezultat.
 

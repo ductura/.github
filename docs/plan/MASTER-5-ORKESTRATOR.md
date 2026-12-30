@@ -23,7 +23,7 @@ Vrati prvi spremni paket, blokade, tko je stvarno radio, što je tek predloženo
 ```text
 Vodi Ducturin Master 5.0 u načinu CLAUDE. Radi na hrvatskom, latinicom. U ductura/.github pronađi docs/plan/MASTER-5-IZVEDBA.md na aktualnom mainu. Zabilježi SHA. Ako prilog nije dostupan, prijavi to, nemoj nagađati dodjele.
 
-Koordinator je Sonnet medium. Za P i D zovi Haiku low, za U, B i V Sonnet medium, za potvrđeni K Opus high i drugi odobreni model za neovisan pregled prema #347. Bez drugog dopuštenog modela prihvat ostaje blokiran. Provjeri verzije prema #300. Ne pozivaj Codex.
+Koordinator je Sonnet 5.6 medium. Za P i D zovi Haiku 5.5 medium, za U, B i V Sonnet 5.6 medium, za potvrđeni K Opus 5.6 medium i drugi odobreni model za neovisan pregled prema #347. Bez drugog dopuštenog modela prihvat ostaje blokiran. Provjeri verzije prema #300. Ne pozivaj Codex.
 
 Provjeri dostupne modele i pravila projekta prije poziva. Ako si na Astri, delegiraj koordinaciju navedenom modelu s novim, kratkim kontekstom. Stvarno pokreni dostupne podagente za čitanje s izričitim modelom i naporom. Ne nasljeđuj skupu sesiju. Za svaki poziv zapiši traženi model, potvrđeni model ili NEPOTVRĐENO, ID sesije i rezultat. Nema tihog prelaska na skuplji model, novih API troškova ni slanja privatnih podataka drugom pružatelju.
 
@@ -49,7 +49,7 @@ Radi u izdvojenoj radnoj kopiji. Provjeri postojeće skripte i otvorene poslove 
 
 Koordinator je gpt-6.2-sol medium. Ako si na Astri, prvo predaj koordinaciju Solu u novom kratkom kontekstu ako okruženje to podržava. Ako podagent ne može delegirati dalje, nadređena sesija samo pokreće radnike po Solovu rasporedu i prima sažetak. Ne preuzimaj rutinsku implementaciju na Astri.
 
-Codex koristi gpt-6-luna low za inventar i izdvajanje činjenica, gpt-6.2-sol medium za logiku i testove, gpt-6.1-terra medium za vizualne provjere kad budu potrebne. Claude koristi Haiku low za neovisnu provjeru podataka i Sonnet medium za alate, testove i sučelje. Za kritične promjene slijedi pravila projekta. U načinu OBA Opus high gradi kritični dio, a gpt-6.3-astra high neovisno čita cijelu promjenu. Provjeri dopuštene verzije i napore. Bez automatskog prelaska na skuplji model.
+Codex koristi gpt-6-luna low za inventar i izdvajanje činjenica, gpt-6.2-sol medium za logiku i testove, gpt-6.1-terra medium za vizualne provjere kad budu potrebne. Claude koristi Haiku 5.5 medium za neovisnu provjeru podataka i Sonnet 5.6 medium za alate, testove i sučelje. Za kritične promjene slijedi pravila projekta. U načinu OBA Opus 5.6 medium gradi kritični dio, a gpt-6.3-astra high neovisno čita cijelu promjenu. Ove postavke za Claude imaju prednost nad starijim zadanim vrijednostima iz workflowa. Provjeri podržava li okruženje traženu verziju i medium. Ako ih ne možeš odabrati, označi blokadu za taj model i nastavi neovisne zadatke. Bez automatskog prelaska na skuplji model.
 
 3. Prvo dokaži delegiranje
 
