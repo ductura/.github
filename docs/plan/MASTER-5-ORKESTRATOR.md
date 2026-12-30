@@ -1,4 +1,20 @@
-# Tri naloga za orkestratora
+# Nalozi za orkestratora
+
+## Faze 0.1–0.6 nakon pripreme alata
+
+Odaberi jedan samostalan nalog za reviziju, usporedbu plana s kodom, prijedlog 5.1, trajnu evidenciju, deset probnih zadataka i završnu ocjenu. Pri promjeni sustava nastavi iz posljednje predaje.
+
+[DUAL](FAZE-0.1-0.6-DUAL.md) · [CODEX_ONLY](FAZE-0.1-0.6-CODEX_ONLY.md) · [CLAUDE_ONLY](FAZE-0.1-0.6-CLAUDE_ONLY.md)
+
+### Kratki nalozi za kopiranje
+
+> U ductura/.github na aktualnom mainu pročitaj docs/plan/FAZE-0.1-0.6-DUAL.md i izvrši cijeli nalog. Nastavi iz zadnje predaje i stani nakon ocjene 0.6.
+
+> U ductura/.github na aktualnom mainu pročitaj docs/plan/FAZE-0.1-0.6-CODEX_ONLY.md i izvrši cijeli nalog. Nastavi iz zadnje predaje i stani nakon ocjene 0.6.
+
+> U ductura/.github na aktualnom mainu pročitaj docs/plan/FAZE-0.1-0.6-CLAUDE_ONLY.md i izvrši cijeli nalog. Nastavi iz zadnje predaje i stani nakon ocjene 0.6.
+
+## Početna priprema alata
 
 Odaberi jedan blok i pošalji ga u sesiju koja ima pristup repozitoriju ductura/.github. Svaki je samostalan. Prva dva naloga služe planiranju. Nalog OBA obuhvaća izradu i provjeru alata. Tekst ne instalira modele i ne otvara vezu između računa.
 
