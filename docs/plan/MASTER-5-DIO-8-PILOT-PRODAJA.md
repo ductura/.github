@@ -98,7 +98,7 @@ Ako kontrolna točka prvi val ili proba drugi val ne prođe, prodajni rokovi se 
 | P14 | DPIA započeta u siječnju: registar obrade, uloge voditelja i izvršitelja, pravna osnova, AAI atributi bez OIB-a, rokovi čuvanja, prava studenta, podizvršitelji i regije | S09 | Nacrt DPIA s otvorenim pitanjima za odvjetnika, odluka treba li prethodno savjetovanje s AZOP-om | AZOP rok 8 plus 6 tjedana otkriven tek u ožujku |
 | P15 | HZZ redoslijed zaštićen u svakom prodajnom dokumentu: registracija, prijava na poziv 2027. kad se otvori, tek onda d.o.o., ugovori i računi | S01, Daniel | Nijedan nacrt ugovora ni ponude ne pretpostavlja tvrtku prije HZZ prijave, stanje registracije zapisano | Osnivanje ili fakturiranje koje košta HZZ potporu do 15.000 EUR |
 
-### 6.2. Sastanci, proba i pisma namjere, 16.1.
+### 6.2. Sastanci, proba i pisma namjere u drugom valu
 
 | # | Posao | Vlasnik | Dokaz prihvata | Rizik |
 | --- | --- | --- | --- | --- |
@@ -106,14 +106,14 @@ Ako kontrolna točka prvi val ili proba drugi val ne prođe, prodajni rokovi se 
 | P17 | Upitnik opsega pilota umjesto javnog cjenika: studenti, kolegiji, mentori, semestar, AI razina, integracije, voditelj pilota, proračun i nabava | S01, S08 | Popis pitanja u materijalu za sastanak, odgovori upisani u evidenciju po fakultetu | Ponuda bez opsega, cijena iz modela citirana kao cjenik |
 | P18 | Tehnički prilog za IT, pravnu službu i financije fakulteta: opis sustava, što Ductura ne radi, sigurnost, podizvršitelji, stanje AAI i ISVU točno kako jest | S09, S08 | Prilog prošao neovisni pregled, svaka tvrdnja u registru tvrdnji | IT služba otkrije preuveličanu integraciju i zaustavi pilot |
 | P19 | Usporedba s konkurencijom s datumom provjere: Turnitin provjerava gotov tekst i Clarity bilježi proces, Ductura pokazuje hrvatski jezik, pravila po kolegiju, mentorski tok i istu sliku za studenta | S08, S01 | Tablica s izvorima i datumom, bez tvrdnje da drugi nemaju proces | Lažna usporedba koju fakultet provjeri za pet minuta |
-| P20 | Generalna proba 13.2. i zamrzavanje kandidata 18.2. po Master planu, samo dogovoreni nužni popravci | S10, S01 | Zapis generalne probe, popis otvorenih ograničenja, Danielov pregled na mobitelu | Nova funkcija u zadnji tjedan ruši probu |
-| P21 | Fakultetska proba druga kontrolna točka na sintetičkim podacima ako nema odobrenja za prave podatke: cijeli studentski i nastavnički tok, Replay odlomka, mobilno, pristupačnost, oporavak | S10, Daniel | Zapis probe po kontrolnoj listi 31.6 Master plana, odluka o institucionalnom pilotu zapisana | Proba na pravim podacima bez DPIA, DPA i pen testa |
+| P20 | Generalna proba pa zamrzavanje kandidata prije fakultetske probe, samo dogovoreni nužni popravci | S10, S01 | Zapis generalne probe, popis otvorenih ograničenja, Danielov pregled na mobitelu | Nova funkcija u zadnji tjedan ruši probu |
+| P21 | Fakultetska proba na drugoj kontrolnoj točki uz sintetičke podatke ako nema odobrenja za prave podatke: cijeli studentski i nastavnički tok, Replay odlomka, mobilno, pristupačnost, oporavak | S10, Daniel | Zapis probe po kontrolnoj listi 31.6 Master plana, odluka o institucionalnom pilotu zapisana | Proba na pravim podacima bez DPIA, DPA i pen testa |
 | P22 | Pisma namjere za 5 do 10 fakulteta: opseg, semestar, voditelj pilota, obveza povratne informacije, datum odluke o nastavku, cijena nastavka kao okvir za odluku, bez obveze kupnje | S01, Daniel | Potpisana pisma ili pisani pristanak u evidenciji, broj točan, ne procjena | Usmeni pristanak broji se kao pilot pa ožujak prođe bez fakulteta |
 | P23 | Prijedlog Ministarstvu pripremljen, ne poslan bez odluke: cijela Hrvatska, zajednička platforma, uvjeti iz odjeljka 7, pitanja o mjeri od 8,8 milijuna EUR i planu rada Srca | S01, S08 | Prijedlog s brojkama vezanim uz izvor i datum, popis pitanja za MZOM, Daniel odlučuje o slanju | Nacionalna cijena obećana prije pilot dokaza i troška uvođenja |
 | P24 | Provjera registra odgovora drugog vala i odluka o trećem valu: tko je odgovorio, tko čeka, kome se više ne piše, FOI i MEF izuzeti | S01 | Izvještaj s razdobljem provjere i brojevima iz evidencije, treći val samo uz Danielovu odluku | Hladno ponavljanje istim ljudima bez novog razloga |
 | P25 | Samohodna prezentacija od 14 koraka tek nakon paketa dokaza pravog toka, prototip u Labu, Danielova provjera na mobitelu prije bilo koje poveznice fakultetu | S06, S12 | Prototip prolazi 14 koraka, snimke doslovne, poveznica ne ide bez odobrenja | Prezentacija prodaje ono što aplikacija još ne radi |
 
-### 6.3. Priprema pilota, 
+### 6.3. Priprema pilota nakon probe
 
 | # | Posao | Vlasnik | Dokaz prihvata | Rizik |
 | --- | --- | --- | --- | --- |
@@ -128,7 +128,7 @@ Ako kontrolna točka prvi val ili proba drugi val ne prođe, prodajni rokovi se 
 | P34 | Valovi uvođenja: redoslijed fakulteta, najviše onoliko koliko podrška nosi, ERF i topli kontakti prvi, svaki val ima datum početka i kriterij za sljedeći | S01, Daniel | Plan valova s imenima, datumima i granicom opsega po fakultetu | 30 fakulteta odjednom, podrška puca, reference postanu loše |
 | P35 | Cijena nastavka za jesen pripremljena iz modela i troška uvođenja, Daniel odobrava okvir prije nego se kaže fakultetu | S08, Daniel | Interni okvir s donjom granicom i uvjetima popusta, zapisano što se smije reći | Besplatan pilot bez poznate cijene nastavka postane besplatan zauvijek |
 
-### 6.4. Ljetni pilot, travanj do 
+### 6.4. Ljetni pilot nakon potrebnih odobrenja
 
 | # | Posao | Vlasnik | Dokaz prihvata | Rizik |
 | --- | --- | --- | --- | --- |

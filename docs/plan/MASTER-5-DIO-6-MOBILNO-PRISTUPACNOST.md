@@ -103,7 +103,7 @@ Mobilni prikaz i pristupačnost provjeravaju se na odlomku, naslovu, listi, pove
 - popis površina nužnog toka, matrica uređaja i preglednika za odluku, razrješenje nejasnih stavki na papiru, axe baza na aktualnoj kombinaciji.
 - kontrast, imena kontrola, fokus, mobilni početni ekran, manje kontrola, stanja spremanja.
 - cijeli mobilni studentski tok, predaja i izjava na telefonu, komentari, rubrika, Replay, povećanje na 200 posto, ručna provjera čitačem i tipkovnicom.
-- zamrzavanje kombinacije, samo nužni popravci, generalna proba 14.1., Danielova provjera na mobitelu, zapis kritičnih prepreka prvi val
+- zamrzavanje kombinacije, samo nužni popravci, generalna proba, Danielova provjera na mobitelu, zapis kritičnih prepreka prvi val
 - mobilni editor do kraja, izvori i citiranje na telefonu, Lekta u editoru, tehnički sadržaj prema podržanom opsegu, diktirani rad DOC-11.
 - premium sučelje, mobilni uređaji, pristupačnost, vizualna kvaliteta i uklanjanje složenosti prema kalendaru Master plana, PERF-14 na slabijem mobilnom uređaju, pristupačan Replay i ocjenjivanje.
 - generalna proba na stvarnim uređajima, referentni dokumenti, oporavak, performanse, upute i demonstracijski scenarij.
@@ -132,7 +132,7 @@ Sesije: S01 orkestracija, S02 vizualni editor i mobilne naredbe, S03 jezgra edit
 | M11 | Povećanje na 200 posto i veća slova, IDE-P6 | S11, S02, S06 | Nužni tok na 200 posto na telefonu i računalu bez gubitka funkcije i bez vodoravnog pomicanja stranice, veća slova sustava ne režu naredbe, snimke prije i poslije u dokazu | Slabovidan korisnik isključen, tekst izlazi iz kartica |
 | M12 | Generalna proba mobilnog i pristupačnosti za prvi val i zapis kritičnih prepreka | S11, S10, S01 | A01 do A10 dio koji dira mobilni tok na zamrznutoj kombinaciji, Daniel provjerio na mobitelu, kritične prepreke u nužnom toku 0 ili točan popis s vlasnikom i rokom, odluka za prvi val zapisana bez ukupnog postotka | Kontrolna točka prođe na papiru, rupa ostane za fakultet |
 
-### 6.2. Od 16.1.
+### 6.2. Drugi val
 
 | # | Posao | Vlasnik | Dokaz prihvata | Rizik |
 | --- | --- | --- | --- | --- |
@@ -219,7 +219,7 @@ Prekid veze, zatvaranje preglednika, istek sesije, odbijeno slanje, povratak vez
 7. Diktiranje i pomoćna tehnologija podignu sumnju, M21 i M37. Diskriminacija načina unosa.
 8. Podrška preglednicima i uređajima tvrđena bez provjere, M01, M29 i M39. Prodajna i pravna neistina.
 9. Složeno sučelje i previše kontrola, M07 i M28, rizik RSK-13.
-10. Nedovoljna mobilna provjera zbog kapaciteta, rizik RSK-16. Mjera je matrica M01, kritične prepreke 0 na kontrolnim točkama i Danielova provjera na mobitelu prije prvi val i drugi val
+10. Nedovoljna mobilna provjera zbog kapaciteta, rizik RSK-16. Mjera je matrica M01, kritične prepreke 0 na kontrolnim točkama i Danielova provjera na mobitelu prije svake od dviju kontrolnih točaka.
 
 ## 10. Danielove odluke
 

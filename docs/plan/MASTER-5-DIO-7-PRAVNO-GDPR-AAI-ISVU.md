@@ -25,7 +25,7 @@ Temelj: dokumenti u mapi pravno (c16-c23-plan-2026-12-29, gdpr-dpia-nacrt, dokum
 - Podaci u EU ili EGP-u. Prijenos izvan toga samo uz pravni mehanizam i pisano odobrenje fakulteta.
 - Rokovi čuvanja moraju biti isti u ugovoru, obavijesti studentima i postavkama sustava. Jedan rok, tri mjesta, bez razlike.
 - Ništa se ne šalje, potpisuje ni plaća bez Danielova odobrenja. Narudžbe tek nakon provjere redoslijeda HZZ i d.o.o., ako plaća tvrtka.
-- Ako odobrenja za prave podatke ne postoje, proba druga kontrolna točka ostaje na sintetičkim podacima. To je prihvatljiv ishod, ne neuspjeh koji se prikriva.
+- Ako odobrenja za prave podatke ne postoje, proba na drugoj kontrolnoj točki ostaje na sintetičkim podacima. To je prihvatljiv ishod, ne neuspjeh koji se prikriva.
 
 Sesije: S01 orkestracija, S04 server i identiteti, S05 podaci i oporavak, S07 tokovi i mentorstvo, S08 arhitektura i neovisni pregled, S09 privatnost i sigurnost, S10 sistemski testovi, S12 Replay i vjerodostojnost. Daniel odlučuje i odobrava slanje, trošak i potpis. Vanjski izvođači: odvjetnički ured za TMT i GDPR, neovisni DPO savjetnik, izvođač pen testa, operativni zamjenik.
 
@@ -35,7 +35,7 @@ Kontrolne točke: upitnici i opsezi ponude, prvi val C16 i C23 narudžba i imeno
 
 - Prvo: upitnici za pravno mišljenje, DPIA savjetnika i pen test, opseg svakog posla zapisan.
 - Zatim: fiksne ponude s rokom, opsegom i onim što nije uključeno, usporedba istog opsega.
-- Do prva kontrolna točka: Daniel bira izvođače i zamjenika, C16 i C23 zatvoreni kao narudžba i imenovanje, ne kao završene provjere.
+- Do prve kontrolne točke: Daniel bira izvođače i zamjenika, C16 i C23 zatvoreni kao narudžba i imenovanje, ne kao završene provjere.
 - Siječanj 2027.: DPIA krenuta i vođena do nacrta spremnog za fakultet i DPO, registar obrade i popis podizvršitelja zatvoreni, AAI Lab put pripremljen.
 - Veljača 2027.: pen test na zamrznutoj verziji, popravci i retest, vježba incidenta i oporavka sa zamjenikom.
 - druga kontrolna točka: D7 odluka, proba na fakultetu na sintetičkim podacima ako prava odobrenja još ne postoje.

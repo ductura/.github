@@ -52,7 +52,7 @@ Sve mora postojati zajedno, bez iznimke koju odobrava sesija: d.o.o. osnovan tek
 - zamrzavanje, generalna proba, neovisan pregled, Danielova provjera na mobitelu, C16 i C23 odluke.
 - DPIA kreće odmah, registar obrade, matrica ovlasti do kraja, dvostruka verifikacija i dodatna potvrda, privici i sanitizacija, API sigurnost, zaglavlja, lanac opskrbe.
 - čuvanje, brisanje, izvoz, backup i povrat, incident vježba, opterećenje u roku predaje, generalna proba, zamrzavanje kandidata.
-- Veljača do pravno i sigurnost prije pravih podataka: DPA, DPIA završetak, podizvršitelji, AAI produkcija, pen test na zamrznutom kandidatu, popravci i ponovni test.
+- Pravne i sigurnosne provjere prije prvih stvarnih podataka: DPA, DPIA završetak, podizvršitelji, AAI produkcija, pen test na zamrznutom kandidatu, popravci i ponovni test.
 - Ožujak do ljetni semestar 2027. pilot s pravim podacima tek nakon vratašaca 3, tjedni pregled sigurnosnog dnevnika, prava studenata u praksi, izlazak i arhiva probani.
 - Nakon prvog plaćenog pilota: ključ po fakultetu, provjera sličnosti u produkciji unutar ustanove, zaštita od automatizacije tek nakon mjerenja, ISO 27001 u laganom obliku, godišnji pen test.
 
@@ -197,8 +197,8 @@ Student vjeruje Ducturi kad može pisati, prekinuti rad, nastaviti, oporaviti sa
 
 ## Izlaz po kontrolnim točkama
 
-prva kontrolna točka jedan zapis: kombinacija SHA, ci-ok, V1, V2, A01 do A10 rezultat po scenariju, SP01 do SP22 rezultat po poslu koji dospijeva, P0 popis, blokade s vlasnikom i rokom, C16 i C23 status, odluka o probi drugi val
+Prva kontrolna točka traži jedan zapis koji obuhvaća kombinaciju SHA, ci-ok, V1, V2, A01 do A10 rezultat po scenariju, SP01 do SP22 rezultat po poslu koji dospijeva, P0 popis, blokade s vlasnikom i rokom, C16 i C23 status, odluka o probi drugi val
 
-druga kontrolna točka jedan zapis: kandidati izdanja, demonstracijska ustanova, cijeli studentski i nastavnički tok, oporavak sintetičkih podataka, brisanje i izvoz testirani, incident vježba, popis otvorenih ograničenja, odluka o institucionalnom pilotu i je li proba ostala na sintetičkim podacima.
+Druga kontrolna točka traži jedan zapis koji obuhvaća kandidate izdanja, demonstracijska ustanova, cijeli studentski i nastavnički tok, oporavak sintetičkih podataka, brisanje i izvoz testirani, incident vježba, popis otvorenih ograničenja, odluka o institucionalnom pilotu i je li proba ostala na sintetičkim podacima.
 
 Prije pravih podataka jedan zapis vratašaca 3: d.o.o. i redoslijed, DPA, DPIA i AZOP odluka, podizvršitelji i regije, testovi tuđeg pristupa, brisanje, izvoz, povrat kopije, incident vježba, AAI status, pen test i ponovni test, Danielovo izričito odobrenje. Bez jednog ukupnog postotka dovršenosti i bez tvrdnje koju dokaz ne nosi.

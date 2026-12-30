@@ -22,13 +22,13 @@ Kontrolne točke: prva kontrolna točka tehnička spremnost, druga kontrolna to�
 
 ## Redoslijed rada
 
-- Do prvi val vjerodostojnost temelja: R-194 i R-203 i R-73 i R-61 po dijelu 1, dokazni PR-ovi po valovima, test vjernosti uveden kao blokada spajanja.
+- U prvom valu vjerodostojnost temelja: R-194 i R-203 i R-73 i R-61 po dijelu 1, dokazni PR-ovi po valovima, test vjernosti uveden kao blokada spajanja.
 - log i sesija: 17 vrsta događaja, kartica sesije i aktivno vrijeme, snimka i lanac otisaka, offline log, faze rada, zadržavanje.
 - sažetak i timeline, R1 do R3 i ostatak R9 po Master kalendaru: sažetak u 30 sekundi, ključni trenuci, tri dubine čitanja, timeline dana, paritet pogleda. Središnja demonstracija Pokaži nastanak ovog odlomka radi na kraju ovog razdoblja u osnovnom obliku.
 - replay: kontrole i scrubber za mobitel, skok iz markera, poglavlja i rečenica, obrisani odlomci, diff, mentor petlja, citati i deklaracija kroz vrijeme, puni test vjernosti.
 - događaji, znak, razgovor i izvoz: filteri, log pristupa u timelineu, životni ciklus znaka, objašnjenje studenta, pitanja obrane, potpisana potvrda, izvoz s offline provjerom.
 - generalna proba na mobitelu i računalu, zamrzavanje za probu na fakultetu, samo nužni popravci.
-- Nakon drugi val samo popravci i mjerena poboljšanja iz probe. Kalibracija praga, grupni i tehnički replay iznad jezgre, agregati i arhiva tek uz Danielovu odluku i nakon prvog plaćenog pilota.
+- Nakon drugog vala samo popravci i mjerena poboljšanja iz probe. Kalibracija praga, grupni i tehnički replay iznad jezgre, agregati i arhiva tek uz Danielovu odluku i nakon prvog plaćenog pilota.
 
 ## Poslovi
 
@@ -98,7 +98,7 @@ Odgoditi nakon prvog plaćenog pilota: grupni replay po autoru iznad kartice dop
 
 ## Danielove odluke
 
-Faze rada izvedene ili student bira, prije R05 Konačni vizualni prikaz Replaya, prije R09. Prag velikog bloka, vrijeme revizije i proračun lažnih znakova po kolegiju, prije pilota, do tada prag označen nemjeren i pravilo znaka ne uključuje se bez mjerenja. Zadržavanje loga nakon ocjene po ugovoru ustanove, DPIA prije pravih podataka, R08. Oblik izvoza evidencije, prije R35. Pen test proračun i termin na zamrznutoj verziji prije pravih podataka. Grupni i tehnički replay opseg nakon plaćenog pilota.
+Prije R05 odlučiti izvode li se faze rada automatski ili ih bira student. Prije R09 potvrditi konačni prikaz Replaya. Prag velikog bloka, vrijeme revizije i proračun lažnih znakova po kolegiju, prije pilota, do tada prag označen nemjeren i pravilo znaka ne uključuje se bez mjerenja. Zadržavanje loga nakon ocjene po ugovoru ustanove, DPIA prije pravih podataka, R08. Oblik izvoza evidencije, prije R35. Pen test proračun i termin na zamrznutoj verziji prije pravih podataka. Grupni i tehnički replay opseg nakon plaćenog pilota.
 
 ## Izlaz drugog vala
 

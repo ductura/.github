@@ -36,11 +36,11 @@ Kontrolne točke: prvi val tehnička spremnost, drugi val proba na fakultetu, lj
 
 ## Redoslijed rada
 
-- Do prvi val samo nužno iz dijela 1: citat ostaje nakon osvježavanja, izvor ne nestaje, Lekta ne ruši editor kad je nedostupna, verzije Lekte potvrđene. Ništa novo se ne gradi na nestabilnom toku.
+- U prvom valu samo nužno iz dijela 1: citat ostaje nakon osvježavanja, izvor ne nestaje, Lekta ne ruši editor kad je nedostupna, verzije Lekte potvrđene. Ništa novo se ne gradi na nestabilnom toku.
 - priprema: pregled otvorenih PR-ova za izvore, model izvora i citata, ugovori servera, referentni radovi za citiranje, stabilizacija Lekte u pozadini.
 - glavni val prema kalendaru Master plana: akademski izvori, bibliografija, Lekta u editoru. Poslovi C01 do C24 u ovom tjednu završavaju dokazom, ne početkom.
 - dovršavanje: fakultetski profili, provjera izvora do kraja, dosljednost izvoza, mobilni tok citiranja, pristupačnost.
-- generalna proba na referentnim radovima, Danielova provjera na telefonu, zamrzavanje za probu na fakultetu. Nakon drugi val samo popravci i mjerena poboljšanja iz probe.
+- generalna proba na referentnim radovima, Danielova provjera na telefonu, zamrzavanje za probu na fakultetu. Nakon drugog vala samo popravci i mjerena poboljšanja iz probe.
 
 ## Poslovi
 
