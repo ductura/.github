@@ -4,7 +4,7 @@
 
 Na početku i pri nastavku rada pročitaj ovaj plan na aktualnom `main`. Zabilježi puni SHA, dio plana, ID zadatka i dokaz koji treba prikupiti. Priloge čitaj na istoj reviziji. Ako se revizija promijenila, provjeri razliku prije nastavka. Bez pristupa planu ne preuzimaj prioritete iz snimke.
 
-- Zajednički izgled i ponašanje u WEB-u i prototipu uređuje [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Posebni planovi ekrana dopunjuju ga samo razlikama. Red provedbe ostaje isti.
+- Za sve postojeće i buduće ekrane svih uloga obvezni su Sky Blue i uzor Moji zadaci (v153, G81–G83). Zajednički izgled i ponašanje u WEB-u i prototipu uređuje [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Posebni planovi ekrana dopunjuju ga samo razlikama. Red provedbe ostaje isti.
 
 Uvod (§1–12) određuje kako primijeniti [razradu Mastera 5.0](#razrada-mastera-50) iz PR-a #336. Oznake poglavlja 1–40 u tehničkim prilozima odnose se na razradu. Datirane procjene, statusi i prijedlozi u njoj ostaju referentni presjeci. [Živo stanje](STANJE.md) i dokaze provjeri prije dodjele.
 
@@ -76,7 +76,7 @@ Cjeline 2, 3 i 4 idu redom, jer trebaju poslužitelj. Cjelina 5 može usporedno.
 |---|---|---|
 | **V1 — zelena baza** | `ci-ok` zelen na integracijskoj grani, zaštita grane uključena (`ci-ok` obavezan). Crvena baza se popravlja prije svega drugog. | orkestrator |
 | **V2 — stvarni tok** | A01–A05 dokazani na stvarnom stogu (INT-10 / DAN-887): pokretanje kroz Preloader, potvrda primitka prije „na poslužitelju”, idempotentno ponavljanje, stvarni restart poslužitelja, svjež kontekst s četiri jednake vrijednosti, `vs-run.json` s tri SHA-a. Dokaz vrijedi samo kao `ok: true` na **trenutnim** glavama, spremljen u bazu PR-om; zeleni run na starijoj trojci ne vrijedi. | graditelj (lokalno) |
-| **V3 — izgled** | Vizualni rad (VIZ) tek nakon V1 i V2; tokeni (`globals.css`) se ne diraju, kontrast se popravlja tokenima, ne isključivanjem axe-a. | orkestrator |
+| **V3 — izgled** | Vizualni rad (VIZ) tek nakon V1 i V2; promjene tokena (`globals.css`) ograničene su na odobrene globalne odluke iz §7 pravila dizajna, kontrast se popravlja tokenima, ne isključivanjem axe-a. | orkestrator |
 | **V4 — `main`** | „Spoji n” repo po repo, Preloader zadnji. Prije toga neovisni pregled svih kritičnih promjena. | Daniel |
 
 Za svaku fazu primijeni poglavlje 35 i kriterije pojedinog zadatka. Ispod su dokumentirane odluke po datumu. Kasnije odluke imaju prednost u istom predmetu. Provedene migracije i zaključene provjere ne pokreći ponovno samo zbog starog zapisa.
@@ -1176,7 +1176,7 @@ za nastavak.
 
 ## 12.1. Dizajnerski identitet
 
-Zadržati odobreni smjer Papir i grafit.
+Zadržati podloge Papir i grafit. Za akcente, napredak i zajedničke obrasce primjenjuju se [Sky Blue i Moji zadaci](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji) na svim postojećim i budućim ekranima svih uloga.
 
 - Dokument vizualno dominira.
 - Profesionalna tipografija.

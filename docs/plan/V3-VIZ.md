@@ -1,5 +1,7 @@
 # V3 vizualni paritet: plan
 
+Za sve uloge na postojećim i budućim ekranima primijeni [Sky Blue i Moje zadatke · v153, G81–G83](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Provjeri prvi ulazak, spremljeni prikaz, napredak i kontrast na računalu, tabletu i mobitelu. Starije snimke služe za provjeru funkcija i rasporeda.
+
 Za usporedbu uzmi uzorak usklađen s aktualnim pravilima (§5–7). Ako starija snimka proturječi [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji), evidentiraj razliku i ispravi referencu prije usporedbe. Sačuvaj pragove i provjere u nastavku.
 
 Stanje 23. 11. 2026. Snimka Claude Doca (https://claude.ai/artifact/42ZpGSuVfoDsXX1jNRxBHG); ova datoteka je mjerodavna kopija u repou.

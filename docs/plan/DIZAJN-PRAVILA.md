@@ -11,10 +11,10 @@ Za popise, tražilice, izbornike, dijaloge i povratak vrijedi §7. Za ostalo vri
 | tekst | #faf9f5 |
 | tekst-2 | #dedbd3 |
 | tekst-3 | #a9a59c |
-| zlato | #c8aa6e |
-| svijetlo zlato | #f0dfb4 |
+| Sky Blue, tamna tema | #55ACFF |
+| Sky Blue, svijetla tema | #0066AD |
 | plava | #8fb0e0 |
-| tekst na zlatu | #1d1c1a |
+| tekst na glavnoj radnji (tamna / svijetla tema) | #101923 / #FFFFFF |
 | staklo | rgba(36,36,34,.6), zamućenje 18 px |
 
 - Slova: Instrument Sans (sučelje), Newsreader (naslovi).
@@ -45,7 +45,7 @@ Za popise, tražilice, izbornike, dijaloge i povratak vrijedi §7. Za ostalo vri
 ### Pristupačnost (uvijek)
 
 - Kontrast po WCAG 2.2 AA: tekst najmanje 4,5 : 1, veliki tekst, ikone i rubovi kontrola najmanje 3 : 1. CI provjerava axeom; pravilo se ne slabi.
-- Izmjereno na staklu preko tamne podloge (#242422, s mišem #2e2e2b): tekst 14,8 i 12,9; tekst-2 11,2 i 9,8; plava 7,0 i 6,1; zlato 7,0 i 6,1; tekst na zlatu 7,7. Nova boja ili prozirnost ulazi tek kad prođe isti izračun. Kontrast za tekst-3 na staklu tek treba izmjeriti kao za ostale; brojke još nema.
+- Izmjereno na staklu preko tamne podloge (#242422, s mišem #2e2e2b): tekst 14,8 i 12,9; tekst-2 11,2 i 9,8; plava 7,0 i 6,1. Nova boja ili prozirnost ulazi tek kad prođe isti izračun. Kontrast za tekst-3 na staklu tek treba izmjeriti kao za ostale; brojke još nema.
 - Fokus je uvijek vidljiv (`:focus-visible`): prsten 2 px bojom teksta uz razmak od 2 px bojom podloge, oko cijelog elementa i ploče koju otvara. Fokus se nikad ne skriva bez zamjene.
 
 ### Izbor prikaza (kapsula)
@@ -114,10 +114,10 @@ Izvor: dva videa istog autora, „20 Design Terms You Should Know” i „20 Pra
    - Natpis polja uvijek stoji iznad polja. Placeholder je samo primjer i nikad jedini natpis.
 8. **Boje.**
    - Tokeni se definiraju u OKLCH-u, da svjetlije i tamnije inačice imaju istu jačinu.
-   - Svaka boja ima jedan ton: sve inačice zlata su iz istog tona, kao i sve inačice plave.
+   - Izvedene boje za fokus i prelazak mišem slijede Sky Blue iz §7.
    - U tamnoj temi boje su prigušenije i manje zasićene nego u svijetloj.
    - Sive su toplo tonirane prema podlozi (#faf9f5, #232322), nikad čisto sive i nikad plavkaste.
-   - Tekst na boji je toniran tom bojom (#1d1c1a na zlatu), ne čisto crn ili bijel.
+   - Tekst glavne radnje mora imati kontrast barem 4,5 prema 1.
 9. **Brojke.** Tablične znamenke (`tabular-nums`) svugdje gdje se brojke mijenjaju ili su u stupcu. U tablicama su brojke poravnate desno, a tekst lijevo.
 10. **Odvojenost, prazna stanja i rubovi.**
     - Opasne radnje (Obriši, Odjava, Povuci predaju) su prostorno odvojene od Spremi i nikad nisu glavni gumb.
@@ -128,7 +128,7 @@ Izvor: dva videa istog autora, „20 Design Terms You Should Know” i „20 Pra
 
 Izvor: Figma „Ductura · pregled stanja”, stranica Odluke („Deset pitanja prije redizajna”). Ovdje su odluke 1, 3, 4 i 7–10. Pitanja 2, 5 i 6 nisu dio ovog popisa.
 
-1. **Sadržaj je staklo (1A).** Kartice i ploče sa sadržajem su staklene, kao i ljuska. To mijenja dio D-188 prema kojem je sadržaj na papiru. Orkestrator to upisuje kao novu odluku u DECISIONS.md. Ostatak D-188 vrijedi i dalje, npr. boje i pravilo da je zlato samo za glavnu radnju i odabir.
+1. **Sadržaj je staklo (1A).** Kartice i ploče sa sadržajem su staklene, kao i ljuska. To mijenja dio D-188 prema kojem je sadržaj na papiru. Orkestrator to upisuje kao novu odluku u DECISIONS.md. Za glavnu radnju i odabir primijeni §7.
 2. **Gustoća po ulozi (3C).**
    - Student ima prozračan prikaz: razmak 24 px, tekst 16 px, redak 56 px.
    - Nastavnik, mentor, administrator i operater imaju zbijen prikaz: razmak 12 px, tekst 14 px, redak 40 px.
@@ -162,9 +162,19 @@ Odluke 1, 3 i 6 mijenja §5/3 (Daniel 17. 12.): sadržaj više nije u karticama.
 
 ## 6. Izgled A: grafit (Daniel 26. 12.)
 
-Studentski i nastavnički ekrani slijede [izgled-a/README.md](izgled-a/README.md) i slike u toj mapi. Mijenja staklo iz §4/1, kapsulu iz §0 (Izbor prikaza) i radnju ispod teksta na mobitelu iz §4/4: podloga je jednobojna, filtar izvan obrazaca iz §7 ostaje redak riječi sa zlatnom crtom, a radnja stoji desno u istom retku. Bočna traka i zaglavlje na mobitelu ostaju kakvi jesu.
+Studentski i nastavnički ekrani slijede [izgled-a/README.md](izgled-a/README.md) i slike u toj mapi. Mijenja staklo iz §4/1, kapsulu iz §0 (Izbor prikaza) i radnju ispod teksta na mobitelu iz §4/4: podloga je jednobojna, filtar izvan obrazaca iz §7 ostaje redak riječi s plavom crtom, a radnja stoji desno u istom retku. Bočna traka i zaglavlje na mobitelu ostaju kakvi jesu.
 
 ## 7. Popisi, izbornici i dijalozi u aplikaciji
+
+### Globalni standard v153 · G81–G83
+
+Odluka vlasnika od 30. prosinca 2026. obuhvaća sve postojeće i buduće ekrane svih uloga, uključujući studenta, nastavnika i administratora. **Moji zadaci** su uzor za gustoću prikaza, poravnanja, hijerarhiju, tražilicu, alatnu traku, dijaloge, fokus i povratak. Ekran zadržava vlastite podatke, ovlasti i radnje. Za boju i ove obrasce §7 ima prednost pred starijim snimkama, D-188 i prilozima.
+
+- **G81 · Sky Blue.** Zadani naglasak je #55ACFF na tamnoj podlozi uz tekst #101923. Na svijetloj podlozi koristi #0066AD uz bijeli tekst. Za prelazak mišem koristi #83C3FF odnosno #004E90. Koristi zajedničke tokene za glavnu radnju, odabir, ikone radnji i fokus. Sačuvaj osobni izbor teme, značenje upozorenja, grešaka i razlikovanje kolegija. Promjena boje ne mijenja geometriju.
+- **G82 · Napredak.** Za poznat omjer dovršeno / ukupno ograniči postotak na 0–100 i kontinuirano interpoliraj u sRGB između točaka 0, 25, 50, 75 i 100 %. Tamna tema redom koristi #98A1AF, #94BCE9, #55ACFF, #31CECB i #57D997. Svijetla koristi #626F80, #416DA4, #0066AD, #007675 i #087344. Odmah uskladi popis, detalje, korake i trake u oba smjera. Sačuvaj broj, tekst ili pristupačnu oznaku. Nepoznat cilj ostaje neodređen. Pravilo ne obuhvaća statističke grafikone, obične brojke ili klizače.
+- **G83 · Prvi ulazak.** Student otvara Moje zadatke u prikazu Popis na svim širinama. Na širokom ekranu zadrži detalje desno. Sačuvaj korisnikov spremljeni odabir i početne stranice drugih uloga.
+
+Kod svake izmjene postojećeg ekrana provjeri i ukloni odstupanja. Za svaki novi ekran provjeri pravila prije prihvaćanja. U evidenciju upiši ulogu, ekran, širinu, rezultat, odstupanje i poveznicu na dokaz. Referentne širine su 390, 820 i 1440 px, uz provjeru prijeloma i tipkovnice. Provjeri kontrast, odabir, prazno stanje, pogrešku, dijalog i povratak. Provjeri 0, 1, 25, 50, 75, 99 i 100 % te povratak s dovršenog koraka. Usklađenost cijelog inventara zahtijeva zasebne dokaze po ekranu.
 
 Dopuna od 30. prosinca 2026. Vrijedi za studenta, nastavnika i administratora u prototipu i u WEB-u. Zajedničke komponente u `packages/ui` nose pravila prikaza. Ekran određuje podatke, dostupne radnje, ovlasti i zadane vrijednosti. Prije izrade provjeri postojeću komponentu i proširi je samo kad je potrebno. Zadrži uređivač, navigaciju i posebne ovlasti pojedine uloge.
 
