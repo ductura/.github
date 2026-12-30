@@ -122,6 +122,22 @@ Ponavljanje iste predaje vratilo je 200 i istu potvrdu. Zahtjev za drugu revizij
 | SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
 | Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
 
+### M5-12 · A10 odjava i lokalna privatnost
+
+Dana 30. prosinca 2026. student je u lokalnom Chromiumu otvorio dva rada u dvije kartice. Slanje je bilo zaustavljeno kako bi obje izmjene ostale samo na uređaju. Nakon odjave iz prve kartice obje su izgubile pristup (401), a druga je ostala bez uređivača i nakon osvježavanja. Oznaka za nastavak rada nestala je. Drugi student u istom pregledniku nije vidio radove na popisu ni preko izravnih poveznica.
+
+U IndexedDB-u ostalo je deset šifriranih zapisa, među njima dvije snimke i dvije stavke za slanje. Pregled spremnika dnevnika, localStoragea i sessionStoragea nije pronašao tekstualne oznake radova. Vlasnik je nakon nove prijave mogao uređivati oba rada i prije slanja. Nakon dva odgovora 200 u bazi su bile dvije različite potvrde za reviziju 1 sa statusom `signed`. Svježi preglednik prikazao je svaku oznaku točno jednom u odgovarajućem radu.
+
+Provjera obuhvaća sintetičke račune, lokalni OIDC i novi dnevnik. Indeksi i šifrirani sadržaj ostaju na uređaju. Postojeći dnevnik verzije 7 može sadržavati čitljiv tekst dok ga vlasnik ne otvori novim klijentom. Stvarna prijava AAI@EduHr i prihvat u ustanovi ostaju neprovjereni.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| [WEB](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52783292751) | `556930bf0c64ee7cee6980e9e102bedc328be48f` |
+| [SRV](https://github.com/ductura/Institution_server/actions/runs/52780007506) | `21752723c45ab754974af313e895d0e9ff309d12` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
+Lokalna izgradnja WEB-a s `f8961d5b` razlikuje se u izvorima samo po dvjema testnim datotekama. [Sistemski CI za #3859](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52780387911) koristio je verzije SRV-a i Preloadera iz tablice. Na grani WEB main [sistemski posao](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52783292751/job/163378773608) koristio je Preloader s grane `migracija/nextjs` na `0a8fd6768916f46ec16c34a1a6e2845f73468512`. U oba je prošla provjera odjave u dvije kartice.
+
 ### M5-13 · OS-1 i M5-07 · A05 na lokalnom stogu
 
 Dana 30. prosinca 2026. provjereni su oporavak nakon odbijanja i sinkronizacija studentskog rada u Chromiumu uz lokalni simulator prijave. Provjera ovlasti M5-06 evidentira se zasebno u [#360](https://github.com/ductura/.github/pull/360).
