@@ -1,5 +1,30 @@
 # Nalozi za orkestratora
 
+## Nastavak nakon faze 0.6
+
+Odaberi samo jedan nalog i [razinu autonomije A1, A2 ili A3](AUTONOMIJA.md). Sljedeći primjeri koriste A2. Razinu možeš promijeniti u nalogu. A2 dopušta spajanje samo unaprijed odobrenih niskorizičnih promjena nakon svih provjera. Bez takvog odobrenja posao ostaje u nacrtu.
+
+### [DUAL](NASTAVAK-DUAL.md)
+
+```text
+MODE=DUAL AUTONOMY=A2
+U ductura/.github na aktualnom mainu pročitaj docs/plan/AUTONOMIJA.md i docs/plan/NASTAVAK-DUAL.md. Nastavi iz zadnje predaje, provjeri ocjenu faze 0.6 i izvršavaj odobrene zadatke prema tim uputama.
+```
+
+### [CODEX_ONLY](NASTAVAK-CODEX_ONLY.md)
+
+```text
+MODE=CODEX_ONLY AUTONOMY=A2
+U ductura/.github na aktualnom mainu pročitaj docs/plan/AUTONOMIJA.md i docs/plan/NASTAVAK-CODEX_ONLY.md. Nastavi iz zadnje predaje, provjeri ocjenu faze 0.6 i izvršavaj odobrene zadatke prema tim uputama.
+```
+
+### [CLAUDE_ONLY](NASTAVAK-CLAUDE_ONLY.md)
+
+```text
+MODE=CLAUDE_ONLY AUTONOMY=A2
+U ductura/.github na aktualnom mainu pročitaj docs/plan/AUTONOMIJA.md i docs/plan/NASTAVAK-CLAUDE_ONLY.md. Nastavi iz zadnje predaje, provjeri ocjenu faze 0.6 i izvršavaj odobrene zadatke prema tim uputama.
+```
+
 ## Faze 0.1–0.6 nakon pripreme alata
 
 Odaberi jedan samostalan nalog za reviziju, usporedbu plana s kodom, prijedlog 5.1, trajnu evidenciju, deset probnih zadataka i završnu ocjenu. Pri promjeni sustava nastavi iz posljednje predaje.
