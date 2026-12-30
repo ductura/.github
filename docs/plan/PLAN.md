@@ -217,6 +217,10 @@ Kontrolne točke su 15. 1. 2027. za tehničku provjeru i 22. 2. 2027. za fakulte
 
 U svakom načinu rada provjeri [ovlasti](AUTONOMIJA.md), [upute](MASTER-5-ORKESTRATOR.md), rezervacije i zadnju predaju. Prenesi SHA plana, stavku i ID svakom izvršitelju. Jedna dodjela ima jednog vlasnika. Pravila A2 i postojeće granice odobrenja ostaju na snazi. Samo čitanje plana ne pokreće rad.
 
+**Red PR-ova i vlakovi (30. 12. 2026.).** WEB i SRV nemaju fiksnu granicu broja PR-ova izvan nacrta. Spreman PR može u pregled bez obzira na duljinu reda. Postojeće PR-ove ne vraćaj u nacrt samo radi oslobađanja mjesta. Ovo zamjenjuje ograničenje od 12 za WEB i 6 za SRV iz [pravila spajanja §4](../pravila/CLAUDE.md#4-spajanje), uključujući zabranu novog rada zbog tog broja.
+
+Promjene spajaj u vlakovima do osam PR-ova. U vlaku navedi brojeve i točne SHA izvornih PR-ova. Prije spajanja potvrdi da vlak sadrži samo odobrene izmjene, da je baza zelena i da je puni `ci-ok` prošao na završnom SHA vlaka. Ostaju obvezni propisani pregledi i odobrenja. Izvorne PR-ove zatvori tek nakon provjere da je njihov sadržaj u `main`.
+
 Graditelj provjerava V2 pri svakoj promjeni toka. Za slobodne zadatke u oblaku vrijedi gornja granica od 40 pisaca uz sve uže granice odabranog načina rada. Spremne promjene traže zelenu bazu, ci-ok, primjenjivi pregled i odobrenje. Dokaze dopisuj iza zadnje tablice zadataka kako bi brojevi redaka u matrici ostali točni.
 
 ## 11. Kazalo specifikacija
