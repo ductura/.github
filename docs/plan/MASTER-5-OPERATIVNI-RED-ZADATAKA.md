@@ -637,3 +637,16 @@ Izvor: MASTER-5-DIO-9-TVRTKA-HZZ-NOVAC.md (63 zadatka) i MASTER-5-DIO-10-SIGURNO
 | SP53 | Zaštita od automatizacije u produkciji tek nakon mjerenja na pravim sesijama uz privolu i… | 1 PR: sp53-zastita-od-automatizacije-u | S09, S12 | Opus | medium | SP52 | Lažno pozitivni na poštenim načinima unosa mjereni i niski prije puštanja. Uvjet: Nakon pilota | 3 |
 | SP54 | ISO 27001 ISMS u laganom obliku, pa certifikacija ili SOC 2 kad prihod nosi, SIG-38. Godišnji… | 1 PR: sp54-iso-27001-isms-u | S09, S01 | Opus | medium | SP46 | Politike s vlasnikom i pregledom, evidencija incidenata, izvještaji po godini. Uvjet: Nakon pilota | 3 |
 | SP55 | Rast izvan Hrvatske po ćelijama, SIG-88 | 1 PR: sp55-rast-izvan-hrvatske-po | S09, S01 | Opus | high | SP44 | Procjena po državi zapisana prije ulaska, zasebna DPIA prije gradnje desktopa. Uvjet: Nakon pilota | 3 |
+
+## Evidencija provjera
+
+### M5-01 · V1 potvrđen na provjerenim verzijama
+
+S01 je 30. prosinca 2026. u 02:41 UTC provjerio zaštitu grane `main` i rezultat obvezne provjere `ci-ok` za oba repozitorija. GitHub zahtijeva tu provjeru od svih sudionika. Oba posla aplikacije GitHub Actions (ID 15368) završila su uspješno na navedenim commitovima.
+
+| Repozitorij | SHA grane `main` | Dokaz |
+|---|---|---|
+| WEB | `3c5ec0752e49f57f4a96f9c96446f6956a83fa68` | [ci-ok prošao](https://github.com/ductura/Institution_front_web_chrome/actions/runs/52527456104/job/162520800555) |
+| SRV | `1c02728b67098419d984e565ce808345ad6c4b1f` | [ci-ok prošao](https://github.com/ductura/Institution_server/actions/runs/52517982773/job/162483954571) |
+
+Nakon promjene bilo koje glave ili pravila zaštite ponovno provjeriti V1. M5-02 traži zaseban dokaz V2 na aktualnoj trojci WEB, SRV i Preloader.
