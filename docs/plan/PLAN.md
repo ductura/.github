@@ -4,6 +4,8 @@
 
 Na početku i pri nastavku rada pročitaj ovaj plan na aktualnom `main`. Zabilježi puni SHA, dio plana, ID zadatka i dokaz koji treba prikupiti. Priloge čitaj na istoj reviziji. Ako se revizija promijenila, provjeri razliku prije nastavka. Bez pristupa planu ne preuzimaj prioritete iz snimke.
 
+- Zajednički izgled i ponašanje u WEB-u i prototipu uređuje [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Posebni planovi ekrana dopunjuju ga samo razlikama. Red provedbe ostaje isti.
+
 Uvod (§1–12) određuje kako primijeniti [razradu Mastera 5.0](#razrada-mastera-50) iz PR-a #336. Oznake poglavlja 1–40 u tehničkim prilozima odnose se na razradu. Datirane procjene, statusi i prijedlozi u njoj ostaju referentni presjeci. [Živo stanje](STANJE.md) i dokaze provjeri prije dodjele.
 
 ## 1. Cilj

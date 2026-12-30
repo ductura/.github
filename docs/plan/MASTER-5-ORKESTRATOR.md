@@ -2,6 +2,10 @@
 
 Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
 
+Za svaki zadatak sa sučeljem bez dodatnog podsjetnika slijedi [trajnu evidenciju promjena](DIZAJN-PRAVILA.md#trajna-evidencija-promjena). U predaji poveži ažurirano pravilo i test ili navedi postojeće pravilo koje već pokriva nalaz. Posebnost ekrana označi lokalnom.
+
+Za promjenu sučelja u sva tri načina rada u nalog uključi [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji) i [provjere otvorenih stanja](globalne-animacije/04_PROVJERE.md#otvorena-stanja). Poveži promjenu s postojećim zadatkom i vlasnikom zajedničke komponente. Istu funkciju ne naručuj zasebno po ulozi ili ekranu.
+
 ## Univerzalni početak i nastavak uz A2
 
 Odaberi jedan nalog. Ista uputa služi za prvi rad, nastavak nakon prekida i promjenu pružatelja nakon predaje. Pokreni samo jednog koordinatora. Svaki nalog sam pronalazi prvu nedovršenu fazu. Nakon potvrđenog GO vrijedi nastavak odobrenog rada prema [pravilima A2](AUTONOMIJA.md).
