@@ -2,7 +2,7 @@
 
 Vrijede za sve sesije koje rade na sučelju: radni stol komponente (HTML), Figmu i VIZ PR-ove u packages/ui. Odobrio vlasnik 30. 11. 2026. Uređuje Design Studio kroz PR u ovom repozitoriju; lokalni priručnik Design Studija samo je kopija.
 
-Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10). Što Figma ne može prikazati (pokret, tablične znamenke, prijelazi), određuje radni stol i opis komponente; u Figmi stoji bilješka.
+Za popise, tražilice, izbornike, dijaloge i povratak vrijedi §7. Za ostalo vrijede §6 i §5 prije starijih primjera. U ostalim sukobima, prednost ima mirnoća svakodnevnog sučelja (§2/10). Što Figma ne može prikazati (pokret, tablične znamenke, prijelazi), određuje radni stol i opis komponente; u Figmi stoji bilješka.
 
 ## 0. Tokeni i osnova
 
@@ -50,7 +50,7 @@ Kad se dva pravila sukobe, prednost ima mirnoća svakodnevnog sučelja (§2/10).
 
 ### Izbor prikaza (kapsula)
 
-Svaki izbor prikaza u aplikaciji (filtar od 2 do 5 mogućnosti, npr. Sve, Ovaj tjedan, Predano) je kapsula s kliznom podlogom (Daniel 30. 11., stol `stol-izbor.html`, varijanta 1). Kartice s podcrtom, čipovi i padajući izbor se za to ne koriste.
+Izvorni uzorak od 30. studenoga vrijedi samo gdje ga §6 i §7 nisu zamijenili. Izbor prikaza (filtar od 2 do 5 mogućnosti, npr. Sve, Ovaj tjedan, Predano) je kapsula s kliznom podlogom (Daniel 30. 11., stol `stol-izbor.html`, varijanta 1). Kartice s podcrtom, čipovi i padajući izbor se za to ne koriste.
 
 - Kapsula: unutarnji razmak 4 px, radijus 14 px, podloga rgba(20,20,19,.35), rub inset 1 px rgba(250,249,245,.08).
 - Gumb: visina 36 px, razmak 0 16 px, radijus 10 px, Instrument Sans 500 14 px; broj 12,5 px, tablične znamenke, boja tekst-3.
@@ -66,7 +66,7 @@ Izvor: video „10 Design tips for better UI/UX” (theecommguy, Instagram). U v
 3. **Zamjena ikona uz pretapanje i zamućenje.** Kad se ikona mijenja (kopiraj → kvačica, zvono → zvono s točkom), stara nestaje, a nova se pojavljuje istodobno. Obje kratko prolaze kroz zamućenje (oko 4 px) i skaliranje (0,8 → 1), ukupno oko 200 ms. Nikad tvrda zamjena. Skaliranje od 0,8 vrijedi samo za zamjenu ikona; ploče i izbornici kreću od 0,95 (§2/4).
 4. **Gumeni otpor na rubu.** Povlačenje preko granice ide sa sve većim otporom, pa se element vrati na granicu. Vrijedi za rub trake (64–300 px), klizače i povlačive ploče. Popisi se ne zaustavljaju naglo.
 5. **Otkrivanje maskom.** Novi sadržaj se otkriva maskom (`clip-path`) iz smjera iz kojeg dolazi: izlet s lijeva, padajući izbornik odozgo. Ne pojavljuje se cijeli odjednom kroz prozirnost.
-6. **Usmjeri pažnju.** Kad je jedna stvar važna (dijalog, predaja, prvi korak), sve ostalo se priguši (tamnije, blago zamućeno), a ta stvar ostaje oštra. Istodobno je naglašena samo jedna stvar.
+6. **Usmjeri pažnju.** Kad je jedna stvar važna (dijalog, predaja, prvi korak), pozadina modalne potvrde se blago zatamni bez zamućenja, a nemodalni izbornici zadrže vidljiv sadržaj (§7), a ta stvar ostaje oštra. Istodobno je naglašena samo jedna stvar.
 7. **Fittsov zakon.** Česte radnje su velike i blizu mjesta gdje je pažnja. Mete su najmanje 44 × 44 px. Glavna radnja je uz sadržaj na koji se odnosi, a ne u dalekom kutu. Opasne radnje (Odjava, Obriši) su odvojene od čestih.
 8. **Hickov zakon.** Što manje izbora odjednom. Najviše 4–5 glavnih stavki, rijetko u skupinu koja se otvara, a jedna glavna radnja po ekranu. Ostalo se otkriva tek kad zatreba.
 9. **Dohertyjev prag.** Odgovor na svaku radnju dolazi unutar 400 ms. Ako podaci kasne, odmah se pokaže stanje (kostur, pritisnut gumb, optimistična promjena), a pravi sadržaj stiže poslije. Korisnik nikad ne gleda nepromijenjen ekran.
@@ -149,9 +149,9 @@ Odluke 1, 3 i 6 mijenja §5/3 (Daniel 17. 12.): sadržaj više nije u karticama.
    - Na pritisak se skupi na 0,97 i vrati se (§2/5).
    - Uz `prefers-reduced-motion` nema pomaka, ostaje samo promjena boje.
    - Onemogućen gumb se ne miče.
-2. **Izbornik u stranici gura sadržaj prema dolje.** Izbornik ili ploča koju otvara gumb u stranici (poredak, filtar, prijedlozi pretraživanja, kalendar u polju datuma, obavijesti) otvara se u toku stranice, ispod svojeg gumba, i pomiče ono što slijedi. Nikad ne prekriva tekst.
+2. **Izbornik u stranici gura sadržaj prema dolje.** Izbornik ili ploča koju otvara gumb u stranici (prijedlozi pretraživanja, kalendar u polju datuma, obavijesti) otvara se u toku stranice, ispod svojeg gumba, i pomiče ono što slijedi. Nikad ne prekriva tekst.
    - Otvaranje 210 ms, zatvaranje 140 ms (§2/2, §2/3), rastom visine i prozirnošću; zatvoren izbornik je `inert`.
-   - Preko sadržaja ostaju samo: izbornik desnog klika, traka alata nad odabranim objektom, dijalozi, ladice, vodič, izbornici u uskim zaglavljima i bočnim trakama (traka, avatar, povećalo pretraživanja u zaglavlju) te skočne ploče editora.
+   - Preko sadržaja ostaju samo izbornici alatne trake opisani u §7 te sljedeće površine — izbornik desnog klika, traka alata nad odabranim objektom, dijalozi, ladice, vodič, izbornici u uskim zaglavljima i bočnim trakama (traka, avatar, povećalo pretraživanja u zaglavlju) te skočne ploče editora.
 3. **Bez kartica.** Sadržaj se više ne slaže u kartice. Mijenja §4/1, §4/3 i §4/6.
    - Popis je niz redaka prema §4/4: ime, ispod pojedinosti, desno stanje i radnja, između redaka crta od 1 px.
    - Sekcija nema okvir (Daniel 18. 12., mijenja §4/5): to je naslov i redci ispod njega, a sekciju od sljedeće dijeli crta od 1 px. Nema stakla, ruba, zaobljenja ni sjene. Staklenu ploču zadržava samo izgled „Staklo” iz postavki prikaza. Unutar sekcije nema kartica jedna do druge ni kartice u kartici.
@@ -162,4 +162,47 @@ Odluke 1, 3 i 6 mijenja §5/3 (Daniel 17. 12.): sadržaj više nije u karticama.
 
 ## 6. Izgled A: grafit (Daniel 26. 12.)
 
-Studentski i nastavnički ekrani slijede [izgled-a/README.md](izgled-a/README.md) i slike u toj mapi. Mijenja staklo iz §4/1, kapsulu iz §0 (Izbor prikaza) i radnju ispod teksta na mobitelu iz §4/4: podloga je jednobojna, filtar je redak riječi sa zlatnom crtom, a radnja stoji desno u istom retku. Bočna traka i zaglavlje na mobitelu ostaju kakvi jesu.
+Studentski i nastavnički ekrani slijede [izgled-a/README.md](izgled-a/README.md) i slike u toj mapi. Mijenja staklo iz §4/1, kapsulu iz §0 (Izbor prikaza) i radnju ispod teksta na mobitelu iz §4/4: podloga je jednobojna, filtar izvan obrazaca iz §7 ostaje redak riječi sa zlatnom crtom, a radnja stoji desno u istom retku. Bočna traka i zaglavlje na mobitelu ostaju kakvi jesu.
+
+## 7. Popisi, izbornici i dijalozi u aplikaciji
+
+Dopuna od 30. prosinca 2026. Vrijedi za studenta, nastavnika i administratora u prototipu i u WEB-u. Zajedničke komponente u `packages/ui` nose pravila prikaza. Ekran određuje podatke, dostupne radnje, ovlasti i zadane vrijednosti. Prije izrade provjeri postojeću komponentu i proširi je samo kad je potrebno. Zadrži uređivač, navigaciju i posebne ovlasti pojedine uloge.
+
+### Raspored
+
+- Uzor za tražilicu i alatnu traku su **Moji zadaci**. Povećalo, neutralan tekst i tanka donja crta čine jedno polje bez plave ispune. Fokus mora ostati vidljiv. Na mobitelu povećalo otvara unos pune širine. Dok se mijenja kategorija, tražilica ostaje na mjestu.
+- Kategorije sadržaja s brojevima i naredbe **Filtri, Poredaj, Prikaz** imaju različite uloge. Kad su tri kategorije iznad triju naredbi, poravnaj središta stupaca. Aktivnu kategoriju označi jednom pomičnom podlogom. Izostavi dodatnu crtu ispod ikone. Brojeve grupa poravnaj u zajedničkom stupcu i pri sažimanju.
+- Popis je zadan. Ponudi kompaktno, mrežu, tablicu ili kalendar samo ako odgovaraju podacima i imaju provedene radnje. U mreži kartica predstavlja jedan zapis. U ostalim prikazima odvoji cjeline tankom crtom. Bez dodatnih okvira unutar kartice. Centriraj kratke izbore i brojke, a naslove i odlomke poravnaj za čitanje.
+- Kad ima mjesta, detalj je desno iza tanke crte. Kad sadržaj više ne stane, otvori detalj u jednom stupcu s jasnim povratkom. Provjeri stvarnu širinu prostora uz bočnu traku, obje orijentacije tableta i otvorenu tipkovnicu.
+
+### Izbornici s neposrednim pregledom
+
+- Izbornik alatne trake otvara se uz svoj gumb s malim pokazivačem. Zadrži popis vidljiv bez zamućenja i bez pomicanja pri prelasku preko opcija. Ako nema prostora, koristi ploču s dostupnim naslovom, zatvaranjem i radnjama. Pomiče se samo sadržaj koji ne stane. Za obične sekcije koje se šire i dalje vrijedi §5/2.
+- Na mišu privremeno prikaži učinak izbora. Odlazak bez odabira vraća prethodno stanje. Klik, dodir ili tipkovnica odmah primjenjuju izbor. Spremanje zadanog prikaza zasebna je radnja. Pregled nikada ne zapisuje postavke niti šalje podatke. Kratka tekstna radnja ističe se bojom teksta i ikone, cijela kartica samo kad je cijela aktivna.
+- Filtre organiziraj po stvarnim svojstvima podataka. Pokaži aktivne skupine, broj rezultata i čišćenje filtara. Kod recenzija to su kolegij, status i rok ili datum. Poredak ima razumljiv naziv i oznaku odabira. Prikaz nudi skicu rasporeda i tekst, zatim grupiranje i dostupne bočne detalje. Vraćanje zadane vrijednosti mijenja samo otvorenu skupinu.
+- Koristi [zajedničke ikone](IKONE.md) i [postojeće animacije](globalne-animacije/README.md). Primijeni smanjeno kretanje. Interakcija ne čeka animaciju.
+
+### Dijalozi i sigurnost unosa
+
+- Izbornik ima imenovan okidač i stanje otvorenosti. Escape zatvara samo najviši otvoreni sloj. Kod modalne potvrde naslov opisuje posljedicu, fokus počinje na sigurnoj radnji i ostaje unutar dijaloga. Po zatvaranju vrati fokus na okidač ili smisleno zamjensko mjesto ako ga više nema. Opasna radnja je posljednja i jasno imenovana. Klik izvan ili Escape nikada ne potvrđuju gubitak rada.
+- Boja teksta i podloge dolaze iz istog para u temi. Papir rada ne određuje pozadinu dijaloga. Stil glavne radnje ovisi o njezinoj ulozi u sučelju, ne o HTML tipu gumba. Provjeri svaki korak zasebno prema §0, uključujući gumb koji otvara potvrdu i gumb unutar potvrde. Dodirna meta ostaje najmanje 44 × 44 CSS px.
+- Kod nespremljenog unosa zaštiti izlazak i povratak nakon pogreške. Skicu veži uz račun, ulogu, zapis i reviziju prema postojećim pravilima pohrane. Promjena širine ili povratak iz proširenog rada zadržavaju odabir, položaj i sadržaj. Kad zapis napusti popis nakon uspješne radnje, vrati se na popis s istim upitom i poretkom. Ne otvaraj drugi zapis bez odabira.
+
+### Prihvat
+
+U opisu promjene poveži [provjere za otvorena stanja](globalne-animacije/04_PROVJERE.md#otvorena-stanja) s postojećim testovima. Novi ekran navodi samo posebnosti i opravdana odstupanja. Snimka prototipa nije dokaz da WEB ima istu funkciju. Ova pravila ne mijenjaju tok predaje, API ni red provedbe.
+
+### Trajna evidencija promjena
+
+Ovaj odjeljak vrijedi za postojeće i buduće ekrane. Pri svakoj doradi ili pregledu sučelja izvršitelj sam provjerava može li se nalaz ponoviti na još jednom ekranu ili u drugoj ulozi. Ne čeka poseban podsjetnik vlasnika.
+
+1. Pronađi postojeće pravilo i test. Ako je ponašanje već opisano, dopuni njegov test ili dokaz. Ako nedostaje, dopuni odgovarajući odjeljak ovog dokumenta i poveži provjeru iz skupine G03, G06 ili M07. Posebnost samo jednog ekrana ostaje u planu tog ekrana.
+2. U istom radnom zadatku uz promjenu WEB-a pripremi povezani PR u `ductura/.github` za novu zajedničku odluku. U opisu oba PR-a navedi poveznice, obuhvat, uloge i scenarij provjere. Ako zapis nije moguć, u predaji označi otvorenu stavku i razlog. Ne stvaraj duplikat ako je isti zadatak već otvoren.
+3. Provjeri postojeće ekrane koji koriste istu komponentu. Evidentiraj gdje je provedeno i gdje tek treba primijeniti. Nove ekrane provjeri prije prihvata. Starije proturječno pravilo izričito ograniči ili označi zamijenjenim. Promjenu odobrenog smjera prvo označi kao prijedlog.
+4. Uz rezultat provjere zabilježi datum, odluku, područje primjene, zamijenjeno pravilo ako postoji, test i stanje provedbe. Razlikuj plan, prototip i provjerenu aplikaciju. Usklađenje dokumentacije samo po sebi ne zatvara zadatak u WEB-u.
+
+| Datum | Odluka | Obuhvat | Provjera | Stanje |
+|---|---|---|---|---|
+| 30. 12. 2026. | Aktivna glavna radnja ostaje čitljiva nakon promjene tipa gumba. | Svi višekoračni obrasci u obje teme | G06a | Uočeno na studentskim recenzijama v150. Potvrditi po komponenti u WEB-u. |
+| 30. 12. 2026. | Potvrda gubitka skice zadržava fokus i vraća ga na okidač. | Svi obrasci sa skicom | G06b | Uočeno na studentskim recenzijama v150. Potvrditi u WEB-u. |
+| 30. 12. 2026. | Očuvaj sadržaj i identitet zapisa pri povratku. | Čitanje rada i popisi kojima se mijenja sastav | M07a, M07b | Provjeriti primjenjive rute WEB-a. |

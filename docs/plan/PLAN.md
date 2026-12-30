@@ -2,6 +2,7 @@
 
 Ovo je **jedan izvor istine** za smjer razvoja Ducture. Detalji su u prilozima; kad se razilaze, vrijedi redoslijed: odluke vlasnika (Daniel) → ovaj dokument → `PLAN-MIGRACIJE.md` → nalozi pisaca.
 
+- Zajednički izgled i ponašanje u WEB-u i prototipu uređuje [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Posebni planovi ekrana dopunjuju ga samo razlikama. Red provedbe ostaje isti.
 - Detaljni plan i pravila: [`PLAN-MIGRACIJE.md`](PLAN-MIGRACIJE.md)
 - Trenutačno stanje (generirano iz reda zadataka): [`STANJE.md`](STANJE.md)
 - Povijest: [`PLAN-ARHIVA.md`](PLAN-ARHIVA.md)
