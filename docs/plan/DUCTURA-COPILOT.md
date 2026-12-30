@@ -175,7 +175,7 @@ export type CopilotOutput = {
 - **Preostali zadaci Faze 1:**
   1. Popisati preostale točne `nnFieldCode` oznake za sva polja iz NN 3/2024 i izraditi mapu `135` prefiksa Lekta paketa → `(ScientificAreaId, DisciplineId?)`.
   2. Dodati automatsku validaciju JSON paketa prema `discipline-pack.schema.json` i provjeru zabranjenih pojmova iz `PRODUCT.md` §5 za sva `titleHr` / `messageHr` / `whyHr` polja.
-  3. Uskladiti sidro `anchor: { block, start, end }` s [sentence-roles-v1.md](../../Institution_server/docs/contracts/sentence-roles-v1.md).
+  3. Uskladiti sidro `anchor: { block, start, end }` s [sentence-roles-v1.md](https://github.com/ductura/Institution_server/blob/main/docs/contracts/sentence-roles-v1.md).
 - **Gotovo kad:** sheme, tipovi i mapa fakulteta prolaze validaciju; 0 AI/ML ovisnosti; dokumentiran format oglednih pravila.
 
 ### Faza 2 · Čista deterministička jezgra (MVP Engine)

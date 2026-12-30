@@ -2,9 +2,9 @@
 
 > Pravilo od 29.12.2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima. Vanjski rokovi natječaja, konferencija i HZZ-a ostaju.
 
-Prilog Master planu 5.0, jedinom glavnom planu. Ne širi opseg proizvoda i nije zaseban plan. Razrađuje poglavlje 31 Master plana 5.0 (F10, fakultetska proba i pilot), poglavlje 38 (razvoj nakon pilota) i prodajni dio plana Ducture za 2027.
+Prilog uz [PLAN.md](PLAN.md), razrada Mastera 5.0. Ne širi opseg proizvoda i nije zaseban plan. Razrađuje poglavlje 31 Master plana 5.0 (F10, fakultetska proba i pilot), poglavlje 38 (razvoj nakon pilota) i prodajni dio plana Ducture za 2027.
 
-Temelj, sve u mapi ductura: funkcije/DUCTURA-MASTER-PLAN-5.0.md, funkcije/MASTER-5-IZVRSNI-PLAN.md, funkcije/plan-ductura-2027.md, funkcije/MASTER-5-DIO-1-40-STAVKI.md, funkcije/MASTER-5-DIO-2-EDITOR.md, funkcije/fokus-prodajni-proizvod-2026-12-29.md, funkcije/prezentacija-prodaja-istrazivanje-2026-12-24.md, funkcije/plan-cilja-gotova-za-pilot.md, cijene/prijedlog-cijene-pilota.md, cijene/cijena-ministarstvo-cijela-hrvatska.md, cijene/tko-placa-ducturu.md, pravno/dokumentacija-za-fakultet.md, pravno/c16-c23-plan-2026-12-29.md, sastanci/erf-pilot-dvije-varijante-digipis.md, fakulteti/popis-fakulteta-regija-sazetak-2026-12-29.md.
+Temelj, sve u mapi ductura: funkcije/PLAN.md, funkcije/MASTER-5-IZVRSNI-PLAN.md, funkcije/plan-ductura-2027.md, funkcije/MASTER-5-DIO-1-40-STAVKI.md, funkcije/MASTER-5-DIO-2-EDITOR.md, funkcije/fokus-prodajni-proizvod-2026-12-29.md, funkcije/prezentacija-prodaja-istrazivanje-2026-12-24.md, funkcije/plan-cilja-gotova-za-pilot.md, cijene/prijedlog-cijene-pilota.md, cijene/cijena-ministarstvo-cijela-hrvatska.md, cijene/tko-placa-ducturu.md, pravno/dokumentacija-za-fakultet.md, pravno/c16-c23-plan-2026-12-29.md, sastanci/erf-pilot-dvije-varijante-digipis.md, fakulteti/popis-fakulteta-regija-sazetak-2026-12-29.md.
 
 Stanje na dan pisanja, 29.12.2026. Ništa iz ovog priloga nije poslano fakultetu, Ministarstvu ni investitoru. Svako slanje, potpis i trošak traže Danielovu izričitu odluku.
 

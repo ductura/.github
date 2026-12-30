@@ -2,7 +2,7 @@
 
 > Pravilo od 29.12.2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima. Vanjski rokovi natječaja, konferencija i HZZ-a ostaju.
 
-Prilog Master planu 5.0, jedinom glavnom planu. Ne širi opseg i nije zaseban plan. Razrađuje poglavlje 11 (F1 pouzdanost i zaštita rada), poglavlje 24 (institucionalna spremnost), poglavlje 25 (privatnost i sigurnost), scenarije A05 do A10 iz poglavlja 31, rizike i odluke iz poglavlja 37 i operativni red iz poglavlja 39.
+Prilog uz [PLAN.md](PLAN.md), razrada Mastera 5.0. Ne širi opseg i nije zaseban plan. Razrađuje poglavlje 11 (F1 pouzdanost i zaštita rada), poglavlje 24 (institucionalna spremnost), poglavlje 25 (privatnost i sigurnost), scenarije A05 do A10 iz poglavlja 31, rizike i odluke iz poglavlja 37 i operativni red iz poglavlja 39.
 
 Temelj, dokumenti Ducture: sigurnost-gdpr-istrazivanje-2026-12-24.md sa 140 stavki SIG-01 do SIG-140, pravno/gdpr-dpia-nacrt.md, pravno/c16-c23-plan-2026-12-29.md, funkcije/zahtjev-dvostruka-verifikacija.md, funkcije/aai-isvu-istrazivanje-2026-12-24.md, funkcije/dijelovi-kako-funkcionira/03-sigurnost-privatnost.md, pregled implementacije od 23.12.2026. i plan do kraja od 23.12.2026. Ovaj prilog te dokumente ne zamjenjuje. On ih pretvara u poslove s vlasnikom, rokom, dokazom i rizikom. Broj SIG u poslu znači da se detaljan opis i dokaz čitaju u istraživanju od 24.12.
 

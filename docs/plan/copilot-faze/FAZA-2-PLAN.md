@@ -5,7 +5,7 @@
 Datum: 2026-12-28
 Status: detaljan plan izvedbe, ništa od ovoga još nije napravljeno u ovom dokumentu
 Izvorni zadatak: Institution_front_web_chrome#3688
-Glavni plan: DUCTURA-COPILOT.md
+Specifikacija: [DUCTURA-COPILOT.md](../DUCTURA-COPILOT.md) uz [PLAN.md](../PLAN.md)
 Prethodna faza: Faza 1, tipovi, JSON shema, taksonomija i paketi pravila
 Sljedeća faza: Faza 3, početna verzionirana baza pravila
 Vidljivost: samo student, bez mentorski prikaza, bez ocjene i bez postotka

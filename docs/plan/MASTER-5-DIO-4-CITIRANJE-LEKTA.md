@@ -2,9 +2,9 @@
 
 > Pravilo od 29.12.2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima. Vanjski rokovi natječaja, konferencija i HZZ-a ostaju.
 
-Prilog Master planu 5.0, jedinom glavnom planu. Ne širi opseg i nije zaseban plan. Razrađuje poglavlje 14 Master plana 5.0 (F4, istraživanje i akademski izvori) i poglavlje 22 (AI, Lekta i akademska pomoć), u izvršnom redu poslova 21 (stabilizacija Lekte) i 23 (profesionalno citiranje). Dio 1 je 40 nužnih stavki u prvom valu, dio 2 je editor, dio 3 je reprodukcija. Ovaj dio ne ponavlja njihove poslove, nego ih povezuje: citat koji ostaje iz dijela 1, Lekta u editoru iz dijela 2 (E13) i izvor u povijesti rada iz dijela 3 ovdje dobivaju punu razradu.
+Prilog uz [PLAN.md](PLAN.md), razrada Mastera 5.0. Ne širi opseg i nije zaseban plan. Razrađuje poglavlje 14 Master plana 5.0 (F4, istraživanje i akademski izvori) i poglavlje 22 (AI, Lekta i akademska pomoć), u izvršnom redu poslova 21 (stabilizacija Lekte) i 23 (profesionalno citiranje). Dio 1 je 40 nužnih stavki u prvom valu, dio 2 je editor, dio 3 je reprodukcija. Ovaj dio ne ponavlja njihove poslove, nego ih povezuje: citat koji ostaje iz dijela 1, Lekta u editoru iz dijela 2 (E13) i izvor u povijesti rada iz dijela 3 ovdje dobivaju punu razradu.
 
-Temelj: DUCTURA-MASTER-PLAN-5.0.md poglavlja 14, 22, 30, 32 i 33, MASTER-5-IZVRSNI-PLAN.md, MASTER-5-DIO-1-40-STAVKI.md, MASTER-5-DIO-2-EDITOR.md, dijelovi-kako-funkcionira/02-ocjenjivanje-ai-lekta.md, plagijat-citati-bibliografija-nalaz.md, zahtjev-lekta-strana-imena-dijakritike.md, lekta-test-matrica-fpzg-2026-12-24.md, lekta-konkurencija-europa.md, lekta-algoritam-sve-drzave-2026-12-25.md.
+Temelj: PLAN.md poglavlja 14, 22, 30, 32 i 33, MASTER-5-IZVRSNI-PLAN.md, MASTER-5-DIO-1-40-STAVKI.md, MASTER-5-DIO-2-EDITOR.md, dijelovi-kako-funkcionira/02-ocjenjivanje-ai-lekta.md, plagijat-citati-bibliografija-nalaz.md, zahtjev-lekta-strana-imena-dijakritike.md, lekta-test-matrica-fpzg-2026-12-24.md, lekta-konkurencija-europa.md, lekta-algoritam-sve-drzave-2026-12-25.md.
 
 Gotovo tek kad radi na stagingu i Daniel vidi na mobitelu. Jedan zadatak, jedan PR, zelen CI, neovisan pregled za ovlasti, privatnost, evidenciju i ugovore. Spojeno nije prihvaćeno. Rok u tablici završava dokazom na stagingu, ne spajanjem PR-a. Svi rokovi su 2027. ako nije drukčije zapisano.
 

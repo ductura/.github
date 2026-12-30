@@ -2,7 +2,7 @@
 
 > Pravilo od 29.12.2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima. Vanjski rokovi natječaja, konferencija i HZZ-a ostaju.
 
-Prilog Master planu 5.0, jedinom glavnom planu. Ne širi opseg proizvoda i nije zaseban plan. Razrađuje samo poslovnu stranu: HZZ potporu, osnivanje d.o.o.-a, račune i porez, cijene, natječaje, investitore, ugovore i tim. Proizvodni rokovi ostaju u Master planu: prva kontrolna točka, tehnička spremnost, druga kontrolna točka, fakultetska proba, ljetni semestar 2027. prvi formalni pilot.
+Prilog uz [PLAN.md](PLAN.md), razrada Mastera 5.0. Ne širi opseg proizvoda i nije zaseban plan. Razrađuje samo poslovnu stranu: HZZ potporu, osnivanje d.o.o.-a, račune i porez, cijene, natječaje, investitore, ugovore i tim. Proizvodni rokovi ostaju u Master planu: prva kontrolna točka, tehnička spremnost, druga kontrolna točka, fakultetska proba, ljetni semestar 2027. prvi formalni pilot.
 
 Stanje na 29.12.2026.: d.o.o. nije osnovan, HZZ poziv za 2027. nije objavljen, uvjeti u ovom prilogu su uvjeti za 2026. i provjeravaju se kad poziv izađe. Potvrda Danielove prijave u evidenciju HZZ-a nije u zapisima, za provjeru. Ništa se ne šalje, potpisuje ni plaća bez Danielove izričite odluke. Cijene iz mape cijene su izračunati modeli, ne odobrene ponude.
 
