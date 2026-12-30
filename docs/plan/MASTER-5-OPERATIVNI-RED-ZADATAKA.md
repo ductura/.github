@@ -108,6 +108,20 @@ Izvori: MASTER-5-DIO-1-40-STAVKI.md (40 stavki) i MASTER-5-DIO-2-EDITOR.md (E01 
 | E33 | Izvoz evidencije uz dodatnu potvrdu | Izvoz evidencije s tragom u dnevniku | S09, S07 | Sol | high | E24, oblik izvoza od Daniela | Izvoz traži dodatnu potvrdu, svaki izvoz u dnevniku koji student vidi | 2 |
 | E34 | Brisanje računa i zadržavanje predaje | PR #3775 prije pravih podataka | S09, S04 | Sol | xhigh | M5-12, pravila zadržavanja | Pravila zapisana i provedena, predaja zadržana prema pravilu, obrisani račun ne otvara rad | 2 |
 
+### M5-10 · A08 predaja odabrane verzije rada
+
+Dana 30. prosinca 2026. student je u lokalnom Chromiumu izričito odabrao potvrđenu reviziju 1 dok je noviji tekst čekao sinkronizaciju. Nakon predaje rad je bio zaključan, a noviji je tekst ostao u IndexedDB-u. Otisak dokumenta podudarao se s potpisanom potvrdom, nastavničkim dohvatom i zapisom u bazi. Provjera potpisa Ed25519 prošla je.
+
+Nastavnički prikaz i oba DOCX izvoza sadržavali su oba odlomka revizije 1 bez lokalnog dodatka. Izvozi sa zadanom i izričito odabranom verzijom bili su bajtno jednaki. PDF ruta bez pretvarača vratila je 503. Uz lokalni LibreOffice vratila je 200 i isti sadržaj. Gotenberg i PDF/A ostaju neprovjereni.
+
+Ponavljanje iste predaje vratilo je 200 i istu potvrdu. Zahtjev za drugu reviziju odbijen je s 409 `already_requested`. Prije i poslije ponavljanja te nakon restarta SRV-a baza je sadržavala jedan zahtjev, jednu predaju i jednu potvrdu za taj zadatak.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
 ### M5-13 · OS-1 i M5-07 · A05 na lokalnom stogu
 
 Dana 30. prosinca 2026. provjereni su oporavak nakon odbijanja i sinkronizacija studentskog rada u Chromiumu uz lokalni simulator prijave. Provjera ovlasti M5-06 evidentira se zasebno u [#360](https://github.com/ductura/.github/pull/360).
