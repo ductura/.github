@@ -13,7 +13,7 @@ Odabrao Daniel 26. 12. 2026. („idemo sa tom verzijom A”). Vrijedi za student
 4. **Radnja u retku** je tekst u boji teksta sa zlatnom strelicom, bez podcrte i okvira. I na mobitelu stoji desno u istom retku. Ostale radnje su u „⋯”.
 5. **Jedan zlatni gumb** po ekranu, za glavnu radnju. Sivih uokvirenih gumba nema.
 6. **Skupne radnje** pojave se tek kad je nešto odabrano, u jednoj traci pri dnu.
-7. **Filtri** su redak riječi s brojem i zlatnom crtom ispod odabranog. Poredak je tekst u istoj liniji.
+7. Za popise s alatnom trakom, pretraživanje i dijaloge vrijedi [§7 pravila dizajna](../DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Na ostalim ekranima **filtri** su redak riječi s brojem i zlatnom crtom ispod odabranog. Poredak je tekst u istoj liniji.
 8. **Polje za unos** otvori se tek kad ga čovjek traži. Nema više praznih polja odjednom.
 9. **Bijeli papir** znači „ovo je studentov tekst” i ne koristi se ni za što drugo.
 10. **Dva stupca** na računalu: lijevo posao, desno (288 px) kratke dopune iza tanke crte. Na mobitelu sve u jednom stupcu.

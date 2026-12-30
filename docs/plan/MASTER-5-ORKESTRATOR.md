@@ -1,5 +1,7 @@
 # Nalozi za orkestratora
 
+Za promjenu sučelja u sva tri načina rada u nalog uključi [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji) i [provjere otvorenih stanja](globalne-animacije/04_PROVJERE.md#otvorena-stanja). Poveži promjenu s postojećim zadatkom i vlasnikom zajedničke komponente. Istu funkciju ne naručuj zasebno po ulozi ili ekranu.
+
 ## Univerzalni početak i nastavak uz A2
 
 Odaberi jedan nalog. Ista uputa služi za prvi rad, nastavak nakon prekida i promjenu pružatelja nakon predaje. Pokreni samo jednog koordinatora. Svaki nalog sam pronalazi prvu nedovršenu fazu. Nakon potvrđenog GO vrijedi nastavak odobrenog rada prema [pravilima A2](AUTONOMIJA.md).

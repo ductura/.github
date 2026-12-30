@@ -19,7 +19,8 @@ Povezani testovi (`pnpm exec vitest related --run`), `pnpm run tekst:lint`, `pnp
 - Mijenjaš samo datoteke iz naloga. Ne diraš `packages/ui`, ugovor ni migracije ako nalog to izričito ne kaže.
 - Fali li polje ili ruta, ne izmišljaj: javi BLOK s točnim poljem i nastavi sljedećim zadatkom.
 - Podatak bez rute smije ostati na uređaju samo postojećim obrascem po korisniku koji se briše pri odjavi.
-- Izgled slijedi [izgled-a/README.md](izgled-a/README.md) i slike u toj mapi; prije predaje usporedi svoju snimku s uzorkom. Bočna traka se ne mijenja.
+- Primijeni [§7 pravila dizajna](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji) i [provjere otvorenih stanja](globalne-animacije/04_PROVJERE.md#otvorena-stanja). Usporedi i tablet. Ako zajednička komponenta treba promjenu izvan naloga, zabilježi ovisnost umjesto lokalne kopije.
+- Ostatak izgleda slijedi [izgled-a/README.md](izgled-a/README.md) i slike u toj mapi; prije predaje usporedi svoju snimku s uzorkom. Bočna traka se ne mijenja.
 - Uz svaku vidljivu promjenu idu snimke prije i poslije u `docs/snimke/<zadatak>/`: cijeli ekran u ljusci, 1440 i 390 px, obje teme, dvostruka oštrina, izmišljeni i popunjeni podaci. Daniel ih gleda.
 - Zakazane zadatke i poruke drugim sesijama ne stvaraš.
 
