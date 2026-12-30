@@ -108,6 +108,20 @@ Izvori: MASTER-5-DIO-1-40-STAVKI.md (40 stavki) i MASTER-5-DIO-2-EDITOR.md (E01 
 | E33 | Izvoz evidencije uz dodatnu potvrdu | Izvoz evidencije s tragom u dnevniku | S09, S07 | Sol | high | E24, oblik izvoza od Daniela | Izvoz traži dodatnu potvrdu, svaki izvoz u dnevniku koji student vidi | 2 |
 | E34 | Brisanje računa i zadržavanje predaje | PR #3775 prije pravih podataka | S09, S04 | Sol | xhigh | M5-12, pravila zadržavanja | Pravila zapisana i provedena, predaja zadržana prema pravilu, obrisani račun ne otvara rad | 2 |
 
+### M5-11 · A09 izolacija ustanova i uloga
+
+Dana 30. prosinca 2026. lokalni Chromium provjerio je dvije sintetičke ustanove u oba smjera. Svaka je imala studenta, nastavnika koji je ujedno mentor i administratora s drugim faktorom. Izravne poveznice na strani zadatak i mentorski rad nisu otvorile sadržaj. Adresa s tuđom oznakom ustanove vratila je korisnika u vlastiti prostor.
+
+Strani kolegij, zadatak, mentorstvo i ključni datumi vratili su 404. Pregled predaja vratio je 200 s praznim popisom, dok je ovlašteni nastavnik vidio jednog studenta. Upiti kao `ductus_app` za svih šest računa vratili su nula stranih redaka. Unutar iste ustanove drugi student nije mogao otvoriti tuđi zadatak, a drugi nastavnik nije mogao čitati tuđe mentorstvo.
+
+Administrator nije mogao potvrditi ni ukinuti ulogu nastavnika druge ustanove. Nakon ukidanja ovlasti drugom nastavniku vlastite ustanove u aktivnoj je sjednici nestala uloga, a poveznica na kolegije prikazala je čekanje potvrde. Ponovna potvrda vratila je ulogu. Prijenos nositeljstva ostaje zasebna provjera M5-16.
+
+| Repozitorij | Provjereni SHA grane `main` |
+|---|---|
+| WEB | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| SRV | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+
 ### M5-10 · A08 predaja odabrane verzije rada
 
 Dana 30. prosinca 2026. student je u lokalnom Chromiumu izričito odabrao potvrđenu reviziju 1 dok je noviji tekst čekao sinkronizaciju. Nakon predaje rad je bio zaključan, a noviji je tekst ostao u IndexedDB-u. Otisak dokumenta podudarao se s potpisanom potvrdom, nastavničkim dohvatom i zapisom u bazi. Provjera potpisa Ed25519 prošla je.
