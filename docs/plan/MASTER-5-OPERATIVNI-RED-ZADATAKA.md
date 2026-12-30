@@ -640,6 +640,30 @@ Izvor: MASTER-5-DIO-9-TVRTKA-HZZ-NOVAC.md (63 zadatka) i MASTER-5-DIO-10-SIGURNO
 
 ## Evidencija provjera
 
+### M5-03 · A01 nakon spajanja SRV [#2189](https://github.com/ductura/Institution_server/pull/2189)
+
+Ulaz kroz Preloader provjeren je 30. prosinca 2026. na lokalnom stogu s PostgreSQL-om i simulatorom prijave. Na spojenom SRV-u prošao je [ci-ok](https://github.com/ductura/Institution_server/actions/runs/52677761225/job/163025984598). Evidencija M5-02 predložena je zasebno u [#356](https://github.com/ductura/.github/pull/356).
+
+| Repozitorij | SHA grane `main` |
+|---|---|
+| Institution_front_web_chrome | `c26ffb73ae00b8cda6274024e931ec64d491ef7d` |
+| Institution_server | `60a1ffa3e059c5faf52cde360ada7426ece4b6a2` |
+| Preloader | `b59d046f6fb40b3e28ee4034d1033b22c0d82dc2` |
+| Institution_web_mobile | `797789714f85c7469dbdaa6b6f40b4cea5a40626` |
+| Desktop_windows | `c772447078f0261295212916855b236c4c91dffb` |
+| Desktop_macos | `cd1a0be5db1bf7a33eaa0cb5e59b8eb198576767` |
+
+- Zadana konfiguracija prošla je 11/11 provjera. Web radi, nedostupan mobilni cilj vraća korisnika na web, a prazan manifest ne nudi preuzimanja.
+- Uz lokalno uključeno odredište u Preloaderu i neizmijenjeni SRV prošlo je 8/8 provjera. Chromium je za telefon (390 px) i iPad s desktop identitetom i dodirom (1024 px) nakon prijave dobio HTTP 303 izravno na `/app/mobile` i prikaz „Moji zadaci”. Provjeren je i ručni odabir weba.
+- Uz privremeni lokalni manifest prošlo je 8/8 provjera. Tri preuzimanja kroz preglednik odgovaraju dvama artefaktima. Test je odbio izmijenjene bajtove i provjerio da nema gumba za Windows ARM64. Paketi nisu instalirani ni objavljeni.
+
+| Paket iz GitHub Actions | SHA-256 preuzetih bajtova |
+|---|---|
+| [Ductura-macOS.dmg](https://github.com/ductura/Desktop_macos/actions/runs/51664633888/artifacts/17801285299) | `17d0d9f6c73ee21fb5ab3db162cea32576c3b563947dd5dc1405a1848459bb96` |
+| [Ductura-Setup-x64.exe](https://github.com/ductura/Desktop_windows/actions/runs/51662622864/artifacts/17800340241) | `59b1231cecd915304b6f7bcb9b75be11e5a439e287dcb039d2177c4ff094688c` |
+
+A01 vrijedi za navedene verzije i konfiguracije. Mobilni cilj i popunjeni manifest ostaju lokalne testne postavke. Pri promjeni verzije ili konfiguracije ponoviti provjeru.
+
 ### M5-01 · V1 potvrđen na provjerenim verzijama
 
 S01 je 30. prosinca 2026. u 02:41 UTC provjerio zaštitu grane `main` i rezultat obvezne provjere `ci-ok` za oba repozitorija. GitHub zahtijeva tu provjeru od svih sudionika. Oba posla aplikacije GitHub Actions (ID 15368) završila su uspješno na navedenim commitovima.
