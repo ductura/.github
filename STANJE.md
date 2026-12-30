@@ -1,6 +1,6 @@
 # Ductura: živo stanje
 
-Generirano 2026-12-29 12:53 UTC skriptom `scripts/stanje-plana.mjs`. Ne uređuje se ručno. Pravila i odluke su u [PLAN.md](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md).
+Generirano 2026-12-30 12:03 UTC skriptom `scripts/stanje-plana.mjs`. Ne uređuje se ručno. Pravila i odluke su u [PLAN.md](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md).
 
 ## Staging
 
@@ -16,14 +16,14 @@ Generirano 2026-12-29 12:53 UTC skriptom `scripts/stanje-plana.mjs`. Ne uređuje
 
 | Repo | Grana | Glava | Otvoreni PR-ovi | Od toga nacrti |
 |---|---|---|---|---|
-| .github | `main` | `0a74eaa75ab2` | 2 | 1 |
-| Institution_server | `main` | `1c02728b6709` | 2 | 0 |
-| Institution_front_web_chrome | `main` | `9e210ab72687` | 38 | 22 |
+| .github | `main` | `b608941523d8` | 2 | 0 |
+| Institution_server | `main` | `60a1ffa3e059` | 3 | 0 |
+| Institution_front_web_chrome | `main` | `37c663ad051a` | 43 | 22 |
 | Preloader | `main` | `b59d046f6fb4` | 1 | 0 |
 | Institution_web_mobile | `main` | `797789714f85` | 0 | 0 |
 | Web_other | `main` | `00351766fc17` | 0 | 0 |
 | Aplication_server | `main` | `23915304856b` | 0 | 0 |
-| Aplication_front | `main` | `271ecbe3fafd` | 1 | 0 |
+| Aplication_front | `main` | `efd259b69439` | 1 | 0 |
 | Desktop_macos | `main` | `cd1a0be5db1b` | 0 | 0 |
 | Desktop_windows | `main` | `c772447078f0` | 0 | 0 |
 | Lab | nije pročitano | | | |
