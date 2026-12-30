@@ -716,6 +716,16 @@ Za „Nastavi pisati u Ducturi” iz Lekte test sučelja provjerava redoslijed o
 | SRV main | `4d4f87a62c8e0ed2fbdc41bb33d92a544897fb0c` |
 | Preloader main | `eeb56e6d8d2eb68875cb0a6df42172c8bad2ccbc` |
 
+### M5-15 · FAK-14-SRV · Povezivanje računa i OIB
+
+Dana 30. prosinca 2026. [SRV #2192](https://github.com/ductura/Institution_server/pull/2192) dodao je samo testove. Na `main` reviziji `4d4f87a62c8e0ed2fbdc41bb33d92a544897fb0c` prošli su [ci-ok i tri skupine PostgreSQL/pgTAP](https://github.com/ductura/Institution_server/actions/runs/52803225239).
+
+U provjeri sa simuliranim pružateljem OIDC-a među traženim opsezima nije bilo OIB-a. Četiri testa sa zamjenom za `openSession` provjerila su odbacivanje neželjenih atributa OIB-a zasebno u ID tokenu i UserInfo. Bez `hrEduPersonUniqueID` prijava je odbijena prije otvaranja sesije.
+
+Zasebna lokalna provjera na PostgreSQL-u prošla je izvan CI-ja. Sintetička oznaka nije pronađena u parametrima SQL-a, računu ni sesiji. Pri istom izdavatelju promjena samo `sub` ili samo `hrEduPersonUniqueID` vratila je `ZD403`. Račun i sesija ostali su nepromijenjeni.
+
+Stvarni AAI@EduHr, OIB unutar dopuštenih polja i vanjski dnevnici ostaju neprovjereni.
+
 ### M5-08 · A06 nakon ponovnog pokretanja SRV-a
 
 Dana 30. prosinca 2026. lokalni test VS-1 zaustavio je SRV signalom SIGTERM, provjerio nedostupnost i pokrenuo isti program. PID se promijenio s 55639 na 57625. Student se ponovno prijavio preko Preloadera u novom kontekstu Chromiuma bez lokalnog dnevnika. Identifikator dokumenta, revizija 1, tekst i neovisno izračunani SHA-256 primljenih bajtova ostali su jednaki. Lokalni test zatvorio je uvodni vodič i koristio dulja čekanja. Sve izvorne provjere ostale su uključene.
