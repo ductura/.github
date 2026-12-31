@@ -44,6 +44,36 @@ export function nadredeni(id, red467, rucno) {
   return red467.filter((z) => rijec.test(z.tekst)).map((z) => z.id);
 }
 
+// Lines in the code that mention an item ID: a starting point for the hand audit, not proof that it is done.
+export function tragoviIz(ispis, ids, prefiks, najvise = 3) {
+  const t = new Map();
+  for (const red of ispis.split('\n')) {
+    const m = red.match(/^([^:]+):(\d+):(.*)$/);
+    if (!m) continue;
+    for (const id of ids) {
+      if (!new RegExp(`(?<![\\w-])${id}(?![\\w-])`).test(m[3])) continue;
+      const popis = t.get(id) ?? [];
+      if (popis.length < najvise) popis.push(`${prefiks}${m[1]}:${m[2]}`);
+      t.set(id, popis);
+    }
+  }
+  return t;
+}
+
+function tragovi(ids, repozitoriji) {
+  const sve = new Map();
+  repozitoriji.forEach((repo, i) => {
+    let ispis = '';
+    try {
+      ispis = execFileSync('git', ['-C', repo, 'grep', '-n', '-w', '-F', '-f', '-', '--', ':!*.md', ':!*.json', ':!*.jsonl'], { input: ids.join('\n'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    } catch (e) {
+      if (e.status !== 1) throw e;
+    }
+    for (const [id, popis] of tragoviIz(ispis, ids, i === 0 ? 'web/' : 'srv/')) sve.set(id, [...(sve.get(id) ?? []), ...popis].slice(0, 3));
+  });
+  return sve;
+}
+
 // Ready-made scripts (issue #383) that do part of the work, so the executor need not look for them.
 export function skripte(z, mape = []) {
   const s = [`.github: node scripts/plan-zadaci.mjs --id ${z.id}`];
@@ -135,6 +165,9 @@ export function skupine(kartice) {
 }
 
 export function pregled(kartice) {
+  const razradena = (k) => k.status !== 'razrada: nepotpuna' || k.mjesta.length > 0;
+  const paketi = new Map();
+  for (const k of kartice.filter((k) => !razradena(k))) paketi.set(k.paket, (paketi.get(k.paket) ?? 0) + 1);
   const broj = (f) => kartice.filter(f).length;
   const otvorene = kartice.filter((k) => k.status !== 'gotovo');
   const red = (k) =>
@@ -157,7 +190,11 @@ ${skupine(kartice).map((g, i) => `${i + 1}. ${g.join(', ')}`).join('\n') || 'Nem
 
 | ID | Paket | Status | Model | Veličina | Zadatak od 467 |
 |---|---|---|---|---|---|
-${kartice.map(red).join('\n')}
+${kartice.filter(razradena).map(red).join('\n')}
+
+## Još nerazrađeno (samo u RED.jsonl)
+
+${[...paketi].map(([p, n]) => `${p} ${n}`).join(', ') || 'Ništa.'}
 `;
 }
 
@@ -190,8 +227,12 @@ function glavno(argv) {
   const { gotovo, dio } = povijest([korijen, ...repozitoriji]);
   const otvorene = otvoreni(registar, { gotovo, dio }, PAKETI);
   const spojene = registar.filter((z) => z.odluka === 'SPOJENO');
-  // Only items that have a hand-written row are published; the rest follow package by package.
-  const kartice = otvorene.filter((z) => rucno.has(z.id)).map((z) => kartica(z, rucno.get(z.id), { red467, spojene, dio }));
+  // Every open item gets a card; those without a hand-written row stay marked incomplete.
+  const trag = tragovi(otvorene.map((z) => z.id), repozitoriji);
+  const kartice = otvorene.map((z) => {
+    const k = kartica(z, rucno.get(z.id), { red467, spojene, dio });
+    return trag.has(z.id) ? { ...k, tragovi: trag.get(z.id) } : k;
+  });
 
   if (argv.includes('--provjeri-mjesta')) {
     const [web, srv] = repozitoriji;

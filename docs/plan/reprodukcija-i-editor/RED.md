@@ -2,9 +2,9 @@
 
 Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se upisuju u `razrada.jsonl`. Puna kartica je redak u `RED.jsonl`.
 
-- Kartica: 60 (spremno 27, nepotpuno 26, već u kodu 7).
-- Otvorene: 6 u sklopu zadatka od 467, 47 novih.
-- Model (otvorene): Haiku 1, Sonnet 28, Opus 24. Svaki PR pregledava Opus.
+- Kartica: 1131 (spremno 27, nepotpuno 1097, već u kodu 7).
+- Otvorene: 29 u sklopu zadatka od 467, 1095 novih.
+- Model (otvorene): Haiku 1, Sonnet 655, Opus 468. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
@@ -44,12 +44,8 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | IDE-B4 | E1 | spremno | Opus | L | novi |
 | IDE-B8 | E1 | nepotpuna | Opus | M | novi |
 | ED-POB-19 | E1 | spremno | Sonnet | S | novi |
-| TEH-87 | E1 | nepotpuna | Opus | - | novi |
-| TEH-158 | E1 | nepotpuna | Opus | - | novi |
-| IDE-S9 | E1 | nepotpuna | Opus | - | novi |
 | IDE-B9 | E1 | spremno | Haiku | S | novi |
 | ED-POB-12 | E2 | nepotpuna | Sonnet | M | novi |
-| ED-POB-97 | E2 | nepotpuna | Sonnet | - | novi |
 | ED-POB-98 | E2 | nepotpuna | Sonnet | M | novi |
 | ED-POB-99 | E2 | gotovo | Opus | L | novi |
 | EF-193 | E2 | nepotpuna | Sonnet | - | novi |
@@ -80,3 +76,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | ED-POB-123 | E3 | spremno | Sonnet | L | novi |
 | ED-POB-123-SRV | E3 | spremno | Opus | L | novi |
 | ED-FAK-09 | E3 | spremno | Sonnet | L | novi |
+
+## Još nerazrađeno (samo u RED.jsonl)
+
+E1 3, E2 1, E3 14, E4 44, E5 37, E6 22, E7 30, E8 39, E9 30, E10 37, E11 17, E12 35, R1 1, R2 3, R3 6, R4 4, R5 3, R6 7, R7 9, R8 16, R9 18, R10 3, R11 11, E13 44, E14 47, E15 25, E16 49, N1 105, N2 79, N3 27, N4 123, T1 97, T2 35, G1 7, G2 36, G3 9, X 2

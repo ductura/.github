@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { citajRed467, kartica, model, nadredeni, pregled, provjere, skupine, skripte } from './razrada-red.mjs';
+import { citajRed467, kartica, model, nadredeni, pregled, provjere, skupine, skripte, tragoviIz } from './razrada-red.mjs';
 
 const z = (id, dodatno = {}) => ({
   id, tekst: `tekst ${id}`, odluka: 'UVESTI', cilj: '', paket: 'E2', stanje: 'NEMA',
@@ -83,4 +83,9 @@ test('kartica nosi skripte prema mapama', () => {
   const web = skripte(z, ['web/packages/app/src/host/']);
   assert.ok(web.includes('web: pnpm ci:quick') && web.includes('web: pnpm uzor:usporedi'));
   assert.ok(!skripte(z, ['web/packages/editor-core/src/']).includes('web: pnpm run tekst:lint'));
+});
+
+test('tragovi vežu redak samo uz točan ID', () => {
+  const t = tragoviIz('a/b.ts:4:// OC-1 demo\na/c.ts:9:// OC-10\n', ['OC-1'], 'web/');
+  assert.deepEqual(t.get('OC-1'), ['web/a/b.ts:4']);
 });
