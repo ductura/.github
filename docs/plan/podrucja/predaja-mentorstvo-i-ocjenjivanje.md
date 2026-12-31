@@ -78,7 +78,7 @@ Puni opisi su u [DIO 5](../MASTER-5-DIO-5-MENTORSTVO-OCJENJIVANJE.md). Vlasnik m
 
 **D. Predaja**
 - M20 pregled uvjeta predaje (pravila, minimum, upozorenje ili zapreka, izjave)
-- M21 poslužitelj odbija predaju ispod minimuma; zakašnjela predaja po objavljenom pravilu
+- M21 poslužitelj upozorava na opseg ispod minimuma i ne odbija predaju; zakašnjela predaja po objavljenom pravilu, bez računanja bodova
 - M22 predaja točno odabrane revizije, nepromjenjiva, s potvrdom (A08, DIO 1 §10)
 - M23 pojedinačno produljenje uz kategoriju razloga bez dijagnoze
 
@@ -122,7 +122,7 @@ Grupni rad, istodobno pisanje, doprinos, recenzije i program kolegija imaju razr
 Posao završava dokazom na stagingu.
 
 1. Rubrika od šest kriterija vidljiva studentu na mobitelu i računalu.
-2. Student predaje točnu reviziju s izjavom; ispod minimuma poslužitelj odbija (M21, M22).
+2. Student predaje točnu reviziju s izjavom; ispod minimuma poslužitelj upozorava i ne odbija (M21, M22).
 3. Nastavnik vidi red, promjene i sažetak (M04, M15, M35).
 4. Komentar ostaje na pravom odlomku (M08).
 5. Bodovi u izradi su skriveni, objava je zaseban korak (M30, M32).
