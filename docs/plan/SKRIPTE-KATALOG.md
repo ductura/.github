@@ -29,6 +29,7 @@ Prije ručnog čitanja ili čekanja potraži posao u tablici i pokreni skriptu. 
 | čitanja cijelog diffa radi pregleda opsega | `node scripts/pr-sazetak.mjs <n> [--repo <o/r>] [--kartica "src/a/**"] [--diff <datoteka>]` | datoteke po području i popis kritičnih (17.023 → 3.932 bajta) | ne |
 | otvaranja snimki jedne po jedne | `node scripts/snimke.mjs /ruta --baza <adresa> [--sirine 390,820,1440]` | jedna složena slika obiju tema | sliku |
 | čitanja transkripata radi potrošnje | `node scripts/tokeni-izvjestaj.mjs [--dana 7] [--top 10]` | potrošnja po modelu, zadatku i sesiji | ne |
+| ručnog traženja što puni početni JavaScript editora | u `<WEB>`: `pnpm pocetni:js --spremi main.json` na mainu, zatim `--usporedi main.json` na grani (`--chromium /opt/pw-browsers/chromium` u oblaku) | `katex 297.0 kB`, pa promjene od 1 kB naviše (gradi aplikaciju, nekoliko minuta) | samo zadane datoteke; briše `.next/cache` |
 
 ## Ne radi u oblaku ili nije potvrđeno
 
