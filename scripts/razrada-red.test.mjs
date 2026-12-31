@@ -80,6 +80,15 @@ test('stavka već u kodu nosi dokaz i ne broji se među otvorenima', () => {
   assert.match(pregled([k]), /Haiku 0, Sonnet 0, Opus 0/);
 });
 
+test('otpala stavka nosi razlog, nije spremna i ne broji se među otvorenima', () => {
+  const k = kartica(z('B'), puna({ otpalo: 'samo stari radovi' }), kontekst);
+  assert.equal(k.status, 'otpalo');
+  assert.equal(k.razlog_otpadanja, 'samo stari radovi');
+  assert.deepEqual(skupine([k]), []);
+  assert.match(pregled([k]), /otpalo 1\)\./);
+  assert.match(pregled([k]), /Otvorene: 0 u sklopu zadatka od 467, 0 novih\./);
+});
+
 test('djelomično provjerena stavka nije spremna ni za Haiku', () => {
   const k = kartica(z('B'), puna({ uKodu: 'dio' }), kontekst);
   assert.equal(k.status, 'razrada: nepotpuna');
