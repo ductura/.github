@@ -191,3 +191,5 @@ Doslovno preneseni retci s odlukama, pravilima i otvorenim pitanjima te retci s 
 - Podaci promijenjeni nakon predaje ne mijenjaju predani rad.
 - Svaki postupak ima test prema neovisno izračunatim vrijednostima. U uzorku se Welchov t-test i hi-kvadrat na oglednim podacima podudaraju sa SciPyjem, a Cronbachov alfa s NumPyjem.
 - Za kasnije korake otvorena je licenca: Pyodide je pod MPL-om, koji sadašnje pravilo o licencama ne propušta. Izvođenje koda traži i izmjenu CSP-a za WebAssembly. Oboje se rješava prije izrade.
+
+Daljnje preneseni redci: [editor-odluke-2.md](editor-odluke-2.md).
