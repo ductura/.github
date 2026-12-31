@@ -24,6 +24,7 @@ Prije ručnog čitanja ili čekanja potraži posao u tablici i pokreni skriptu. 
 | ručnog vlaka PR-ova | `node scripts/vlak.mjs sastavi\|zatvori --repo <o/r> --pr <n,m> --mapa <klon>` | nije pokretano | **da** |
 | ručne lokalne probe vlaka (spoji odobrene, pokreni brze provjere, složi opis) | `node scripts/vlak-lokalno.mjs --pr <n,m> --mapa <klon>` | `#2: sukob u shared.txt` … `OPIS <putanja>` (iz testa; na stvarnim PR-ovima još nije pokretano) | samo lokalnu granu u klonu, ne šalje |
 | ručne objave stanja plana | `node scripts/stanje-plana.mjs --objavi` | nije pokretano | **da, objavljuje** |
+| ručne provjere jesu li „spremne” kartice već u mainu | `node scripts/razrada-spremne.mjs --repo <WEB>,<SRV>` | `TEH-43\tcommit 1\ttest 1\tkod 2` (kandidati, ne dokaz) | ne (bez `--bez-dohvata` radi `git fetch`) |
 
 ## Ne radi u oblaku ili nije potvrđeno
 
