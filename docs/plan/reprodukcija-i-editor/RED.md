@@ -4,7 +4,7 @@ Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se
 
 - Kartica: 67 (spremno 45, nepotpuno 9, već u kodu 13).
 - Otvorene: 3 u sklopu zadatka od 467, 51 novih.
-- Model (otvorene): Haiku 1, Sonnet 43, Opus 10. Svaki PR pregledava Opus.
+- Model (otvorene): Haiku 1, Sonnet 42, Opus 11. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
@@ -44,7 +44,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | TEH-157 | E1 | nepotpuna | Opus | - | novi |
 | GR-85 | E1 | spremno | Sonnet | L | novi |
 | GR-195 | E1 | spremno | Opus | L | novi |
-| IDE-B1 | E1 | spremno | Sonnet | M | novi |
+| IDE-B1 | E1 | spremno | Opus | M | novi |
 | IDE-B4 | E1 | spremno | Opus | L | novi |
 | IDE-B8 | E1 | spremno | Sonnet | M | novi |
 | ED-POB-19 | E1 | spremno | Sonnet | S | novi |
