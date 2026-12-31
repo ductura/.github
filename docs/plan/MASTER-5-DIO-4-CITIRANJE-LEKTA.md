@@ -20,7 +20,7 @@ Kontrolne točke: prvi val tehnička spremnost, drugi val proba na fakultetu, lj
 4. Privatne bilješke i anotacije uz izvor vidi samo student. Mentor vidi citate, bibliografiju i evidenciju nastanka, ne i privatne bilješke.
 5. AI razine kolegija vrijede i ovdje: razina 0 bez pomoći, razina 1 pravopis i jezik kroz Lektu, razina 2 prijedlozi bez pisanja teksta, razina 3 AI pisanje samo uz deklaraciju vidljivu nastavniku. Student ne može prijeći granicu kolegija promjenom postavke u sučelju.
 6. Lekta: besplatna analiza radi lokalno u studentovu pregledniku. Plaćeni popravak radi na poslužitelju i mora biti označen prije slanja, student prihvaća ili odbija svaki popravak. Tekst ne odlazi na poslužitelj bez studentova znanja.
-7. Naplata Lekte ostaje isključena u beti dok nema pravne osobe nakon HZZ postupka, Stripea, PDV i OSS rješenja i pravog testa plaćanja. Cijene od 3,99 do 39,99 EUR su nepotvrđen prijedlog, ne cijena za ponudu.
+7. Naplata Lekte ostaje isključena u beti dok nema pravne osobe nakon HZZ postupka, Stripea, PDV i OSS rješenja i pravog testa plaćanja. Cijene od (iznos je u privatnoj mapi cijene) su nepotvrđen prijedlog, ne cijena za ponudu.
 8. Fakultetski profil se ne nasljeđuje tiho od druge ustanove. Svako pravilo profila nosi izvor i datum provjere, neutralna zadana pravila kad profil ne postoji.
 9. Strana imena: Lekta vraća dijakritike poznatim stranim imenima uz čuvanje velikih slova i padeža koji je pisac upotrijebio, prema Danielovu odobrenju od 14.12.2026.
 

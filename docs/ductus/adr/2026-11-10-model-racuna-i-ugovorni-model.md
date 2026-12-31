@@ -28,8 +28,8 @@ Dok vlasnik ne odluči, vrijedi D-194 t. 9: ništa se ne gradi na t. 6 i t. 7 ak
   - Administrator ustanove mijenja samo AI pravilo i pragove (D-265 Q18).
 - **D-267 O5**, ODLUČENO 5. 11. 2026.: mehanizam granica troška je po `docs/BACKEND.md` §4.5, a prazna konfiguracija znači da je AI isključen. Iznosi slijede nakon mjerenja u M9.1-P03b. Proračun je DAN-445.
 - **D-267 O10**, ODLUČENO 5. 11. 2026.: transkripcija i alati pružatelja grade se iza prekidača po ustanovi, isključenog po zadanom.
-- **D-199 t. 2**, ODLUČENO 1. 11. 2026. (iznos): proračun pilota je 10.000 EUR bez PDV-a i obuhvaća trošak AI pružatelja.
-  - Raspodjela je PRIJEDLOG i NEPROVJERENA (AI pružatelji oko 2.000 EUR).
+- **D-199 t. 2**, ODLUČENO 1. 11. 2026. (iznos): proračun pilota je (iznos je u privatnoj mapi cijene) bez PDV-a i obuhvaća trošak AI pružatelja.
+  - Raspodjela je PRIJEDLOG i NEPROVJERENA (AI pružatelji oko (iznos je u privatnoj mapi cijene)).
 - **D-270 O12**, ODLUČENO 5. 11. 2026.: ako do 30. 11. 2026. nema odluke o modelu računa i pružatelju, stvarni dio M9.2 se ne počinje. M9 ostaje u valu 1.
 
 ## 3. Sastavnice prijedloga D-194 t. 6
@@ -82,7 +82,7 @@ Za pilot D-194 t. 7 predlaže najviše dva pružatelja. Popis potvrđuje FPZG (D
 
 ### E. Tko plaća trošak AI-ja
 
-D-194 t. 6 predlaže da trošak AI-ja ulazi u cijenu usluge, a student ne plaća ništa (C-2). D-199 t. 2 stavlja trošak AI pružatelja za pilot u proračun od 10.000 EUR bez PDV-a. Raspodjela je PRIJEDLOG: oko 2.000 EUR za AI, NEPROVJERENO. D-199 t. 4 pita FPZG može li pokriti dio troška. Granice troška slijede D-267 O5.
+D-194 t. 6 predlaže da trošak AI-ja ulazi u cijenu usluge, a student ne plaća ništa (C-2). D-199 t. 2 stavlja trošak AI pružatelja za pilot u proračun od (iznos je u privatnoj mapi cijene) bez PDV-a. Raspodjela je PRIJEDLOG: oko (iznos je u privatnoj mapi cijene) za AI, NEPROVJERENO. D-199 t. 4 pita FPZG može li pokriti dio troška. Granice troška slijede D-267 O5.
 
 | Opcija | Izvor | Posljedica |
 |---|---|---|
@@ -135,7 +135,7 @@ Pitanja nemaju preporuku. Odgovor bira vlasnik, uz pravno mišljenje gdje ga D-1
 - **O5 (D).** Kad se model dohvaća preko platforme treće strane (D2), tko je podizvršitelj i tko je ugovorna strana? Pitanje ide uz pisane odgovore pružatelja (D-194 t. 7) i `docs/privacy/05` t. 24.
 - **O6 (D).** Kako izgleda obveza najave promjene popisa podizvršitelja: rok najave i pravo ustanove na prigovor? D-194 t. 6 je navodi, a ne određuje.
 - **O7 (E).** Plaća li FPZG uslugu ili dio troška AI-ja u pilotu (D-199 t. 4), ili trošak u pilotu snosi operater iz proračuna (D-199 t. 2)?
-- **O8 (E).** Je li iznos za AI unutar proračuna od 10.000 EUR (PRIJEDLOG oko 2.000 EUR, NEPROVJERENO) dovoljan nakon mjerenja u M9.1-P03b (D-267 O5, DAN-445)?
+- **O8 (E).** Je li iznos za AI unutar proračuna od (iznos je u privatnoj mapi cijene) (PRIJEDLOG oko (iznos je u privatnoj mapi cijene), NEPROVJERENO) dovoljan nakon mjerenja u M9.1-P03b (D-267 O5, DAN-445)?
 - **O9 (F).** Pokreće li vlasnik okvirni ugovor ili nabavu preko ministarstva ili središnjeg tijela, i kada? Mijenja li to D-15 (`docs/privacy/05` t. 23)?
 - **O10 (§5).** Usklađuju li se neskladi A do D jednim docs PR-om (npr. uz Q-18) ili posebno?
 

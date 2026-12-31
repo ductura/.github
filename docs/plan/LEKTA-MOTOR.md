@@ -222,7 +222,7 @@ Podjela: Lekta je besplatni ulaz za studente (B2C, bez računa), a Ductura proiz
 
 ## Lekta kao zasebna stranica (S1 do S5)
 
-- **S1. Naplata:** odluka o cijenama (plan od srpnja: jednokratno 5,99 do 29,99 EUR, automatski popravak kao plaćeni dio). Ako beta ostaje besplatna, maknuti prazan cjenik.
+- **S1. Naplata:** odluka o cijenama (plan od srpnja: jednokratno (iznos je u privatnoj mapi cijene), automatski popravak kao plaćeni dio). Ako beta ostaje besplatna, maknuti prazan cjenik.
 - **S2. Staging:** vratiti staging (lokalni Supabase ili branch) prije prve stvarne naplate i provjere `webhook-mor`.
 - **S3. Pokrivenost na naslovnici:** broj fakulteta i profila te tvrdnja da svako pravilo ima izvor i stranicu pravilnika (brojke iz generiranog `docs/STANJE.md`).
 - **S4. Mjerenje toka:** učitavanje → rezultat → popravak → plaćanje, kroz postojeći `analytics-event`, uz privolu.
@@ -244,7 +244,7 @@ Odluke (Daniel, 19. 12. 2026.):
 
 - [x] Licenca: Lekta se unosi u Ducturin d.o.o. kao imovina (jedan vlasnik koda)
 - [x] Brand: Lekta ostaje zaseban brand za studente, u Ducturi uz potpis "provjeru pokreće Lekta"
-- [x] Cijene Lekte: provjera besplatna, popravak i paket za predaju plaćeni jednokratno (5,99 do 29,99 EUR)
+- [x] Cijene Lekte: provjera besplatna, popravak i paket za predaju plaćeni jednokratno ((iznos je u privatnoj mapi cijene))
 - [x] Katedra veze u Lekti ostaju; Katedra je paralelan proizvod (P3 se ne radi)
 - [x] Ductura-plagijat: prvo usporedba s Lektinim `source-check` i `integrity-check`, zatim bolji dio ide u Lektu
 - [x] hr-dict: licenca je već utvrđena (LGPL/SISSL, Daniel 18. 12.); rječnik ostaje u `packages/lekta` kao zasebna, nepromijenjena datoteka uz atribuciju, a dopune idu u zasebnu datoteku

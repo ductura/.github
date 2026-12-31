@@ -19,7 +19,7 @@ Lekta je jedini izvor logike provjere, a Ductura je ugrađuje bez prepisivanja. 
 7. Stranim imenima vraćaju se dijakritici uz očuvana velika slova i padež. Izvor: odluka Daniela 14. 12. 2026. (DIO 4).
 8. Logika provjere mijenja se samo u Lekti. Ako Ducturi nešto nedostaje, nastaje L-zadatak, a ne zaobilaznica. Orkestrator Ductusa ne dodjeljuje pisce u Lekti (D-224). Jednakost se dokazuje testom. Nijedan zadatak ne mijenja bodovanje profila ni sadržaj pravila. Izvor: LEKTA-MOTOR.
 9. Ductura smije kopirati pravila, profile i predloške iz Lekte; Lekta se samo čita. Izvor: [PLAN.md](../PLAN.md) §6c (26. 11. 2026.), D-224.
-10. Lekta ostaje zaseban brend („provjeru pokreće Lekta”), kod pripada Ductura d.o.o. Provjera je besplatna, popravak i paket za predaju plaćaju se jednokratno (5,99–29,99 EUR). Poveznice na Katedru ostaju. Izvor: LEKTA-MOTOR, odluke 19. 12. 2026. Raspon iz DIO 4 (3,99–39,99) stariji je nepotvrđen prijedlog.
+10. Lekta ostaje zaseban brend („provjeru pokreće Lekta”), kod pripada Ductura d.o.o. Provjera je besplatna, popravak i paket za predaju plaćaju se jednokratno ((iznos je u privatnoj mapi cijene)). Poveznice na Katedru ostaju. Izvor: LEKTA-MOTOR, odluke 19. 12. 2026. Raspon iz DIO 4 (iznos je u privatnoj mapi cijene) stariji je nepotvrđen prijedlog.
 11. Naplata Lekte ostaje isključena u beti dok nema pravne osobe (poslije HZZ-a), Stripea, PDV/OSS-a i stvarne probne uplate. Izvor: DIO 4.
 12. Rječnik ostaje u `packages/lekta` kao zasebna nepromijenjena datoteka uz navođenje; dodaci su odvojeni. Licenca je riješena 18. 12. 2026. Izvor: LEKTA-MOTOR.
 
