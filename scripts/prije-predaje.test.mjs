@@ -227,3 +227,16 @@ test('the report stays within 30 lines', () => {
   const many = cardRun(Array.from({ length: 40 }, (_, i) => card({ id: `ED-${i}`, kriterij: '' })));
   assert.ok(report(many).split('\n').length <= 30);
 });
+
+test('cuvari run when the clone has the command and are only announced when it does not', () => {
+  const calls = [];
+  const run = (cmd, args) => (calls.push([cmd, ...args].join(' ')), ok());
+  const without = check({ repo: clone(WEB, { 'README.md': 'y\n' }), run });
+  assert.ok(without.passed.some((p) => p.includes('preskočeno')));
+  assert.deepEqual(calls, []);
+
+  const dir = clone({ ...WEB, 'package.json': JSON.stringify({ scripts: { cuvari: 'guards' } }) }, { 'README.md': 'z\n' });
+  mkdirSync(path.join(dir, 'node_modules'));
+  assert.ok(check({ repo: dir, run }).passed.includes('cuvari'));
+  assert.deepEqual(calls, ['pnpm cuvari']);
+});
