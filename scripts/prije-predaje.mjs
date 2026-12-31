@@ -341,10 +341,11 @@ export function report(res) {
     ...res.skips.map((m) => `NIJE IZVEDENO  ${m}`),
     ...res.looks.map((m) => `PROVJERI  ${m}`),
   ];
-  const room = MAX_LINES - 3;
+  const room = MAX_LINES - 4;
   out.push(...body.slice(0, body.length > room ? room - 1 : room));
   if (body.length > room) out.push(`… još ${body.length - room + 1} redaka`);
   if (res.passed.length) out.push(`U REDU    ${res.passed.join('; ')}`);
+  out.push('NE PROVJERAVA: jedinične testove ni stanje nakon spajanja s mainom (to javlja CI)');
   out.push(['ISHOD: prošlo', `ISHOD: PADA (${res.failed.length})`, `ISHOD: nije provjereno (${res.skips.length}), ne računa se kao prolaz`][code]);
   return out.join('\n');
 }

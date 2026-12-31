@@ -157,6 +157,14 @@ test('a branch that only lags behind the base contract does not fail', () => {
   assert.ok(res.passed.includes('generirani ugovor svjež'));
 });
 
+test('a change to contract sources alone still checks that the generated contract is fresh', () => {
+  const dir = clone({ ...server('1.0.0'), '.gitignore': 'node_modules\n' }, { 'server/contracts/routes/x.ts': 'export {};\n' });
+  mkdirSync(path.join(dir, 'node_modules'));
+  const res = check({ repo: dir, run: (cmd, args) => (cmd === 'pnpm' ? { code: 1, out: 'FAIL contracts.test.ts\n' } : gh('1.0.0')(cmd, args)) });
+  assert.ok(has(res.failed, /generirani ugovor svjež/));
+  assert.match(report(res), /NE PROVJERAVA: jedinične testove/);
+});
+
 test('contract version taken by an open PR fails; an unreachable API is not a pass', () => {
   assert.ok(has(contractRun('1.1.0', gh('1.1.0')).failed, /već uzima otvoren PR: #7/));
   assert.ok(has(contractRun('1.1.0', gh('1.0.5')).passed, /ne uzima nijedan/));
