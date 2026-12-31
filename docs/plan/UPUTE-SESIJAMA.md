@@ -19,6 +19,7 @@ Sažetak uputa za sesiju koja radi po planu. Ne zamjenjuje [PLAN.md](PLAN.md), [
 
 | Posao | Naredba |
 |---|---|
+| provjera prije predaje na pregled | `node <.github>/scripts/prije-predaje.mjs [--repo <klon>]` |
 | zadaci iz plana | `node scripts/plan-zadaci.mjs --id <ID>`, `--paketi`, `--iduci` |
 | čekanje CI-ja | `node scripts/oblak-stanje.mjs --repo <o/r> --pr <n> --cekaj <min>` |
 | nestabilni testovi | `node scripts/ci-nestabilni.mjs --repo <o/r> --branch main` |
@@ -31,6 +32,8 @@ Potpuni popis, s naredbama u drugim repozitorijima, je u [#383](https://github.c
 ## Provjere prije pusha
 
 G86: povezani testovi (`vitest related`), `tekst:lint`, `mrtvi-kod`, `typecheck:brzo` i testovi paketa aplikacije. Za zaslone snimke na 1440, 820 i 390 px u obje teme.
+
+Prije predaje na pregled iz klona: `node <.github>/scripts/prije-predaje.mjs`. `PADA` se popravlja, `PROVJERI` se pročita, a izlaz 2 (`NIJE IZVEDENO`) nije prolaz.
 
 ## PR i predaja
 
