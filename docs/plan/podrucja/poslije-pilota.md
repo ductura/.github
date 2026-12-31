@@ -1,5 +1,7 @@
 # Područje 10: poslije pilota
 
+Prenesene odluke, pravila i preostale stavke: [poslije-pilota-odluke.md](poslije-pilota-odluke.md).
+
 Jedini plan za ideje i radove koji počinju poslije pilota: Ductus Copilot, Studio, podudarnost, razumijevanje rada, grupni rad, istodobno pisanje i platno. Cilj, faze i vrata su u [PLAN.md](../PLAN.md).
 
 ## Cilj
