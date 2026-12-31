@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { citajRed467, kartica, model, nadredeni, pregled, provjere, skupine, skripte } from './razrada-red.mjs';
+import { citajRed467, dijelovi, kartica, model, nadredeni, pregled, provjere, skupine, skripte } from './razrada-red.mjs';
 
 const z = (id, dodatno = {}) => ({
   id, tekst: `tekst ${id}`, odluka: 'UVESTI', cilj: '', paket: 'E2', stanje: 'NEMA',
@@ -31,14 +31,16 @@ test('veza s redom traži cijeli ID, a ručni upis ima prednost', () => {
   assert.deepEqual(nadredeni('TEH-9', RED, '6-M08'), ['6-M08']);
 });
 
-test('model: Haiku samo za mali i potpun posao, Opus za kritično', () => {
+test('model: Haiku samo za mali i potpun posao, Opus samo za veliki kritični', () => {
   assert.equal(model(z('A'), puna()), 'Haiku');
   assert.equal(model(z('A'), puna({ uzorak: '' })), 'Sonnet');
   assert.equal(model(z('A'), puna({ kriterij: '' })), 'Sonnet');
   assert.equal(model(z('A'), puna({ mjesta: ['web/a.ts', 'web/b.ts', 'web/c.ts'] })), 'Sonnet');
   assert.equal(model(z('A', { server: true }), puna()), 'Sonnet');
-  assert.equal(model(z('A', { kriticno: true }), puna()), 'Opus');
-  assert.equal(model(z('A'), puna({ mape: ['srv/db/main/migrations'] })), 'Opus');
+  assert.equal(model(z('A', { kriticno: true }), puna()), 'Sonnet');
+  assert.equal(model(z('A', { kriticno: true }), puna({ velicina: 'L' })), 'Opus');
+  assert.equal(model(z('A'), puna({ mape: ['srv/db/main/migrations'], velicina: 'L' })), 'Opus');
+  assert.equal(model(z('A'), puna({ velicina: 'L' })), 'Sonnet');
 });
 
 test('kartica bez činjenica je nepotpuna i nabraja što joj fali', () => {
@@ -83,4 +85,17 @@ test('kartica nosi skripte prema mapama', () => {
   const web = skripte(z, ['web/packages/app/src/host/']);
   assert.ok(web.includes('web: pnpm ci:quick') && web.includes('web: pnpm uzor:usporedi'));
   assert.ok(!skripte(z, ['web/packages/editor-core/src/']).includes('web: pnpm run tekst:lint'));
+});
+
+test('veliki posao dijeli se na dijelove koji čekaju prethodni', () => {
+  const [a, b] = dijelovi(z('A'), puna({ dijelovi: [{ nastavak: 'a', velicina: 'M' }, { nastavak: 'b', velicina: 'S' }] }));
+  assert.deepEqual([a[0].id, b[0].id], ['A.a', 'A.b']);
+  assert.deepEqual(b[1].ovisnosti, ['A.a']);
+  assert.equal(b[1].velicina, 'S');
+});
+
+test('posao koji čeka odluku ostaje nepotpun i kaže što čeka', () => {
+  const k = kartica(z('A'), puna({ ceka: 'odluka o formatu' }), kontekst);
+  assert.equal(k.status, 'razrada: nepotpuna');
+  assert.deepEqual(k.nedostaje, ['odluka o formatu']);
 });

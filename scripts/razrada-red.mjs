@@ -3,11 +3,11 @@
 //
 //   node scripts/razrada-red.mjs --repo <web>,<server>[,<hub>] [--provjeri-mjesta]
 //
-// Inputs: registar.jsonl, razrada.jsonl (hand-written facts per item), the 467-task queue.
+// Inputs: registar.jsonl, razrada/<paket>.jsonl (hand-written facts per item), the 467-task queue.
 // Outputs: RED.jsonl and RED.md next to the registry.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -81,16 +81,31 @@ export function nedostaje(r) {
 }
 
 export function model(z, r) {
-  if (z.kriticno || (r?.mape ?? []).some((m) => KRITICNE_MAPE.test(m))) return 'Opus';
+  const kriticno = z.kriticno || (r?.mape ?? []).some((m) => KRITICNE_MAPE.test(m));
+  if (kriticno) return r?.velicina === 'L' ? 'Opus' : 'Sonnet';
   const datoteke = new Set((r?.mjesta ?? []).map(datotekaIz));
   const mali =
-    !nedostaje(r).length && r.uKodu !== 'dio' && r.velicina === 'S' && datoteke.size <= 2 && !z.server && Boolean(r.uzorak) &&
+    !nedostaje(r).length && !r.ceka && r.uKodu !== 'dio' && r.velicina === 'S' && datoteke.size <= 2 && !z.server && Boolean(r.uzorak) &&
     !(r.mape ?? []).some((m) => m.startsWith('srv/'));
   return mali ? 'Haiku' : 'Sonnet';
 }
 
+// A large item is split into parts `ID.a`, `ID.b`…; each part waits for the one before it.
+export function dijelovi(z, r) {
+  if (!r?.dijelovi) return [[z, r]];
+  const { dijelovi: popis, ...zajednicko } = r;
+  return popis.map(({ nastavak, ...dio }, i) => [
+    { ...z, id: `${z.id}.${nastavak}` },
+    { ...zajednicko, ...dio, ovisnosti: [...(zajednicko.ovisnosti ?? []), ...(i ? [`${z.id}.${popis[i - 1].nastavak}`] : [])] },
+  ]);
+}
+
+export function citajRazradu(mapa) {
+  return readdirSync(mapa).filter((f) => f.endsWith('.jsonl')).sort().flatMap((f) => jsonl(path.join(mapa, f)));
+}
+
 export function kartica(z, r, { red467, spojene, dio }) {
-  const fali = [...nedostaje(r), ...(r?.uKodu === 'dio' ? ['provjera ostatka u kodu'] : [])];
+  const fali = [...nedostaje(r), ...(r?.uKodu === 'dio' ? ['provjera ostatka u kodu'] : []), ...(r?.ceka ? [r.ceka] : [])];
   const gotovo = r?.gotovo;
   const veze = nadredeni(z.id, red467, r?.zadatak467);
   return {
@@ -141,7 +156,7 @@ export function pregled(kartice) {
     `| ${k.id} | ${k.paket} | ${k.status === 'razrada: nepotpuna' ? 'nepotpuna' : k.status} | ${k.model} | ${k.velicina || '-'} | ${k.zadatak467.join(', ') || 'novi'} |`;
   return `# Red reprodukcije i editora
 
-Generirano: \`node scripts/razrada-red.mjs\`. Ne uređuje se ručno; činjenice se upisuju u \`razrada.jsonl\`. Puna kartica je redak u \`RED.jsonl\`.
+Generirano: \`node scripts/razrada-red.mjs\`. Ne uređuje se ručno; činjenice se upisuju u \`razrada/<paket>.jsonl\`. Puna kartica je redak u \`RED.jsonl\`.
 
 - Kartica: ${kartice.length} (spremno ${broj((k) => k.status === 'spremno')}, nepotpuno ${broj((k) => k.status === 'razrada: nepotpuna')}, već u kodu ${broj((k) => k.status === 'gotovo')}).
 - Otvorene: ${otvorene.filter((k) => !k.novi).length} u sklopu zadatka od 467, ${otvorene.filter((k) => k.novi).length} novih.
@@ -186,12 +201,13 @@ function glavno(argv) {
   const repozitoriji = repo.split(',');
   const registar = citajRegistar(readFileSync(path.join(korijen, MAPA, 'registar.jsonl'), 'utf8'));
   const red467 = citajRed467(readFileSync(path.join(korijen, 'docs/plan/MASTER-5-OPERATIVNI-RED-ZADATAKA.md'), 'utf8'));
-  const rucno = new Map(jsonl(path.join(korijen, MAPA, 'razrada.jsonl')).map((r) => [r.id, r]));
+  const rucno = new Map(citajRazradu(path.join(korijen, MAPA, 'razrada')).map((r) => [r.id, r]));
   const { gotovo, dio } = povijest([korijen, ...repozitoriji]);
   const otvorene = otvoreni(registar, { gotovo, dio }, PAKETI);
   const spojene = registar.filter((z) => z.odluka === 'SPOJENO');
   // Only items that have a hand-written row are published; the rest follow package by package.
-  const kartice = otvorene.filter((z) => rucno.has(z.id)).map((z) => kartica(z, rucno.get(z.id), { red467, spojene, dio }));
+  const stavke = otvorene.filter((z) => rucno.has(z.id));
+  const kartice = stavke.flatMap((z) => dijelovi(z, rucno.get(z.id))).map(([d, r]) => kartica(d, r, { red467, spojene, dio }));
 
   if (argv.includes('--provjeri-mjesta')) {
     const [web, srv] = repozitoriji;
@@ -202,7 +218,7 @@ function glavno(argv) {
 
   writeFileSync(path.join(korijen, MAPA, 'RED.jsonl'), kartice.map((k) => JSON.stringify(k)).join('\n') + '\n');
   writeFileSync(path.join(korijen, MAPA, 'RED.md'), pregled(kartice));
-  const neobradene = [...rucno.keys()].filter((id) => !kartice.some((k) => k.id === id));
+  const neobradene = [...rucno.keys()].filter((id) => !stavke.some((z) => z.id === id));
   console.log(`otvorenih ${otvorene.length}, kartica ${kartice.length}${neobradene.length ? `, razrada bez otvorene stavke: ${neobradene.join(' ')}` : ''}`);
 }
 
