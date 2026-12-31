@@ -4,13 +4,14 @@
 //   node scripts/razrada-red.mjs --repo <web>,<server>[,<hub>] [--provjeri-mjesta]
 //
 // Inputs: registar.jsonl, razrada/<package>.jsonl (hand-written facts per item), the 467-task queue.
-// Outputs: RED.jsonl and RED.md next to the registry.
+// Outputs: RED.jsonl, RED.md and FAZE.md next to the registry.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { osvjezi } from './faze.mjs';
 import { citajRegistar, otvoreni, spojeniZadaci } from './plan-zadaci.mjs';
 
 export const OD_KAD_VRIJEDI = '2026-12-26T15:00:00Z';
@@ -312,6 +313,7 @@ function glavno(argv) {
 
   writeFileSync(path.join(korijen, MAPA, 'RED.jsonl'), kartice.map((k) => JSON.stringify(k)).join('\n') + '\n');
   writeFileSync(path.join(korijen, MAPA, 'RED.md'), pregled(kartice));
+  osvjezi();
   const neobradene = [...rucno.keys()].filter((id) => !kartice.some((k) => k.id === id || k.id.startsWith(`${id}.`)));
   console.log(`otvorenih ${otvorene.length}, kartica ${kartice.length}${neobradene.length ? `, razrada bez otvorene stavke: ${neobradene.join(' ')}` : ''}`);
 }
