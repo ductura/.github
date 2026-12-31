@@ -34,16 +34,20 @@ test('veza s redom traži cijeli ID, a ručni upis ima prednost', () => {
   assert.deepEqual(nadredeni('TEH-9', RED, '6-M08'), ['6-M08']);
 });
 
-test('model: Haiku za mali i potpun posao, Opus samo za L u prijavi, ovlastima, migracijama i dokazima', () => {
+test('model: Haiku za mali i potpun posao, Opus za prijavu, ovlasti, migracije, dokaze i nepouzdane datoteke', () => {
   assert.equal(model(z('A'), puna()), 'Haiku');
   assert.equal(model(z('A'), puna({ uzorak: '' })), 'Sonnet');
   assert.equal(model(z('A'), puna({ kriterij: '' })), 'Sonnet');
   assert.equal(model(z('A'), puna({ mjesta: ['web/a.ts', 'web/b.ts', 'web/c.ts'] })), 'Sonnet');
   assert.equal(model(z('A', { server: true }), puna()), 'Sonnet');
   assert.equal(model(z('A', { kriticno: true }), puna()), 'Sonnet');
-  assert.equal(model(z('A'), puna({ velicina: 'M', mape: ['srv/db/main/migrations'] })), 'Sonnet');
-  assert.equal(model(z('A'), puna({ velicina: 'L', mape: ['srv/db/main/migrations'] })), 'Opus');
-  assert.equal(model(z('A'), puna({ velicina: 'L' })), 'Sonnet');
+  assert.equal(model(z('A', { kriticno: true }), puna({ velicina: 'L' })), 'Sonnet');
+  for (const mapa of ['web/packages/app/src/host/auth', 'srv/server/external/srce-auth', 'srv/server/identity', 'srv/db/main/migrations', 'srv/server/evidence', 'srv/server/import']) {
+    assert.equal(model(z('A'), puna({ mape: [mapa] })), 'Opus', mapa);
+  }
+  for (const mape of [['srv/server/contracts', 'srv/server/import'], ['web/src/authorship'], ['web/src/components/editor/import-menu']]) {
+    assert.equal(model(z('A'), puna({ velicina: 'M', mape })), 'Sonnet', mape.join());
+  }
 });
 
 test('razrada se čita iz svih datoteka i odbija dvostruki ID', () => {
