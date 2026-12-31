@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 
-import { citajRazradu, citajRed467, dijelovi, kartica, model, nadredeni, pregled, provjere, skupine, skripte, tragoviIz } from './razrada-red.mjs';
+import { greskePolja, idoviIzTablica, citajRazradu, citajRed467, dijelovi, kartica, model, nadredeni, pregled, provjere, skupine, skripte, tragoviIz } from './razrada-red.mjs';
 
 const z = (id, dodatno = {}) => ({
   id, tekst: `tekst ${id}`, odluka: 'UVESTI', cilj: '', paket: 'E2', stanje: 'NEMA',
@@ -129,4 +129,26 @@ test('tragovi vežu redak samo uz točan ID', () => {
 test('plan_id iz razrade prenosi se na karticu', () => {
   assert.deepEqual(kartica(z('B'), puna({ plan_id: ['E01'] }), kontekst).plan_id, ['E01']);
   assert.equal('plan_id' in kartica(z('B'), puna(), kontekst), false);
+});
+
+const ispravna = { id: 'A-1', velicina: 'M', model: 'Sonnet', kriterij: 'Test potvrđuje da se rad spremi.', mape: ['web/src/lib'], ovisnosti: ['A-2'] };
+const okvir = { idovi: new Set(['A-1', 'A-2']), postoji: (m) => m !== 'web/nema' };
+
+test('ispravna polja prolaze provjeru', () => {
+  assert.deepEqual(greskePolja([ispravna], okvir), []);
+});
+
+test('zamijenjeni kriterij i veličina padaju', () => {
+  const greske = greskePolja([{ ...ispravna, kriterij: ispravna.velicina, velicina: ispravna.kriterij }], okvir);
+  assert.equal(greske.length, 2);
+  assert.match(greske.join('\n'), /velicina[\s\S]*kriterij/);
+});
+
+test('model, mape i ovisnosti izvan popisa padaju', () => {
+  const greske = greskePolja([{ ...ispravna, model: 'brzi', mape: ['src/lib', 'web/nema'], ovisnosti: ['A-2 (napomena)'] }], okvir);
+  assert.equal(greske.length, 4);
+});
+
+test('ID-evi se čitaju iz prvog stupca tablica', () => {
+  assert.deepEqual(idoviIzTablica('| ID | Naziv |\n|---|---|\n| **IP-12** | x |\n| ADM-ZNK-1-SRV | y |'), ['IP-12', 'ADM-ZNK-1-SRV']);
 });

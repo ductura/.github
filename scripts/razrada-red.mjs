@@ -125,6 +125,28 @@ export function model(z, r) {
 }
 
 // A large item is split into parts `ID.a`, `ID.b`…; each part waits for the one before it.
+export const VELICINE = ['S', 'M', 'L'];
+export const MODELI = ['Opus', 'Sonnet', 'Haiku'];
+
+// IDs defined outside the registry: first cell of a table row in the plan documents.
+export function idoviIzTablica(markdown) {
+  return [...markdown.matchAll(/^\|\s*\**([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)\**\s*\|/gm)].map((m) => m[1]).filter((id) => /\d/.test(id));
+}
+
+// Content of filled fields, so swapped or garbled values fail instead of reaching a card.
+export function greskePolja(kartice, { idovi, postoji }) {
+  const greske = [];
+  for (const k of kartice) {
+    const g = (polje, v) => greske.push(`${k.id}: ${polje} ${JSON.stringify(v)}`);
+    if (k.velicina && !VELICINE.includes(k.velicina)) g('velicina', k.velicina);
+    if (k.model && !MODELI.includes(k.model)) g('model', k.model);
+    if (k.kriterij && (k.kriterij.length < 20 || k.kriterij.trim().split(/\s+/).length < 4)) g('kriterij nije rečenica', k.kriterij);
+    for (const m of k.mape ?? []) if (!/^(web|srv)\/\S/.test(m) || (postoji && !postoji(m))) g('mape', m);
+    for (const o of k.ovisnosti ?? []) if (!idovi.has(o)) g('ovisnosti', o);
+  }
+  return greske;
+}
+
 export function dijelovi(z, r) {
   if (!r?.dijelovi) return [[z, r]];
   const { dijelovi: popis, ...zajednicko } = r;
@@ -264,7 +286,24 @@ function glavno(argv) {
     }),
   );
 
-  if (argv.includes('--provjeri-mjesta')) {
+  const planMapa = path.join(korijen, 'docs/plan');
+  const idovi = new Set([
+    ...[...registar, ...kartice].map((z) => z.id),
+    ...rucno.keys(),
+    ...readdirSync(planMapa, { recursive: true })
+      .filter((f) => f.endsWith('.md') && !f.endsWith('RED.md'))
+      .flatMap((f) => idoviIzTablica(readFileSync(path.join(planMapa, f), 'utf8'))),
+  ]);
+  const provjeri = argv.includes('--provjeri-mjesta');
+  const [webMapa, srvMapa] = repozitoriji;
+  const postoji = provjeri ? (m) => existsSync(path.join(m.startsWith('srv/') ? srvMapa : webMapa, m.replace(/^(web|srv)\//, ''))) : undefined;
+  const sadrzaj = greskePolja(
+    [...kartice, ...[...rucno.values()].filter((r) => r.model).map((r) => ({ id: r.id, model: r.model }))],
+    { idovi, postoji },
+  );
+  if (sadrzaj.length) throw new Error(`Neispravna polja:\n${sadrzaj.join('\n')}`);
+
+  if (provjeri) {
     const [web, srv] = repozitoriji;
     const put = (m) => path.join(m.startsWith('srv/') ? srv : web, datotekaIz(m).replace(/^(web|srv)\//, ''));
     const krivo = kartice.flatMap((k) => k.mjesta.filter((m) => !existsSync(put(m))).map((m) => `${k.id}: ${m}`));
