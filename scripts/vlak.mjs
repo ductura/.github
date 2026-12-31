@@ -67,7 +67,7 @@ function threadsRefusal(threads) {
   return threads.some((t) => (t.resolved ?? t.isResolved ?? t.is_resolved) !== true) ? "otvorene niti" : "";
 }
 
-const readThreads = async (api, repo, number) => {
+export const readThreads = async (api, repo, number) => {
   const raw = await api(`repos/${repo}/pulls/${number}/ccr/review_threads`);
   return Array.isArray(raw) ? raw : raw?.review_threads ?? raw?.threads;
 };
@@ -117,7 +117,7 @@ export function membersOf(body) {
   return [...(body ?? "").matchAll(/^- #(\d+) ([0-9a-f]{40}) /gm)].map(([, n, head]) => ({ number: Number(n), head }));
 }
 
-const gitIn = (dir) => async (...args) => (await run("git", ["-C", dir, ...args], { maxBuffer: 64 * 1024 * 1024 })).stdout.trim();
+export const gitIn = (dir) => async (...args) => (await run("git", ["-C", dir, ...args], { maxBuffer: 64 * 1024 * 1024 })).stdout.trim();
 
 /** Stablo nakon spajanja, ili "" kad postoji sukob; svaka druga greška se javlja. */
 export async function mergedTree(git, base, head) {
