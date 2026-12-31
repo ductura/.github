@@ -125,3 +125,8 @@ test('tragovi vežu redak samo uz točan ID', () => {
   const t = tragoviIz('a/b.ts:4:// OC-1 demo\na/c.ts:9:// OC-10\n', ['OC-1'], 'web/');
   assert.deepEqual(t.get('OC-1'), ['web/a/b.ts:4']);
 });
+
+test('plan_id iz razrade prenosi se na karticu', () => {
+  assert.deepEqual(kartica(z('B'), puna({ plan_id: ['E01'] }), kontekst).plan_id, ['E01']);
+  assert.equal('plan_id' in kartica(z('B'), puna(), kontekst), false);
+});

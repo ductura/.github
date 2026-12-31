@@ -159,6 +159,7 @@ export function kartica(z, r, { red467, spojene, dio }) {
     provjere: provjere(r?.mape),
     skripte: skripte(z, r?.mape),
     velicina: r?.velicina ?? '',
+    ...(r?.plan_id ? { plan_id: r.plan_id } : {}),
     kriticno: Boolean(z.kriticno),
     server: Boolean(z.server),
     model: model(z, r),
