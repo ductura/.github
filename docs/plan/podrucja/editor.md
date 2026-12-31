@@ -16,7 +16,7 @@ Student na mobitelu i računalu, bez izlaska u drugi alat: otvori zadatak, piše
 6. Poslužiteljski dio postoji samo kad se mijenja ugovor, migracija, Word izvoz ili uvoz, ili dohvat DOI-ja; web ne počinje prije ugovora. (Isto.)
 7. Motor ostaje postojeći Tiptap/ProseMirror. (PLAN.md, tehnološki temelji.)
 8. Naglasak je plavi Sky Blue svugdje, i u editoru. Vizualno uređivanje cijele aplikacije je zadnja faza, nakon svih funkcija; tada se ponovno razmatra zlatna u editoru i crna podloga prozora. (Daniel, 31. 12. 2026., prenio orkestrator.)
-9. Citate i literaturu oblikuje vlastiti formatter s JSON stilovima (`config/citation-styles/*.json`). Bez `citeproc-js`, `@citation-js/plugin-csl` i CSL XML stilova zbog licencija; MPL-2.0 paket smije ako ostane nepromijenjen i odvojen. (D-255, D-83; `editor-istrazivanje/F-plan-zadataka.md`, ED-POB-31/33.)
+9. Citate i literaturu oblikuje vlastiti formatter s JSON stilovima (`config/citation-styles/*.json`). Bez `citeproc-js`, `@citation-js/plugin-csl` i CSL XML stilova zbog licencija; MPL-2.0 paket smije samo nepromijenjen, zaseban i bez naplate. (D-255, D-83; `editor-istrazivanje/F-plan-zadataka.md`, ED-POB-31/33.)
 
 ## Namjerno ne radimo
 
@@ -48,14 +48,16 @@ Preneseno iz `PLAN-REPRODUKCIJA-I-EDITOR.md`. NOVO-1 do NOVO-8 nisu u registru k
 
 | Oznaka | Zadatak | Kritično | Gotovo kad | Srodne kartice |
 |---|---|---|---|---|
-| NOVO-1 | Dovršene značajke u `packages/app/src/host/` koje ne koristi nijedan zaslon (editor: literatura/postojanje, tipografija uživo, popravak uvoza, kartice za obranu, statistika lista; nastavnik: izravno uređivanje, kategorije sličnosti, povijest rubrike; student: prijenosni zapis, razgovori, statistika, kvalitativna pretraga; `CropDialog`) | po dijelu | svaka je spojena, zamijenjena ili obrisana s razlogom | — |
+| NOVO-1 | Dovršene značajke u `packages/app/src/host/` koje ne koristi nijedan zaslon: `editor/bibliography/existence` (povučen ili nepostojeći izvor), `editor/typography-live`, `editor/import-repair`, `editor/defense-cards`, `editor/sheet-stats`, `teacher/direct-edit/browser`, `teacher/similarity-categories`, `teacher/rubric-history`, `student/portable-record`, `student/conversations`, `student/statistical-analysis`, `student/qual-search`; uz njih `CropDialog` (izrezivanje slike) | po dijelu | svaka je spojena, zamijenjena ili obrisana s razlogom | — |
 | NOVO-2 | Radnje poslužitelja bez poziva iz aplikacije (oko 270, gornja granica) | ne | popis razvrstan: treba zaslon, nije za preglednik, suvišno | — |
-| NOVO-3 | Obavijest studentu kaže da se brzina i ritam ne računaju, a nastavnikov „Rad” prikazuje riječi u minuti, pauze i ritam; D-319 dopušta opis bez presude | da | student vidi iste brojke kao nastavnik i obavijest je točna | — |
+| NOVO-3 | Obavijest studentu kaže da se brzina i ritam ne računaju, a nastavnikov „Rad” prikazuje riječi u minuti, pauze i ritam; D-319 dopušta opis bez presude; vrijede i [D-334 i D-338](reprodukcija-i-evidencija.md) | da | student vidi iste brojke kao nastavnik i obavijest je točna | — |
 | NOVO-4 | Traka i dijalog predaje proturječe si o mjestima bez izvora | da | oba kažu isto | ED-STUD-OBAVIJEST-OZNAKE (gotovo), ED-STUD-PRIJE-PREDAJE |
 | NOVO-5 | Nastavnik ne može uključiti zajednički dokument; kartica doprinosa je svima isključena | da | nastavnik ga uključuje i kartica doprinosa radi | GR-01 |
 | NOVO-6 | FPZG stil citiranja i dalje je zadani za sve | ne | zadani stil ne ovisi o jednom fakultetu | ED-POB-107 i poslužiteljski dio |
 | NOVO-7 | Izvoz novog oblika ne prati stil, uvijek je numerički | ne | izvoz prati odabrani stil | ED-POB-107-SRV, ED-POB-108-SRV |
 | NOVO-8 | Novi radovi još se otvaraju u starom obliku v4; prije koraka 5 | da | novi rad nastaje u novom obliku | ED-POB-63, ED-POB-63-SRV |
+
+Uvjet D-337, kojeg nema u kartici GR-11: procjenu kolega u timu student vidi bez imena, nastavnik s imenima, i to piše u obavijesti prije početka.
 
 ## Prihvat po poslu
 
