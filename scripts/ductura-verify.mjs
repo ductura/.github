@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = new URL('../docs/plan/ekrani/', import.meta.url);
 const read = file => readFileSync(new URL(file,root),'utf8');
@@ -114,6 +115,14 @@ export function run(args){
   }
   if(['--write','--import'].includes(args[0]))writeFileSync(new URL('REGISTAR.md',root),markdown());
   assert(read('REGISTAR.md')===markdown(),'Ponovno generiraj REGISTAR.md');
+  if(args[1]==='--pilot'){
+    assert(['S001','student/moji-zadaci','/student/moji-zadaci'].includes(args[0]),'Nema prilagodnika za odabrani ekran');
+    const tool = new URL('./screen-pilot.py',import.meta.url);
+    const child=spawnSync(process.env.PYTHON || 'python3',[fileURLToPath(tool),...args.slice(2)],{stdio:'inherit'});
+    if(child.error)throw child.error;
+    process.exitCode=child.status??1;
+    return;
+  }
   const data=register();
   if(!args.length||['--write','--import'].includes(args[0]))return console.log(catalog.length+' ruta, '+data.length+' konteksta. Provjerena evidencija.');
   const rows=data.filter(x=>x.id===args[0]||x.route==='/'+args[0].replace(/^\//,''));

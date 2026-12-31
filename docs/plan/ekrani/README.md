@@ -1,4 +1,4 @@
-# Ductura Global Standard 2.0
+# Ductura Global Standard 2.1
 
 Dopuna [§12.1 plana](../PLAN.md#g84-četiri-faze-provjere-ekrana) i [dizajna](../DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji) vrijedi za postojeće i nove ekrane svih uloga. Odobreni opseg ostaje granica izmjene. Pri neslaganju zaustavi prihvat, zapiši razliku i uskladi staru uputu. G86 određuje jednu sesiju za objavu i spajanje.
 
@@ -83,13 +83,13 @@ Prva naredba prikazuje opseg i status. Treća regenerira Markdown nakon promjene
 
 ```sh
 node scripts/ductura-checks.mjs local "$WEB" packages/app/src/host/student/home/TaskDesk.tsx
-node scripts/ductura-checks.mjs impact mapa.json packages/app/src/host/student/home/TaskDesk.tsx
+node scripts/ductura-checks.mjs impact docs/plan/ekrani/impact.json packages/app/src/host/student/home/TaskDesk.tsx
 node scripts/ductura-checks.mjs ci ductura/Institution_front_web_chrome 52861291593 > ci.json
 python scripts/screen-measure.py uzor web --review > parovi.json
 npm run ductura:verify -- S001 izvjesce.json "$WEB_SHA"
 ```
 
-Za local koristi pripremljenu WEB kopiju s pnpm i navedene izmijenjene putanje. Pokreni i primjenjive testove preglednika i servera iz WEB-a. Primjer mape je `{"packages/app/src/host/student/home":["S001"]}`. Za CI treba prijavljen gh s pravom čitanja. Kolektor čita poslove pojedinog pokušaja, a uzrok utvrdi iz povezanih zapisa. Kod ponovljenog pokušaja provjeri i prethodno uspješne obvezne poslove.
+Za local koristi pripremljenu WEB kopiju s pnpm i navedene izmijenjene putanje. Pokreni i primjenjive testove preglednika i servera iz WEB-a. Mapa pokriva izravne i posredne potrošače kontrola pilota. Pri novoj uporabi dopuni je i provjeri potrošače. Nepoznata putanja zaustavlja automatsku odluku. Za CI treba prijavljen gh s pravom čitanja. Kolektor čita poslove pojedinog pokušaja, a uzrok utvrdi iz povezanih zapisa. Kod ponovljenog pokušaja provjeri i prethodno uspješne obvezne poslove.
 
 Za parove koristi Pillow i dva privatna direktorija s jednako imenovanim PNG datotekama. Bez opcije `--review` razlika daje izlaz 1. Uz opciju dobivaš mjerenje za pregled. Za Playwright u Pythonu učitaj modul s `runpy.run_path("scripts/screen-measure.py")`. Na pripremljenoj stranici pozovi `scan, widths = m["scan"], m["widths"]` pa `scan(page, selector, widths(dense=True), aligned=selector_brojki)`. Provjeri sve rezultate ok i usporedi visine. Mjeri samo odabrane elemente, zasebno za svako stanje.
 
@@ -98,3 +98,17 @@ Zadnja naredba provjerava cjelovit izvještaj nakon objave. Struktura je u funkc
 ### Ažuriranje evidencije
 
 Za uvoz jednog pregledanog zapisa pokreni `npm run ductura:verify -- --import zapis.json "$WEB_SHA"`. Oblik zapisa je jedan objekt iz evidence.json. Uvoz provjerava ulogu, rutu, očekivani SHA i poveznice prije zamjene jednog retka. Zatim ponovno generira registar. Pregledaj diff oba dokumenta u istom PR-u. Ne prenosi povijesni dokaz S001 na novu reviziju. Primjer iz pilota ostaje vezan uz 40d3400.
+
+## Pilot S001
+
+1. Provjeri scenarij, ovlasti i rutu u registru. Zaključaj SHA prototipa i WEB-a. Za usporedive popise kreni od stvarnog potrošača u WEB-u, student/home/TaskDesk.tsx. Pri promjeni zajedničke komponente provjeri sve uvoznike.
+2. Preuzmi iz @ductura/ui kontrole DeskSearch, DeskCategories, DeskToolbar i DeskChoices. Zadrži podatke i dozvole na ekranu. Pridruži deskMetrics korijenu popisa s data-view i data-tile. Definicije u packages/ui/src/components/list-controls/Desk.module.css određuju dodir 44 px, osnovni redak 52 px, razmak mreže 14 px i prilagodbu na 600 px. Dugačak tekst mora moći proširiti redak. U katalogu provjeri pet stanja po kontroli.
+3. Pokreni lokalne provjere G99. Pripremi dvije jednake ogledne stavke za WEB i privatne reference uzora. Provjeri naslove, rokove, poredak i istu temu. Čuvaj reference izvan repozitorija. Prvo zamijeni --reference i putanju opcijom --prepare. U izlaznom direktoriju dobit ćeš fixture.json iz istog pokretanja. Pomoću tih podataka snimi uzor u poddirektorij ref. Zatim navedi taj poddirektorij pod --reference i novi direktorij za izvještaj. Za pilot koristi Chromium, 100 % zum i omjer piksela 1. Dimenzije su 320×900, 390×844, 600×900, 601×900, 640×900, 641×900, 768×900, 820×1050, 899×768, 900×768, 1024×768, 1180×768, 1210×768, 1211×768, 1366×768, 1440×900 i 1920×1080. Nazivi su popis-390.png, mreza-390.png, light-popis-390.png i light-mreza-390.png za svaku širinu.
+4. Prikupi jedan puni CI za potvrđeni SHA. Za već pokrenuti PR koristi --run. Za novo izričito pokretanje umjesto --run navedi --dispatch i granu. Potrebni su Node, Python 3.10+, Pillow i prijavljen GitHub CLI. Za izvanmrežnu analizu dodaj --archive i putanju ZIP-a uz --run. Za arhivu testnog spoja dodaj --tested i provjereni SHA spoja. Tada zasebno provjeri GitHub CI, revizije i sažetak arhive.
+
+```sh
+npm run ductura:verify -- S001 --pilot --sha "$WEB_SHA" --prototype "$PROTOTYPE_SHA" --run "$RUN_ID" --reference "$REFERENCE" --out "$NOVI_DIREKTORIJ"
+```
+
+5. Pregledaj report.md i report.json. Kod 2 znači razliku piksela, kod 1 neuspjelu provjeru, kod 0 podudaranje snimki. Provjeri svih sedam scenarija G84 i razlike po širini. Provjeri zasebno otvorena stanja i dodir. Snimke dvaju prikaza ne dokazuju sve interakcije. Razlike zabilježi i riješi prije prihvata u opsegu zadatka.
+6. Pregledaj candidate.json i dopuni samo dokazane statuse, objašnjenje razlika i poveznice. Nakon zelenog CI-ja i potvrde spajanja upiši main.commit. Uvezi zapis naredbom za uvoz iznad i provjeri izmjene registra. Produkcija zahtijeva zaseban dokaz. Sljedeći ekran dobiva vlastiti prilagodnik, podatke i provjere. Zadržava iste kontrole gdje su radnje jednake.

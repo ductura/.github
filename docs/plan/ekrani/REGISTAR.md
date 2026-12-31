@@ -6,7 +6,7 @@
 
 | ID | Ekran | Putanja | Uloga | Dizajn | WEB | Server | Baza | QA | main | Produkcija | Dokaz |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-|S001|Moji zadaci|`/student/moji-zadaci`|Student|✓|✓|✓|✓|✓|✓|—|[PR](https://github.com/ductura/Institution_front_web_chrome/pull/3873)|
+|S001|Moji zadaci|`/student/moji-zadaci`|Student|✓|✓|✓|✓|✓|✓|—|[PR](https://github.com/ductura/Institution_front_web_chrome/pull/3899)|
 |S002|Moj tjedan|`/student/moj-tjedan`|Student|—|—|—|—|—|—|—|—|
 |S003|Moji kolegiji|`/student/moji-kolegiji`|Student|—|—|—|—|—|—|—|—|
 |S004|Moji radovi|`/student/moji-radovi`|Student|—|—|—|—|—|—|—|—|
