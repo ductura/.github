@@ -45,6 +45,43 @@ Jedini popis zadataka za područja 1 i 2 su kartice u `docs/plan/reprodukcija-i-
 
 Mjerila „gotovo kad” za poslove E01–E34 stoje u [DIO 2](../MASTER-5-DIO-2-EDITOR.md); ovdje se ne prepisuju. Izvedba ide po karticama. Posao završava dokazom na stagingu. Ta datoteka se ne briše dok svaki ID E01–E34 nije pridružen kartici ili odbačen s razlogom (`plan-pokrivenost`).
 
+Poslovi po ID-u (kratki naziv; vezu na kartice dodaje sesija 26):
+
+- **E01** Zadatak uz rad
+- **E02** Struktura i naslovnica po fakultetu
+- **E03** Outline, skok na poglavlje, broj riječi ukupno i po poglavlju
+- **E04** Offline oporavak bez gubitka i bez duplikata
+- **E05** Povratak na stariju verziju kao nova verzija, PR #3828
+- **E06** Mobilni editor i pristupačnost tipkovnicom i čitačem, PR #3687 dovršiti
+- **E07** Kostur iz zadatka i rubrike, bez gotovog teksta
+- **E08** Bilješke i izvori uz odlomak, samo studentu
+- **E09** Plan sesije i nastavak gdje je student stao
+- **E10** Pomoć kad student zapne, po AI razini, bez gotovih rečenica na razinama 0 do 2
+- **E11** Argument, dokaz i stranica izvora, PR #3845 popraviti
+- **E12** Provjera izmišljenog citata prije predaje
+- **E13** Lekta u editoru
+- **E14** Revizija nakon komentara, prije i poslije, PR #3848 spojiti i #3838 popraviti
+- **E15** Prečaci kao Docs i Word, lijepljenje bez tuđeg formatiranja, evidencija zalijepljenog …
+- **E16** Performanse na radu od 100 stranica, izmjereno
+- **E17** Uvoz DOCX s evidencijom uvoza vidljivom nastavniku, PR #3849 spojiti
+- **E18** Izvoz DOCX, PDF i LaTeX vjeran oglednom radu, provjeren na pravim radovima, PR #3841 …
+- **E19** Šest oznaka izvora na zapisu, web #3846 i server #2188 spojiti
+- **E20** Tablice i graf iz tablice provjereni, natpis i izvor
+- **E21** Slike s natpisom i izvorom, slika bez izvora označena
+- **E22** Vizualna formula s LaTeX-om iza nje, PR #3840
+- **E23** Crtež povlačenjem, svaka promjena verzionirana
+- **E24** Tehničke promjene u povijesti rada
+- **E25** Poravnanje i uvlake, PR #3842
+- **E26** Komentari otvoren, riješen, zatvoren, povijest ostaje
+- **E27** Prijedlog izmjene, student prihvaća ili odbija s razlogom
+- **E28** Draft checkpoint vidljiv oboma
+- **E29** Red pregleda bez rangiranja studenata
+- **E30** Rubrika do kraja, promjena ocjene uz dodatnu potvrdu i trag
+- **E31** AI razine 0 do 3 u sučelju
+- **E32** Tihi znak za velik zalijepljeni blok bez revizije, student vidi isti zapis i objašnjava …
+- **E33** Izvoz evidencije uz dodatnu potvrdu, trag u dnevniku
+- **E34** Brisanje računa i zadržavanje predaje, PR #3775 prije pravih podataka
+
 ## Glavni rizici
 
 Gubitak rada pri prekidu veze (E04); mobilni editor koji tjera studenta u Docs (E06); pomoć koja prekrši AI razinu (E10, E31); Lekta šalje tekst bez znanja studenta (E13); uvoz i lijepljenje prikriju podrijetlo (E15, E17, E19); lažan tihi znak (E32); izvoz nevjeran oglednom radu (E18, E25); tehnički elementi bez evidencije (E20–E24).
