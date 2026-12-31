@@ -44,7 +44,7 @@ Jedini popis zadataka za područja 1 i 2 su kartice u `docs/plan/reprodukcija-i-
 
 ## Praznine bez kartice
 
-Preneseno iz `PLAN-REPRODUKCIJA-I-EDITOR.md`. NOVO-1 do NOVO-8 nisu u registru kartica i ovdje nisu provjereni u kodu. Održivač kartica (sesija 13) od njih radi kartice ili ih spaja s postojećima.
+Preneseno iz `PLAN-REPRODUKCIJA-I-EDITOR.md`. NOVO-1 do NOVO-8 nisu u registru kartica i ovdje nisu provjereni u kodu. Održivač kartica (sesija 13) od njih radi kartice ili ih spaja s postojećima. NOVO-9 do NOVO-11 preneseni su iz `RADNI-PROSTOR.md`, također bez kartica.
 
 | Oznaka | Zadatak | Kritično | Gotovo kad | Srodne kartice |
 |---|---|---|---|---|
@@ -56,6 +56,9 @@ Preneseno iz `PLAN-REPRODUKCIJA-I-EDITOR.md`. NOVO-1 do NOVO-8 nisu u registru k
 | NOVO-6 | FPZG stil citiranja i dalje je zadani za sve | ne | zadani stil ne ovisi o jednom fakultetu | ED-POB-107 i poslužiteljski dio |
 | NOVO-7 | Izvoz novog oblika ne prati stil, uvijek je numerički | ne | izvoz prati odabrani stil | ED-POB-107-SRV, ED-POB-108-SRV |
 | NOVO-8 | Novi radovi još se otvaraju u starom obliku v4; prije koraka 5 | da | novi rad nastaje u novom obliku | ED-POB-63, ED-POB-63-SRV |
+| NOVO-9 | Isti rad u dva okna (RAD-ED-1): piše samo jedno, ostala su samo za čitanje i to jasno pokazuju; poslužitelj provjerava verziju; kopiranje iz okna za čitanje u okno za pisanje bilježi se kao interno lijepljenje s porijeklom | da | dva okna istog rada ne mogu oba pisati; dokaz ima jedan niz događaja i razlikuje interno od vanjskog lijepljenja | |
+| NOVO-10 | Raspored u ispitu (RAD-ISP-1): spremljeni raspored se ne primjenjuje, izdvojeni prozori zatvaraju se na početku i vraćaju poslije, prava se ponovno provjeravaju | da | prolazi scenarij ispita s otvorenim i izdvojenim oknima | NOVO-9 |
+| NOVO-11 | Pomoćna okna editora (Lekta, komentari, struktura) mijenjaju širinu (RAD-PLO-4) | ne | okna se razvlače mišem i tipkovnicom; na uskom zaslonu nema razdjelnika | RAD-UI-3 iz RADNI-PROSTOR |
 
 Uvjet D-337, kojeg nema u kartici GR-11: procjenu kolega u timu student vidi bez imena, nastavnik s imenima, i to piše u obavijesti prije početka.
 
