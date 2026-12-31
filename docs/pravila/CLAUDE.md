@@ -64,6 +64,8 @@ Slobodni RAM na DESKTOP-LJMIVR9: 1,5 GB za sve, 4 GB za teško. Na DESKTOP-4ESPO
 ## 9. Brzina
 Čitaj samo dijelove datoteka koje trebaš, a duge ispise šalji u datoteku. Podijeli i pokreni usporedno. Dulje od 10 s ide u pozadinu (`run_in_background`), a ti radiš dalje. Puni testovi idu u CI. Uspjeh je broj zadataka u `main`.
 
+Trajno pravilo za sve sesije i repozitorije (Daniel, 31. 12. 2026.): **skripta prije modela**. Prije ručnog čitanja CI loga, cijelog diffa, snimki, plana ili čekanja CI-ja pokreni gotovu Node ili Python skriptu iz `docs/plan/SKRIPTE-KATALOG.md`. Radnja ponovljena dvaput postaje skripta, a korisna svima ide u katalog. CI se ne čeka petljom `sleep`. Skripta ne zamjenjuje provjere ni čitanje cijelog kritičnog diffa.
+
 ## 10. Modeli
 Opus 5.6 high: kritično, ugovori, njihov pregled; medium: krug i odluke. Sonnet 5.6 medium: običan kod i testovi. Haiku medium: čitanje i nadzor. Dva promašaja: razina više. Savjetnik je Fable. Brojke samo iz `brojke.mjs`.
 
@@ -72,7 +74,11 @@ Skripte iz `_raspored` ne pokreći s `--help`: većina bi izvršila zadanu radnj
 Kvar popravi u alatu, pa u pravilu, pa u memoriji. Zapiši u `_raspored/poboljsanja.md`.
 
 ## 12. Predaja
-Često commitaj i pushaj. Prije sažimanja ili limita piši PREDAJU na #2083: spojeno, grana i head, sljedeća tri koraka, pitanja. Nova sesija čita ovo, ulogu i zadnju PREDAJU. Okidače starog računa ne diraj.
+Trajno pravilo za sve sesije i repozitorije (Daniel, 31. 12. 2026.); ima prednost pred starijim granicama tokena u drugim dokumentima:
+- Srodan zadatak iz istog područja radi ista sesija. Na oko 300 tisuća tokena, između zadataka, sažme razgovor i nastavi sama, bez predaje i bez nove sesije. Pri sažimanju navodi što ostaje: otvoreni PR-ovi i glave, nalazi, idući zadatak.
+- Nova sesija, ili slobodna koja područje već poznaje, dolazi samo kad je idući posao iz drugog područja, kad sesija nakon sažimanja griješi ili ponavlja posao, kad treba neovisan pregled, ili kad je sesija s dugim razgovorom mirovala dulje od sat vremena.
+
+Često commitaj i pushaj. Kad posao prelazi drugoj sesiji ili prije limita računa piši PREDAJU na #2083: spojeno, grana i head, sljedeća tri koraka, pitanja. Nova sesija čita ovo, ulogu i zadnju PREDAJU. Okidače starog računa ne diraj.
 
 ## 13. Izgled
 - Editor slijedi ogledni rad. Predani rad, reprodukcija i Studio za nastavnika moraju biti identični prototipovima u `ductura/.github`, `prototipovi/` (popis i odluke u README-u). Studio za studenta čeka Danielovu odluku. Ostalo slijedi `DIZAJN-PRAVILA.md` (`ductura/.github`). Bez kartica. Namjerno naše: papir kao u Wordu, ikone, logo, motor, spremanje i Word.

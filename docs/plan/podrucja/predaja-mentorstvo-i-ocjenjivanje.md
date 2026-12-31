@@ -1,5 +1,7 @@
 # Područje 4: predaja, mentorstvo i ocjenjivanje
 
+Prenesene odluke, pravila i preostale stavke: [predaja-mentorstvo-i-ocjenjivanje-odluke.md](predaja-mentorstvo-i-ocjenjivanje-odluke.md).
+
 Jedini plan za predaju rada, mentorstvo, pregled i ocjenjivanje. Cilj, faze i vrata su u [PLAN.md](../PLAN.md).
 
 ## Cilj

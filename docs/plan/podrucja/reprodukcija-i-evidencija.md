@@ -1,5 +1,7 @@
 # Reprodukcija i evidencija
 
+Prenesene odluke, pravila i preostale stavke: [reprodukcija-i-evidencija-odluke.md](reprodukcija-i-evidencija-odluke.md).
+
 Jedini plan za područje 2. Sažetak i pravila su ovdje, a red posla i vrata u [PLAN.md](../PLAN.md). Editor je u [editor.md](editor.md).
 
 ## Cilj
