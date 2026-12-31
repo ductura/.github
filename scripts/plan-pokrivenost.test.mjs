@@ -190,8 +190,8 @@ test('odluka vlasnika nije oznaka izvora i bez prijenosa ruši pokrivenost', (t)
   assert.deepEqual(usporedi(t, 'GR-1, D-14.', 'GR-1.\n').odluke, ['D-14']);
 });
 
-test('Linear brojevi i oznake ekrana i tokova nisu zadaci', (t) => {
+test('Linear brojevi i oznake ekrana nisu zadaci, a V0n i X0n jesu', (t) => {
   const rezultat = usporedi(t, 'DAN-856, S035, S156, V01a, V08, X02, S14, GR-1.', 'GR-1.\n');
-  assert.deepEqual(rezultat.oznake, ['DAN-856', 'S035', 'S156', 'V01a', 'V08', 'X02']);
-  assert.deepEqual(rezultat.nedostaje, ['S14']);
+  assert.deepEqual(rezultat.oznake, ['DAN-856', 'S035', 'S156']);
+  assert.deepEqual(rezultat.nedostaje, ['S14', 'V01a', 'V08', 'X02']);
 });

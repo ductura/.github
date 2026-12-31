@@ -31,8 +31,8 @@ const OZNAKA = /^(?:FAZ[AE]|(?:DUCTURA-)?MASTER-PLAN|WORKFLOW-SKRIPTE-MODELI|(?:
 // U istraživanju editora A-1 … F-9 su oznake izvora koje F-plan preslikava na kartice; izvori
 // skupine D idu samo od D-1 do D-27, pa je D-28 i veće odluka vlasnika.
 const IZVOR = /^(?:[ABCEF]-\d+|D-(?:[1-9]|1\d|2[0-7]))$/;
-// Linear brojevi te oznake ekrana i tokova nisu zadaci.
-const NIJE_ZADATAK = /^(?:DAN-?\d+|S\d{3}|V0\d[a-z]?|X0\d)$/;
+// Linear brojevi i oznake ekrana nisu zadaci. V0n i X0n jesu: to su zadaci plana Verita Numeris.
+const NIJE_ZADATAK = /^(?:DAN-?\d+|S\d{3})$/;
 // Odluka nije zadatak, ali se ne smije izgubiti: broji se zasebno.
 const ODLUKA = /^D-\d+$/;
 const KRATICE = { POB: 'ED-POB', NOV: 'ED-NOV' };
