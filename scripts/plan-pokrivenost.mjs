@@ -41,7 +41,9 @@ const PREFIKS = '[A-ZČĆŠŽĐ]{1,8}(?:-[A-ZČĆŠŽĐ]{1,8}){0,3}';
 const ID = `${PREFIKS}-?\\d{1,4}[a-z]?`;
 const ID_RE = new RegExp(`(?<![\\p{L}\\p{N}_/.#-])${ID}(?:-SRV(?![\\p{L}\\p{N}_]))?(?![\\p{L}\\p{N}_])`, 'gu');
 // Lanac: „POB-76 do 102”, „P12–15”, „M1-M3”, „POB-65, 66 i 74”.
-const KRAJ = '(?![\\p{L}\\p{N}_%])(?!\\.\\d)';
+// Broj iz datuma („D-316, 26. 11.”, „D-316, 26. prosinca”) nije nastavak popisa.
+const MJESEC = 'siječnja|veljače|ožujka|travnja|svibnja|lipnja|srpnja|kolovoza|rujna|listopada|studenog[a]?|prosinca';
+const KRAJ = `(?![\\p{L}\\p{N}_%])(?!\\.\\d)(?!\\.\\s*(?:\\d{1,2}\\.|${MJESEC}))`;
 const RASPON = '\\s+do\\s+|\\s*(?:–|—|\\.\\.\\.?|…)\\s*';
 const LANAC_RE = new RegExp(`(?<![\\p{L}\\p{N}_/.#-])(${PREFIKS})(-?)(\\d{1,4})`
   + `((?:(?:${RASPON}|-(?=\\1)|\\s*,\\s*|\\s+i\\s+)(?:\\1-?)?\\d{1,4}${KRAJ}(?!-SRV))+)`, 'gu');

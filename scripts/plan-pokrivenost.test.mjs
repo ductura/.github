@@ -195,3 +195,8 @@ test('Linear brojevi i oznake ekrana nisu zadaci, a V0n i X0n jesu', (t) => {
   assert.deepEqual(rezultat.oznake, ['DAN-856', 'S035', 'S156']);
   assert.deepEqual(rezultat.nedostaje, ['S14', 'V01a', 'V08', 'X02']);
 });
+
+test('datum iza oznake ne stvara lažni ID iz popisa', () => {
+  assert.deepEqual([...idevi('D-316, 26. 11. 2026.; D-300, 2. prosinca.')], ['D-316', 'D-300']);
+  assert.deepEqual([...idevi('POB-65, 66 i 74.')].sort(), ['POB-65', 'POB-66', 'POB-74']);
+});
