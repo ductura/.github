@@ -4,16 +4,15 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 590 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 640 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
 
-### P0 (7)
+### P0 (6)
 
 - TEH-49: Svaki element rada ima svoj identitet, izvor, natpis, podrijetlo i verzije
 - OC-1: Rubrika s kriterijima vidljiva na probnoj (demo) verziji, nikad prazna stranica
-- ED-STUD-VODIC-FOKUS: Vodič ne prekriva tekst, a nakon zatvaranja kursor je u tekstu
 - FAK-8-SRV: Prijava s neuključenog fakulteta javlja pravi razlog, tek nakon AAI potvrde
 - FAK-8: Poruka da fakultet još nije uključen
 - FAK-14-SRV: Ista korisnička oznaka nikad ne otvara tuđi stari račun
@@ -37,11 +36,9 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - IDE-S9: Gumb „nastavi ovdje” za prelazak s drugog uređaja
 - IDE-B9: Sljedeći vjerojatni rad priprema se u mirovanju
 
-### E2 (16)
+### E2 (14)
 
 - ED-POB-12: Desni klik nudi popravak nalaza, obično lijepljenje, izvor i pitanje nastavniku
-- ED-POB-97: Klik na oznaku uz blok mijenja razinu, vrstu, jezik ili oblik popisa
-- EF-193: Prazan zaslon kaže koji je sljedeći korak
 - TEH-143: Traženje po formulama, simbolima, vrijednostima i oznakama unutar svojih radova
 - NAR-10: Sitnice: savjet o prečacu, brzo poništavanje, veće mete
 - ED-STUD-MANJE-KONTROLA.a: Manje gumba na zaslonu i poruka „Za provjeru” na jednom mjestu
@@ -130,7 +127,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-FAK-04-SRV: Poslužitelj prima i izvozi pravne izvore
 - ED-FAK-05-SRV: Poslužitelj prima i izvozi nove vrste izvora
 
-### E5 (27)
+### E5 (24)
 
 - ED-POB-43: Popis slika i tablica s kratkim naslovom; jasna poruka kad je tablica prevelika
 - ED-NOV-18: Provjera slika za daltoniste i crno-bijeli ispis; kredit i licenca
@@ -156,9 +153,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-142-SRV: Oznake slike se spremaju i izvoze
 - TEH-78: Slika uzorka s mjernom trakom, oznakama i povećanjem, izvornik netaknut
 - OC-343: Slika bez izvora i prava uporabe označena je prije predaje
-- SL-3: Manja inačica slike za čitanje na ekranu i pamćenje u pregledniku
-- SL-4: Manje slike u izvezenom Wordu i PDF-u
-- SL-5: Trajno spremište slika i sigurnosna kopija prije objave
 
 ### E6 (19)
 
@@ -182,7 +176,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-FAK-07: Pseudokod i algoritmi s brojem i upućivanjem iz teksta
 - PRAZ-31: Crtež opisan u TikZ-u i matematički dijagrami sa strelicama
 
-### E7 (30)
+### E7 (27)
 
 - ED-POB-20: Pravila fakulteta i gramatika provjeravaju se nad tekstom rada dok se piše
 - ED-POB-21: Nalazi podcrtani uz mjesto u tekstu, s popravkom, zanemarivanjem i isključivanjem
@@ -202,14 +196,11 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-61: Mjesta podudaranja s izvorima uz kriterij izvora, bez postotka
 - OC-62: Provjera postoje li citirani izvori, uz kriterij izvora
 - OC-63: Jezik i pravopis kao kriterij uz Lektine prijedloge
-- IDE-R17: Uključivanje savjeta po radu i vrsti (kratice, dugi odlomci)
 - ED-POB-22-SRV: Vlastiti rječnik prati studenta na drugi uređaj
-- ED-NOV-04: Pronalazak osobnih podataka u radu, s odlaskom na mjesto
 - ED-POB-171: Student vidi napredak od zadnje provjere: riješeno, ostalo, novo
 - ED-POB-173: Brojke, metoda i nazivi u sažetku slažu se s tekstom rada
 - ED-POB-174: Savjet kad se u zaključku prvi put pojavi nešto novo
 - ED-POB-180: Savjet kad se kroz rad miješaju lice i vrijeme
-- TEH-6: Provjera slažu li se jedinice u računu, samo kao pomoć
 - TEH-161: Upozorenje na zastarjelo izdanje norme, programa, karte ili podataka
 - TEH-182: Rječnik struke kolegija koji nastavnik odobrava, za dosljedne pojmove
 - V25: Uz engleski pojam predlaže se hrvatski stručni naziv
@@ -320,7 +311,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - V49: Vođeni program diplomskog u 90 dana s fazama i skupinom
 - IDE-V4: Prsten cilja po poglavlju
 
-### E11 (17)
+### E11 (15)
 
 - ED-POB-54: Usporedba bilo kojih dviju verzija i imenovane verzije s bilješkom
 - ED-POB-55: Usporedba pokazuje promjene formula, slika, tablica i premještene odlomke
@@ -330,10 +321,8 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-72: „Moje izmjene” u samom tekstu od zadnje predane ili pregledane verzije
 - ED-POB-73: Praćene izmjene: prijedlog u tekstu, prihvaćanje po izmjeni, izvoz u Word
 - ED-POB-73-SRV: Poslužitelj za umetanje, više odlomaka i Word praćene izmjene
-- TEH-106: Popis komentara s onim što je izmijenjeno, gdje i sa statusom
 - TEH-175: Komentari s vrstom, rokom i ponovnim otvaranjem kad se element promijeni
 - IDE-N12: Povijest jednog odlomka kroz sve runde
-- IDE-R6: Nova runda: samo novi komentari i preskakivanje kroz njih
 - ED-POB-58: Komentari u Wordu po izboru i ispis s marginama
 - ED-POB-58-SRV: Poslužitelj upisuje prave Word komentare na mjesto
 - ED-POB-169: Komentari mentora iz Worda postaju zadaci koje student rješava
@@ -399,11 +388,10 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - R-111: Alternativna inačica argumenta kao grana koju se može usporediti i spojiti
 - OC-60: Usporedba dviju poslanih verzija grupirana po kriterijima rubrike
 
-### R5 (3)
+### R5 (2)
 
 - R-8: Svaki izvor kroz vrijeme: kad je dodan, gdje citiran, je li nađen u katalogu i je li uklonjen
 - R-9: Po odlomcima kroz vrijeme vidi se prijedlog iz AI pomoćnika, prihvaćeno, odbijeno i izjava
-- R-190: Pri dodavanju navoda student može reći čemu služi i to se vidi u reprodukciji
 
 ### R6 (7)
 
@@ -483,7 +471,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - EF-217: Nastavnik bira što se zbraja, a student taj izbor vidi
 - TEH-52: Isti nacrt, tablica ili formula u dva rada prikazani kao činjenica s izjavom
 
-### E13 (36)
+### E13 (35)
 
 - ED-POB-06: Čitač zaslona javlja spremanje, promjene i broj nalaza
 - ED-POB-07: Uređivač dostupan čitaču zaslona, tipkovnici i visokom kontrastu
@@ -491,7 +479,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-NOV-01: Provjera pristupačnosti dokumenta s popravkom
 - ED-POB-60: Zapamćeno povećanje, objašnjen razmak za disleksiju, bolje čitanje naglas
 - TEH-11: Na mobitelu tipkovnica simbola, a formula se ne lomi na malom ekranu
-- TEH-46: Uz graf opis trenda riječima i tablica podataka
 - GR-80: Komentari, prijedlozi, verzije i doprinos dostupni samo tipkovnicom
 - OC-90: Ocjenjivanje na mobitelu bez vodoravnog pomicanja
 - OC-311: Student na prvi pogled nalazi rok, opseg i kriterije
@@ -678,7 +665,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-190: Mohrova kružnica s koracima konstrukcije
 - TEH-192: Smithov dijagram s točkom impedancije
 
-### X (17)
+### X (80)
 
 - PL-3R01: Spajanje dokaznih PR-ova po valovima
 - PL-3R02: 17 vrsta događaja u logu radnji
@@ -695,8 +682,71 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - PL-E16: Performanse na radu od 100 stranica, izmjereno
 - PL-E28: Draft checkpoint vidljiv oboma
 - PL-E33: Izvoz evidencije uz dodatnu potvrdu, trag u dnevniku
+- ADM-KOR-2-SRV: Promjena uloge (mentor, asistent, demonstrator, admin), razlog, trag
+- ADM-NOV-3-SRV: Obavijesti ustanove: publika (svi ili uloga), trajanje
+- ADM-NOV-6-SRV: Sigurnost ustanove: obvezni drugi faktor za admine i mentore, trajanje sesije, aktivne sesije
+- ADM-ZNK-1-SRV: Znak ustanove: boja naglaska iz palete, adresa, kontakt, pravilnik
+- NTE-KOL-2-SRV: Poslužitelj za „Materijali i objave kolegija”: materijali po tjednima, vidljivost od datuma, objave
+- NTE-PLO-1-SRV: „Što danas”: radovi za ocjenu (najstariji prvi), produljenja, mentorstva, pitanja, sve s izravnom radnjom; rok
+- NTE-PRF-1-SRV: Postavke obavijesti po vrsti: predaja odmah ili dnevno, produljenje, pitanje, mentorstvo
+- NTE-ZDK-1-SRV: Predlošci zadataka (vlastiti i fakultetski); rubrika iz banke s težinama; pregled „kako vidi student”, prema
+- OPR-BAK-1-SRV: Popis kopija i probni povrat (samo staging, uz Daniela)
+- PLT-UST-1-SRV: Popis ustanova: stanje (pilot, aktivna, zamrznuta), brojke
+- PLT-UST-2-SRV: Nova ustanova: AAI domena, prvi admin, zadane postavke; spaja `lekta.faculty-requests`
+- ADM-KOR-5-SRV: Zaključavanje i otključavanje računa uz razlog
+- ADM-NOV-5-SRV: Zahtjevi ispitanika: uvid, ispravak, brisanje; rok 30 dana; zakonsko čuvanje blokira brisanje
+- ADM-TRG-1-SRV: Izvoz traga pristupa i dnevnika radnji, uz zapis tko je izvezao
+- IDN-10-SRV: Uklonjeni zapis iz ISVU-a: pristup prestaje, predani rad ostaje; povratak zapisa vraća isti upis
+- IDN-14-SRV: Mjerenja i zapisi bez imena, a JMBAG se ne pojavljuje ni u jednom odgovoru ni zapisu
+- IDN-2-SRV: Od AAI-ja se traže samo podaci koje on javno nudi; test uspoređuje popis s datiranom kopijom javnog opisa
+- IDN-8-SRV: Čitač ISVU odgovora prema javnoj dokumentaciji, samo na lažnim odgovorima: poveznice, stranice, nepoznata
+- OPR-ODR-1-SRV: Najava održavanja; ponuda produljenja roka za predaje u tom razdoblju
+- PLT-DNE-1-SRV: Dnevnik platforme: nepromjenjiv zapis, izvoz
+- PLT-POD-1-SRV: Podrška: sve prijave, dodjela, odgovor korisniku
+- PLT-PRA-1-SRV: Verzije pravnih tekstova i ponovna potvrda korisnika
+- PLT-ULO-1-SRV: Uloga `platform_admin`: migracija, RLS, obvezni drugi faktor, ugovor
+- IDN-3: Popis podataka iz prijave: svrha, čuva li se, koliko i smije li se ne tražiti; tekst opisa usluge na hrvatskom
+- IDN-6: Dijalog potvrde na ta tri mjesta
+- IDN-13: Proba cijelog puta s lažnom prijavom: poveznica na zadaću, istek usred pisanja, povratak na isti tekst;
+- IDN-16: Popis neprevedenih ekrana i njihov engleski tekst, najprije prijava, predaja i rokovi
 - V9: Isti uređivač od maturalnog rada do doktorata
 - IDE-R20: Pregled što još čeka poslužitelj, umjesto tihih isključenih stavki
+- ADM-KOR-3-SRV: Pozivnica s unaprijed dodijeljenom ulogom; prijava i dalje isključivo AAI
+- ADM-NOV-1-SRV: Odsjeci, studijski programi i razine; veza kolegija i rada na program
+- ADM-NOV-2-SRV: Akademski kalendar: semestri, praznici, rokovi
+- ADM-NOV-4-SRV: Predlošci e-poruka po ustanovi
+- IDN-5-SRV: Zbroj uspjelih i neuspjelih prijava po ustanovi i danu, i popis domena koje nisu uključene
+- IDN-9-SRV: Ponašanje kod preopterećenja i potrošene dnevne kvote, s rezervom za druge sustave ustanove
+- NTE-NOV-2-SRV: Skupno ocjenjivanje odabranih predaja
+- NTE-NOV-4-SRV: Ocjena usmenog dijela i zapisnik obrane s potpisom komisije
+- NTE-NOV-6-SRV: Dolasci (uključuje ih fakultet)
+- NTE-PRD-1-SRV: Filtri (predano, kasni, nije predano, ocijenjeno), poredak po vremenu; „Podsjeti sve koji nisu predali”
+- NTE-TIJ-2-SRV: Poslužitelj za burzu tema po vrsti rada, kao pogled u Tijeku rada
+- OPR-MRZ-1-SRV: Promet i latencija po ustanovi, blokirane IP adrese (čitanje)
+- OPR-RED-1-SRV: Pozadinski poslovi: stanje, greške, ponovno pokretanje
+- OPR-SLA-1-SRV: Dostupnost po dijelu i mjesecu
+- PLT-UGO-1-SRV: Ugovori i licence po ustanovi (bez naplate; naplata ide samo uz Daniela)
+- PLT-UVI-1-SRV: „Pogledaj kao korisnik”: samo čitanje, pristanak korisnika, vremensko ograničenje, trag vidljiv korisniku
+- PLT-ZNA-1-SRV: Uključivanje funkcija po ustanovi
+- STE-NOV-5-SRV: Sažetak podrijetla teksta za studenta: zbirno, bez pojedinosti izvora
+- STE-RAD-1-SRV: Filtri (kolegij, stanje, godina); pretraga po naslovu i sadržaju; vlastite oznake
+- STUDIO-09-SRV: STUDIO-09: poslužiteljski zadatak Studija bez zapisanog opisa
+- IDN-5: Prikaz tih zbrojeva operateru
+- IDN-11: Prikaz stanja veza administratoru i kratka poruka ostalima
+- IDN-12: Četiri kratke upute: pad AAI-ja na dan roka, tko rješava koji problem, popis koraka za ISVU koordinatora,
+- STUDIO-02: STUDIO-02: zadatak Studija bez zapisanog opisa
+- STUDIO-03: STUDIO-03: zadatak Studija bez zapisanog opisa
+- STUDIO-04: STUDIO-04: zadatak Studija bez zapisanog opisa
+- STUDIO-05: STUDIO-05: zadatak Studija bez zapisanog opisa
+- STUDIO-06: STUDIO-06: zadatak Studija bez zapisanog opisa
+- STUDIO-07: STUDIO-07: zadatak Studija bez zapisanog opisa
+- STUDIO-08: STUDIO-08: zadatak Studija bez zapisanog opisa
+- STUDIO-10: STUDIO-10: zadatak Studija bez zapisanog opisa
+- STUDIO-11: STUDIO-11: zadatak Studija bez zapisanog opisa
+- STUDIO-12: STUDIO-12: zadatak Studija bez zapisanog opisa
+- STUDIO-13: STUDIO-13: zadatak Studija bez zapisanog opisa
+- STUDIO-14: STUDIO-14: zadatak Studija bez zapisanog opisa
+- STUDIO-16: STUDIO-16: zadatak Studija bez zapisanog opisa
 
 ## Poslije probe
 
