@@ -94,6 +94,15 @@ test('web runs only what the diff asks for and reports each failure', () => {
   assert.equal(exitCode(docsOnly), 0);
 });
 
+test('ui-text runs inside its own package and fresh lines do not hide the stale one', () => {
+  const dir = clone(WEB, { 'packages/app/a.uzor.json': '{}\n' });
+  mkdirSync(path.join(dir, 'node_modules'));
+  const calls = [];
+  const res = check({ repo: dir, run: (cmd, args) => (calls.push([cmd, ...args].join(' ')), { code: 1, out: 'x.json u redu\ny.json: izlaz nije svjež\n' }) });
+  assert.ok(calls.includes('pnpm --dir scripts/forbidden-terms exec vitest run ui-text.test.ts'));
+  assert.ok(res.failed.every((f) => f.includes('nije svjež') && !f.includes('u redu')));
+});
+
 test('a check that cannot run is never a pass', () => {
   const dir = clone(WEB, { 'packages/a.ts': 'export {};\n' });
   const res = check({ repo: dir, run: ok });
