@@ -21,6 +21,8 @@ Izvor: [PLAN-PRIJAVA-ISVU.md](../PLAN-PRIJAVA-ISVU.md), [ARHITEKTURA-ULOGA.md](.
 9. Student se prijavljuje bez dodatnog drugog faktora. Administrator ga mora imati. Nastavnik dodatno potvrđuje izvoz evidencije, promjenu ocjene i brisanje.
 10. Redoslijed rada: ugovor → poslužitelj → zaslon. Jedan zadatak, jedan PR, do 400 redaka. Svaka nova tablica ima provjere pristupa u bazi. Agent ne uključuje produkciju.
 11. Pravila fakulteta dolaze iz Lekte, s izvorom i datumom. Tuđi fakultet nikad nije zamjena (FAK-*).
+12. Nastavnička uloga postoji samo uz potvrdu AAI-ja, pripadnost i odnos prema kolegiju ili radu (D-171). Privola nije osnova za obveznu nastavu (D-29).
+13. Imenovanje administratora i mrežnih inženjera i njihova prava određuje D-297; rute i zaslon za to još nedostaju. Iznimni pristup podrške ima uvjete iz D-288 i D-305; dok postupak nije potvrđen, takvog pristupa nema.
 
 ## Stanje na 24. 12. 2026.
 

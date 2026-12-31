@@ -2,16 +2,16 @@
 
 Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se upisuju u `razrada/<paket>.jsonl`. Puna kartica je redak u `RED.jsonl`.
 
-- Kartica: 1246 (spremno 993, nepotpuno 212, već u kodu 41).
-- Otvorene: 26 u sklopu zadatka od 467, 1179 novih.
-- Model (otvorene): Haiku 41, Sonnet 805, Opus 359. Svaki PR pregledava Opus.
+- Kartica: 1279 (spremno 1009, nepotpuno 229, već u kodu 41).
+- Otvorene: 26 u sklopu zadatka od 467, 1212 novih.
+- Model (otvorene): Haiku 41, Sonnet 826, Opus 371. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
 Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 
-1. TEH-49, ED-STUD-VODIC-FOKUS, FAK-14-SRV, TEH-151, GR-85, IDE-B1, IDE-B4, TEH-87, TEH-158, IDE-B9, ED-POB-12, EF-193, NAR-10, ED-POB-77.a, NAR-8, ED-POB-116, ED-POB-70, TEH-117, ED-POB-26-SRV, ED-POB-109, EF-155, TEH-18, TEH-249, OC-347, IDE-R1, ED-FAK-02, ED-NOV-10, TEH-254, TEH-8, ED-POB-22-SRV, ED-POB-171, PRAZ-36, TEH-94, ED-POB-13, TEH-50, ED-POB-59, IDE-S1, ED-POB-181, OC-302, TEH-106, IDE-N12, ED-POB-159, EF-223, R-15, R-117, ED-POB-07, ED-NOV-12, TEH-11, TEH-46, EF-242, TEH-183, GR-79, GR-153, ED-POB-25, TEH-54, TEH-88, TEH-134, TEH-140, TEH-159, IDE-U8, GR-28, IDE-V5, IDE-T2, ED-POB-61.A, TEH-40, TEH-186, TEH-189, TEH-30
-2. ED-POB-10.a, TEH-157, IDE-B8, ED-POB-97, ED-POB-78, ED-POB-107-SRV, TEH-164, OC-345, ED-NOV-18, TEH-161, ED-NOV-13, EF-100, EF-191, IDE-S8, ED-POB-55, ED-POB-57, TEH-2, GR-144, GR-150, R-63, R-16, R-65, R-38, R-14, R-57, R-156, R-71, R-61, OC-90, OC-311, EF-286, TEH-131, GR-86, OC-225, FAK-25, TEH-163, EF-126, TEH-141, TEH-150, FAK-18, OC-34, EF-233, OC-35, EF-194, OC-199, TEH-70, TEH-75.A, TEH-190, TEH-198.A, GR-56
+1. TEH-49, ED-STUD-VODIC-FOKUS, FAK-14-SRV, TEH-151, GR-85, IDE-B1, IDE-B4, TEH-87, TEH-158, IDE-B9, ED-POB-12, EF-193, NAR-10, ED-POB-77.a, NAR-8, ED-POB-116, ED-POB-70, TEH-117, ED-POB-26-SRV, ED-POB-109, EF-155, TEH-18, TEH-249, OC-347, IDE-R1, ED-FAK-02, ED-NOV-10, TEH-254, TEH-8, ED-POB-22-SRV, ED-POB-171, PRAZ-36, TEH-94, ED-POB-13, TEH-50, ED-POB-59, IDE-S1, ED-POB-181, OC-302, TEH-106, IDE-N12, ED-POB-159, EF-223, R-15, R-117, ED-POB-07, ED-NOV-12, TEH-11, TEH-46, EF-242, TEH-183, GR-79, GR-153, ED-POB-25, TEH-54, TEH-88, TEH-134, TEH-140, TEH-159, IDE-U8, GR-28, IDE-V5, IDE-T2, ED-POB-61.A, TEH-40, TEH-186, TEH-189, TEH-30, IDN-14-SRV, IDN-6, IDN-13, IDN-16, IDN-5, IDN-11
+2. ED-POB-10.a, TEH-157, IDE-B8, ED-POB-97, ED-POB-78, ED-POB-107-SRV, TEH-164, OC-345, ED-NOV-18, TEH-161, ED-NOV-13, EF-100, EF-191, IDE-S8, ED-POB-55, ED-POB-57, TEH-2, GR-144, GR-150, R-63, R-16, R-65, R-38, R-14, R-57, R-156, R-71, R-61, OC-90, OC-311, EF-286, TEH-131, GR-86, OC-225, FAK-25, TEH-163, EF-126, TEH-141, TEH-150, FAK-18, OC-34, EF-233, OC-35, EF-194, OC-199, TEH-70, TEH-75.A, TEH-190, TEH-198.A, GR-56, IDN-2-SRV
 3. ED-POB-63-SRV, TEH-143, ED-STUD-MANJE-KONTROLA.a, ED-POB-79, ED-POB-114.a, OC-342, IDE-V8, ED-NOV-20, GR-47, V22, IDE-R6, V40, PRAZ-33, V19, TEH-135, R-77, IDE-T3, IDE-T5, GR-84, OC-216, OC-305, V10, FAK-3-SRV, GR-98, GR-157, OC-36, TEH-13.A, TEH-192, TEH-199, TEH-228
 4. GR-195, ED-POB-82, ED-POB-113-SRV, OC-344, ED-POB-49, ED-NOV-14, ED-POB-115, IDE-V4, ED-POB-103, R-7, OC-49, R-79, R-150, OC-83, R-132, R-203, R-21, R-172, ED-POB-06, GR-80, TEH-95, IDE-T10, OC-31, OC-51, IDE-T7, GR-82, TEH-92, TEH-196, TEH-215.A
 5. ED-POB-118-SRV, ED-POB-43, ED-POB-178, ED-POB-72, R-145, R-189, R-11, ED-POB-08, OC-89, OC-283, IDE-F3, TEH-156, OC-53, OC-37, OC-52, EF-101, OC-200, OC-273, TEH-195, TEH-208
@@ -277,25 +277,34 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 265. OPR-BAK-1-SRV
 266. PLT-UST-1-SRV
 267. PLT-UST-2-SRV
-268. ADM-KOR-3-SRV
-269. ADM-NOV-1-SRV
-270. ADM-NOV-2-SRV
-271. ADM-NOV-4-SRV
-272. IDN-5-SRV
-273. IDN-9-SRV
-274. NTE-NOV-2-SRV
-275. NTE-NOV-4-SRV
-276. NTE-NOV-6-SRV
-277. NTE-PRD-1-SRV
-278. NTE-TIJ-2-SRV
-279. OPR-MRZ-1-SRV
-280. OPR-RED-1-SRV
-281. OPR-SLA-1-SRV
-282. PLT-UGO-1-SRV
-283. PLT-UVI-1-SRV
-284. PLT-ZNA-1-SRV
-285. STE-NOV-5-SRV
-286. STE-RAD-1-SRV
+268. ADM-KOR-5-SRV
+269. ADM-NOV-5-SRV
+270. ADM-TRG-1-SRV
+271. IDN-10-SRV
+272. IDN-8-SRV
+273. PLT-DNE-1-SRV
+274. PLT-POD-1-SRV
+275. PLT-PRA-1-SRV
+276. PLT-ULO-1-SRV
+277. ADM-KOR-3-SRV
+278. ADM-NOV-1-SRV
+279. ADM-NOV-2-SRV
+280. ADM-NOV-4-SRV
+281. IDN-5-SRV
+282. IDN-9-SRV
+283. NTE-NOV-2-SRV
+284. NTE-NOV-4-SRV
+285. NTE-NOV-6-SRV
+286. NTE-PRD-1-SRV
+287. NTE-TIJ-2-SRV
+288. OPR-MRZ-1-SRV
+289. OPR-RED-1-SRV
+290. OPR-SLA-1-SRV
+291. PLT-UGO-1-SRV
+292. PLT-UVI-1-SRV
+293. PLT-ZNA-1-SRV
+294. STE-NOV-5-SRV
+295. STE-RAD-1-SRV
 
 ## Kartice
 
@@ -1476,6 +1485,20 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | OPR-BAK-1-SRV | X | spremno | Opus | M | novi |
 | PLT-UST-1-SRV | X | spremno | Opus | M | novi |
 | PLT-UST-2-SRV | X | spremno | Opus | M | novi |
+| ADM-KOR-5-SRV | X | spremno | Opus | M | novi |
+| ADM-NOV-5-SRV | X | spremno | Opus | L | novi |
+| ADM-TRG-1-SRV | X | spremno | Opus | S | novi |
+| IDN-10-SRV | X | spremno | Opus | M | novi |
+| IDN-14-SRV | X | spremno | Opus | M | novi |
+| IDN-2-SRV | X | spremno | Opus | S | novi |
+| IDN-8-SRV | X | spremno | Opus | M | novi |
+| PLT-DNE-1-SRV | X | spremno | Opus | M | novi |
+| PLT-POD-1-SRV | X | spremno | Sonnet | S | novi |
+| PLT-PRA-1-SRV | X | spremno | Opus | L | novi |
+| PLT-ULO-1-SRV | X | spremno | Opus | L | novi |
+| IDN-6 | X | spremno | Opus | M | novi |
+| IDN-13 | X | spremno | Opus | M | novi |
+| IDN-16 | X | spremno | Sonnet | L | novi |
 | V9 | X | nepotpuna | Sonnet | L | novi |
 | IDE-R20 | X | nepotpuna | Sonnet | M | novi |
 | ADM-KOR-3-SRV | X | spremno | Opus | M | novi |
@@ -1497,7 +1520,9 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | PLT-ZNA-1-SRV | X | spremno | Opus | M | novi |
 | STE-NOV-5-SRV | X | spremno | Opus | S | novi |
 | STE-RAD-1-SRV | X | spremno | Sonnet | M | novi |
+| IDN-5 | X | spremno | Sonnet | M | novi |
+| IDN-11 | X | spremno | Sonnet | M | novi |
 
 ## Još nerazrađeno (samo u RED.jsonl)
 
-E1 3, E2 13, E3 2, E4 5, E8 1, E9 2, R1 2, R2 3, R9 1, R11 1, E16 1, X 16
+E1 3, E2 13, E3 2, E4 5, E8 1, E9 2, R1 2, R2 3, R9 1, R11 1, E16 1, X 33
