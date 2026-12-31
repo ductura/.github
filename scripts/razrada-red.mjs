@@ -153,7 +153,7 @@ export function dijelovi(z, r) {
   const { dijelovi: popis, ...zajednicko } = r;
   return popis.map(({ nastavak, ...dio }, i) => [
     { ...z, id: `${z.id}.${nastavak}`, kriticno: dio.kriticno ?? z.kriticno },
-    { ...zajednicko, ...dio, ovisnosti: [...(zajednicko.ovisnosti ?? []), ...(i ? [`${z.id}.${popis[i - 1].nastavak}`] : [])] },
+    { ...zajednicko, ...dio, ovisnosti: [...(zajednicko.ovisnosti ?? []), ...(dio.ovisnosti ?? []), ...(i ? [`${z.id}.${popis[i - 1].nastavak}`] : [])] },
   ]);
 }
 

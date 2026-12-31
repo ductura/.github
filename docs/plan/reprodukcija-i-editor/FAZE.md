@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 590 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 587 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -56,13 +56,14 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - NAR-9: Kratka stalna traka i gumbi prema fazi rada
 - ED-KRUG-03: Jedan izbornik umjesto alatne trake i ploča
 
-### E3 (29)
+### E3 (30)
 
 - ED-POB-113: Više vrsta i boja podcrtavanja
 - ED-POB-113-SRV: Oblik i boja podcrtavanja se spremaju i izvoze
 - ED-POB-114.a: Boja slova i marker iz iste palete čitljivih boja
 - ED-POB-114.b: Boja slova i marker iz iste palete čitljivih boja
-- ED-POB-116: Kapitalke, razmak slova i prikaz skrivenih znakova
+- ED-POB-116.a: Kapitalke, razmak slova i prikaz skrivenih znakova
+- ED-POB-116.b: Kapitalke, razmak slova i prikaz skrivenih znakova
 - ED-POB-118: Prored, razmaci, uvlake, obrub i podloga odlomka
 - ED-POB-118-SRV: Svojstva odlomka se spremaju, uvoze i izvoze
 - ED-POB-119: Naslov ne ostaje sam na dnu i odlomci se drže na okupu
@@ -130,7 +131,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-FAK-04-SRV: Poslužitelj prima i izvozi pravne izvore
 - ED-FAK-05-SRV: Poslužitelj prima i izvozi nove vrste izvora
 
-### E5 (27)
+### E5 (24)
 
 - ED-POB-43: Popis slika i tablica s kratkim naslovom; jasna poruka kad je tablica prevelika
 - ED-NOV-18: Provjera slika za daltoniste i crno-bijeli ispis; kredit i licenca
@@ -156,9 +157,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-142-SRV: Oznake slike se spremaju i izvoze
 - TEH-78: Slika uzorka s mjernom trakom, oznakama i povećanjem, izvornik netaknut
 - OC-343: Slika bez izvora i prava uporabe označena je prije predaje
-- SL-3: Manja inačica slike za čitanje na ekranu i pamćenje u pregledniku
-- SL-4: Manje slike u izvezenom Wordu i PDF-u
-- SL-5: Trajno spremište slika i sigurnosna kopija prije objave
 
 ### E6 (19)
 
@@ -399,11 +397,10 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - R-111: Alternativna inačica argumenta kao grana koju se može usporediti i spojiti
 - OC-60: Usporedba dviju poslanih verzija grupirana po kriterijima rubrike
 
-### R5 (3)
+### R5 (2)
 
 - R-8: Svaki izvor kroz vrijeme: kad je dodan, gdje citiran, je li nađen u katalogu i je li uklonjen
 - R-9: Po odlomcima kroz vrijeme vidi se prijedlog iz AI pomoćnika, prihvaćeno, odbijeno i izjava
-- R-190: Pri dodavanju navoda student može reći čemu služi i to se vidi u reprodukciji
 
 ### R6 (7)
 
