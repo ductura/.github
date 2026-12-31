@@ -60,3 +60,5 @@ Doslovno preneseni retci s odlukama, pravilima i otvorenim pitanjima te retci s 
 ## [izgled-a/kako-je-rad-nastao/README.md](../izgled-a/kako-je-rad-nastao/README.md)
 
 - Daniel je 27. 12. 2026. potvrdio ovaj izgled. Zaslon je srodan reprodukciji, pa izgleda kao ona, bez kartica.
+
+Daljnje preneseni redci: [izgled-mobitel-i-pristupacnost-odluke-2.md](izgled-mobitel-i-pristupacnost-odluke-2.md).

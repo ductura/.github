@@ -36,3 +36,5 @@ Doslovno preneseni retci s odlukama, pravilima i otvorenim pitanjima te retci s 
 - Samo provjera, bez koda (odluka Daniela 11. 12. 2026., OQ-1 do OQ-4). Pregledani su `main` SRV-a (a93e27d) i `main` WEB-a (ab34d3f) 11. 12. 2026. Bez novih prava, ruta, migracija i AI-ja; podaci u testovima su sintetički. DAN-1394 se ne duplicira.
 - **SRV-A01-PREGLED-RUTA** (samo ako vlasnik odobri) — repo `ductura/Institution_server`, putanje `server/contracts/routes/institution.ts`, `server/http/institution-overview/**`, uz generirane ugovore i redak u matrici `030-institution-access-matrix.sql`; dovodi postojeći `readInstitutionOverview` do rute. Nova ruta znači nova prava pa čeka ODOBRENO. Risk: critical dok se ne potvrdi da ne širi pristup (uloga sama ne daje pristup sadržaju, C-23).
 - Izvještaji se ne mogu objaviti na Ductus#2058 (403, više od 2500 komentara).
+
+Daljnje preneseni redci: [predaja-mentorstvo-i-ocjenjivanje-odluke-2.md](predaja-mentorstvo-i-ocjenjivanje-odluke-2.md).
