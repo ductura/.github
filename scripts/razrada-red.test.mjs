@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { citajRed467, kartica, model, nadredeni, pregled, provjere, skupine } from './razrada-red.mjs';
+import { citajRed467, kartica, model, nadredeni, pregled, provjere, skupine, skripte } from './razrada-red.mjs';
 
 const z = (id, dodatno = {}) => ({
   id, tekst: `tekst ${id}`, odluka: 'UVESTI', cilj: '', paket: 'E2', stanje: 'NEMA',
@@ -75,4 +75,12 @@ test('istodobne skupine nemaju zajedničke mape ni ovisne zadatke', () => {
     skupine([k('1', ['web/a']), k('2', ['web/a/b']), k('3', ['web/c']), k('4', ['web/d'], ['1'])]),
     [['1', '3'], ['2']],
   );
+});
+
+test('kartica nosi skripte prema mapama', () => {
+  const z = { id: 'X-1', naziv: 'Gumb po prototipu', tekst: '' };
+  assert.deepEqual(skripte(z, ['srv/src/']), ['.github: node scripts/plan-zadaci.mjs --id X-1']);
+  const web = skripte(z, ['web/packages/app/src/host/']);
+  assert.ok(web.includes('web: pnpm ci:quick') && web.includes('web: pnpm uzor:usporedi'));
+  assert.ok(!skripte(z, ['web/packages/editor-core/src/']).includes('web: pnpm run tekst:lint'));
 });

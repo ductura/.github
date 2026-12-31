@@ -44,6 +44,19 @@ export function nadredeni(id, red467, rucno) {
   return red467.filter((z) => rijec.test(z.tekst)).map((z) => z.id);
 }
 
+// Ready-made scripts (issue #383) that do part of the work, so the executor need not look for them.
+export function skripte(z, mape = []) {
+  const s = [`.github: node scripts/plan-zadaci.mjs --id ${z.id}`];
+  if (mape.some((m) => m.startsWith('web/'))) {
+    s.push('web: pnpm ci:quick', 'web: pnpm ci:local --changed --base origin/main', 'web: pnpm run mrtvi-kod');
+    if (mape.some((m) => /^web\/(packages\/(app|ui)|src\/components)/.test(m))) {
+      s.push('web: pnpm run tekst:lint', 'web: node scripts/e2e-povezano.mjs --popis', '.github: python3 -I scripts/slike-pr.py');
+      if (/prototip|uzor/i.test(`${z.naziv} ${z.tekst}`)) s.push('web: pnpm uzor:usporedi');
+    }
+  }
+  return s;
+}
+
 export function provjere(mape = []) {
   const p = new Set();
   for (const m of mape) {
@@ -99,6 +112,7 @@ export function kartica(z, r, { red467, spojene, dio }) {
     uzorak: r?.uzorak ?? '',
     kriterij: r?.kriterij ?? '',
     provjere: provjere(r?.mape),
+    skripte: skripte(z, r?.mape),
     velicina: r?.velicina ?? '',
     kriticno: Boolean(z.kriticno),
     server: Boolean(z.server),
