@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { idevi, pokrivenost } from './plan-pokrivenost.mjs';
+
+const SKRIPTA = fileURLToPath(new URL('./plan-pokrivenost.mjs', import.meta.url));
+
+const STARI = `# Stari plan
+
+| ID | Zadatak |
+|---|---|
+| ED-01 | prvi |
+| GR-49 | drugi |
+
+Vidi A01 do A03.
+
+## Otvorena pitanja
+
+- Tko održava uzorke nakon pilota?
+`;
+const NOVI = 'ED-01, GR-49 do GR-50, A01–A03.\n\n- Tko održava uzorke nakon pilota?\n';
+
+function stablo(t, novi, dodatno = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'pokrivenost-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const [ime, tekst] of Object.entries({ 'STARI.md': STARI, 'podrucja/editor.md': novi, ...dodatno })) {
+    const put = join(root, 'docs', 'plan', ime);
+    mkdirSync(dirname(put), { recursive: true });
+    writeFileSync(put, tekst);
+  }
+  return root;
+}
+
+const pokreni = (root) => spawnSync(process.execPath, [SKRIPTA, '--root', root, '--detalji'], { encoding: 'utf8' });
+
+test('rasponi se proširuju, a nazivi normi nisu ID-evi', () => {
+  assert.deepEqual([...idevi('A01 do A03')].sort(), ['A01', 'A02', 'A03']);
+  assert.deepEqual([...idevi('P12–15')].sort(), ['P12', 'P13', 'P14', 'P15']);
+  assert.deepEqual([...idevi('FAK-SRV-08..FAK-SRV-10')].sort(), ['FAK-SRV-08', 'FAK-SRV-09', 'FAK-SRV-10']);
+  assert.deepEqual([...idevi('M1-M3')].sort(), ['M1', 'M2', 'M3']);
+  assert.deepEqual([...idevi('UTF-8, SHA-256, WCAG-21, 2026-12-31, faze 1–3')], []);
+});
+
+test('sve preneseno daje izlaz 0', (t) => {
+  const r = pokreni(stablo(t, NOVI));
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /Pokriveno 1 od 1/);
+});
+
+for (const [sto, novi, ocekivano] of [
+  ['jedan ID', NOVI.replace('ED-01, ', ''), /nedostaje: ED-01\n/],
+  ['kraj raspona', NOVI.replace('A01–A03', 'A01–A02'), /nedostaje: A03\n/],
+  ['otvoreno pitanje bez ID-a', NOVI.replace(/- Tko.*\n/, ''), /retci: 12\n/],
+]) {
+  test(`pada kad nedostaje ${sto}`, (t) => {
+    const r = pokreni(stablo(t, novi));
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stdout, ocekivano);
+  });
+}
+
+test('registar JSONL broji samo polje id, a zadržani dokument pokriva', (t) => {
+  const registar = `${JSON.stringify({ id: 'R-51', dokaz: 'web/X-99.ts' })}\n`;
+  const root = stablo(t, NOVI, { 'r/registar.jsonl': registar });
+  assert.deepEqual(pokrivenost(root).find((d) => d.ime === 'r/registar.jsonl').nedostaje, ['R-51']);
+  writeFileSync(join(root, 'docs', 'plan', 'PLAN-MIGRACIJE.md'), 'R-51\n');
+  assert.deepEqual(pokrivenost(root).flatMap((d) => d.nedostaje), []);
+});
