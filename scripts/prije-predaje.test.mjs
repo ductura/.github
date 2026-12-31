@@ -110,7 +110,7 @@ test('a diff that touches device storage runs the device-forget test', () => {
     const res = check({ repo: dir, run: (cmd, args) => ({ code: args.includes('device-forget.test.ts') ? 1 : 0, out: 'error: key not forgotten\n' }) });
     return has(res.failed, /device-forget\.test/);
   };
-  assert.ok(ran('export const k = `ductura.comments.view:${1}`;\n'));
+  assert.ok(ran('export const k = `ductura:comments-view:${1}`;\n'));
   assert.ok(ran('export const read = () => localStorage.getItem(name);\n'));
   assert.ok(!ran('export const a = 1;\n'));
 });
