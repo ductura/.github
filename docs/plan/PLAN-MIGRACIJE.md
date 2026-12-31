@@ -756,8 +756,8 @@ Najviše **tri** orkestratora u isto vrijeme.
    - **B:** jedan kod za oba sustava, Tauri ili Electron. Tada predlažem **jedan repo `desktop` s dva cilja** (Windows i macOS) umjesto dva repozitorija.
    - **C:** mješovito nije preporučeno.
    Moja preporuka: A ako želiš izvorni osjećaj i C# kako je predloženo; B ako želiš manje održavanja. Odluka najkasnije na kraju faze C, uz kratki spike (D-0.1) ranije (odluke 8 i 12).
-6. **macOS potpis i notarizacija.** Bez Apple Developer računa (99 USD godišnje) macOS blokira aplikaciju. Račun treba prije prvog javnog paketa. Predlažem otvoriti ga na početku faze E, ne prije.
-7. **Windows potpis.** Bez potpisa SmartScreen upozorava korisnika. Mogućnosti: klasični certifikat (oko 200 do 400 USD godišnje) ili Microsoftova usluga potpisa u oblaku (mjesečna pretplata; treba provjeriti dostupnost za Hrvatsku). Odluka u fazi E.
+6. **macOS potpis i notarizacija.** Bez Apple Developer računa (iznos je u privatnoj mapi cijene; godišnje) macOS blokira aplikaciju. Račun treba prije prvog javnog paketa. Predlažem otvoriti ga na početku faze E, ne prije.
+7. **Windows potpis.** Bez potpisa SmartScreen upozorava korisnika. Mogućnosti: klasični certifikat (oko (iznos je u privatnoj mapi cijene) godišnje) ili Microsoftova usluga potpisa u oblaku (mjesečna pretplata; treba provjeriti dostupnost za Hrvatsku). Odluka u fazi E.
 8. **Gdje žive paketi za preuzimanje.** Prijedlog: izvor istine je GitHub Release desktop repoa. Server u manifestu drži adresu i SHA-256. Za korisnika ostaje jedna domena: `/preuzimanje/` vodi kroz server. Na početku je to preusmjeravanje na Release; kasnije, ako ustanova traži, kopija u vlastitoj pohrani.
 9. **Token za pakete u oblaku.** Sesije u oblaku već imaju probleme s GitHub tokenom, a GitHub Packages traži token za čitanje. Registar je GitHub Packages (ispravak 14. 11., §2c); rizik se ublažava tokenom `GITHUB_TOKEN` u CI-ju.
 10. **Lomljenje ugovora.** Promjena API-ja može srušiti sva četiri klijenta odjednom. Prijedlog: zaštita od lomljenja u serveru (S-1H.1-b), vektori starih verzija u CI-ju servera i Dependabot PR u klijentima kao rano upozorenje.
@@ -3937,7 +3937,7 @@ Povijesna mapa ID-eva i ovisnosti iz [izvorne revizije](https://github.com/ductu
 9. **GitHub Packages i token**: npm registar GitHub Packagesa traži token i za javne pakete. Preporuka: u CI-ju `GITHUB_TOKEN` s `packages: read` i dodijeljenim pristupom repou; za lokalni rad osobni token. Ako to smeta vanjskim suradnicima, javni npm opseg je besplatna zamjena (nova vlasnička odluka).
 10. **Testovi bez Dockera (B4) i pravi PostgreSQL**: ovlasti i RLS traže pravi PostgreSQL. Preporuka: nativni PostgreSQL na runneru (kao Ductus `native-db.mjs`); Docker slika S-1H.7 samo kao izdanje.
 11. **Prijava admina aplikacije s FIDO2** (plan 3c) nije u P-0.7 (pitanje 8). Ostaje otvoreno.
-12. **Potpis desktop paketa**: Windows certifikat i Apple Developer ID (oko 99 USD godišnje) su trošak izvan onoga što vlasnik plaća. **Otvoreno.**
+12. **Potpis desktop paketa**: Windows certifikat i Apple Developer ID (oko (iznos je u privatnoj mapi cijene) godišnje) su trošak izvan onoga što vlasnik plaća. **Otvoreno.**
 
 ## Povijesni program backenda
 
@@ -3953,7 +3953,7 @@ Dio plana backenda. Verzija, status i popis svih odjeljaka su u indeksu `docs/BA
 | Ključevi po spremniku kod dobavljača pohrane (dodana provjera, odluka 11. 10. 2026., D-08) | Provjera kod dobavljača pohrane | B0.1 |
 | PostgreSQL 17 i ovlasti nad ulogama kod upravljane baze (dodana provjera, odluka 11. 10. 2026., D-08) | Provjera kod upravljane baze | B0.1 |
 | Povrat u točku na UpCloud Developer: postupak (Hub, API ili podrška), stvarni RPO, trajanje, stvara li novu instancu | Dodatak A, oko 30 minuta i nekoliko centi | B0.1 |
-| Cijene UpCloud VM-a: sažeci cjenika se razlikuju (Cloud Native 4 GB / 1 vCPU 12 EUR i 8 GB / 2 vCPU 24 EUR prema jednom, 2 vCPU / 4 GB 15 EUR prema drugom) i je li disk uključen | Pogledati cjenik u konzoli pri otvaranju računa | B0.1 |
+| Cijene UpCloud VM-a: sažeci cjenika se razlikuju (Cloud Native 4 GB / 1 vCPU (iznos je u privatnoj mapi cijene) i 8 GB / 2 vCPU (iznos je u privatnoj mapi cijene) prema jednom, 2 vCPU / 4 GB (iznos je u privatnoj mapi cijene) prema drugom) i je li disk uključen | Pogledati cjenik u konzoli pri otvaranju računa | B0.1 |
 | Uloge na upravljanoj bazi: `CREATE ROLE NOLOGIN`, `ALTER FUNCTION OWNER`, `GRANT role TO role`, `max_connections`, promjena log parametara, ekstenzije | Pokrenuti skriptu uloga i pgTAP | B0.1 |
 | Zapisivanje parametara naredbi za aplikacijsku prijavu (F-036, DAN-169): smiju li se postaviti `log_parameter_max_length = 0` i `log_parameter_max_length_on_error = 0`, vodi li pružatelj zapis upita izvan PostgreSQL postavki, i prolazi li provjera web procesa (`src/server/db/log-settings.ts`) na upravljanoj bazi | Postavke u konzoli pružatelja i prvi `withActor` poziv na stagingu | B0.1 |
 | Latencija VM do baze i trajanje `reserve` | Mjerenje | B0.1 |
@@ -3972,25 +3972,25 @@ Riješeno 3. 10. 2026.: cijena KMS-a (službeni cjenik), uvjeti besplatnih TSA-o
 
 | Stavka | Bez PDV-a | Napomena |
 | --- | --- | --- |
-| UpCloud Cloud Native VM (2 vCPU / 4 GB, 15 EUR mjesečno) | oko 180 | Veći tip (4 vCPU / 8 GB, 32 EUR mjesečno, oko 384) ako B0.2 traži; disk možda dodatno |
-| UpCloud Managed PG Developer 2 GB (14 EUR mjesečno) | oko 168 | PITR 3 dana; bez HA i SLA; disk NEPROVJEREN |
-| Scaleway Object Storage | 5 do 10 | |
-| Scaleway TEM | oko 14 | |
-| Replika bucketa (drugi račun) | 10 do 40 | |
-| AWS KMS (2 ključa, 100.000 potpisa mjesečno) | oko 40 | 1 USD po ključu mjesečno + 0,15 USD na 10.000 potpisa, službeni cjenik |
-| Domena `.hr` | 15 do 30 | sekundarni izvor |
-| TSA žigovi | 0 | Dva besplatna TSA-a; FINA kasnije oko 40 EUR godišnje + certifikat 86,27 EUR na 5 godina |
-| Praćenje grešaka i vanjski monitor | 0 do 20 | |
-| Staging (privremeni resursi tjednima prije aktivacije, naplata po satu NEPROVJERENA) | 30 do 100 | Staging mora koristiti upravljanu bazu, KMS i S3 (§6 točka 12) |
-| **Ukupno** | **oko 460 do 600** | |
-| **S PDV-om (oko +25 %)** | **oko 575 do 750** | PDV se naplaćuje fizičkoj osobi bez obrta u sustavu PDV-a; potvrditi sa računovođom |
+| UpCloud Cloud Native VM (2 vCPU / 4 GB, (iznos je u privatnoj mapi cijene) mjesečno) | (iznos je u privatnoj mapi cijene) | Veći tip (4 vCPU / 8 GB, (iznos je u privatnoj mapi cijene) mjesečno) ako B0.2 traži; disk možda dodatno |
+| UpCloud Managed PG Developer 2 GB (iznos je u privatnoj mapi cijene; mjesečno) | (iznos je u privatnoj mapi cijene) | PITR 3 dana; bez HA i SLA; disk NEPROVJEREN |
+| Scaleway Object Storage | (iznos je u privatnoj mapi cijene) | |
+| Scaleway TEM | (iznos je u privatnoj mapi cijene) | |
+| Replika bucketa (drugi račun) | (iznos je u privatnoj mapi cijene) | |
+| AWS KMS (2 ključa, 100.000 potpisa mjesečno) | (iznos je u privatnoj mapi cijene) | (iznos je u privatnoj mapi cijene) po ključu mjesečno + (iznos je u privatnoj mapi cijene) na 10.000 potpisa, službeni cjenik |
+| Domena `.hr` | (iznos je u privatnoj mapi cijene) | sekundarni izvor |
+| TSA žigovi | (iznos je u privatnoj mapi cijene) | Dva besplatna TSA-a; FINA kasnije oko (iznos je u privatnoj mapi cijene) godišnje + certifikat (iznos je u privatnoj mapi cijene) na 5 godina |
+| Praćenje grešaka i vanjski monitor | (iznos je u privatnoj mapi cijene) | |
+| Staging (privremeni resursi tjednima prije aktivacije, naplata po satu NEPROVJERENA) | (iznos je u privatnoj mapi cijene) | Staging mora koristiti upravljanu bazu, KMS i S3 (§6 točka 12) |
+| **Ukupno** | (iznos je u privatnoj mapi cijene) | |
+| **S PDV-om (oko +25 %)** | (iznos je u privatnoj mapi cijene) | PDV se naplaćuje fizičkoj osobi bez obrta u sustavu PDV-a; potvrditi sa računovođom |
 
-To je bilo **iznad D-66** (infrastruktura 300 do 500 plus domena i e-pošta 50 do 100). Od 1. 11. 2026. proračun pilota je 10.000 EUR (D-199 t. 2), a PRIJEDLOG raspodjele daje infrastrukturi oko 1.000 EUR, pa obje varijante stanu bez rezanja sigurnosne stavke. Izbor varijante i dalje je odluka vlasnika nakon B0.1:
+To je bilo **iznad D-66** (infrastruktura: iznos je u privatnoj mapi cijene, plus domena i e-pošta: iznos je u privatnoj mapi cijene). Od 1. 11. 2026. proračun pilota je (iznos je u privatnoj mapi cijene) (D-199 t. 2), a PRIJEDLOG raspodjele daje infrastrukturi oko (iznos je u privatnoj mapi cijene), pa obje varijante stanu bez rezanja sigurnosne stavke. Izbor varijante i dalje je odluka vlasnika nakon B0.1:
 
 - **Varijanta A (preporuka ako B0.1 prođe):** gore opisano. Ranije je dodatni trošak trebala pokriti rezerva iz D-69 uz smanjenje stavke "sigurnost"; uz D-199 to više nije potrebno.
-- **Varijanta B:** Hetzner VM (ako se CX tip stvarno može naručiti; CPX32 dodaje oko 280 EUR godišnje) + PostgreSQL s WAL-G na vlastitom VM-u, bez upravljane baze. Jeftinija, ali PITR, nadogradnje i proba povrata postaju tvoj posao; baza ima javnu adresu ili tunel.
+- **Varijanta B:** Hetzner VM (ako se CX tip stvarno može naručiti; CPX32 dodaje oko (iznos je u privatnoj mapi cijene) godišnje) + PostgreSQL s WAL-G na vlastitom VM-u, bez upravljane baze. Jeftinija, ali PITR, nadogradnje i proba povrata postaju tvoj posao; baza ima javnu adresu ili tunel.
 - Rezanje po potrebi: FINA tek s ugovorom, staging samo u zadnjim tjednima, replika bucketa na jeftiniji spremnik, jedan KMS ključ za prvi mjesec.
-- Pri 5 puta većem broju korisnika procjena je 160 do 300 EUR mjesečno, iznad stavke infrastrukture iz D-199 t. 2; to je tada pitanje financiranja.
+- Pri 5 puta većem broju korisnika procjena je (iznos je u privatnoj mapi cijene) mjesečno, iznad stavke infrastrukture iz D-199 t. 2; to je tada pitanje financiranja.
 
 #### 8. Program backenda
 

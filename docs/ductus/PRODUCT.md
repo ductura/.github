@@ -316,7 +316,7 @@ Student dobiva potpuno okruženje za pisanje akademskog rada. Pravila oblika dol
 ## 12. Pilot na FPZG-u
 
 - **Fakultet:** samo FPZG. [ODLUČENO D-15]
-- **Kontakt:** prodekan Višeslav Raos. [ODLUČENO D-14]
+- **Kontakt:** prodekan na FPZG-u. [ODLUČENO D-14]
 - **Cijena:** pilot je besplatan; kupac nakon pilota je fakultet. [ODLUČENO D-13]
 - **Početak:** nastava u ljetnom semestru akademske godine 2026./2027. (faza B, oko 22. 3. 2027. ili kasnije); tehnička proba počinje ranije (vidi Etape). [ODLUČENO D-26, D-203 E3]
 - **Obveznost:** FPZG odlučuje je li korištenje obvezno ili dobrovoljno. Ako je dobrovoljno, studenti koji ne sudjeluju imaju ravnopravnu alternativu.

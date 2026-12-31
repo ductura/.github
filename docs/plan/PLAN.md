@@ -167,7 +167,7 @@ Daniel je odgovorio u anketi odluka (artifact „Odluke Ductura”) i 26. 11. u 
 | C18 | Klauzule K1, K6, K2 | Da | Ulaze u ugovor s FPZG-om (uz Q-3). |
 | C4 | Merlin ili ostali LMS | Merlin prvi | Kao §6a. |
 | C22 | Lab na `packages/app` | Da | Kao §6a. |
-| C16 | 10.000 EUR za pravno mišljenje i pentest | Da, odobreno | Narudžbu i plaćanje radi Daniel. |
+| C16 | (iznos je u privatnoj mapi cijene) za pravno mišljenje i pentest | Da, odobreno | Narudžbu i plaćanje radi Daniel. |
 | C17 | Pravna osoba | Mora biti d.o.o. (napomena) | Osniva Daniel. |
 | C10 | Model cijene | Besplatno u pilotu, kasnije odluka | |
 | C1, C11 | D-260, smještaj na Srcu | Čekaj odgovor Srca | |

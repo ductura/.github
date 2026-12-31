@@ -107,7 +107,7 @@ Kontrolne točke: upitnici i opsezi ponude, prvi val C16 i C23 narudžba i imeno
 | # | Posao | Vlasnik | Dokaz prihvata | Rizik |
 | --- | --- | --- | --- | --- |
 | P40 | Upitnici za pen test najmanje trima izvođačima, isti opseg: web, API, uloge student nastavnik mentor admin, izolacija ustanova, AAI prijava, predaja i izvoz evidencije, Replay, pohrana i backup povrat, OWASP, retest uključen | S09, Daniel odobrava slanje | Upitnici poslani, opseg isti za sve, sintetički podaci navedeni | Ponude različitog opsega, usporedba bez smisla |
-| P41 | Usporedba ponuda: ručna potvrda nalaza, izvještaj za fakultet, retest, rok, cijena prema okviru 4.500 do 8.000 EUR bez PDV-a za provjeru ponudama | S09, S01 | Tablica ponuda istog opsega za Danielovu odluku | Sken prodan kao puni test, lažna sigurnost |
+| P41 | Usporedba ponuda: ručna potvrda nalaza, izvještaj za fakultet, retest, rok, cijena prema okviru (iznos je u privatnoj mapi cijene) bez PDV-a za provjeru ponudama | S09, S01 | Tablica ponuda istog opsega za Danielovu odluku | Sken prodan kao puni test, lažna sigurnost |
 | P42 | Matrica ovlasti i izolacija ustanova dokazana testovima prije pen testa, scenarij A09 iz Master plana | S04, S09, S10 | Studenti, nastavnici, mentori, administratori i više ustanova testirani, promjena i ukidanje ovlasti radi | Pen test pronađe osnovnu rupu, rok i novac potrošeni |
 | P43 | Šifriranje u prijenosu i mirovanju, upravljanje tajnama i ključevima, dokumentiran pristup produkciji, opoziv pristupa | S04, S09 | Provjera u stvarnom sustavu zapisana, ništa obećano fakultetu prije provjere | Mjera na papiru, ne u sustavu |
 | P44 | Sigurnosne kopije i provjera obnove, uključujući povrat predanog rada i evidencije | S05, S10 | Obnova iz kopije izvedena i izmjerena, zapis s vremenom i verzijom | Kopija postoji, obnova nikad nije radila |
@@ -129,7 +129,7 @@ Kontrolne točke: upitnici i opsezi ponude, prvi val C16 i C23 narudžba i imeno
 
 | # | Posao | Vlasnik | Dokaz prihvata | Rizik |
 | --- | --- | --- | --- | --- |
-| P53 | Redoslijed HZZ i d.o.o. provjeren prije svake narudžbe, potpisa i računa: prijava na potporu prije osnivanja, osnivanje prije invoicinga fakultetu, bez povratnog datiranja | Daniel, S01 prati | Zapisana provjera redoslijeda uz svaku narudžbu i ugovor. Uvjet: Prije P03 i P07 | Osnivanje prerano košta potporu do 15.000 EUR |
+| P53 | Redoslijed HZZ i d.o.o. provjeren prije svake narudžbe, potpisa i računa: prijava na potporu prije osnivanja, osnivanje prije invoicinga fakultetu, bez povratnog datiranja | Daniel, S01 prati | Zapisana provjera redoslijeda uz svaku narudžbu i ugovor. Uvjet: Prije P03 i P07 | Osnivanje prerano košta potporu do (iznos je u privatnoj mapi cijene) |
 | P54 | Odluke za osnivanje d.o.o.: naziv, sjedište i najam, djelatnosti, temeljni kapital, direktor i zastupanje, banka, knjigovodstvo, PDV | Daniel | Odluke zapisane, osnivanje kroz START ili e-Notara, upis i OIB društva. Uvjet: Nakon HZZ prijave | Bez pravne osobe nema AAI partner statusa ni ugovora |
 | P55 | eRačun od 1.1.2027. riješen pri osnivanju: tko izdaje, kojim alatom, vjerodajnica najmanje značajne razine za MIKROeRAČUN, provjera s knjigovođom | Daniel, knjigovodstvo | Prvi račun fakultetu izdan kao eRačun i fiskaliziran. Uvjet: Prije prvog računa | PDF račun koji od 2027. nije dovoljan |
 

@@ -59,8 +59,8 @@ Dokumenti iz ulaza zato ne otvaraju pitanje „Ductura ili poseban projekt”: t
   - Zaključani testni skup od 600 slučajeva.
   - Ciljevi: ≥ 95 % izvora pronađeno, ≤ 5 % lažnih upozorenja na uredne citate, mentor 20 % brži.
 - **Trošak.**
-  - 49.900 € za 12 tjedana, raspon 33.650–79.150 €.
-  - Prva faza: 7.000 € i 2 tjedna, za odluku o nastavku i provjeru pristupa izvorima.
+  - (iznos je u privatnoj mapi cijene) za 12 tjedana, raspon (iznos je u privatnoj mapi cijene).
+  - Prva faza: (iznos je u privatnoj mapi cijene) i 2 tjedna, za odluku o nastavku i provjeru pristupa izvorima.
 - **Sam dokument kaže** da su izravna usporedba s Turnitinom, pristup zatvorenim zbirkama i suglasnost ustanova neprovjereni.
 
 ### 2.2 Pohrana i hardver (tablica)
@@ -89,8 +89,8 @@ Dokumenti iz ulaza zato ne otvaraju pitanje „Ductura ili poseban projekt”: t
 
 - **Listovi.** Pilot, Kapacitet i Održivost. List Usporedba je prazan.
 - **Održivost.**
-  - 94.950 € godišnje.
-  - Pri 4.000 € po ugovoru to je 28 ugovora za pokriće.
+  - (iznos je u privatnoj mapi cijene) godišnje.
+  - Pri (iznos je u privatnoj mapi cijene) po ugovoru broj ugovora za pokriće (iznos je u privatnoj mapi cijene).
 
 ### 2.4 Provjera računa
 
@@ -221,9 +221,9 @@ Proizvodno je to dodatak Ducture (D-260 t. 1), ali se tehnički gradi kao odvoje
 |---|---|---|
 | 0. Odluke O-1 do O-6 | Daniel | — |
 | 1. Provjera citata (A) | O-1 | unutar postojećeg rada |
-| 2. Prva faza mehanizma: pristup izvorima (obavijest Hrčku, popis repozitorija Dabra s dozvolom), mjerenje doslovnog sloja na 600 slučajeva | O-3, O-4; dvije ustanove potvrde interes | 7.000 €, 2 tjedna |
+| 2. Prva faza mehanizma: pristup izvorima (obavijest Hrčku, popis repozitorija Dabra s dozvolom), mjerenje doslovnog sloja na 600 slučajeva | O-3, O-4; dvije ustanove potvrde interes | (iznos je u privatnoj mapi cijene), 2 tjedna |
 | 3. Odluka o nastavku | rezultat koraka 2 prema ciljevima | — |
-| 4. Puna gradnja (B i C) | Ustav v1.6, val 2, pravno mišljenje, DPIA | 49.900 € (33.650–79.150 €), 12 tjedana |
+| 4. Puna gradnja (B i C) | Ustav v1.6, val 2, pravno mišljenje, DPIA | (iznos je u privatnoj mapi cijene) (iznos je u privatnoj mapi cijene), 12 tjedana |
 
 ## 6. Otvorene vlasničke odluke
 
@@ -234,7 +234,7 @@ Proizvodno je to dodatak Ducture (D-260 t. 1), ali se tehnički gradi kao odvoje
 | O-3 | Pohrana po vrsti izvora: samo otisci svugdje, ili cijeli tekst za otvorene repozitorije? | D-260 t. 5 (a) i tablica od 1,57 TB pretpostavljaju različito. |
 | O-4 | Mehanizam kao zasebni servis i repo (B), s vlastitim proračunom? | Odvaja teški pogon od vlaka. Proizvodno ostaje dodatak Ducture. |
 | O-5 | Pozicioniranje uz Srčevu nacionalnu licenciju: prvo privatna učilišta i hrvatski citati, ili čekati kraj licencije? | D-260 t. 6 (b) pretpostavlja da ustanove plaćaju Turnitin, a javne ga ne plaćaju. |
-| O-6 | Prva faza od 7.000 €: kad i uz koje dvije ustanove? | Poslovna odluka. |
+| O-6 | Prva faza od (iznos je u privatnoj mapi cijene): kad i uz koje dvije ustanove? | Poslovna odluka. |
 
 ### 6.1 Preporuka za svaku odluku (istraživanje 12. 12. 2026.)
 
@@ -311,9 +311,9 @@ Preporuke je napisala sesija LAB-SIGURNOST. **Daniel ih je potvrdio sve 12. 12. 
   - **Kasnije:** regija sa sličnim jezicima. Srbija ima samo tanku licenciju iThenticate po bodovima, uz zastoje u nabavi.
   - **Javnim ustanovama:** tek s izmjerenim rezultatima, kad se licencija obnavlja (kupuje se po godinama).
 - **Što to mijenja.** Mijenja se tekst pozicioniranja iz D-260 t. 6 (b) („da ne moraju plaćati Turnitin”). To traži Danielovu dopunu odluke.
-- **Cijene.** Javnih cijena nema. Orijentir iz drugih zemalja je ~2–6 € po studentu godišnje, i to je neprovjereno za Hrvatsku.
+- **Cijene.** Javnih cijena nema. Orijentir iz drugih zemalja je ~(iznos je u privatnoj mapi cijene) po studentu godišnje, i to je neprovjereno za Hrvatsku.
 
-**O-6: prvu fazu ne plaćati sada od 7.000 €; napraviti je gotovo bez troška, a platiti samo pravno mišljenje.**
+**O-6: prvu fazu ne plaćati sada od (iznos je u privatnoj mapi cijene); napraviti je gotovo bez troška, a platiti samo pravno mišljenje.**
 - **Što ne košta.**
   - Obavijest Hrčku.
   - Čitanje Pravilnika sustava Dabar i popis repozitorija s dozvolom.
@@ -326,7 +326,7 @@ Preporuke je napisala sesija LAB-SIGURNOST. **Daniel ih je potvrdio sve 12. 12. 
   - Jedno privatno učilište s mnogo završnih radova kao prvi kupac. Algebra i Libertas su najveći. Prvo ih treba pitati što danas koriste.
 - **Novac.**
   - Prvo provjeriti inovacijske vaučere za MSP (eufondovi.gov.hr).
-  - Proof of Concept HAMAG-BICRO-a (26.500–70.000 €) je prespor za dvotjedni korak, ali je primjeren za punu gradnju.
+  - Proof of Concept HAMAG-BICRO-a (iznos je u privatnoj mapi cijene) je prespor za dvotjedni korak, ali je primjeren za punu gradnju.
   - Prije bilo kakvog troška pitati Srce (antiplagijati@srce.hr) o planu licencije nakon 2025./2026.
 
 ## 7. Izvori
