@@ -2,6 +2,7 @@
   "name": "@ductura/dot-github-scripts",
   "private": true,
   "description": "Dev dependencies of the tests in scripts/ (YAML parser, JSON schema validator); nothing is published from here",
+  "scripts": { "ductura:verify": "node scripts/ductura-verify.mjs" },
   "devDependencies": {
     "ajv": "8.20.0",
     "yaml": "2.9.1"

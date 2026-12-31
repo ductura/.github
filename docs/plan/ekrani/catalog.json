@@ -1,0 +1,1610 @@
+[
+  {
+    "id": "S001",
+    "name": "Moji zadaci",
+    "route": "/student/moji-zadaci",
+    "roles": [
+      "Student"
+    ],
+    "type": "Popis",
+    "scenario": "Odaberi idućih sedam dana, otvori zadatak pa se vrati. Isti red i filtar moraju ostati vidljivi."
+  },
+  {
+    "id": "S002",
+    "name": "Moj tjedan",
+    "route": "/student/moj-tjedan",
+    "roles": [
+      "Student"
+    ],
+    "type": "Kalendar",
+    "scenario": "Prijeđi nedjelju na granici mjeseca pa se vrati na danas. Ne smije se udvostručiti rok."
+  },
+  {
+    "id": "S003",
+    "name": "Moji kolegiji",
+    "route": "/student/moji-kolegiji",
+    "roles": [
+      "Student"
+    ],
+    "type": "Popis",
+    "scenario": "Dva ista naziva razlikuju se po izvedbi. Povratak čuva upit i položaj."
+  },
+  {
+    "id": "S004",
+    "name": "Moji radovi",
+    "route": "/student/moji-radovi",
+    "roles": [
+      "Student"
+    ],
+    "type": "Popis",
+    "scenario": "Predani rad otvara pregled, a vraćeni rad nastavak pisanja. Dugi naslov ne skriva status."
+  },
+  {
+    "id": "S005",
+    "name": "Nastavi pisati",
+    "route": "/student/nastavi-pisati",
+    "roles": [
+      "Student"
+    ],
+    "type": "Editor",
+    "scenario": "Nakon prekida mreže otvara se isti nacrt. Bez nacrta nema lažnog gumba za nastavak."
+  },
+  {
+    "id": "S006",
+    "name": "Upitnici",
+    "route": "/student/upitnici",
+    "roles": [
+      "Student"
+    ],
+    "type": "Popis",
+    "scenario": "Nakon povratka s upitnika stanje se osvježi. Zatvoreni upitnik ne nudi novo slanje."
+  },
+  {
+    "id": "S007",
+    "name": "Gradivo za kodiranje",
+    "route": "/student/gradivo-za-kodiranje",
+    "roles": [
+      "Student"
+    ],
+    "type": "Dokument",
+    "scenario": "Kod se po potrebi pomiče samo u vlastitom području. Kopiranje čuva uvlačenja."
+  },
+  {
+    "id": "S008",
+    "name": "Izvoz kodiranja",
+    "route": "/student/izvoz-kodiranja",
+    "roles": [
+      "Student"
+    ],
+    "type": "Izvoz",
+    "scenario": "Nakon promjene odabira broj zapisa prati sadržaj izvoza. Prazan skup ima objašnjenje."
+  },
+  {
+    "id": "S009",
+    "name": "Dnevnik prakse",
+    "route": "/student/dnevnik-prakse",
+    "roles": [
+      "Student"
+    ],
+    "type": "Obrazac",
+    "scenario": "Neispravni sati ostavljaju opis netaknut. Nakon ponovnog ulaska provjeri datum i zbroj."
+  },
+  {
+    "id": "S010",
+    "name": "Rokovi u kalendar",
+    "route": "/student/rokovi-u-kalendar",
+    "roles": [
+      "Student"
+    ],
+    "type": "Kalendar",
+    "scenario": "U oglednom kalendaru usporedi vrijeme jednog roka prije i nakon promjene sata."
+  },
+  {
+    "id": "S011",
+    "name": "Lektini alati",
+    "route": "/student/lektini-alati",
+    "roles": [
+      "Student"
+    ],
+    "type": "Popis",
+    "scenario": "Promjena rada osvježi sve poveznice. Alat bez ulaznog dokumenta navodi što nedostaje."
+  },
+  {
+    "id": "S012",
+    "name": "Upis u kolegij",
+    "route": "/student/upis-u-kolegij",
+    "roles": [
+      "Student",
+      "Nastavnik",
+      "Administrator ustanove"
+    ],
+    "type": "Obrazac",
+    "scenario": "Zalijepi neispravan pa valjan ogledni kod. Provjeri ponašanje sve tri uloge bez stvarnog upisa."
+  },
+  {
+    "id": "S013",
+    "name": "Moji kolegiji",
+    "route": "/nastavnik/moji-kolegiji",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Popis",
+    "scenario": "Otvori dodatne radnje pa zatvori. Kolegij se ne smije slučajno otvoriti ili duplicirati."
+  },
+  {
+    "id": "S014",
+    "name": "Brz put",
+    "route": "/nastavnik/brz-put",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Navigacija",
+    "scenario": "Promijeni kolegij i provjeri da prečac više ne vodi na stari zadatak."
+  },
+  {
+    "id": "S015",
+    "name": "Radovi uz mentora",
+    "route": "/nastavnik/radovi-uz-mentora",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Popis",
+    "scenario": "Filtriraj vraćene radove pa otvori jedan. Povratak čuva odabranog mentora i fazu."
+  },
+  {
+    "id": "S016",
+    "name": "Zbirni pregled",
+    "route": "/nastavnik/zbirni-pregled",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Tablica",
+    "scenario": "Isključi jedan kolegij i usporedi zbroj s preostalim retcima. Nedostupni podaci nisu nula."
+  },
+  {
+    "id": "S017",
+    "name": "Kalendar",
+    "route": "/nastavnik/kalendar",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Kalendar",
+    "scenario": "Na dan s više događaja svaka stavka otvara svoj detalj i vraća na isti datum."
+  },
+  {
+    "id": "S018",
+    "name": "Pregled ustanove",
+    "route": "/ustanova/pregled",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Pregled",
+    "scenario": "Usporedi zbirni broj s filtriranim popisom. Neuspješan dohvat jasno odvoji od nule."
+  },
+  {
+    "id": "S019",
+    "name": "Korisnici",
+    "route": "/ustanova/korisnici",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Tablica",
+    "scenario": "Dva istoimena korisnika ostaju prepoznatljiva. Odustajanje ne mijenja ulogu."
+  },
+  {
+    "id": "S020",
+    "name": "Kolegiji",
+    "route": "/ustanova/kolegiji",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Tablica",
+    "scenario": "Filtriraj na istu šifru u dvije godine. Otvaranje mora zadržati odabranu izvedbu."
+  },
+  {
+    "id": "S021",
+    "name": "Pravila fakulteta",
+    "route": "/ustanova/pravila-fakulteta",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Postavke",
+    "scenario": "Otvori razliku pa odustani. Važeća pravila i datum ostaju nepromijenjeni."
+  },
+  {
+    "id": "S022",
+    "name": "Čuvanje podataka",
+    "route": "/ustanova/cuvanje-podataka",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Postavke",
+    "scenario": "Provjeri prazno, nulu i zadanu vrijednost kao tri različita stanja bez brisanja."
+  },
+  {
+    "id": "S023",
+    "name": "Povezivanje s ISVU-om (probni izvor)",
+    "route": "/ustanova/isvu",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Prijenos",
+    "scenario": "Kod nepotpunog uparivanja prikaži sporni red. Nema oznake stvarne sinkronizacije."
+  },
+  {
+    "id": "S024",
+    "name": "Postavke fakulteta",
+    "route": "/ustanova/postavke-fakulteta",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Postavke",
+    "scenario": "Povratak iz podizbornika vraća fokus na pokretač. Nacrt se ne primjenjuje automatski."
+  },
+  {
+    "id": "S025",
+    "name": "Predložak etapa",
+    "route": "/ustanova/predlozak-etapa",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Obrazac",
+    "scenario": "Premjesti srednju etapu tipkovnicom. Provjeri redne brojeve i veze nakon odustajanja."
+  },
+  {
+    "id": "S026",
+    "name": "Pragovi po vrsti podrijetla",
+    "route": "/ustanova/pragovi-podrijetla",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Postavke",
+    "scenario": "Vrijednost na granici praga slijedi postojeća pravila. Neispravan unos pokazuje razlog."
+  },
+  {
+    "id": "S027",
+    "name": "Predložak rada",
+    "route": "/ustanova/predlozak-rada",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Dokument",
+    "scenario": "Promijeni naslov i pregledaj prijelom. Postojeći radovi ostaju netaknuti."
+  },
+  {
+    "id": "S028",
+    "name": "Završni i diplomski radovi",
+    "route": "/ustanova/zavrsni-radovi",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Tablica",
+    "scenario": "Filtriraj jednu fazu i otvori detalj. Pri povratku broj i faza ostaju jednaki."
+  },
+  {
+    "id": "S029",
+    "name": "Dnevnik radnji",
+    "route": "/ustanova/dnevnik-radnji",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Dnevnik",
+    "scenario": "Dva zapisa iste minute imaju stabilan redoslijed. Detalj ne prikazuje povjerljivi sadržaj."
+  },
+  {
+    "id": "S030",
+    "name": "Radnje operatera",
+    "route": "/ustanova/radnje-operatera",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Dnevnik",
+    "scenario": "Pri promjeni razdoblja ne ostaje otvoren detalj prethodnog događaja."
+  },
+  {
+    "id": "S031",
+    "name": "Prijave problema",
+    "route": "/ustanova/prijave-problema",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Popis",
+    "scenario": "Otvori prijavu iz filtra i vrati se. Prilozi i dugi opisi ne potiskuju status."
+  },
+  {
+    "id": "S032",
+    "name": "Znak ustanove",
+    "route": "/ustanova/znak-ustanove",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Prijenos",
+    "scenario": "Neispravna slika ne zamjenjuje postojeću. Usporedi omjer stranica u oba prikaza."
+  },
+  {
+    "id": "S033",
+    "name": "Zadatak",
+    "route": "/student/zadatak/[id]",
+    "roles": [
+      "Student"
+    ],
+    "type": "Detalj",
+    "scenario": "Usporedi otvoren, zaključan i vraćen zadatak. Radnja odgovara stanju predaje."
+  },
+  {
+    "id": "S034",
+    "name": "Upis u kolegij",
+    "route": "/student/upis-u-kolegij/[courseId]",
+    "roles": [
+      "Student"
+    ],
+    "type": "Potvrda",
+    "scenario": "Ponovljeni dodir ne smije dati dvije potvrde. Već upisani korisnik vidi postojeće stanje."
+  },
+  {
+    "id": "S035",
+    "name": "Kolegij",
+    "route": "/student/moji-kolegiji/[courseId]",
+    "roles": [
+      "Student"
+    ],
+    "type": "Detalj",
+    "scenario": "Iz detalja materijala vrati se u isti odjeljak bez skoka na početak."
+  },
+  {
+    "id": "S036",
+    "name": "Zahtjev za mentorstvo",
+    "route": "/student/zahtjev-za-mentorstvo",
+    "roles": [
+      "Student"
+    ],
+    "type": "Obrazac",
+    "scenario": "U stanju bez prava na mentorstvo nema aktivnog slanja. Promjena mentora čuva temu."
+  },
+  {
+    "id": "S037",
+    "name": "Moja arhiva",
+    "route": "/student/moji-zadaci/arhiva",
+    "roles": [
+      "Student"
+    ],
+    "type": "Popis",
+    "scenario": "Otvori stariji rad nakon pretrage. Povratak čuva godinu i upit."
+  },
+  {
+    "id": "S038",
+    "name": "Brisanje radova",
+    "route": "/student/moji-radovi/brisanje",
+    "roles": [
+      "Student"
+    ],
+    "type": "Potvrda",
+    "scenario": "Provjeri otkazivanje i zatvaranje tipkom Escape na oglednom radu. Ne pokreći stvarno brisanje."
+  },
+  {
+    "id": "S039",
+    "name": "Dnevnik prakse studenata",
+    "route": "/nastavnik/radovi-uz-mentora/dnevnik-prakse",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Dnevnik",
+    "scenario": "Pri promjeni studenta provjeri naslov, zbroj sati i sadržaj komentara."
+  },
+  {
+    "id": "S040",
+    "name": "Moj tim",
+    "route": "/student/zadatak/[id]/moj-tim",
+    "roles": [
+      "Student"
+    ],
+    "type": "Popis",
+    "scenario": "Nakon otkazivanja poziva u simulaciji broj članova ostaje isti."
+  },
+  {
+    "id": "S041",
+    "name": "Poveži dokument iz Worda",
+    "route": "/student/zadatak/[id]/dokument-iz-worda",
+    "roles": [
+      "Student"
+    ],
+    "type": "Prijenos",
+    "scenario": "Promijeni reviziju u drugom prikazu i provjeri da stari uvoz ne prepisuje noviji nacrt."
+  },
+  {
+    "id": "S042",
+    "name": "Recenzija radova",
+    "route": "/student/zadatak/[id]/recenzija-radova",
+    "roles": [
+      "Student"
+    ],
+    "type": "Popis",
+    "scenario": "Iz dvije anonimne stavke otvori drugu pa se vrati. Ne smije se promijeniti odabrani rad."
+  },
+  {
+    "id": "S043",
+    "name": "Primljene recenzije",
+    "route": "/student/zadatak/[id]/recenzija-radova/primljene",
+    "roles": [
+      "Student"
+    ],
+    "type": "Detalj",
+    "scenario": "Provjeri da student ne vidi zadržani komentar ni identitet autora u prikazu ili oznakama."
+  },
+  {
+    "id": "S044",
+    "name": "Recenzija rada",
+    "route": "/student/zadatak/[id]/recenzija-radova/rad/[taskId]",
+    "roles": [
+      "Student"
+    ],
+    "type": "Editor",
+    "scenario": "Zatvori i ponovno otvori komentar. Nacrt ostaje vezan uz isti odlomak, bez nenamjernog slanja."
+  },
+  {
+    "id": "S045",
+    "name": "Timovi na zadatku",
+    "route": "/nastavnik/zadatak/[assignmentId]/timovi",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Tablica",
+    "scenario": "Premještanje u oglednom prikazu ne smije istog studenta dvaput brojiti."
+  },
+  {
+    "id": "S046",
+    "name": "Recenzija među studentima",
+    "route": "/nastavnik/zadatak/[assignmentId]/recenzija",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Pregled",
+    "scenario": "Usporedi nastavnički i autorski prikaz prije i nakon simuliranog odobrenja."
+  },
+  {
+    "id": "S047",
+    "name": "Testovi uz zadatak",
+    "route": "/nastavnik/zadatak/[assignmentId]/testovi",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Obrazac",
+    "scenario": "Neuspjeli ogledni test daje čitljiv razlog bez otkrivanja skrivenog rješenja."
+  },
+  {
+    "id": "S048",
+    "name": "Kodiranje",
+    "route": "/student/kodiranje",
+    "roles": [
+      "Student"
+    ],
+    "type": "Editor",
+    "scenario": "Duga linija ostaje unutar editora. Rotacija čuva trenutni redak i unos."
+  },
+  {
+    "id": "S049",
+    "name": "Skica",
+    "route": "/student/skica/[skicaId]",
+    "roles": [
+      "Student"
+    ],
+    "type": "Editor",
+    "scenario": "Utipkaj tekst, promijeni orijentaciju pa se vrati iz pozadine. Ne smije nestati posljednji unos."
+  },
+  {
+    "id": "S050",
+    "name": "Radni prostor",
+    "route": "/student/radni-prostor/[assignmentId]",
+    "roles": [
+      "Student"
+    ],
+    "type": "Editor",
+    "scenario": "S otvorenom tipkovnicom prijeđi na drugo poglavlje, vrati se i provjeri tekst, kursor i stanje spremanja."
+  },
+  {
+    "id": "S051",
+    "name": "Predaja rada",
+    "route": "/student/radni-prostor/[assignmentId]/predaja",
+    "roles": [
+      "Student"
+    ],
+    "type": "Predaja",
+    "scenario": "Povratak na rad pa ponovno otvaranje predaje zadržava istu reviziju."
+  },
+  {
+    "id": "S052",
+    "name": "Izjava",
+    "route": "/student/radni-prostor/[assignmentId]/predaja/izjava",
+    "roles": [
+      "Student"
+    ],
+    "type": "Predaja",
+    "scenario": "Za neobveznu izjavu nema lažne zapreke. Za obveznu bez potvrde prikaži što nedostaje."
+  },
+  {
+    "id": "S053",
+    "name": "Prije predaje",
+    "route": "/student/radni-prostor/[assignmentId]/predaja/pregled",
+    "roles": [
+      "Student"
+    ],
+    "type": "Predaja",
+    "scenario": "Nakon promjene rada pregled mora prikazati novu reviziju ili jasno tražiti osvježenje."
+  },
+  {
+    "id": "S054",
+    "name": "Predaja",
+    "route": "/student/radni-prostor/[assignmentId]/predaja/slanje",
+    "roles": [
+      "Student"
+    ],
+    "type": "Predaja",
+    "scenario": "Simuliraj prekid nakon slanja. Bez potvrde nema uspjeha ni dvostruke predaje."
+  },
+  {
+    "id": "S055",
+    "name": "Potvrda predaje",
+    "route": "/student/radni-prostor/[assignmentId]/predaja/potvrda",
+    "roles": [
+      "Student"
+    ],
+    "type": "Predaja",
+    "scenario": "Provjeri podudarnost s nastavničkom potvrdom. Nakon vraćanja na doradu otvara se radni prikaz."
+  },
+  {
+    "id": "S056",
+    "name": "Dnevnik pristupa",
+    "route": "/student/radni-prostor/[assignmentId]/dnevnik-pristupa",
+    "roles": [
+      "Student"
+    ],
+    "type": "Dnevnik",
+    "scenario": "Prazan zapis razlikuje se od neuspjelog dohvata. Sažetak i detalj prikazuju isto vrijeme."
+  },
+  {
+    "id": "S057",
+    "name": "Reprodukcija rada",
+    "route": "/student/radni-prostor/[assignmentId]/reprodukcija",
+    "roles": [
+      "Student"
+    ],
+    "type": "Reprodukcija",
+    "scenario": "Pokreni cijeli rad kroz dvije sesije. Provjeri prvu promjenu, ručnu pauzu i kraj vremenske crte."
+  },
+  {
+    "id": "S058",
+    "name": "Podrijetlo teksta",
+    "route": "/student/radni-prostor/[assignmentId]/podrijetlo-teksta",
+    "roles": [
+      "Student"
+    ],
+    "type": "Pregled",
+    "scenario": "Odaberi ulijepljen dio pa nepoznat izvor. Oznaka prati odabrani tekst i ne izriče sud o plagijatu."
+  },
+  {
+    "id": "S059",
+    "name": "Razgovor o radu",
+    "route": "/student/radni-prostor/[assignmentId]/razgovor-o-radu",
+    "roles": [
+      "Student"
+    ],
+    "type": "Poruke",
+    "scenario": "Tipkovnica ne skriva polje za odgovor. Povratak iz rada ne briše nacrt."
+  },
+  {
+    "id": "S060",
+    "name": "Povratne informacije",
+    "route": "/student/radni-prostor/[assignmentId]/povratno",
+    "roles": [
+      "Student"
+    ],
+    "type": "Popis",
+    "scenario": "Vrati se iz komentara na isti odlomak. Nakon dorade jasno se vidi aktualna verzija."
+  },
+  {
+    "id": "S061",
+    "name": "Kolegiji i kodovi za upis",
+    "route": "/nastavnik/kolegiji-i-kodovi",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Popis",
+    "scenario": "Kopiraj drugi od dva slična koda. Samo odabrani red pokazuje uspjeh i to nakon uspješnog kopiranja."
+  },
+  {
+    "id": "S062",
+    "name": "Kolegij",
+    "route": "/nastavnik/moji-kolegiji/[courseId]",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Detalj",
+    "scenario": "Otvori zadatak pa se vrati. Aktivni kolegij, proširena grupa i položaj ostaju isti."
+  },
+  {
+    "id": "S063",
+    "name": "Popis studenata",
+    "route": "/nastavnik/moji-kolegiji/[courseId]/popis-studenata",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Tablica",
+    "scenario": "Filtriraj dvije osobe istog prezimena. Po povratku ostaje pravi red bez otkrivanja dodatnih podataka."
+  },
+  {
+    "id": "S064",
+    "name": "Pregled grupe",
+    "route": "/nastavnik/moji-kolegiji/[courseId]/grupe/[grupa]",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Pregled",
+    "scenario": "Pri prijelazu u praznu grupu nestaju imena prethodne grupe."
+  },
+  {
+    "id": "S065",
+    "name": "Analitika rubrike",
+    "route": "/nastavnik/moji-kolegiji/[courseId]/rubrika/[assignmentId]",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Pregled",
+    "scenario": "Kriterij bez odgovora razlikuje se od ocjene nula i kad su boje isključene."
+  },
+  {
+    "id": "S066",
+    "name": "Banka komentara",
+    "route": "/nastavnik/banka-komentara",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Popis",
+    "scenario": "Pronađi dugi komentar pa odustani. Tekst rada i spremljeni predložak ostaju isti."
+  },
+  {
+    "id": "S067",
+    "name": "Zbirni pregled kolegija",
+    "route": "/nastavnik/moji-kolegiji/[courseId]/zbirni-pregled",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Tablica",
+    "scenario": "Simuliraj nedostupan sažetak. Nema lažnih nula, gubitka filtra ni dvostrukog učitavanja."
+  },
+  {
+    "id": "S068",
+    "name": "Prijenos zadataka",
+    "route": "/nastavnik/moji-kolegiji/[courseId]/prijenos-zadataka",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Prijenos",
+    "scenario": "Odaberi isti kolegij ili postojeći naziv. Sukob je jasan prije potvrde i odustajanje ne mijenja popis."
+  },
+  {
+    "id": "S069",
+    "name": "Kako se polaže",
+    "route": "/nastavnik/moji-kolegiji/[courseId]/kako-se-polaze",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Dokument",
+    "scenario": "Pronađi uvjet prolaza pri 200 % teksta bez gubitka fusnote ili dijela tablice."
+  },
+  {
+    "id": "S070",
+    "name": "Izvoz odgovora upitnika",
+    "route": "/nastavnik/upitnici/[questionnaireId]/izvoz",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Izvoz",
+    "scenario": "Prazan upitnik razlikuje se od pogreške pripreme. Zatvaranje ne ostavlja tuđe odgovore."
+  },
+  {
+    "id": "S071",
+    "name": "Rad uživo",
+    "route": "/nastavnik/rad/[id]",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Editor",
+    "scenario": "Otvori isti odlomak kao student i nastavnik. Provjeri isti prijelom i razlike ovlasti te povratak iz bilješke."
+  },
+  {
+    "id": "S072",
+    "name": "Reprodukcija rada",
+    "route": "/nastavnik/rad/[id]/reprodukcija",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Reprodukcija",
+    "scenario": "Pomakni vrijeme kroz dvije sesije i promijeni brzinu. Odabir rečenice i klizač ostaju usklađeni."
+  },
+  {
+    "id": "S073",
+    "name": "Potvrda predaje",
+    "route": "/nastavnik/rad/[id]/predaja",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Potvrda",
+    "scenario": "Otvoren nacrt nema potvrdu. Nakon potvrđene predaje poveznica otvara točnu verziju."
+  },
+  {
+    "id": "S074",
+    "name": "Usporedba verzija",
+    "route": "/nastavnik/rad/[id]/usporedba",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Pregled",
+    "scenario": "Obrni verzije i usporedi obrisanu rečenicu. Smjer promjene razumljiv je bez boje."
+  },
+  {
+    "id": "S075",
+    "name": "Sažetak procesa",
+    "route": "/nastavnik/rad/[id]/sazetak",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Pregled",
+    "scenario": "Kratka sesija i razdoblje bez podataka ne daju isti prikaz. Vrijeme ima jedinicu."
+  },
+  {
+    "id": "S076",
+    "name": "Priprema za razgovor",
+    "route": "/nastavnik/rad/[id]/priprema-razgovora",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Obrazac",
+    "scenario": "Započni pitanje i pogledaj izvorni tekst. Nacrt se vraća bez nenamjernog slanja."
+  },
+  {
+    "id": "S077",
+    "name": "Pregled rada",
+    "route": "/nastavnik/rad/[id]/pregled",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Editor",
+    "scenario": "Provjeri potvrđenu predaju pa povratak na doradu. Radni prikaz ponovno je dostupan uz očuvane bilješke."
+  },
+  {
+    "id": "S078",
+    "name": "Konzultacije",
+    "route": "/nastavnik/rad/[id]/konzultacije",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Poruke",
+    "scenario": "Duga bilješka prelazi na novu stranicu ispisa bez odrezanog teksta ili dodatnih kontrola."
+  },
+  {
+    "id": "S079",
+    "name": "Novi kolegij i zadatak",
+    "route": "/nastavnik/zadatak/novi",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Obrazac",
+    "scenario": "Vrati se iz zadatka na kolegij. Unos je očuvan i potvrda ne stvara dva kolegija."
+  },
+  {
+    "id": "S080",
+    "name": "Zadatak",
+    "route": "/nastavnik/zadatak/[assignmentId]",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Detalj",
+    "scenario": "Otvori duplikat pa odustani. Izvorna verzija i rok ostaju nepromijenjeni."
+  },
+  {
+    "id": "S081",
+    "name": "Nova verzija zadatka",
+    "route": "/nastavnik/zadatak/[assignmentId]/uredi",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Obrazac",
+    "scenario": "Prekid spremanja zadržava nacrt. Objavljena oznaka ostaje samo na potvrđenoj verziji."
+  },
+  {
+    "id": "S082",
+    "name": "Jezik rada jednog studenta",
+    "route": "/nastavnik/zadatak/[assignmentId]/rad/[documentId]/jezik",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Obrazac",
+    "scenario": "Nakon promjene jednog rada drugi student zadržava zadani jezik."
+  },
+  {
+    "id": "S083",
+    "name": "Produljenje roka",
+    "route": "/nastavnik/zadatak/[assignmentId]/produljenje",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Kalendar",
+    "scenario": "Isprobaj raniji datum i prijelaz preko ponoći. Neispravan rok se može ispraviti bez ponovnog izbora studenta."
+  },
+  {
+    "id": "S084",
+    "name": "Izvoz za Merlin",
+    "route": "/nastavnik/zadatak/[assignmentId]/merlin",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Izvoz",
+    "scenario": "Provjeri naziv s dijakriticima i jedan nepotpun zapis. Broj izvezenih redaka odgovara najavi."
+  },
+  {
+    "id": "S085",
+    "name": "Predaje zadatka",
+    "route": "/nastavnik/zadatak/[assignmentId]/predaje",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Tablica",
+    "scenario": "Nakon otvaranja ponovljene predaje povratak čuva filtar i točno odabranu verziju."
+  },
+  {
+    "id": "S086",
+    "name": "Statistička analiza",
+    "route": "/student/statisticka-analiza",
+    "roles": [
+      "Student"
+    ],
+    "type": "Pregled",
+    "scenario": "Za nedovoljan uzorak objasni razlog bez prikaza izmišljenog rezultata."
+  },
+  {
+    "id": "S087",
+    "name": "Statistička analiza",
+    "route": "/nastavnik/statisticka-analiza",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Pregled",
+    "scenario": "Promjena grupe obnavlja broj opažanja i tabličnu alternativu grafikonu."
+  },
+  {
+    "id": "S088",
+    "name": "Kako Ductura radi",
+    "route": "/kako-radi",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Dokument",
+    "scenario": "Korisnik na uskom zaslonu prati slijed i vraća se iz pomoći na isti korak."
+  },
+  {
+    "id": "S089",
+    "name": "Postavke profila",
+    "route": "/profil",
+    "roles": [
+      "Student",
+      "Nastavnik",
+      "Administrator ustanove",
+      "Operater",
+      "Mrežni inženjer",
+      "Administrator aplikacije"
+    ],
+    "type": "Postavke",
+    "scenario": "Provjeri ulaz iz avatara, prijelaz u kategoriju, povratak i zatvaranje. Dugo ime ne prekriva zatvaranje. Fokus, položaj, tema i nespremljeni unos ostaju predvidljivi."
+  },
+  {
+    "id": "S090",
+    "name": "Izvoz podataka studenta",
+    "route": "/ustanova/izvoz-podataka",
+    "roles": [
+      "Student",
+      "Nastavnik",
+      "Administrator ustanove",
+      "Operater",
+      "Mrežni inženjer",
+      "Administrator aplikacije"
+    ],
+    "type": "Izvoz",
+    "scenario": "Za svaku ponuđenu ulogu provjeri dokaz ovlasti zasebno. Pri odbijanju nema sadržaja, aktivne poveznice ni ostataka prethodnog izvoza."
+  },
+  {
+    "id": "S091",
+    "name": "Asistent na fakultetu",
+    "route": "/ustanova/postavke-fakulteta/asistent",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Postavke",
+    "scenario": "Isključivanje u pregledu jasno objašnjava doseg i odustajanje vraća izvorne vrijednosti."
+  },
+  {
+    "id": "S092",
+    "name": "Zadane postavke fakulteta",
+    "route": "/ustanova/postavke-fakulteta/zadane-vrijednosti",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Postavke",
+    "scenario": "Promijeni dvije vrijednosti pa vrati jednu. Druga i pregled promjena ostaju točni."
+  },
+  {
+    "id": "S093",
+    "name": "Otvoreni kolegiji",
+    "route": "/ustanova/otvoreni-kolegiji",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Popis",
+    "scenario": "Filtriraj otvorene kolegije pri isteku roka. Stara radnja upisa više se ne nudi."
+  },
+  {
+    "id": "S094",
+    "name": "Ispitni rokovi",
+    "route": "/ustanova/ispitni-rokovi",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Kalendar",
+    "scenario": "Otvaranje dva ispita istog dana i povratak zadržavaju datum i redoslijed."
+  },
+  {
+    "id": "S095",
+    "name": "Zahtjevi za brisanje",
+    "route": "/ustanova/zahtjevi-za-brisanje",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Potvrda",
+    "scenario": "Na oglednom zahtjevu provjeri odustajanje, odbijen pristup i zastarjelo stanje bez stvarnog brisanja."
+  },
+  {
+    "id": "S096",
+    "name": "Pravni dodatak",
+    "route": "/ustanova/pravni-dodatak",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Dokument",
+    "scenario": "Prelazak na prethodnu verziju ne mijenja oznaku trenutačno važeće."
+  },
+  {
+    "id": "S097",
+    "name": "Nova akademska godina",
+    "route": "/ustanova/nova-godina",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Potvrda",
+    "scenario": "Odustani pred kraj simulacije i ponovno otvori. Nema dvostruke godine ni izmjena izvorne."
+  },
+  {
+    "id": "S098",
+    "name": "Korištenje sustava",
+    "route": "/ustanova/koristenje-sustava",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Pregled",
+    "scenario": "Usporedi dva razdoblja i nedostupan izvor. Zastarjela vrijednost jasno je označena."
+  },
+  {
+    "id": "S099",
+    "name": "Obavijesti",
+    "route": "/ustanova/obavijesti",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Obrazac",
+    "scenario": "Promijeni publiku nakon pregleda pa simuliraj neuspjeh. Nacrt ostaje i slanje se ne ponavlja automatski."
+  },
+  {
+    "id": "S100",
+    "name": "Trag pristupa",
+    "route": "/ustanova/trag-pristupa",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Dnevnik",
+    "scenario": "Nakon suženja po datumu i povratka iz detalja ostaju isti zapisi i maskirana polja."
+  },
+  {
+    "id": "S101",
+    "name": "Opterećenje mentora",
+    "route": "/ustanova/opterecenje-mentora",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Pregled",
+    "scenario": "Nedefiniran kapacitet ne izgleda kao nula. Redoslijed je razumljiv i bez grafikona."
+  },
+  {
+    "id": "S102",
+    "name": "Izvješće za dekanat",
+    "route": "/ustanova/izvjesce-za-dekanat",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Izvoz",
+    "scenario": "Na oglednom ispisu druge stranice ostaju zaglavlja i točni zbrojevi bez privatnih detalja."
+  },
+  {
+    "id": "S103",
+    "name": "Uvoz nastavnika",
+    "route": "/ustanova/uvoz-nastavnika",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Prijenos",
+    "scenario": "Probaj datoteku s dijakriticima, ponovljenim i praznim retkom. Ispravak ne duplicira uspješne unose."
+  },
+  {
+    "id": "S104",
+    "name": "Pokrivenost profila Lekte",
+    "route": "/ustanova/pokrivenost-profila",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Pregled",
+    "scenario": "Program bez dodijeljenih profila razlikuje se od programa bez podataka."
+  },
+  {
+    "id": "S105",
+    "name": "Lektin izvještaj o radu",
+    "route": "/student/lektini-alati/izvjestaj",
+    "roles": [
+      "Student"
+    ],
+    "type": "Pregled",
+    "scenario": "Skok na zadnji nalaz i povratak čuvaju kategoriju. Prazan nalaz ne znači da je provjera uspjela ako je prekinuta."
+  },
+  {
+    "id": "S106",
+    "name": "Lektin popravak oblika rada",
+    "route": "/student/lektini-alati/popravak",
+    "roles": [
+      "Student"
+    ],
+    "type": "Editor",
+    "scenario": "Primijeni jedan ogledni popravak i poništi ga. Ostali odlomci i sadržaj ostaju isti."
+  },
+  {
+    "id": "S107",
+    "name": "Provjera s vlastitim izvorima",
+    "route": "/student/lektini-alati/izvori",
+    "roles": [
+      "Student"
+    ],
+    "type": "Prijenos",
+    "scenario": "Ukloni jedan od dva izvora pri pogrešci čitanja. Preostali je i dalje dostupan bez ponovnog dodavanja."
+  },
+  {
+    "id": "S108",
+    "name": "Napredak kroz verzije rada",
+    "route": "/student/lektini-alati/povijest",
+    "roles": [
+      "Student"
+    ],
+    "type": "Pregled",
+    "scenario": "Prva verzija nema lažnu usporedbu. Za dvije verzije istoga dana može se odabrati prava."
+  },
+  {
+    "id": "S109",
+    "name": "Izvoz ocjena u ISVU (probni izvor)",
+    "route": "/nastavnik/moji-kolegiji/[courseId]/izvoz-ocjena-u-isvu",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Izvoz",
+    "scenario": "Neusklađen identifikator daje uputu za ispravak. Ogledni rezultat ne tvrdi da je stvarna ocjena upisana."
+  },
+  {
+    "id": "S110",
+    "name": "Ulaz iz Studomata",
+    "route": "/ulaz/studomat",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Navigacija",
+    "scenario": "Simuliraj istek prijave i prekid povratka. Nema beskonačne petlje ni prikaza identifikatora u poruci."
+  },
+  {
+    "id": "S111",
+    "name": "Upute za nastavnika",
+    "route": "/nastavnik/upute",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Dokument",
+    "scenario": "Nastavnik iz uputa može pronaći pregled predaje i vratiti se na isto poglavlje."
+  },
+  {
+    "id": "S112",
+    "name": "Upute za administratora",
+    "route": "/ustanova/upute",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Dokument",
+    "scenario": "Za korak bez ovlasti postoji objašnjenje i povratak bez aktivne zabranjene radnje."
+  },
+  {
+    "id": "S113",
+    "name": "Moji materijali",
+    "route": "/student/moji-materijali",
+    "roles": [
+      "Student"
+    ],
+    "type": "Popis",
+    "scenario": "Dvije datoteke istog naziva različita formata ostaju prepoznatljive na 320 px."
+  },
+  {
+    "id": "S114",
+    "name": "Moji zahtjevi",
+    "route": "/student/moji-zahtjevi",
+    "roles": [
+      "Student"
+    ],
+    "type": "Popis",
+    "scenario": "Vraćeni zahtjev jasno pokazuje razlog i razlikuje se od zaključenog bez oslanjanja na boju."
+  },
+  {
+    "id": "S115",
+    "name": "Moje prijave problema",
+    "route": "/moje-prijave",
+    "roles": [
+      "Student",
+      "Nastavnik",
+      "Administrator ustanove",
+      "Operater",
+      "Mrežni inženjer",
+      "Administrator aplikacije"
+    ],
+    "type": "Popis",
+    "scenario": "Povratak iz prijave vraća filtar. Promjena računa ne prikazuje staru prijavu."
+  },
+  {
+    "id": "S116",
+    "name": "Knjiga radnih ocjena",
+    "route": "/nastavnik/moji-kolegiji/[courseId]/radne-ocjene",
+    "roles": [
+      "Nastavnik"
+    ],
+    "type": "Tablica",
+    "scenario": "Promjena retka uz otvorenu tipkovnicu ne prenosi vrijednost na drugu osobu. Neuspješan unos ostaje označen."
+  },
+  {
+    "id": "S117",
+    "name": "Pravila umjetne inteligencije",
+    "route": "/ustanova/pravila-ai",
+    "roles": [
+      "Administrator ustanove"
+    ],
+    "type": "Postavke",
+    "scenario": "Odustani nakon promjene iznimke. Naslijeđeno pravilo i druge grupe ostaju iste."
+  },
+  {
+    "id": "S118",
+    "name": "Izlazak ustanove",
+    "route": "/operater/izlazak-ustanove",
+    "roles": [
+      "Operater"
+    ],
+    "type": "Potvrda",
+    "scenario": "U simulaciji promijeni ustanovu prije potvrde. Stara potvrda ne smije vrijediti za drugu ustanovu."
+  },
+  {
+    "id": "S119",
+    "name": "Moja prava",
+    "route": "/moja-prava",
+    "roles": [
+      "Student",
+      "Nastavnik",
+      "Administrator ustanove",
+      "Operater",
+      "Mrežni inženjer",
+      "Administrator aplikacije"
+    ],
+    "type": "Detalj",
+    "scenario": "Promijeni oglednu ulogu. Stara prava nestaju i prikaz sam ne dodjeljuje ovlasti."
+  },
+  {
+    "id": "S120",
+    "name": "Poruke",
+    "route": "/poruke",
+    "roles": [
+      "Student",
+      "Nastavnik",
+      "Administrator ustanove",
+      "Operater",
+      "Mrežni inženjer",
+      "Administrator aplikacije"
+    ],
+    "type": "Poruke",
+    "scenario": "Po povratku iz S121 ostaje isti rezultat. Nova poruka ne pomiče listu ako korisnik čita starije."
+  },
+  {
+    "id": "S121",
+    "name": "Razgovor",
+    "route": "/poruke/[conversationId]",
+    "roles": [
+      "Student",
+      "Nastavnik",
+      "Administrator ustanove",
+      "Operater",
+      "Mrežni inženjer",
+      "Administrator aplikacije"
+    ],
+    "type": "Poruke",
+    "scenario": "Promijeni razgovor s nedovršenom porukom. Nacrt ostaje vezan za izvornog primatelja i ponovni pokušaj ne stvara duplikat."
+  },
+  {
+    "id": "S122",
+    "name": "Mjerila pilota",
+    "route": "/operater/mjerila-pilota",
+    "roles": [
+      "Operater"
+    ],
+    "type": "Pregled",
+    "scenario": "Nedostajući cilj se ne prikazuje kao neuspjeh. Promjena razdoblja osvježava sve brojke."
+  },
+  {
+    "id": "S123",
+    "name": "Potrošnja po ustanovi",
+    "route": "/operater/potrosnja",
+    "roles": [
+      "Operater"
+    ],
+    "type": "Tablica",
+    "scenario": "Sortiraj brojčano različite veličine iste jedinice. Filtrirani zbroj prati vidljive ustanove."
+  },
+  {
+    "id": "S124",
+    "name": "Ustanove",
+    "route": "/operater/ustanove",
+    "roles": [
+      "Operater"
+    ],
+    "type": "Popis",
+    "scenario": "Prelazak na drugu ustanovu uklanja otvoreni detalj prve i ne prenosi njezine radnje."
+  },
+  {
+    "id": "S125",
+    "name": "Stanje sustava",
+    "route": "/operater/stanje-sustava",
+    "roles": [
+      "Administrator ustanove",
+      "Operater",
+      "Mrežni inženjer"
+    ],
+    "type": "Pregled",
+    "scenario": "Prekini ogledno osvježavanje. Zastarjeli rezultat se ne prikazuje kao potvrđeno uredno stanje."
+  },
+  {
+    "id": "S126",
+    "name": "Topologija sustava",
+    "route": "/operater/topologija",
+    "roles": [
+      "Administrator ustanove",
+      "Operater",
+      "Mrežni inženjer"
+    ],
+    "type": "Pregled",
+    "scenario": "Pronađi isti povezani čvor tipkovnicom i dodirom bez obveznog povlačenja ili zumiranja."
+  },
+  {
+    "id": "S127",
+    "name": "Infrastruktura",
+    "route": "/operater/infrastruktura",
+    "roles": [
+      "Administrator ustanove",
+      "Operater",
+      "Mrežni inženjer"
+    ],
+    "type": "Tablica",
+    "scenario": "U prikazu samo za čitanje ne pojavljuju se upravljačke kontrole ni osjetljivi podaci u detalju."
+  },
+  {
+    "id": "S128",
+    "name": "Događaji sustava",
+    "route": "/operater/dogadaji",
+    "roles": [
+      "Operater"
+    ],
+    "type": "Dnevnik",
+    "scenario": "Pri dolasku više događaja stari red ostaje vidljiv. Povratak na najnovije radi na dodir."
+  },
+  {
+    "id": "S129",
+    "name": "Dnevnik radnji operatera",
+    "route": "/operater/dnevnik-operatera",
+    "roles": [
+      "Operater"
+    ],
+    "type": "Dnevnik",
+    "scenario": "Razlikuj neuspjeli i uspješni pokušaj u istoj minuti. Detalji ne prikazuju tajne."
+  },
+  {
+    "id": "S130",
+    "name": "Alarmi i incidenti",
+    "route": "/operater/alarmi",
+    "roles": [
+      "Operater"
+    ],
+    "type": "Popis",
+    "scenario": "Potvrđeni alarm ostaje otvoren do stvarne promjene stanja. Kasni odgovor ne vraća stari status."
+  },
+  {
+    "id": "S131",
+    "name": "Sigurnosni ključ",
+    "route": "/operater/sigurnosni-kljuc",
+    "roles": [
+      "Administrator ustanove",
+      "Operater",
+      "Mrežni inženjer",
+      "Administrator aplikacije"
+    ],
+    "type": "Potvrda",
+    "scenario": "Otkaži ogledni sistemski dijalog. Prikaz ne potvrđuje registraciju i fokus se vraća na početnu radnju."
+  },
+  {
+    "id": "S132",
+    "name": "Aktivne sesije",
+    "route": "/operater/aktivne-sesije",
+    "roles": [
+      "Administrator ustanove",
+      "Operater"
+    ],
+    "type": "Popis",
+    "scenario": "Odaberi drugu oglednu sesiju pa odustani. Aktualna je i dalje označena, a neuspjeh ne uklanja red."
+  },
+  {
+    "id": "S133",
+    "name": "Alati za dijagnostiku i popravak",
+    "route": "/operater/alati",
+    "roles": [
+      "Administrator ustanove",
+      "Mrežni inženjer"
+    ],
+    "type": "Potvrda",
+    "scenario": "U simulaciji neuspjela dijagnostika ne pokreće popravak. Bez ovlasti nema izvršne radnje."
+  },
+  {
+    "id": "S134",
+    "name": "Postavke",
+    "route": "/operater/postavke",
+    "roles": [
+      "Administrator ustanove",
+      "Mrežni inženjer",
+      "Administrator aplikacije"
+    ],
+    "type": "Postavke",
+    "scenario": "Odustajanje u jednoj skupini ne poništava spremljenu vrijednost druge skupine."
+  },
+  {
+    "id": "S135",
+    "name": "Upute",
+    "route": "/operater/upute",
+    "roles": [
+      "Administrator ustanove",
+      "Mrežni inženjer"
+    ],
+    "type": "Dokument",
+    "scenario": "Otvori dugačak postupak iz rezultata i vrati se. Primjer naredbe ne pokreće radnju."
+  },
+  {
+    "id": "S136",
+    "name": "Prekidač aplikacije",
+    "route": "/operater/prekidac-aplikacije",
+    "roles": [
+      "Operater"
+    ],
+    "type": "Potvrda",
+    "scenario": "Na simuliranom prekidu veze nema lažne potvrde ni automatskog ponavljanja promjene sustava."
+  },
+  {
+    "id": "S137",
+    "name": "Lektin popravak u editoru",
+    "route": "/operater/lektin-popravak",
+    "roles": [
+      "Administrator aplikacije"
+    ],
+    "type": "Postavke",
+    "scenario": "Promijeni probnu vrijednost pa odustani. Otvoreni rad i dostupnost u drugim kontekstima ostaju isti."
+  },
+  {
+    "id": "S138",
+    "name": "Pravni dodaci",
+    "route": "/operater/pravni-dodaci",
+    "roles": [
+      "Operater",
+      "Administrator aplikacije"
+    ],
+    "type": "Popis",
+    "scenario": "Nakon filtriranja ostaje ispravna ustanova uz svaku verziju i njezin datum."
+  },
+  {
+    "id": "S139",
+    "name": "Dopuštenje „infrastruktura”",
+    "route": "/operater/dopustenje-infrastruktura",
+    "roles": [
+      "Operater"
+    ],
+    "type": "Potvrda",
+    "scenario": "Simuliraj istek dopuštenja pri otvorenom detalju. Radnje se povlače bez zadržavanja osjetljivih podataka."
+  },
+  {
+    "id": "S140",
+    "name": "Ductura, početna",
+    "route": "/naslovnica",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Navigacija",
+    "scenario": "S uskog zaslona pronađi prijavu i ogledni rad. Povratak iz primjera ne traži prijavu."
+  },
+  {
+    "id": "S141",
+    "name": "Stanje sustava",
+    "route": "/stanje",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Pregled",
+    "scenario": "Nedostupan izvor daje nepoznato stanje. Nema internih naziva ni poveznica za operatera."
+  },
+  {
+    "id": "S142",
+    "name": "Prijava",
+    "route": "/prijava",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Obrazac",
+    "scenario": "Otkaži oglednu prijavu i vrati se. Fokus je na odabranoj metodi i nema ponovnog automatskog otvaranja."
+  },
+  {
+    "id": "S143",
+    "name": "Nema ovlasti",
+    "route": "/nema-ovlasti",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Navigacija",
+    "scenario": "Izravni ulaz bez povijesti vodi do sigurnog odredišta i ne vraća korisnika u petlju."
+  },
+  {
+    "id": "S144",
+    "name": "Izjava o pristupačnosti",
+    "route": "/pristupacnost",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Dokument",
+    "scenario": "Prođi naslovima čitačem zaslona i dođi do kontakta samo tipkovnicom."
+  },
+  {
+    "id": "S145",
+    "name": "O aplikaciji",
+    "route": "/o-aplikaciji",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Dokument",
+    "scenario": "Prati poveznicu iz opisa pa se vrati bez otvaranja prijavljenog dijela."
+  },
+  {
+    "id": "S146",
+    "name": "Ductura za računalo",
+    "route": "/preuzimanja",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Detalj",
+    "scenario": "Kod nepoznatog sustava može se ručno izabrati platforma bez automatskog preuzimanja."
+  },
+  {
+    "id": "S147",
+    "name": "Pomoć",
+    "route": "/pomoc",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Popis",
+    "scenario": "Upit bez pogodaka može se očistiti jednom radnjom. Dugi odgovor ne pomiče fokus izvan odjeljka."
+  },
+  {
+    "id": "S148",
+    "name": "Kontakt",
+    "route": "/kontakt",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Obrazac",
+    "scenario": "Na mobitelu otvori odgovarajući kanal pa se vrati. Otvaranje klijenta ne tvrdi da je poruka poslana."
+  },
+  {
+    "id": "S149",
+    "name": "Uvjeti korištenja",
+    "route": "/uvjeti-koristenja",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Dokument",
+    "scenario": "Izravna poveznica na odjeljak ostavlja naslov vidljiv ispod zaglavlja i pri uvećanju."
+  },
+  {
+    "id": "S150",
+    "name": "Privatnost",
+    "route": "/privatnost",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Dokument",
+    "scenario": "Pronađi dio o izvozu podataka bez prijave. Javni tekst ne prikazuje osobne podatke računa."
+  },
+  {
+    "id": "S151",
+    "name": "Impresum",
+    "route": "/impresum",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Dokument",
+    "scenario": "Pri 320 px i povećanom tekstu svaki podatak i dalje ima vidljivu pripadajuću oznaku."
+  },
+  {
+    "id": "S152",
+    "name": "Sigurnosni kontakt",
+    "route": "/sigurnosni-kontakt",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Detalj",
+    "scenario": "Na dodir i tipkovnicom provjeri odredište bez slanja poruke ili otkrivanja osjetljivih podataka."
+  },
+  {
+    "id": "S153",
+    "name": "Izvoz mojih podataka",
+    "route": "/izvoz-podataka/[token]",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Izvoz",
+    "scenario": "Koristi lažni istekli primjer. Nema aktivnog preuzimanja, osobnih podataka ni vrijednosti tokena u izvještaju."
+  },
+  {
+    "id": "S154",
+    "name": "Provjera potvrde",
+    "route": "/provjera",
+    "roles": [
+      "Javnost"
+    ],
+    "type": "Obrazac",
+    "scenario": "Simuliraj valjan primjer, nepoznatu oznaku i pogrešku mreže. Prethodni rezultat nestaje nakon izmjene unosa."
+  },
+  {
+    "id": "S155",
+    "name": "Ogledni diplomski rad",
+    "route": "/ogledni-rad",
+    "roles": [
+      "Student",
+      "Nastavnik"
+    ],
+    "type": "Editor",
+    "scenario": "Usporedi isti odlomak na tri širine. Čitanje javnog uzorka ne pokreće spremanje privatnog rada."
+  },
+  {
+    "id": "S156",
+    "name": "Dodatak za Word",
+    "route": "/dodatak-word",
+    "roles": [
+      "Student"
+    ],
+    "type": "Dokument",
+    "scenario": "Na mobitelu pronađi upute za računalo bez pokušaja instalacije. Povratak iz pomoći čuva trenutačni korak."
+  }
+]

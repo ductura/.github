@@ -1,5 +1,7 @@
 # Pravila dizajna Ducture
 
+Primijeni [G86](PLAN.md#g86-jedna-sesija-objavljuje-provjerene-izmjene) i [G87–G106](ekrani/README.md). Prije rada provjeri nositelja grane i registar, a prije predaje pokreni `npm run ductura:verify -- <ID>` te zabilježi provjere koje nedostaju. Obuhvati i tablet od 820 px uz 390 i 1440 px, obje teme i relevantne prijelome. Privatne snimke zadrži u zaštićenom prostoru.
+
 Vrijede za sve sesije koje rade na sučelju: radni stol komponente (HTML), Figmu i VIZ PR-ove u packages/ui. Odobrio vlasnik 30. 11. 2026. Uređuje Design Studio kroz PR u ovom repozitoriju; lokalni priručnik Design Studija samo je kopija.
 
 Za popise, tražilice, izbornike, dijaloge i povratak vrijedi §7. Za ostalo vrijede §6 i §5 prije starijih primjera. U ostalim sukobima, prednost ima mirnoća svakodnevnog sučelja (§2/10). Što Figma ne može prikazati (pokret, tablične znamenke, prijelazi), određuje radni stol i opis komponente; u Figmi stoji bilješka.

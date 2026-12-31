@@ -1,0 +1,308 @@
+{
+  "id": "S001",
+  "route": "/student/moji-zadaci",
+  "role": "Student",
+  "source": "https://github.com/ductura/Institution_front_web_chrome/pull/3873",
+  "revision": "40d34000755c07ac7d0d12990ced91102d473d9f",
+  "prototype": "14e9b2eb1b72e0a7a73a3d5c9419847839542bdf",
+  "server": "21752723c45ab754974af313e895d0e9ff309d12",
+  "scope": "Pilot 1.22, uzor v153 i WEB #3873. Dva ogledna zadatka, Popis i Mreža. Deset širina WEB-a, simulacija u Chromiumu. Bez fizičkog uređaja i produkcijske objave. Nema potvrde svih budućih kriterija G87–G106.",
+  "review": "Izmjerene su sve razlike cijelog kadra. Navigacija i bočna traka su izvan opsega. Podaci rada, boja kolegija i dostupnost recenzija ovise o računu. Zasebna provjera obje teme kroz sve širine ostaje otvorena.",
+  "archiveSHA256": "43fcaea3c7c621da0aa54b1099d7c045d607c2c1567609395c07ca61dd073d24",
+  "prototypeSweep": {
+    "list": {
+      "start": 320,
+      "end": 1920,
+      "step": 1,
+      "count": 1601,
+      "maxOverflow": 0,
+      "heights": {
+        "320": [
+          58.828125,
+          64.71875
+        ],
+        "390": [
+          52,
+          52
+        ],
+        "820": [
+          52,
+          52
+        ],
+        "1440": [
+          63.265625,
+          63.265625
+        ]
+      }
+    },
+    "grid": {
+      "start": 320,
+      "end": 1920,
+      "step": 1,
+      "count": 1601,
+      "maxOverflow": 0,
+      "heights": {
+        "320": [
+          159.546875,
+          159.546875
+        ],
+        "390": [
+          159.546875,
+          159.546875
+        ],
+        "820": [
+          155.515625,
+          155.515625
+        ],
+        "1440": [
+          175.703125,
+          175.703125
+        ]
+      }
+    }
+  },
+  "pairs": [
+    {
+      "file": "mreza-1024.png",
+      "width": 1024,
+      "height": 768,
+      "different": 104296,
+      "hashes": [
+        "2507ed5beb8be0c5eff20b8a5458e08641daaafdb587e2bbba85f5b9f445291b",
+        "3b8fc622f4f0c0f4d8772b912aa7fb2a09fce595dfa894075a842354fa0b49a6"
+      ]
+    },
+    {
+      "file": "mreza-1180.png",
+      "width": 1180,
+      "height": 768,
+      "different": 166659,
+      "hashes": [
+        "81cd4901da7a9c9ce6d2667e7061b3c9c616f260cda038e10c1a797a1ef4c8a4",
+        "849cd560a7a572fb01449d931babe3b217ded41c8b5db45806136fdaaf5b24cc"
+      ]
+    },
+    {
+      "file": "mreza-1366.png",
+      "width": 1366,
+      "height": 768,
+      "different": 124649,
+      "hashes": [
+        "49eea282acc9291bb42b79c72f1bee89380bcdb8eb7792ac6d76d1140505e87f",
+        "fa1f5cb28c48230fb7f982fe05f0700e62a8fc29768bf06855c0b3e1ce19db5e"
+      ]
+    },
+    {
+      "file": "mreza-1440.png",
+      "width": 1440,
+      "height": 900,
+      "different": 154260,
+      "hashes": [
+        "8db89de06f8061dc83c9f675545e18b0ec2ab2df2b20d8da677bc1e8273f6e6f",
+        "476efb7a8edd0820d4817f6fc06370b2c58e364db7123af77aead55b83905d48"
+      ]
+    },
+    {
+      "file": "mreza-320.png",
+      "width": 320,
+      "height": 900,
+      "different": 112307,
+      "hashes": [
+        "e89f052af3f7f5d04e381f212f54892572e75a9d821b0ff0ad2ccfa2c3f9811b",
+        "8c225fa35f4511da643a00aa0fe491aa7791505ddf622049aed2aef6b45d70f7"
+      ]
+    },
+    {
+      "file": "mreza-390.png",
+      "width": 390,
+      "height": 844,
+      "different": 228046,
+      "hashes": [
+        "408bc6f9f5b00f6875fd8fcb29863ac9c3e85063c5f5d8bcf117f8283c7d8ca6",
+        "7472ee0740855758696abea79ac53ba6fb2ee441e2bdd9de0cd16110bc8e6209"
+      ]
+    },
+    {
+      "file": "mreza-600.png",
+      "width": 600,
+      "height": 900,
+      "different": 366382,
+      "hashes": [
+        "7469a48d7368386ef187620878b962934778870f1ab7cd69b822a51aec625eb3",
+        "adfe459dc5178de3a6b571db548a7e05b4052893a2bf6a67f6184818b5aa7142"
+      ]
+    },
+    {
+      "file": "mreza-768.png",
+      "width": 768,
+      "height": 900,
+      "different": 199001,
+      "hashes": [
+        "d45ec1af780de7f05166e410111022c7949aa9af185a32d9cec6abba52a85248",
+        "754e4d846bb8470e82c146a55e5e486ae5038d24b9b93685c12284b6b42041cc"
+      ]
+    },
+    {
+      "file": "mreza-820.png",
+      "width": 820,
+      "height": 1050,
+      "different": 212411,
+      "hashes": [
+        "2824180c78cfaeddef729829a369fa99156ce1ddd306b03dbc96f8b6c7e8ae12",
+        "a606ee57d55116527888ab24d7bb0bc1a09f3b81c0f2f2070176dc9ff954bfa1"
+      ]
+    },
+    {
+      "file": "mreza-900.png",
+      "width": 900,
+      "height": 768,
+      "different": 102629,
+      "hashes": [
+        "3ab8a34367e16ac9b4e31d788aa3bf02c8cf658bf4a180861ed0eeca7a04e161",
+        "22a475a40c8170d022978dcf59500054db4102ab43915dd558b505578af206ff"
+      ]
+    },
+    {
+      "file": "popis-1024.png",
+      "width": 1024,
+      "height": 768,
+      "different": 96413,
+      "hashes": [
+        "4b3bc15dbc97eb3229cc8c0ecd3db27d62d14ed6f82f31ea7840f2955a4cb652",
+        "63274e8c2c73df61671082de1963f804f089781bd93f7fd54b9a3e407f1fe5ac"
+      ]
+    },
+    {
+      "file": "popis-1180.png",
+      "width": 1180,
+      "height": 768,
+      "different": 158683,
+      "hashes": [
+        "a68d41e70896ac4030ec99e63396d3e7bf7b7f3d8405a0706daa5635d082b449",
+        "87e9c0b4e01b304c2dd08bb4e8ef03a0742bfdd6a4dfac1bec9156e24f74299a"
+      ]
+    },
+    {
+      "file": "popis-1366.png",
+      "width": 1366,
+      "height": 768,
+      "different": 183650,
+      "hashes": [
+        "caa830276465878815eb9a2c65ef428d35e6afa2872c768ef17f867d02f12c41",
+        "8391fb29247be0359a80383a9e6cbe444de9a1974bff8dc58ec8828bd7a85586"
+      ]
+    },
+    {
+      "file": "popis-1440.png",
+      "width": 1440,
+      "height": 900,
+      "different": 227207,
+      "hashes": [
+        "c03f903a4e537a026f561e106bf3387bd1f563dd8ad676524c8b0cc6c10eff93",
+        "5e2b5e32c46efd78d344d55153020f24f18d79bad0f96abc3af22440e532ed51"
+      ]
+    },
+    {
+      "file": "popis-320.png",
+      "width": 320,
+      "height": 900,
+      "different": 62317,
+      "hashes": [
+        "e4adbe9928a288ea509cfc830e80ed64dd6faa90d6a63ff9cf326f1d852aace4",
+        "38ab566637ec1b4a1f643f37e8d7ad74f3b6cd1356e7f38f03e8735e7b6bb405"
+      ]
+    },
+    {
+      "file": "popis-390.png",
+      "width": 390,
+      "height": 844,
+      "different": 72816,
+      "hashes": [
+        "d668f344bd609d9104d6050ae1213aa64e38e1cd1454d51ee46359c0bca41779",
+        "dfb716c06c29b18bacc5ce24e77e4fd2bdbf08ac86a0b3a87b0c48d998f71bce"
+      ]
+    },
+    {
+      "file": "popis-600.png",
+      "width": 600,
+      "height": 900,
+      "different": 99988,
+      "hashes": [
+        "54fa6f7caae06f54f5503dd1b43cc2b74e440a75d7dd1a010bd1b048aeaf659c",
+        "e87cd96dd097763215af209abc709f810aa3b585d0bd2b38228ff384029807a2"
+      ]
+    },
+    {
+      "file": "popis-768.png",
+      "width": 768,
+      "height": 900,
+      "different": 123351,
+      "hashes": [
+        "60d403de99611747811ff6dd3a9ebf62d01343d78f7322f90ca2c07f69fc0f2e",
+        "7a41d4454d589147ba18003f44072223db807822509c8580dcd89ac252dd6a9c"
+      ]
+    },
+    {
+      "file": "popis-820.png",
+      "width": 820,
+      "height": 1050,
+      "different": 131753,
+      "hashes": [
+        "61e4030b6f22b331f002cbb08bd8921ec4c3a5c4067aac2451b970d12bf65c4f",
+        "d02fdd4c41ce42f12c4577be70e66c2a1264c7036114507dd1880f2c3df6cfae"
+      ]
+    },
+    {
+      "file": "popis-900.png",
+      "width": 900,
+      "height": 768,
+      "different": 91841,
+      "hashes": [
+        "7bf62030b37dc757ed682729e302fc800600d90c936a79eb9f780b6801bf87b4",
+        "e5ff8663088f91d803d8f4636be63201001b09282bcf841cf02e24ee5b7c6ff1"
+      ]
+    }
+  ],
+  "checks": [
+    "https://github.com/ductura/Institution_front_web_chrome/actions/runs/52861291593/artifacts/18287492140",
+    "https://github.com/ductura/Institution_front_web_chrome/blob/40d34000755c07ac7d0d12990ced91102d473d9f/e2e/sistem/zz-moji-zadaci.sistem.ts#L111",
+    "https://github.com/ductura/Institution_front_web_chrome/blob/40d34000755c07ac7d0d12990ced91102d473d9f/e2e/sistem/zz-moji-zadaci.sistem.ts#L228",
+    "https://github.com/ductura/Institution_front_web_chrome/blob/40d34000755c07ac7d0d12990ced91102d473d9f/e2e/sistem/zz-moji-zadaci.sistem.ts#L249",
+    "https://github.com/ductura/Institution_front_web_chrome/blob/40d34000755c07ac7d0d12990ced91102d473d9f/e2e/sistem/zz-moji-zadaci.sistem.ts#L324",
+    "https://github.com/ductura/Institution_front_web_chrome/blob/40d34000755c07ac7d0d12990ced91102d473d9f/e2e/sistem/zz-moji-zadaci.sistem.ts#L273",
+    "https://github.com/ductura/Institution_front_web_chrome/actions/runs/52861291593"
+  ],
+  "status": {
+    "design": {
+      "state": "prošlo",
+      "reason": "Odobreni uzor v153 i pregled razlika za 1.22",
+      "proof": "https://github.com/ductura/Institution_front_web_chrome/pull/3873"
+    },
+    "web": {
+      "state": "prošlo",
+      "reason": "20 uspoređenih snimki i testovi preglednika u opsegu PR-a",
+      "proof": "https://github.com/ductura/Institution_front_web_chrome/actions/runs/52861291593/artifacts/18287492140"
+    },
+    "server": {
+      "state": "prošlo",
+      "reason": "Student, nastavnik, dva konteksta, sukob i oporavak",
+      "proof": "https://github.com/ductura/Institution_front_web_chrome/actions/runs/52861291593"
+    },
+    "database": {
+      "state": "prošlo",
+      "reason": "Izolirani PostgreSQL u sistemskim provjerama",
+      "proof": "https://github.com/ductura/Institution_front_web_chrome/actions/runs/52861291593"
+    },
+    "qa": {
+      "state": "prošlo",
+      "reason": "Sedam provjera G84 za pilot, 39 sistemskih testova u prethodnom CI-ju",
+      "proof": "https://github.com/ductura/Institution_front_web_chrome/actions/runs/52861291593"
+    },
+    "main": {
+      "state": "prošlo",
+      "reason": "Spojeno u main. Revizija potvrđena na WEB-u.",
+      "proof": "https://github.com/ductura/Institution_front_web_chrome/commit/7828a24d3dff1f7cd2b6b650db08044a556a096b",
+      "commit": "7828a24d3dff1f7cd2b6b650db08044a556a096b"
+    }
+  }
+}
