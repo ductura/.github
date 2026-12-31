@@ -7,7 +7,7 @@ const url='https://example.invalid/test';
 const revision='a'.repeat(40);
 const pilot=JSON.parse(readFileSync(new URL('../docs/plan/ekrani/pilot-1.22.json',import.meta.url)));
 const row=register(catalog,[pilot]).find(x=>x.id==='S001' && x.role==='Student');
-const report=()=>({
+const report=()=>{const r=({
   id:row.id,role:row.role,route:row.route,revision,fixture:'dva rada',
   views:[320,390,820,1024,1440,1920].flatMap(width=>['dark','light'].map(theme=>({
     width,theme,pair:url,approved:true,review:'Uspoređeno',fixture:'dva rada',referenceFixture:'dva rada',
@@ -16,11 +16,20 @@ const report=()=>({
   components:[{path:'ui/list',owner:'ui',reused:true,consumers:['S001']}],
   regressions:{S001:url},controls:['open'],actions:[{id:'open',expected:'opened',actual:'opened',proof:url,storage:'temporary',afterLogout:'clear',otherSession:'local'}],
   states:Object.fromEntries('initial loading empty error long open return offline'.split(' ').map(k=>[k,url])),
-  returns:[{before:{focus:1,scroll:0,filter:'',query:'',selection:1},after:{focus:1,scroll:0,filter:'',query:'',selection:1}}],
+  returns:[{id:"open",before:{focus:1,scroll:0,filter:'',query:'',selection:1},after:{focus:1,scroll:0,filter:'',query:'',selection:1}}],
   bugs:[],timings:[{name:'open',samples:20,budget:200,p95:110}],
   local:Object.fromEntries('types lint tokens accessibility related integration'.split(' ').map(k=>[k,url])),
   completeCI:true,jobs:[{name:'qa',result:'success'}],method:'test',costNote:'local',
   decisions:[],main:revision,deployed:revision,postMerge:url,liveCheck:url
+});
+r.inventory=url;
+Object.assign(r.actions[0],{opens:true,parent:null,captures:r.views.map(({width,theme})=>({width,theme,pair:url,back:url,approved:true,review:'Uspoređeno'}))});
+return r;
+};
+test('G107 odbija cikluse, izgubljen povratak i nepotpunu seriju',()=>{
+  for(const change of [x=>x.actions[0].parent='open',x=>delete x.returns[0].id,x=>x.actions[0].captures.pop(),x=>x.actions[0].captures[0].approved=false,x=>delete x.actions[0].opens]){
+    const x=report();change(x);assert(audit(x,row,revision).some(e=>e.startsWith('G107 ')));
+  }
 });
 
 test('S001 prvo provjerava 20 izvornih parova s obje strane',()=>{
@@ -41,7 +50,7 @@ test('S001 prvo provjerava 20 izvornih parova s obje strane',()=>{
   assert.equal(r.pairs.length,20);
   assert.equal(r.checks.length,7);
 });
-test('G87–G106 prihvaćaju cjelovit ogledni izvještaj',()=>assert.deepEqual(audit(report(),row,revision),[]));
+test('G87–G107 prihvaćaju cjelovit ogledni izvještaj',()=>assert.deepEqual(audit(report(),row,revision),[]));
 const broken=[
   x=>x.views[0].approved=false,x=>x.views[0].metrics[0].actual=58,x=>x.views.pop(),
   x=>x.components[0].reused=false,x=>x.views[1].shift=3,x=>x.views[0].drift=2,
@@ -49,7 +58,7 @@ const broken=[
   x=>x.actions[0].storage='?',x=>x.bugs.push({id:'B'}),x=>x.timings[0].p95=300,
   x=>delete x.local.tokens,x=>x.views[1].fixture='other',x=>delete x.regressions.S001,
   x=>x.jobs.push({name:'ui',result:'failure'}),x=>x.method='',x=>x.decisions.push({rule:'G87'}),
-  x=>x.deployed='b'.repeat(40),x=>x.revision='c'.repeat(40)
+  x=>x.deployed='b'.repeat(40),x=>x.revision='c'.repeat(40),x=>delete x.inventory
 ];
 for(const [i,id] of rules.entries())test(id+' otkriva odstupanje',()=>{
   const x=report(); broken[i](x); assert(audit(x,row,revision).some(e=>e.startsWith(id+' ')));

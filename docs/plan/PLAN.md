@@ -1231,6 +1231,8 @@ Za sve repozitorije, uloge i faze Ducture vrijedi isto pravilo. Na početku u za
 
 Za sve postojeće i buduće ekrane vrijede [pravila G87–G106](ekrani/README.md) i [registar po ulozi](ekrani/REGISTAR.md). Dopunjuju G81–G86. U istom nalogu primijeni provjere prije objave i potvrdi stanje nakon spajanja. Dodaj rutu i sve kontekste u registar pri uvođenju ekrana. Dokazi vrijede za navedenu reviziju i opseg. Provjera registra ne dokazuje prihvat aplikacije.
 
+Za svih 156 ekrana i sve uloge obvezno je i [G107 – podekrani i povratak](ekrani/README.md#g107-podekrani-i-povratak). Obuhvati cijelu bočnu navigaciju, Obavijesti i Izgled, uključujući ugniježđene dijaloge.
+
 Za primjenu na Mojim zadacima slijedi [šest koraka standarda 2.1](ekrani/README.md#pilot-s001). Zajedničke mjere i kontrole iz paketa UI koristi i pri sljedećoj izmjeni usporedivog ekrana. Status dokaza uvijek se vodi zasebno po ulozi.
 
 ## 12.2. Studentska početna stranica
