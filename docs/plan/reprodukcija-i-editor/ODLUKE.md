@@ -35,4 +35,4 @@ Stanje 31. 12. 2026., 64 nepotpune kartice nakon provjere na webu 94ad8a19. Ove 
 | ED-POB-36, ED-POB-36-SRV | ADR K8 i granica zapisa od 2 MiB | Prvo ADR | vlasnik |
 | ED-POB-164, 166, 167, 172–176, 180 | Čeka Lektu (L5–L10) i njezino novo izdanje | Vratiti se nakon izdanja | Lekta |
 | V9 | Čeka pakete E1 i E8 | Ovisnost, ne odluka | – |
-| PL-3R01 | Kojim se redom spajaju dokazni PR-ovi? | Voditi kao posao orkestratora s zapisom odluke | orkestrator |
+| PL-3R01 | Kojim se redom spajaju dokazni PR-ovi? | Voditi kao posao orkestratora sa zapisom odluke | orkestrator |
