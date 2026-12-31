@@ -132,3 +132,5 @@ Doslovno preneseni retci s odlukama, pravilima i otvorenim pitanjima te retci s 
 
 - [Prijedlozi po ekranima: plan zadataka (19. 12. 2026.)](../EKRANI-ZADACI.md)
 - [Praznine plana, 25. 11. 2026. (prijedlog)](../PRAZNINE-2511.md)
+
+Daljnje preneseni redci: [posluzitelj-infrastruktura-i-ci-odluke-2.md](posluzitelj-infrastruktura-i-ci-odluke-2.md).

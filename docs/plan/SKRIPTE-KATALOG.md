@@ -25,6 +25,10 @@ Prije ručnog čitanja ili čekanja potraži posao u tablici i pokreni skriptu. 
 | ručne lokalne probe vlaka (spoji odobrene, pokreni brze provjere, složi opis) | `node scripts/vlak-lokalno.mjs --pr <n,m> --mapa <klon>` | `#2: sukob u shared.txt` … `OPIS <putanja>` (iz testa; na stvarnim PR-ovima još nije pokretano) | samo lokalnu granu u klonu, ne šalje |
 | ručne objave stanja plana | `node scripts/stanje-plana.mjs --objavi` | nije pokretano | **da, objavljuje** |
 | ručne provjere jesu li „spremne” kartice već u mainu | `node scripts/razrada-spremne.mjs --repo <WEB>,<SRV>` | `TEH-43\tcommit 1\ttest 1\tkod 2` (kandidati, ne dokaz) | ne (bez `--bez-dohvata` radi `git fetch`) |
+| čitanja CI loga | `node scripts/ci-uzrok.mjs --pr <n> [--repo <o/r>]` (ili `--run`, `--job`) | uzrok pada u nekoliko redaka (115.755 → 226 bajtova) | ne |
+| čitanja cijelog diffa radi pregleda opsega | `node scripts/pr-sazetak.mjs <n> [--repo <o/r>] [--kartica "src/a/**"] [--diff <datoteka>]` | datoteke po području i popis kritičnih (17.023 → 3.932 bajta) | ne |
+| otvaranja snimki jedne po jedne | `node scripts/snimke.mjs /ruta --baza <adresa> [--sirine 390,820,1440]` | jedna složena slika obiju tema | sliku |
+| čitanja transkripata radi potrošnje | `node scripts/tokeni-izvjestaj.mjs [--dana 7] [--top 10]` | potrošnja po modelu, zadatku i sesiji | ne |
 
 ## Ne radi u oblaku ili nije potvrđeno
 
@@ -38,17 +42,6 @@ Nemojte na ove naredbe računati bez nove provjere.
 - Naredbe iz WEB-a koje navodi [zajednički nalog #383](https://github.com/ductura/.github/issues/383) (`e2e-povezano.mjs --popis`, `pnpm ci:quick`, `pnpm ci:local --changed`, `pnpm run mrtvi-kod`, `pnpm run tekst:lint`, `pnpm uzor:usporedi`) ovdje nisu pokretane.
 
 Skripta ne zamjenjuje pregled kritičnog diffa: on se čita cijeli. `--spoji`, `straza` i `vlak` pokreće samo orkestrator.
-
-## U izradi (PR-ovi)
-
-Nakon spajanja redak ide u gornju tablicu. Ušteda: ono što bi model čitao prije → poslije.
-
-| PR | Naredba | Umjesto | Ušteda |
-| --- | --- | --- | --- |
-| #387 | `node scripts/ci-uzrok.mjs --pr <n> [--repo <o/r>]` (ili `--run`, `--job`) | čitanja CI loga | 115.755 → 226 bajtova |
-| #388 | `node scripts/pr-sazetak.mjs <n> [--repo <o/r>] [--kartica "src/a/**"] [--diff <datoteka>]` | čitanja cijelog diffa | 17.023 → 3.932 bajta |
-| #389 | `node scripts/snimke.mjs /ruta --baza <adresa> [--sirine 390,820,1440]` | otvaranja snimki jedne po jedne | oko 6000 → 1500 tokena (procjena) |
-| #390 | `node scripts/tokeni-izvjestaj.mjs [--dana 7] [--top 10]` | čitanja transkripata | 5,7 MB → 458 bajtova |
 
 ## Planirano, nije izgrađeno
 
