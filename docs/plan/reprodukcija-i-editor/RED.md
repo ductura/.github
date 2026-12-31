@@ -2,26 +2,33 @@
 
 Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se upisuju u `razrada/<paket>.jsonl`. Puna kartica je redak u `RED.jsonl`.
 
-- Kartica: 1138 (spremno 51, nepotpuno 1074, već u kodu 13).
+- Kartica: 1138 (spremno 92, nepotpuno 1033, već u kodu 13).
 - Otvorene: 26 u sklopu zadatka od 467, 1099 novih.
-- Model (otvorene): Haiku 1, Sonnet 1098, Opus 26. Svaki PR pregledava Opus.
+- Model (otvorene): Haiku 1, Sonnet 1083, Opus 41. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
 Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 
-1. TEH-49, ED-STUD-VODIC-FOKUS, FAK-14-SRV, TEH-151, GR-85, IDE-B1, IDE-B4, IDE-B9, ED-POB-12, EF-193, ED-POB-77.a, NAR-8, ED-POB-116
-2. ED-POB-10.a, IDE-B8, TEH-143, ED-STUD-MANJE-KONTROLA.a, ED-POB-78, R-190
-3. ED-POB-63-SRV, ED-POB-79, ED-POB-114.a
-4. GR-195, ED-POB-113-SRV
-5. ED-POB-118-SRV, R-193
-6. ED-POB-119-SRV
-7. ED-POB-120.a
-8. ED-POB-123-SRV
-9. OC-60
-10. EF-172
-11. R-134
-12. OC-317
+1. TEH-49, ED-STUD-VODIC-FOKUS, FAK-14-SRV, TEH-151, GR-85, IDE-B1, IDE-B4, IDE-B9, ED-POB-12, EF-193, ED-POB-77.a, NAR-8, ED-POB-116, R-65, R-15, TEH-135, R-71
+2. ED-POB-10.a, IDE-B8, TEH-143, ED-STUD-MANJE-KONTROLA.a, ED-POB-78, R-63, R-16, R-38, R-14, R-57, R-156
+3. ED-POB-63-SRV, ED-POB-79, ED-POB-114.a, R-7, OC-49, R-79, R-150, V19
+4. GR-195, ED-POB-113-SRV, R-145, R-22, OC-83
+5. ED-POB-118-SRV, TEH-51, R-189, R-59
+6. ED-POB-119-SRV, R-12, OC-248, R-94
+7. ED-POB-120.a, R-8, R-26
+8. ED-POB-123-SRV, R-9, TEH-245
+9. R-97, R-190
+10. OC-60
+11. R-10, OC-50
+12. R-30, R-121
+13. R-193
+14. EF-172
+15. R-135
+16. OC-191
+17. OC-192
+18. R-134
+19. OC-317
 
 ## Kartice
 
@@ -90,40 +97,56 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | ED-POB-123 | E3 | spremno | Sonnet | L | novi |
 | ED-POB-123-SRV | E3 | spremno | Sonnet | L | novi |
 | ED-FAK-09 | E3 | spremno | Sonnet | L | novi |
-| R-63 | R1 | nepotpuna | Sonnet | M | novi |
-| R-7 | R2 | nepotpuna | Sonnet | M | novi |
-| R-16 | R2 | nepotpuna | Sonnet | M | novi |
-| OC-49 | R2 | nepotpuna | Sonnet | M | 5-M35 |
-| R-79 | R3 | nepotpuna | Sonnet | M | novi |
-| R-145 | R3 | nepotpuna | Sonnet | M | novi |
-| R-74 | R3 | nepotpuna | Sonnet | M | novi |
-| R-150 | R3 | nepotpuna | Sonnet | S | novi |
-| R-97 | R3 | nepotpuna | Opus | L | novi |
-| TEH-51 | R3 | nepotpuna | Sonnet | M | novi |
-| R-12 | R4 | nepotpuna | Opus | L | novi |
-| R-65 | R4 | nepotpuna | Sonnet | M | novi |
-| R-111 | R4 | nepotpuna | Sonnet | L | novi |
+| R-63 | R1 | spremno | Sonnet | M | novi |
+| R-7 | R2 | spremno | Sonnet | M | novi |
+| R-16 | R2 | spremno | Sonnet | M | novi |
+| OC-49 | R2 | spremno | Sonnet | M | 5-M35 |
+| R-79 | R3 | spremno | Sonnet | M | novi |
+| R-145 | R3 | spremno | Sonnet | M | novi |
+| R-74 | R3 | spremno | Sonnet | M | novi |
+| R-150 | R3 | spremno | Sonnet | S | novi |
+| R-97 | R3 | spremno | Opus | L | novi |
+| TEH-51 | R3 | spremno | Sonnet | M | novi |
+| R-12 | R4 | spremno | Opus | L | novi |
+| R-65 | R4 | spremno | Sonnet | M | novi |
+| R-111 | R4 | spremno | Sonnet | L | novi |
 | OC-60 | R4 | spremno | Sonnet | L | novi |
-| R-8 | R5 | nepotpuna | Opus | L | novi |
-| R-9 | R5 | nepotpuna | Sonnet | M | novi |
+| R-8 | R5 | spremno | Opus | L | novi |
+| R-9 | R5 | spremno | Sonnet | M | novi |
 | R-190 | R5 | spremno | Sonnet | M | novi |
-| R-10 | R6 | nepotpuna | Sonnet | M | novi |
-| R-30 | R6 | nepotpuna | Opus | M | novi |
-| R-22 | R6 | nepotpuna | Opus | M | novi |
-| R-38 | R6 | nepotpuna | Opus | M | novi |
-| OC-50 | R6 | nepotpuna | Opus | L | novi |
+| R-10 | R6 | spremno | Sonnet | M | novi |
+| R-30 | R6 | spremno | Opus | M | novi |
+| R-22 | R6 | spremno | Opus | M | novi |
+| R-38 | R6 | spremno | Opus | M | novi |
+| OC-50 | R6 | spremno | Opus | L | novi |
 | R-193 | R6 | spremno | Opus | M | novi |
 | EF-172 | R6 | spremno | Opus | M | novi |
-| R-121 | R7 | nepotpuna | Opus | M | novi |
-| R-14 | R7 | nepotpuna | Sonnet | M | novi |
-| R-15 | R7 | nepotpuna | Sonnet | M | novi |
-| R-135 | R7 | nepotpuna | Opus | L | novi |
-| OC-191 | R7 | nepotpuna | Opus | M | novi |
-| OC-192 | R7 | nepotpuna | Opus | L | novi |
-| V19 | R7 | nepotpuna | Sonnet | M | novi |
+| R-121 | R7 | spremno | Opus | M | novi |
+| R-14 | R7 | spremno | Sonnet | M | novi |
+| R-15 | R7 | spremno | Sonnet | M | novi |
+| R-135 | R7 | spremno | Opus | L | novi |
+| OC-191 | R7 | spremno | Opus | M | novi |
+| OC-192 | R7 | spremno | Opus | L | novi |
+| V19 | R7 | spremno | Sonnet | M | novi |
 | R-134 | R7 | spremno | Opus | L | novi |
 | OC-317 | R7 | spremno | Opus | M | novi |
+| R-189 | R8 | spremno | Opus | M | novi |
+| R-57 | R8 | spremno | Opus | L | novi |
+| R-50 | R8 | nepotpuna | Opus | M | novi |
+| R-58 | R8 | nepotpuna | Opus | L | novi |
+| R-156 | R8 | spremno | Opus | M | novi |
+| TEH-135 | R8 | spremno | Sonnet | M | novi |
+| OC-83 | R8 | spremno | Opus | L | novi |
+| OC-248 | R8 | spremno | Opus | L | novi |
+| R-59 | R8 | spremno | Opus | L | novi |
+| R-94 | R8 | spremno | Opus | L | novi |
+| R-26 | R8 | spremno | Opus | L | novi |
+| R-71 | R8 | spremno | Opus | L | novi |
+| TEH-245 | R8 | spremno | Opus | L | novi |
+| OC-233 | R8 | spremno | Opus | L | novi |
+| OC-241 | R8 | spremno | Opus | M | novi |
+| OC-408 | R8 | spremno | Opus | M | novi |
 
 ## Još nerazrađeno (samo u RED.jsonl)
 
-E1 3, E2 1, E3 14, E4 44, E5 37, E6 22, E7 30, E8 39, E9 30, E10 37, E11 17, E12 35, R8 16, R9 18, R10 3, R11 11, E13 44, E14 47, E15 25, E16 49, N1 105, N2 79, N3 27, N4 123, T1 97, T2 35, G1 7, G2 36, G3 9, X 2
+E1 3, E2 1, E3 14, E4 44, E5 37, E6 22, E7 30, E8 39, E9 30, E10 37, E11 17, E12 35, R9 18, R10 3, R11 11, E13 44, E14 47, E15 25, E16 49, N1 105, N2 79, N3 27, N4 123, T1 97, T2 35, G1 7, G2 36, G3 9, X 2
