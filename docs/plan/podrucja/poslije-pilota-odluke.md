@@ -137,3 +137,5 @@ Doslovno preneseni retci s odlukama, pravilima i otvorenim pitanjima te retci s 
 - [Planski izvori i odluke](../MASTER-5-IZVORI.md)
 - [Nove funkcije, drugi krug: popis za odluku (ODLUČENO)](../NOVE-FUNKCIJE-2.md)
 - [Danielovi odgovori na PITANJA-ZA-DANIELA (19. 11. 2026.), doslovno, 43/43](../ODGOVORI-DANIEL-2026-11-19.md)
+
+Daljnje preneseni redci: [poslije-pilota-odluke-2.md](poslije-pilota-odluke-2.md).
