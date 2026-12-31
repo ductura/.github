@@ -9,7 +9,8 @@
 // Kratica je puni ID (POB-38 = ED-POB-38), vodeća nula se ne broji. Rasponi i popisi razvijaju se samo u
 // starom dokumentu. „X-SRV” je prenesen samo zapisom u registru s poslom na poslužitelju, inače je
 // „manjak na poslužitelju”. ID iz povijesti commitova (--web, --srv), osim uz „(dio)”, vodi se kao gotov.
-// Oznake faza, izvora, verzija i imena dokumenata nisu zadaci i broje se odvojeno.
+// Oznake faza, izvora, verzija, ekrana, imena dokumenata i Linear brojevi nisu zadaci i broje se odvojeno.
+// Odluke (D-n) nisu zadaci, ali neprenesena odluka se ispisuje i dokument nije pokriven.
 // Pokriven je samo dokument koji ima
 // barem jedan ID i kojemu je svaka prepoznata stavka nađena. Pravilo i rok prepoznaje po riječima i datumu.
 import { execFileSync } from 'node:child_process';
@@ -27,8 +28,13 @@ const IZVAN = ['UPUTE-SESIJAMA.md', 'OBLAK-NALOG.md'];
 const NIJE_ID = /^(UTF|SHA|MD|ISO|IEC|RFC|WCAG|AES|RSA|TLS|HTTP|ES|EN|HR|CVE|GPT|TS|H|NIS|CC|CC-BY|CC-BY-SA|MPL|A[345](?!\d))-?\d+$/;
 // Faze, imena dokumenata i oznake verzija izgledaju kao ID, ali nisu zadaci.
 const OZNAKA = /^(?:FAZ[AE]|(?:DUCTURA-)?MASTER-PLAN|WORKFLOW-SKRIPTE-MODELI|(?:STUDIO|WEB|SRV)-V)-?\d+$/;
-// U istraživanju editora A-1 … F-9 su oznake izvora; F-plan ih preslikava na kartice.
-const IZVOR = /^[A-F]-\d+$/;
+// U istraživanju editora A-1 … F-9 su oznake izvora koje F-plan preslikava na kartice; izvori
+// skupine D idu samo od D-1 do D-27, pa je D-28 i veće odluka vlasnika.
+const IZVOR = /^(?:[ABCEF]-\d+|D-(?:[1-9]|1\d|2[0-7]))$/;
+// Linear brojevi te oznake ekrana i tokova nisu zadaci.
+const NIJE_ZADATAK = /^(?:DAN-?\d+|S\d{3}|V0\d[a-z]?|X0\d)$/;
+// Odluka nije zadatak, ali se ne smije izgubiti: broji se zasebno.
+const ODLUKA = /^D-\d+$/;
 const KRATICE = { POB: 'ED-POB', NOV: 'ED-NOV' };
 
 const PREFIKS = '[A-ZČĆŠŽĐ]{1,8}(?:-[A-ZČĆŠŽĐ]{1,8}){0,3}';
@@ -182,7 +188,7 @@ export function pokrivenost(root, zadrzi = [], povijest = {}) {
     .filter((d) => !jeNovi(d.ime) && !IZVAN.includes(d.ime))
     .map(({ put, ime }) => {
       const tekst = sadrzaj(put);
-      const jeOznaka = (id) => OZNAKA.test(id) || (ime.startsWith('editor-istrazivanje/') && IZVOR.test(id));
+      const jeOznaka = (id) => OZNAKA.test(id) || NIJE_ZADATAK.test(id) || (ime.startsWith('editor-istrazivanje/') && IZVOR.test(id));
       const poKljucu = new Map();
       const oznake = [];
       for (const id of [...idevi(tekst)].sort((a, b) => a.localeCompare(b, 'hr', { numeric: true }))) {
@@ -194,7 +200,15 @@ export function pokrivenost(root, zadrzi = [], povijest = {}) {
       const gotovo = [];
       const manjakSrv = [];
       const nedostaje = [];
+      const odluke = [];
+      let brojOdluka = 0;
       for (const [k, id] of poKljucu) {
+        if (ODLUKA.test(id)) {
+          brojOdluka += 1;
+          if (mjestoIda.has(k)) nadjeno.push([id, mjestoIda.get(k)]);
+          else odluke.push(id);
+          continue;
+        }
         const jeSrv = k.endsWith('-SRV');
         const osnova = k.replace(/-SRV$/, '');
         // Goli ID kartice koja postoji samo kao „-SRV” (nema svoj redak tablice) znači taj posao.
@@ -217,8 +231,9 @@ export function pokrivenost(root, zadrzi = [], povijest = {}) {
         if (r) nadjeno.push([`redak ${s.redak}`, r.mjesto]);
         else rucno.push(s.redak);
       }
-      const pokriven = poKljucu.size > 0 && !nedostaje.length && !manjakSrv.length && !rucno.length;
-      return { ime, ideva: poKljucu.size, nedostaje, manjakSrv, gotovo, oznake, rucno, nadjeno, pokriven };
+      const pokriven = poKljucu.size > 0 && !nedostaje.length && !manjakSrv.length && !rucno.length
+        && !odluke.length;
+      return { ime, ideva: poKljucu.size - brojOdluka, nedostaje, odluke, manjakSrv, gotovo, oznake, rucno, nadjeno, pokriven };
     });
 }
 
@@ -227,15 +242,16 @@ const imaKarticu = (tekst, k) => tekst.split('\n')
   .some((redak) => [...idevi(/^\|\s*(\S+)/.exec(redak)?.[1] ?? '', { rasponi: false })].some((id) => kljuc(id) === k));
 
 export function ispis(rezultat, detalji = false) {
-  const retci = ['dokument | ID-eva | nedostaje | za ručnu provjeru | manjak na poslužitelju | gotovo | oznake'];
+  const retci = ['dokument | ID-eva | nedostaje | za ručnu provjeru | manjak na poslužitelju | gotovo | oznake | odluke bez prijenosa'];
   for (const d of rezultat) {
-    retci.push(`${d.ime} | ${d.ideva} | ${d.nedostaje.length} | ${d.rucno.length} | ${d.manjakSrv.length} | ${d.gotovo.length} | ${d.oznake.length}`);
+    retci.push(`${d.ime} | ${d.ideva} | ${d.nedostaje.length} | ${d.rucno.length} | ${d.manjakSrv.length} | ${d.gotovo.length} | ${d.oznake.length} | ${d.odluke.length}`);
     if (detalji && d.nedostaje.length) retci.push(`  nedostaje: ${d.nedostaje.join(', ')}`);
+    if (detalji && d.odluke.length) retci.push(`  odluke bez prijenosa: ${d.odluke.join(', ')}`);
     if (detalji && d.manjakSrv.length) retci.push(`  manjak na poslužitelju: ${d.manjakSrv.join(', ')}`);
     if (detalji && d.gotovo.length) retci.push(`  gotovo: ${d.gotovo.map(([s, sha]) => `${s} @ ${sha}`).join(', ')}`);
     if (detalji && d.oznake.length) retci.push(`  oznake: ${d.oznake.join(', ')}`);
     if (detalji && d.rucno.length) retci.push(`  retci: ${d.rucno.join(', ')}`);
-    if (detalji && !d.ideva) retci.push('  nepokriven: nema nijednog ID-a');
+    if (detalji && !d.ideva && !d.odluke.length) retci.push('  nepokriven: nema nijednog ID-a');
     if (detalji && d.nadjeno.length) retci.push(`  nađeno: ${d.nadjeno.map(([s, m]) => `${s} → ${m}`).join(', ')}`);
   }
   const pokriveni = rezultat.filter((d) => d.pokriven).length;

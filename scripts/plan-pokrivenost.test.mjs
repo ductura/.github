@@ -176,3 +176,22 @@ test('goli ID kartice koja postoji samo kao „-SRV” znači taj posao', (t) =>
   assert.deepEqual(usporedi(t, '| POB-5-SRV test |\n\nPaket: POB-5.', 'Ništa.\n', registar).nedostaje, []);
   assert.deepEqual(usporedi(t, '| POB-5 zaslon |\n| POB-5-SRV test |', 'Ništa.\n', registar).nedostaje, ['POB-5']);
 });
+
+test('odluka vlasnika nije oznaka izvora i bez prijenosa ruši pokrivenost', (t) => {
+  const dokument = { 'editor-istrazivanje/F.md': '| GR-1 | D-14, D-27, D-28 |\n\nBez CSL-a (D-255).' };
+  const d = pokrivenost(stablo(t, 'GR-1.\n', dokument)).find((x) => x.ime === 'editor-istrazivanje/F.md');
+  assert.deepEqual(d.oznake, ['D-14', 'D-27']);
+  assert.deepEqual(d.odluke, ['D-28', 'D-255']);
+  assert.deepEqual(d.nedostaje, []);
+  assert.equal(d.ideva, 1);
+  assert.equal(d.pokriven, false);
+  const preneseno = pokrivenost(stablo(t, 'GR-1, D-28, D-255.\n', dokument));
+  assert.equal(preneseno.find((x) => x.ime === 'editor-istrazivanje/F.md').pokriven, true);
+  assert.deepEqual(usporedi(t, 'GR-1, D-14.', 'GR-1.\n').odluke, ['D-14']);
+});
+
+test('Linear brojevi i oznake ekrana i tokova nisu zadaci', (t) => {
+  const rezultat = usporedi(t, 'DAN-856, S035, S156, V01a, V08, X02, S14, GR-1.', 'GR-1.\n');
+  assert.deepEqual(rezultat.oznake, ['DAN-856', 'S035', 'S156', 'V01a', 'V08', 'X02']);
+  assert.deepEqual(rezultat.nedostaje, ['S14']);
+});
