@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 637 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 634 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -248,7 +248,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-413: Isti kriterij i ishod imaju isti identifikator u svim sustavima
 - V15: Iz rada nastaju pristupačne inačice: EPUB, zvuk i sažetak lakim jezikom
 
-### E9 (29)
+### E9 (27)
 
 - ED-POB-38: Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti
 - ED-POB-39: Upućivanje na fusnotu i ploča svih bilješki s uređivanjem
@@ -257,7 +257,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-48: Poglavlja bez broja i sadržaj s brojevima stranica
 - ED-POB-48-SRV: Word sadržaj kao pravo polje i poglavlja bez broja
 - ED-POB-50: Puni nazivi kratica spremljeni u rad i upozorenja o njihovoj uporabi
-- ED-POB-126: Referenca klikom na cilj ili upisom @ i natpisa
 - ED-POB-127-SRV: Raspon, više ciljeva i oznaka mjesta kao polja u Wordu
 - ED-POB-128: Skok na cilj i povratak; vidi se gdje se tablica ili slika spominje
 - ED-POB-129: Popisi formula, koda, priloga, propisa i sudske prakse
@@ -277,10 +276,9 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-131-SRV: Oznake pojmova se spremaju i postaju kazalo u Wordu
 - ED-POB-132-SRV: Polja se spremaju i izvoze
 - TEH-50: Student upisuje odakle je element; bez upisa stoji podsjetnik, bez bodova
-- IDE-V8: Umanjena karta dugog rada sa strane
 - ED-POB-182-SRV: Indeks i eksponent u fusnoti na poslužitelju
 
-### E10 (29)
+### E10 (28)
 
 - R-123: Plan rada na početku, promjene s razlogom i usporedba plana s ostvarenim
 - ED-NOV-13: Dvojezični pojmovnik rada s provjerom dosljednosti
@@ -310,7 +308,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-332: Studentova bilješka o strategiji pisanja prije nacrta
 - V33: Knjižnica dobrih radova fakulteta po metodi
 - V49: Vođeni program diplomskog u 90 dana s fazama i skupinom
-- IDE-V4: Prsten cilja po poglavlju
 
 ### E11 (14)
 
