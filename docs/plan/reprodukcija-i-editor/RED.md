@@ -2,26 +2,26 @@
 
 Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se upisuju u `razrada/<paket>.jsonl`. Puna kartica je redak u `RED.jsonl`.
 
-- Kartica: 1181 (spremno 1071, nepotpuno 65, već u kodu 45).
-- Otvorene: 24 u sklopu zadatka od 467, 1112 novih.
-- Model (otvorene): Haiku 41, Sonnet 752, Opus 343. Svaki PR pregledava Opus.
+- Kartica: 1181 (spremno 1067, nepotpuno 64, već u kodu 50).
+- Otvorene: 23 u sklopu zadatka od 467, 1108 novih.
+- Model (otvorene): Haiku 41, Sonnet 747, Opus 343. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
 Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 
-1. TEH-49, ED-STUD-VODIC-FOKUS, FAK-14-SRV, TEH-151, GR-85, IDE-B1, IDE-B4, TEH-87, TEH-158, IDE-B9, ED-POB-12, EF-193, NAR-10, ED-POB-77.a, NAR-8, ED-POB-116, ED-POB-70, TEH-117, ED-POB-26-SRV, ED-POB-109, EF-155, TEH-18, TEH-249, OC-347, IDE-R1, ED-FAK-02, ED-NOV-10, TEH-254, ED-POB-91, ED-POB-44, ED-POB-46, TEH-8, ED-NOV-09, ED-POB-179, ED-POB-22-SRV, ED-POB-171, ED-POB-161, EF-253, ED-POB-75-SRV, TEH-94, ED-POB-126, ED-POB-128, ED-POB-13, TEH-50, ED-POB-59, IDE-S1, ED-POB-181, OC-302, TEH-106, IDE-N12, ED-POB-159, EF-223, R-15, R-117, ED-POB-07, TEH-46, EF-242, TEH-183, GR-79, GR-153, ED-POB-25, TEH-54, TEH-88, TEH-134, TEH-140, TEH-159, IDE-U8, GR-28, IDE-V5, IDE-T2, TEH-40, TEH-186, TEH-189, TEH-28, PL-E16
-2. ED-POB-10.a, TEH-157, IDE-B8, ED-POB-97, ED-POB-78, ED-POB-107-SRV, TEH-164, OC-345, ED-NOV-18, ED-POB-151, ED-POB-148, ED-POB-23, ED-POB-163, OC-62, TEH-161, OC-415, ED-NOV-13, EF-100, EF-191, IDE-V4, ED-POB-55, ED-POB-57, GR-144, GR-150, R-63, R-16, R-65, R-38, R-14, R-57, R-94, R-71, R-61, OC-90, OC-311, EF-286, TEH-131, GR-86, OC-225, FAK-25, TEH-163, EF-126, TEH-141, TEH-150, FAK-18, OC-34, EF-233, OC-35, EF-194, OC-199, OC-380, ED-POB-61.A, TEH-70, TEH-75.A, TEH-190, TEH-198.A, GR-56, PL-3R13, PL-3R24, PL-3R26
-3. ED-POB-63-SRV, TEH-143, ED-STUD-MANJE-KONTROLA.a, ED-POB-79, ED-POB-114.a, OC-342, V5, TEH-89, ED-POB-21, EF-269, PRAZ-36, ED-NOV-20, GR-47, V22, IDE-R6, TEH-2, V40, PRAZ-33, R-49, R-77, R-18, ED-POB-08, IDE-T3, GR-84, OC-216, V10, FAK-3-SRV, GR-98, GR-157, EF-207, ED-STUD-PRIJE-PREDAJE, TEH-156, OC-36, TEH-192, TEH-199, TEH-228, PL-3R29, PL-3R36, PL-E12, PL-E33
-4. GR-195, ED-POB-82, ED-POB-113-SRV, OC-344, IDE-R17, IDE-V8, IDE-S8, ED-POB-49, ED-NOV-14, ED-POB-103, R-7, OC-49, R-150, R-156, TEH-135, R-132, R-21, R-172, TEH-11, GR-80, IDE-T5, TEH-95, OC-283, IDE-F3, OC-31, OC-37, OC-51, IDE-T7, GR-82, TEH-195, TEH-208, TEH-215.A, TEH-30
-5. ED-POB-118-SRV, ED-POB-43, ED-POB-92, OC-343, ED-POB-115, ED-POB-178, TEH-51, OC-83, R-194, ED-POB-06, OC-89, OC-305, IDE-T10, GR-23, OC-53, OC-52, OC-326, OC-200, TEH-256, TEH-13.A, TEH-196, TEH-205, TEH-231, GR-94.A, PL-E03
+1. TEH-49, FAK-14-SRV, TEH-151, GR-85, IDE-B1, IDE-B4, IDE-B8, TEH-87, IDE-B9, ED-POB-12, NAR-10, ED-POB-77.a, ED-POB-116, ED-POB-70, TEH-117, ED-POB-26-SRV, ED-POB-107-SRV, ED-POB-109, EF-155, TEH-18, TEH-249, OC-347, ED-FAK-02, ED-NOV-10, ED-POB-91, ED-POB-44, ED-POB-46, TEH-8, ED-NOV-09, ED-POB-22-SRV, ED-POB-171, EF-253, OC-415, ED-POB-75-SRV, TEH-94, ED-POB-128, ED-POB-13, TEH-50, ED-POB-59, EF-191, GR-47, ED-POB-181, OC-302, TEH-106, IDE-N12, ED-POB-159, EF-223, R-15, R-117, ED-POB-07, EF-242, TEH-183, GR-79, OC-225, GR-153, TEH-54, TEH-88, TEH-134, TEH-140, TEH-141, TEH-159, IDE-U8, GR-28, IDE-T2, TEH-40, TEH-186, TEH-189, TEH-28, PL-3R26, PL-E16
+2. ED-POB-10.a, TEH-157, TEH-158, TEH-143, ED-STUD-MANJE-KONTROLA.a, ED-POB-78, NAR-8, TEH-164, IDE-R1, TEH-254, OC-345, ED-NOV-18, ED-POB-151, ED-POB-148, ED-POB-21, ED-POB-163, ED-POB-179, OC-62, TEH-161, ED-POB-161, ED-POB-126, ED-NOV-20, V22, IDE-S1, ED-POB-55, ED-POB-57, GR-144, GR-150, R-63, R-16, R-65, R-38, R-14, R-57, R-94, R-71, R-61, ED-POB-08, OC-90, OC-311, EF-286, TEH-131, GR-86, TEH-163, EF-126, ED-POB-25, TEH-150, FAK-18, OC-34, EF-233, OC-35, EF-101, EF-194, IDE-V5, OC-199, OC-380, ED-POB-61.A, TEH-70, TEH-75.A, TEH-190, TEH-198.A, GR-56, PL-3R13, PL-3R24
+3. ED-POB-63-SRV, ED-POB-79, ED-POB-82, ED-POB-114.a, OC-342, V5, TEH-89, ED-POB-23, EF-269, PRAZ-36, ED-NOV-13, EF-100, ED-NOV-14, ED-POB-115, ED-POB-178, IDE-V4, IDE-R6, TEH-2, V40, PRAZ-33, R-49, R-77, R-18, IDE-T3, GR-84, OC-216, V10, FAK-3-SRV, FAK-25, GR-98, GR-157, EF-207, ED-STUD-PRIJE-PREDAJE, TEH-156, OC-36, TEH-192, TEH-199, TEH-228, PL-3R29, PL-3R36, PL-E12, PL-E33
+4. GR-195, ED-POB-113-SRV, OC-344, ED-POB-92, IDE-V8, IDE-S8, ED-POB-49, EF-162, ED-POB-72, ED-POB-103, R-7, OC-49, R-150, R-156, TEH-135, R-132, R-21, R-172, TEH-11, IDE-T5, TEH-95, OC-283, IDE-F3, OC-31, OC-37, OC-51, IDE-T7, GR-82, TEH-195, TEH-208, TEH-215.A, TEH-30
+5. ED-POB-118-SRV, ED-POB-43, OC-343, EF-170, R-145, R-111, OC-83, R-194, R-11, ED-POB-06, GR-80, OC-89, OC-305, IDE-T10, GR-23, OC-53, OC-52, OC-326, OC-200, TEH-256, TEH-196, TEH-205, TEH-231, GR-94.A, PL-E03
 6. ED-POB-119-SRV, ED-POB-143-SRV, ED-POB-45, R-59, ED-STUD-KONTROLE-IMENA
-7. ED-POB-120.a, TEH-4, ED-POB-38, EF-162, ED-POB-72, ED-POB-153, R-12, R-189, OC-304, OC-133, OC-64, EF-101, OC-25, OC-273, TEH-209, TEH-242, PL-E09
-8. ED-POB-123-SRV, GR-136, EF-170, R-79, R-111, OC-248, TEH-245, R-143, GR-107, OC-186, OC-235, TEH-92, TEH-232, TEH-36
-9. ED-POB-101-SRV, ED-POB-112-SRV, R-123, OC-332, R-145, R-203, R-73, R-152, NAR-6, OC-257, TEH-160
-10. ED-POB-114-SRV, ED-POB-170-SRV, EF-31, ED-POB-156, R-9, R-26, EF-183, R-11, OC-43, OC-258, TEH-210, TEH-259
-11. ED-POB-116-SRV, GR-44, EF-201, R-190, GR-83, IDE-U2, OC-209, TEH-219
-12. ED-POB-117-SRV, IDE-F4, R-8, R-155, EF-262, OC-259, TEH-213.A
+7. ED-POB-120.a, TEH-4, ED-POB-38, OC-332, ED-POB-153, TEH-51, R-189, NAR-6, OC-284, OC-133, OC-64, OC-25, OC-273, TEH-209, TEH-242, PL-E09
+8. ED-POB-123-SRV, GR-136, ED-POB-156, R-79, OC-248, TEH-245, R-143, GR-107, OC-186, OC-235, TEH-13.A, TEH-210, TEH-232, TEH-36
+9. ED-POB-101-SRV, ED-POB-112-SRV, R-123, R-12, R-203, R-73, R-152, EF-262, OC-257, TEH-92
+10. ED-POB-114-SRV, ED-POB-170-SRV, EF-31, R-9, R-26, EF-183, OC-43, OC-258, TEH-160, TEH-259
+11. ED-POB-116-SRV, GR-44, EF-201, R-190, GR-83, OC-304, OC-259, TEH-219
+12. ED-POB-117-SRV, IDE-F4, R-8, R-155, OC-209, TEH-213.A
 13. ED-POB-121-SRV, ED-POB-24-SRV, R-10, R-22, R-146, OC-260
 14. ED-POB-124-SRV, ED-NOV-14-SRV, R-169, OC-262, TEH-224
 15. ED-POB-125-SRV, EF-221, R-6, OC-263, TEH-226
@@ -29,8 +29,8 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 17. GR-90, ED-POB-137-SRV, GR-43, OS-1, OC-268, TEH-240
 18. OC-278, ED-POB-138, GR-186, OC-245, TEH-73
 19. OC-337, ED-POB-140, GR-137, V24, PL-3R03
-20. OC-346, ED-POB-42-SRV, OC-85, OC-222
-21. OC-350, ED-POB-90-SRV, R-193
+20. OC-346, ED-POB-42-SRV, OC-85, IDE-U2
+21. OC-350, ED-POB-90-SRV, R-193, OC-222
 22. ED-POB-136-SRV, SL-3, R-153, PL-3R14
 23. ED-POB-139-SRV, OC-61, GR-194, IDE-R20
 24. ED-POB-141-SRV, OC-63, TEH-29, PL-E28
@@ -304,7 +304,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | IDE-R15 | P0 | gotovo | Sonnet | S | novi |
 | OC-1 | P0 | nepotpuna | Sonnet | - | 6-M02, 5-M24, 6-M17 |
 | ED-STUD-OBAVIJEST-OZNAKE | P0 | gotovo | Sonnet | - | 6-M10 |
-| ED-STUD-VODIC-FOKUS | P0 | spremno | Sonnet | S | 6-M06 |
+| ED-STUD-VODIC-FOKUS | P0 | gotovo | Sonnet | S | 6-M06 |
 | FAK-8-SRV | P0 | spremno | Opus | M | novi |
 | FAK-8 | P0 | spremno | Opus | S | novi |
 | FAK-14-SRV | P0 | spremno | Opus | L | M5-15, SP16 |
@@ -328,10 +328,10 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | IDE-S9 | E1 | spremno | Sonnet | M | novi |
 | IDE-B9 | E1 | spremno | Haiku | S | novi |
 | ED-POB-12 | E2 | spremno | Sonnet | M | novi |
-| ED-POB-97 | E2 | spremno | Sonnet | M | novi |
+| ED-POB-97 | E2 | gotovo | Sonnet | M | novi |
 | ED-POB-98 | E2 | gotovo | Sonnet | M | novi |
 | ED-POB-99 | E2 | gotovo | Sonnet | L | novi |
-| EF-193 | E2 | spremno | Sonnet | S | novi |
+| EF-193 | E2 | gotovo | Sonnet | S | novi |
 | TEH-143 | E2 | spremno | Sonnet | L | novi |
 | NAR-5 | E2 | gotovo | Sonnet | L | novi |
 | NAR-10 | E2 | spremno | Sonnet | M | novi |
@@ -499,7 +499,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | OC-61 | E7 | spremno | Opus | M | novi |
 | OC-62 | E7 | spremno | Sonnet | M | novi |
 | OC-63 | E7 | spremno | Opus | M | novi |
-| IDE-R17 | E7 | spremno | Sonnet | M | novi |
+| IDE-R17 | E7 | gotovo | Sonnet | M | novi |
 | ED-POB-22-SRV | E7 | spremno | Sonnet | M | novi |
 | ED-NOV-04 | E7 | gotovo | Sonnet | S | novi |
 | ED-POB-171 | E7 | spremno | Opus | M | novi |
@@ -756,7 +756,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | ED-NOV-01 | E13 | spremno | Sonnet | M | novi |
 | ED-POB-60 | E13 | spremno | Sonnet | S | novi |
 | TEH-11 | E13 | spremno | Sonnet | M | novi |
-| TEH-46 | E13 | spremno | Sonnet | S | novi |
+| TEH-46 | E13 | gotovo | Sonnet | S | novi |
 | GR-80 | E13 | spremno | Sonnet | M | novi |
 | OC-90 | E13 | spremno | Sonnet | S | novi |
 | OC-311 | E13 | spremno | Sonnet | S | novi |
@@ -799,7 +799,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | EF-208 | E14 | spremno | Sonnet | S | novi |
 | TEH-148 | E14 | spremno | Sonnet | M | novi |
 | OC-283 | E14 | spremno | Sonnet | S | novi |
-| OC-284 | E14 | nepotpuna | Sonnet | S | novi |
+| OC-284 | E14 | spremno | Sonnet | S | novi |
 | V2 | E14 | nepotpuna | Sonnet | L | M5-02 |
 | V46 | E14 | spremno | Sonnet | S | novi |
 | IDE-F3 | E14 | spremno | Sonnet | S | novi |

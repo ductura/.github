@@ -1,12 +1,11 @@
 # Kartice koje čekaju odluku ili vanjski uvjet
 
-Stanje 31. 12. 2026., 65 nepotpunih kartica nakon paketa 1–3. Ove se ne dopunjuju iz koda. Prijedlozi nisu odluke. PL-3R01 je posao procesa, a ne koda.
+Stanje 31. 12. 2026., 64 nepotpune kartice nakon provjere na webu 94ad8a19. Ove se ne dopunjuju iz koda. Prijedlozi nisu odluke. PL-3R01 je posao procesa, a ne koda.
 
 | Kartice | Pitanje | Prijedlog | Tko |
 |---|---|---|---|
 | V43 | Kada uređivač pravnih podnesaka i dopisa? | Poslije pilota | vlasnik |
 | ED-POB-30 | Koji su izvedeni stilovi potvrđeni i tko bira poredak ponovljenog autora? | Student bira, oznaka „izvedeno” ostaje do potvrde | vlasnik |
-| OC-284 | Blokira li prekoračen opseg predaju (OC-44) ili se traži obrazloženje? | Upozorenje s obrazloženjem kad ga nastavnik uključi | vlasnik |
 | IDE-U4 | Postavlja li potvrda admina rok automatski? | Ne; potvrda stvara prijedlog koji admin zasebno objavi | vlasnik |
 | V41 | Smije li se PDF pravilnika obraditi AI-jem i gdje (Lekta ili Ductura)? | U Lekti, samo javni dokumenti, čovjek potvrđuje | vlasnik |
 | V42 | Koja je druga država i opseg paketa? | Odlučiti poslije pilota | vlasnik |
