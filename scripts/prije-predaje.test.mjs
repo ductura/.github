@@ -103,6 +103,18 @@ test('ui-text runs inside its own package and fresh lines do not hide the stale 
   assert.ok(res.failed.every((f) => f.includes('nije svjež') && !f.includes('u redu')));
 });
 
+test('a diff that touches device storage runs the device-forget test', () => {
+  const ran = (source) => {
+    const dir = clone({ ...WEB, 'src/client/device-forget.test.ts': '' }, { 'src/a.ts': source });
+    mkdirSync(path.join(dir, 'node_modules'));
+    const res = check({ repo: dir, run: (cmd, args) => ({ code: args.includes('device-forget.test.ts') ? 1 : 0, out: 'error: key not forgotten\n' }) });
+    return has(res.failed, /device-forget\.test/);
+  };
+  assert.ok(ran('export const k = `ductura.comments.view:${1}`;\n'));
+  assert.ok(ran('export const read = () => localStorage.getItem(name);\n'));
+  assert.ok(!ran('export const a = 1;\n'));
+});
+
 test('a check that cannot run is never a pass', () => {
   const dir = clone(WEB, { 'packages/a.ts': 'export {};\n' });
   const res = check({ repo: dir, run: ok });

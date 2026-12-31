@@ -102,7 +102,17 @@ function runCheck(res, label, cmd, args, cwd, run) {
   res.fail(`${label}: ${(why.length ? why : loud.slice(-2)).slice(0, 2).map((l) => l.trim().slice(0, 110)).join(' | ')}`);
 }
 
-function checkWeb(repo, files, res, run) {
+const FORGET = 'src/client/device-forget.test.ts';
+const STORES = /['"`]ductura[.:]|\b(local|session)Storage\b|\bindexedDB\b|\bcaches\.(open|delete)\b/;
+
+function touchesStorage(repo, base, files) {
+  const sources = files.map((f) => f.file).filter((f) => /^(src|packages)\/.*\.(tsx?|jsx?|mjs)$/.test(f) && !TEST_FILE.test(f));
+  if (!sources.length) return false;
+  const diff = git(repo, 'diff', '-U0', '--no-renames', `${base}...HEAD`, '--', ...sources).out;
+  return diff.split('\n').some((l) => /^[+-](?![+-]{2} )/.test(l) && STORES.test(l));
+}
+
+function checkWeb(repo, base, files, res, run) {
   const names = files.map((f) => f.file);
   const code = names.some((f) => /\.(tsx?|jsx?|mjs)$/.test(f));
   const text = names.some((f) => /^(packages|catalog|src|locales|scripts\/(forbidden-terms|tekst-lint))\//.test(f));
@@ -118,6 +128,9 @@ function checkWeb(repo, files, res, run) {
     needsModules('ui-text.test', () => runCheck(res, 'ui-text.test', 'pnpm', ['--dir', 'scripts/forbidden-terms', 'exec', 'vitest', 'run', 'ui-text.test.ts'], repo, run));
   }
   if (added.length) needsModules('catalog coverage', () => runCheck(res, 'catalog coverage', 'pnpm', ['--dir', 'catalog', 'exec', 'vitest', 'run', 'src/coverage.test.ts'], repo, run));
+  if (existsSync(path.join(repo, FORGET)) && touchesStorage(repo, base, files)) {
+    needsModules('device-forget.test', () => runCheck(res, 'device-forget.test', 'pnpm', ['--dir', 'src/client', 'exec', 'vitest', 'run', 'device-forget.test.ts'], repo, run));
+  }
   if (css) runCheck(res, 'css-uzora --provjeri', 'node', ['scripts/css-uzora/cli.mjs', '--provjeri'], repo, run);
 }
 
@@ -300,7 +313,7 @@ export function check({ repo, base = 'origin/main', web, srv, run = tool }) {
   try {
     const files = changedFiles(root, base);
     checkShared(root, base, files, res);
-    if (kind === 'web') checkWeb(root, files, res, run);
+    if (kind === 'web') checkWeb(root, base, files, res, run);
     if (kind === 'srv') checkServer(root, base, files, res, run);
     if (kind === '.github') {
       checkCards(root, base, files, res, {
