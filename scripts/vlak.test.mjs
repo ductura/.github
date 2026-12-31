@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { assemble, contained, membersOf, openTrain, parseArgs, refusal, trainBody } from "./vlak.mjs";
+import { assemble, contained, isTrainBranch, membersOf, openTrain, proven, parseArgs, refusal, trainBody } from "./vlak.mjs";
 
 const HEAD = "a".repeat(40);
 const verdict = (word, head = HEAD) => [{ author_association: "MEMBER", body: `PRESUDA: ${word}\n${head}` }];
@@ -123,7 +123,17 @@ test("a conflicting member is left out and the rest is proven to be in the train
     assert.equal(await contained(git, squash, members[2].head), true);
     assert.equal(await contained(git, squash, members[1].head), false);
     assert.equal(await contained(git, base, members[2].head), false);
+    // Ručno riješen sukob: dokaz je predak vlaka uz isto stablo u mainu.
+    const resolved = sync("commit-tree", `${tip}^{tree}`, "-p", tip, "-p", members[1].head, "-m", "resolved");
+    assert.equal(await proven(git, squash, resolved, members[1].head), true);
+    assert.equal(await proven(git, squash, tip, members[1].head), false);
+    assert.equal(await proven(git, base, resolved, members[1].head), false);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("grana vlaka", () => {
+  assert.ok(isTrainBranch("vlak/1") && isTrainBranch("claude/vlak-3"));
+  assert.ok(!isTrainBranch("claude/vlakno"));
 });

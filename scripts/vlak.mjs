@@ -150,6 +150,23 @@ export async function contained(git, merged, head) {
   return (await mergedTree(git, merged, head)) === (await git("rev-parse", `${merged}^{tree}`));
 }
 
+export const isTrainBranch = (ref) => /^(claude\/)?vlak[-/]/.test(ref);
+
+/**
+ * Sadržaj člana je u mainu kad ga ponovno spajanje ne mijenja. Član čiji je sukob riješen u vlaku
+ * to ne može pokazati, pa vrijedi i: glava je predak vlaka, a spojeni main ima točno stablo vlaka.
+ */
+export async function proven(git, merged, train, head) {
+  if (await contained(git, merged, head)) return true;
+  try {
+    await git("merge-base", "--is-ancestor", head, train);
+  } catch (e) {
+    if (e.code === 1) return false;
+    throw e;
+  }
+  return (await git("rev-parse", `${merged}^{tree}`)) === (await git("rev-parse", `${train}^{tree}`));
+}
+
 const write = async (method, path, fields = {}) =>
   JSON.parse(
     (await run("gh", ["api", "-X", method, path, ...Object.entries(fields).flatMap(([k, v]) => [typeof v === "boolean" ? "-F" : "-f", `${k}=${v}`])])).stdout || "{}",
@@ -188,10 +205,10 @@ async function build({ repo, pr, mapa }) {
 async function close({ repo, pr: [number], mapa }) {
   const git = gitIn(mapa);
   const train = await ghApi(`repos/${repo}/pulls/${number}`);
-  if (!train.head.ref.startsWith("vlak/")) throw new Error(`#${number} nije vlak`);
+  if (!isTrainBranch(train.head.ref)) throw new Error(`#${number} nije vlak`);
   if (!train.merged || train.base.ref !== "main") throw new Error(`vlak #${number} nije spojen u main`);
   const merged = train.merge_commit_sha;
-  await git("fetch", "-q", "origin", merged);
+  await git("fetch", "-q", "origin", merged, train.head.sha);
   for (const m of membersOf(train.body)) {
     const pr = await ghApi(`repos/${repo}/pulls/${m.number}`);
     if (pr.state !== "open") continue;
@@ -200,7 +217,7 @@ async function close({ repo, pr: [number], mapa }) {
       continue;
     }
     await git("fetch", "-q", "origin", m.head);
-    if (!(await contained(git, merged, m.head))) {
+    if (!(await proven(git, merged, train.head.sha, m.head))) {
       console.log(`#${m.number} OSTAJE: sadržaj nije dokazan u mainu`);
       continue;
     }
