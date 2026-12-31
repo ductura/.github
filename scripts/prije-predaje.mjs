@@ -24,7 +24,7 @@ export function tool(cmd, args, cwd) {
 }
 
 function git(repo, ...args) {
-  const r = spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8', maxBuffer: 1e8 });
+  const r = spawnSync('git', ['-c', 'core.quotePath=false', '-C', repo, ...args], { encoding: 'utf8', maxBuffer: 1e8 });
   return { code: r.status, out: r.stdout ?? '', err: r.stderr ?? '' };
 }
 
@@ -159,6 +159,8 @@ function checkServer(repo, base, files, res, run) {
       res.skipped('verzija ugovora: openapi/v1.json se ne čita');
     }
   }
+  const touches = names.includes('server/contracts/version.ts') || names.includes('openapi/v1.json');
+  if (!touches) return res.ok(`ugovor nije diran (baza ${main})`);
   if (newer(main, mine)) res.fail(`verzija ugovora ${mine} niža je od one na ${base} (${main})`);
   else if (shapeChanged && !newer(mine, main)) res.fail(`ugovor je promijenjen, a verzija nije porasla iznad ${main}`);
   else res.ok(`verzija ugovora ${mine} (baza ${main})`);

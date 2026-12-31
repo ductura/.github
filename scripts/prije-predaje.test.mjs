@@ -144,6 +144,18 @@ test('contract version must rise above the base', () => {
   assert.equal(exitCode(contractRun('1.1.0')), 0);
 });
 
+test('a branch that only lags behind the base contract does not fail', () => {
+  const dir = clone({ ...server('1.0.0'), '.gitignore': 'node_modules\n' }, { 'server/other.ts': 'export {};\n' });
+  mkdirSync(path.join(dir, 'node_modules'));
+  git(dir, 'checkout', '-q', '-b', 'main-moved', 'origin/main');
+  commit(dir, server('1.1.0'));
+  git(dir, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+  git(dir, 'checkout', '-q', '-');
+  const res = check({ repo: dir, run: gh('1.0.0') });
+  assert.ok(!has(res.failed, /verzija ugovora/));
+  assert.ok(has(res.passed, /ugovor nije diran/));
+});
+
 test('contract version taken by an open PR fails; an unreachable API is not a pass', () => {
   assert.ok(has(contractRun('1.1.0', gh('1.1.0')).failed, /već uzima otvoren PR: #7/));
   assert.ok(has(contractRun('1.1.0', gh('1.0.5')).passed, /ne uzima nijedan/));
