@@ -4,7 +4,7 @@ Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se
 
 - Kartica: 67 (spremno 45, nepotpuno 9, već u kodu 13).
 - Otvorene: 3 u sklopu zadatka od 467, 51 novih.
-- Model (otvorene): Haiku 1, Sonnet 49, Opus 4. Svaki PR pregledava Opus.
+- Model (otvorene): Haiku 1, Sonnet 43, Opus 10. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
@@ -30,18 +30,18 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | OC-1 | P0 | nepotpuna | Sonnet | - | 6-M02, 5-M24, 6-M17 |
 | ED-STUD-OBAVIJEST-OZNAKE | P0 | gotovo | Sonnet | - | 6-M10 |
 | ED-STUD-VODIC-FOKUS | P0 | spremno | Sonnet | S | 6-M06 |
-| FAK-8-SRV | P0 | spremno | Sonnet | M | novi |
-| FAK-8 | P0 | spremno | Sonnet | S | novi |
+| FAK-8-SRV | P0 | spremno | Opus | M | novi |
+| FAK-8 | P0 | spremno | Opus | S | novi |
 | FAK-14-SRV | P0 | spremno | Opus | L | M5-15, SP16 |
 | FAK-16-SRV | P0 | spremno | Opus | L | novi |
 | ED-POB-09 | E1 | gotovo | Sonnet | M | novi |
-| ED-POB-10.a | E1 | spremno | Sonnet | M | novi |
+| ED-POB-10.a | E1 | spremno | Opus | M | novi |
 | ED-POB-10.b | E1 | spremno | Sonnet | S | novi |
 | ED-POB-18 | E1 | gotovo | Sonnet | M | novi |
 | ED-POB-63 | E1 | spremno | Sonnet | M | novi |
-| ED-POB-63-SRV | E1 | spremno | Sonnet | M | novi |
-| TEH-151 | E1 | spremno | Sonnet | L | novi |
-| TEH-157 | E1 | nepotpuna | Sonnet | - | novi |
+| ED-POB-63-SRV | E1 | spremno | Opus | M | novi |
+| TEH-151 | E1 | spremno | Opus | L | novi |
+| TEH-157 | E1 | nepotpuna | Opus | - | novi |
 | GR-85 | E1 | spremno | Sonnet | L | novi |
 | GR-195 | E1 | spremno | Opus | L | novi |
 | IDE-B1 | E1 | spremno | Sonnet | M | novi |
