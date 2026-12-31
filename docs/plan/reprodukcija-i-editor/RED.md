@@ -4,7 +4,7 @@ Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se
 
 - Kartica: 67 (spremno 49, nepotpuno 9, već u kodu 9).
 - Otvorene: 4 u sklopu zadatka od 467, 54 novih.
-- Model (otvorene): Haiku 2, Sonnet 46, Opus 10. Svaki PR pregledava Opus.
+- Model (otvorene): Haiku 2, Sonnet 52, Opus 4. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
@@ -23,7 +23,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 
 | ID | Paket | Status | Model | Veličina | Zadatak od 467 |
 |---|---|---|---|---|---|
-| TEH-49 | P0 | spremno | Opus | L | novi |
+| TEH-49 | P0 | spremno | Sonnet | L | novi |
 | ED-STUD-LIJEPLJENJE-PORUKA | P0 | gotovo | Haiku | S | novi |
 | IDE-T8 | P0 | spremno | Haiku | S | 6-M07 |
 | IDE-R15 | P0 | spremno | Sonnet | S | novi |
@@ -40,9 +40,9 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | ED-POB-18 | E1 | spremno | Sonnet | M | novi |
 | ED-POB-63 | E1 | spremno | Sonnet | M | novi |
 | ED-POB-63-SRV | E1 | spremno | Sonnet | M | novi |
-| TEH-151 | E1 | spremno | Opus | L | novi |
+| TEH-151 | E1 | spremno | Sonnet | L | novi |
 | TEH-157 | E1 | nepotpuna | Sonnet | - | novi |
-| GR-85 | E1 | spremno | Opus | L | novi |
+| GR-85 | E1 | spremno | Sonnet | L | novi |
 | GR-195 | E1 | spremno | Opus | L | novi |
 | IDE-B1 | E1 | spremno | Sonnet | M | novi |
 | IDE-B4 | E1 | spremno | Opus | L | novi |
@@ -55,9 +55,9 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | ED-POB-12 | E2 | spremno | Sonnet | M | novi |
 | ED-POB-97 | E2 | nepotpuna | Sonnet | M | novi |
 | ED-POB-98 | E2 | spremno | Sonnet | M | novi |
-| ED-POB-99 | E2 | gotovo | Opus | L | novi |
+| ED-POB-99 | E2 | gotovo | Sonnet | L | novi |
 | EF-193 | E2 | spremno | Sonnet | S | novi |
-| TEH-143 | E2 | spremno | Opus | L | novi |
+| TEH-143 | E2 | spremno | Sonnet | L | novi |
 | NAR-5 | E2 | gotovo | Sonnet | L | novi |
 | NAR-10 | E2 | nepotpuna | Sonnet | - | novi |
 | ED-STUD-MANJE-KONTROLA.a | E2 | spremno | Sonnet | M | novi |
@@ -81,12 +81,12 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | ED-POB-114.b | E3 | spremno | Sonnet | M | novi |
 | ED-POB-116 | E3 | spremno | Sonnet | M | novi |
 | ED-POB-118 | E3 | spremno | Sonnet | L | novi |
-| ED-POB-118-SRV | E3 | spremno | Opus | L | novi |
+| ED-POB-118-SRV | E3 | spremno | Sonnet | L | novi |
 | ED-POB-119 | E3 | spremno | Sonnet | L | novi |
 | ED-POB-119-SRV | E3 | spremno | Sonnet | M | novi |
 | ED-POB-120.a | E3 | spremno | Sonnet | M | novi |
 | ED-POB-120.b | E3 | spremno | Sonnet | M | novi |
 | ED-POB-120.c | E3 | spremno | Sonnet | M | novi |
 | ED-POB-123 | E3 | spremno | Sonnet | L | novi |
-| ED-POB-123-SRV | E3 | spremno | Opus | L | novi |
+| ED-POB-123-SRV | E3 | spremno | Sonnet | L | novi |
 | ED-FAK-09 | E3 | spremno | Sonnet | L | novi |
