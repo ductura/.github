@@ -113,9 +113,11 @@ export async function openTrain(send, repo, branch, members, risk) {
   return send("POST", `repos/${repo}/pulls`, { title, head: branch, base: "main", body: trainBody(members, risk), draft: false });
 }
 
-export function membersOf(body) {
-  return [...(body ?? "").matchAll(/^- #(\d+) ([0-9a-f]{40}) /gm)].map(([, n, head]) => ({ number: Number(n), head }));
-}
+/** Članovi iz opisa vlaka: popis `- #N <glava>` ili tablica `| #N | <glava> |`. */
+export const trainHeads = (body) =>
+  new Map([...(body ?? "").matchAll(/^(?:- |\| )#(\d+)(?: \|)? ([0-9a-f]{40})\b/gm)].map(([, n, head]) => [Number(n), head]));
+
+export const membersOf = (body) => [...trainHeads(body)].map(([number, head]) => ({ number, head }));
 
 export const gitIn = (dir) => async (...args) => (await run("git", ["-C", dir, ...args], { maxBuffer: 64 * 1024 * 1024 })).stdout.trim();
 
@@ -209,7 +211,9 @@ async function close({ repo, pr: [number], mapa }) {
   if (!train.merged || train.base.ref !== "main") throw new Error(`vlak #${number} nije spojen u main`);
   const merged = train.merge_commit_sha;
   await git("fetch", "-q", "origin", merged, train.head.sha);
-  for (const m of membersOf(train.body)) {
+  const members = membersOf(train.body);
+  if (!members.length) throw new Error(`vlak #${number} nema popis članova`);
+  for (const m of members) {
     const pr = await ghApi(`repos/${repo}/pulls/${m.number}`);
     if (pr.state !== "open") continue;
     if (pr.head.sha !== m.head) {
@@ -221,7 +225,7 @@ async function close({ repo, pr: [number], mapa }) {
       console.log(`#${m.number} OSTAJE: sadržaj nije dokazan u mainu`);
       continue;
     }
-    await write("POST", `repos/${repo}/issues/${m.number}/comments`, { body: `Sadržaj ove glave (${m.head}) ušao je u main vlakom #${number} (${merged}); ponovno spajanje ne mijenja ništa.${FOOTER}` });
+    await write("POST", `repos/${repo}/issues/${m.number}/comments`, { body: `Sadržaj ove glave (${m.head}) ušao je u main vlakom #${number} (${merged}).${FOOTER}` });
     await write("PATCH", `repos/${repo}/pulls/${m.number}`, { state: "closed" });
     console.log(`#${m.number} ZATVOREN: u mainu vlakom #${number}`);
   }

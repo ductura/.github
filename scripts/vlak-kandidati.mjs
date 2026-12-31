@@ -5,6 +5,7 @@
 //   --vlak  brojevi otvorenih vlakova; članovi s istom glavom više se ne nude
 import { pathToFileURL } from "node:url";
 import { ghApi, pages, riskOf, verdictFor } from "./oblak-stanje.mjs";
+import { trainHeads } from "./vlak.mjs";
 
 export function parseArgs(argv) {
   const opts = { repo: "ductura/Institution_front_web_chrome", vlak: [] };
@@ -19,9 +20,7 @@ export function parseArgs(argv) {
   return opts;
 }
 
-/** Članovi iz opisa vlaka: popis "- #N <glava>" ili redak tablice "| #N | <glava> |". */
-export const trainHeads = (body) =>
-  new Map([...(body ?? "").matchAll(/^(?:- |\| )#(\d+)(?: \|)? ([0-9a-f]{40})\b/gm)].map(([, n, head]) => [Number(n), head]));
+export { trainHeads };
 
 export async function candidates(api, { repo, vlak }) {
   const taken = new Map();

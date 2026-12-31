@@ -137,3 +137,10 @@ test("grana vlaka", () => {
   assert.ok(isTrainBranch("vlak/1") && isTrainBranch("claude/vlak-3"));
   assert.ok(!isTrainBranch("claude/vlakno"));
 });
+
+test("članovi se čitaju iz popisa bez naslova i iz tablice", () => {
+  const [a, b] = ["a".repeat(40), "b".repeat(40)];
+  assert.deepEqual(membersOf(`- #5 ${a}\n- #6 ${b}\n`), [{ number: 5, head: a }, { number: 6, head: b }]);
+  assert.deepEqual(membersOf(`| PR | glava |\n| --- | --- |\n| #7 | ${a} | naslov |\n| #8 | ${b} |`), [{ number: 7, head: a }, { number: 8, head: b }]);
+  assert.deepEqual(membersOf("bez popisa"), []);
+});
