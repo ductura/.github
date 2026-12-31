@@ -756,7 +756,7 @@ Najviše **tri** orkestratora u isto vrijeme.
    - **B:** jedan kod za oba sustava, Tauri ili Electron. Tada predlažem **jedan repo `desktop` s dva cilja** (Windows i macOS) umjesto dva repozitorija.
    - **C:** mješovito nije preporučeno.
    Moja preporuka: A ako želiš izvorni osjećaj i C# kako je predloženo; B ako želiš manje održavanja. Odluka najkasnije na kraju faze C, uz kratki spike (D-0.1) ranije (odluke 8 i 12).
-6. **macOS potpis i notarizacija.** Bez Apple Developer računa ((iznos je u privatnoj mapi cijene) godišnje) macOS blokira aplikaciju. Račun treba prije prvog javnog paketa. Predlažem otvoriti ga na početku faze E, ne prije.
+6. **macOS potpis i notarizacija.** Bez Apple Developer računa (iznos je u privatnoj mapi cijene; godišnje) macOS blokira aplikaciju. Račun treba prije prvog javnog paketa. Predlažem otvoriti ga na početku faze E, ne prije.
 7. **Windows potpis.** Bez potpisa SmartScreen upozorava korisnika. Mogućnosti: klasični certifikat (oko (iznos je u privatnoj mapi cijene) godišnje) ili Microsoftova usluga potpisa u oblaku (mjesečna pretplata; treba provjeriti dostupnost za Hrvatsku). Odluka u fazi E.
 8. **Gdje žive paketi za preuzimanje.** Prijedlog: izvor istine je GitHub Release desktop repoa. Server u manifestu drži adresu i SHA-256. Za korisnika ostaje jedna domena: `/preuzimanje/` vodi kroz server. Na početku je to preusmjeravanje na Release; kasnije, ako ustanova traži, kopija u vlastitoj pohrani.
 9. **Token za pakete u oblaku.** Sesije u oblaku već imaju probleme s GitHub tokenom, a GitHub Packages traži token za čitanje. Registar je GitHub Packages (ispravak 14. 11., §2c); rizik se ublažava tokenom `GITHUB_TOKEN` u CI-ju.
@@ -3973,7 +3973,7 @@ Riješeno 3. 10. 2026.: cijena KMS-a (službeni cjenik), uvjeti besplatnih TSA-o
 | Stavka | Bez PDV-a | Napomena |
 | --- | --- | --- |
 | UpCloud Cloud Native VM (2 vCPU / 4 GB, (iznos je u privatnoj mapi cijene) mjesečno) | (iznos je u privatnoj mapi cijene) | Veći tip (4 vCPU / 8 GB, (iznos je u privatnoj mapi cijene) mjesečno) ako B0.2 traži; disk možda dodatno |
-| UpCloud Managed PG Developer 2 GB ((iznos je u privatnoj mapi cijene) mjesečno) | (iznos je u privatnoj mapi cijene) | PITR 3 dana; bez HA i SLA; disk NEPROVJEREN |
+| UpCloud Managed PG Developer 2 GB (iznos je u privatnoj mapi cijene; mjesečno) | (iznos je u privatnoj mapi cijene) | PITR 3 dana; bez HA i SLA; disk NEPROVJEREN |
 | Scaleway Object Storage | (iznos je u privatnoj mapi cijene) | |
 | Scaleway TEM | (iznos je u privatnoj mapi cijene) | |
 | Replika bucketa (drugi račun) | (iznos je u privatnoj mapi cijene) | |
@@ -3985,7 +3985,7 @@ Riješeno 3. 10. 2026.: cijena KMS-a (službeni cjenik), uvjeti besplatnih TSA-o
 | **Ukupno** | (iznos je u privatnoj mapi cijene) | |
 | **S PDV-om (oko +25 %)** | (iznos je u privatnoj mapi cijene) | PDV se naplaćuje fizičkoj osobi bez obrta u sustavu PDV-a; potvrditi sa računovođom |
 
-To je bilo **iznad D-66** (infrastruktura (iznos je u privatnoj mapi cijene) plus domena i e-pošta (iznos je u privatnoj mapi cijene)). Od 1. 11. 2026. proračun pilota je (iznos je u privatnoj mapi cijene) (D-199 t. 2), a PRIJEDLOG raspodjele daje infrastrukturi oko (iznos je u privatnoj mapi cijene), pa obje varijante stanu bez rezanja sigurnosne stavke. Izbor varijante i dalje je odluka vlasnika nakon B0.1:
+To je bilo **iznad D-66** (infrastruktura: iznos je u privatnoj mapi cijene, plus domena i e-pošta: iznos je u privatnoj mapi cijene). Od 1. 11. 2026. proračun pilota je (iznos je u privatnoj mapi cijene) (D-199 t. 2), a PRIJEDLOG raspodjele daje infrastrukturi oko (iznos je u privatnoj mapi cijene), pa obje varijante stanu bez rezanja sigurnosne stavke. Izbor varijante i dalje je odluka vlasnika nakon B0.1:
 
 - **Varijanta A (preporuka ako B0.1 prođe):** gore opisano. Ranije je dodatni trošak trebala pokriti rezerva iz D-69 uz smanjenje stavke "sigurnost"; uz D-199 to više nije potrebno.
 - **Varijanta B:** Hetzner VM (ako se CX tip stvarno može naručiti; CPX32 dodaje oko (iznos je u privatnoj mapi cijene) godišnje) + PostgreSQL s WAL-G na vlastitom VM-u, bez upravljane baze. Jeftinija, ali PITR, nadogradnje i proba povrata postaju tvoj posao; baza ima javnu adresu ili tunel.

@@ -244,7 +244,7 @@ Odluke (Daniel, 19. 12. 2026.):
 
 - [x] Licenca: Lekta se unosi u Ducturin d.o.o. kao imovina (jedan vlasnik koda)
 - [x] Brand: Lekta ostaje zaseban brand za studente, u Ducturi uz potpis "provjeru pokreće Lekta"
-- [x] Cijene Lekte: provjera besplatna, popravak i paket za predaju plaćeni jednokratno ((iznos je u privatnoj mapi cijene))
+- [x] Cijene Lekte: provjera besplatna, popravak i paket za predaju plaćeni jednokratno (iznos je u privatnoj mapi cijene)
 - [x] Katedra veze u Lekti ostaju; Katedra je paralelan proizvod (P3 se ne radi)
 - [x] Ductura-plagijat: prvo usporedba s Lektinim `source-check` i `integrity-check`, zatim bolji dio ide u Lektu
 - [x] hr-dict: licenca je već utvrđena (LGPL/SISSL, Daniel 18. 12.); rječnik ostaje u `packages/lekta` kao zasebna, nepromijenjena datoteka uz atribuciju, a dopune idu u zasebnu datoteku

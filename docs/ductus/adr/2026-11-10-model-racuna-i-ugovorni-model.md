@@ -29,7 +29,7 @@ Dok vlasnik ne odluči, vrijedi D-194 t. 9: ništa se ne gradi na t. 6 i t. 7 ak
 - **D-267 O5**, ODLUČENO 5. 11. 2026.: mehanizam granica troška je po `docs/BACKEND.md` §4.5, a prazna konfiguracija znači da je AI isključen. Iznosi slijede nakon mjerenja u M9.1-P03b. Proračun je DAN-445.
 - **D-267 O10**, ODLUČENO 5. 11. 2026.: transkripcija i alati pružatelja grade se iza prekidača po ustanovi, isključenog po zadanom.
 - **D-199 t. 2**, ODLUČENO 1. 11. 2026. (iznos): proračun pilota je (iznos je u privatnoj mapi cijene) bez PDV-a i obuhvaća trošak AI pružatelja.
-  - Raspodjela je PRIJEDLOG i NEPROVJERENA (AI pružatelji oko (iznos je u privatnoj mapi cijene)).
+  - Raspodjela je PRIJEDLOG i NEPROVJERENA (AI pružatelji: iznos je u privatnoj mapi cijene).
 - **D-270 O12**, ODLUČENO 5. 11. 2026.: ako do 30. 11. 2026. nema odluke o modelu računa i pružatelju, stvarni dio M9.2 se ne počinje. M9 ostaje u valu 1.
 
 ## 3. Sastavnice prijedloga D-194 t. 6
