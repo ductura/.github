@@ -30,7 +30,7 @@ Izvor: `REVIZIJA-EDITORI-WORD-LIBREOFFICE-LATEX-2026-12-29.md` §3.
 
 ## Redoslijed
 
-Pravilo od 29. 12. 2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima ([DIO 3](../MASTER-5-DIO-3-REPLAY-EVIDENCIJA.md)). Vanjski rokovi natječaja, konferencija i HZZ-a ostaju.
+Pravilo od 29. 12. 2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima ([DIO 3](../MASTER-5-DIO-3-REPLAY-EVIDENCIJA.md)). Vanjski rokovi natječaja, konferencija i HZZ-a ostaju. Kao cilj ostaju i dvije točke: 15. 1. 2027. (tehnička provjera) i 22. 2. 2027. (proba pilota); drugih rokova nema (radna odluka orkestratora).
 
 1. Jezgra koja ne gubi rad: zadatak uz rad, struktura, outline, offline oporavak, povratak verzije, mobilni editor.
 2. Pisanje: kostur, bilješke, plan sesije, pomoć po AI razini, argument i izvor, provjera citata, Lekta u editoru.
@@ -63,10 +63,9 @@ Gubitak rada pri prekidu veze (E04); mobilni editor koji tjera studenta u Docs (
 | 8 | Faze rada: izvedene ili ih student bira | — | EDITOR-ISTRAZIVANJE §7 |
 | 9 | MathLive i KaTeX za formule; vlastita SVG scena za crtež; DWG samo kao verzionirani prilog; bez živog Excel proračuna (preporuka istraživanja: da na sve) | prije E22 i E23 | TEHNICKO-PISANJE §15 |
 | 10 | Granice veličine slike i uvoza, nakon mjerenja | — | TEHNICKO-PISANJE §15 |
-| 11 | PLAN.md još navodi kontrolne točke 15. 1. i 22. 2. 2027., a pravilo od 29. 12. 2026. ukida datumske rokove zadataka. Jesu li te točke vanjski rokovi ili ih treba ukloniti? Do odgovora radi se po redoslijedu gore. | prije novog PLAN.md | PLAN.md §uvod, DIO 3 |
 
 Diktiranje na hrvatskom ne obećava se prije provjere na stvarnom uređaju (REVIZIJA §7).
 
 ## Izvori koje ovaj plan zamjenjuje
 
-Popis i sudbina svake datoteke su u `POPIS-PLANOVA.md`. Stare datoteke ostaju dok `scripts/plan-pokrivenost.mjs` ne potvrdi da su njihovi zadaci i odluke preneseni.
+Popis i sudbina svake datoteke su u [POPIS-PLANOVA.md](../POPIS-PLANOVA.md). Stare datoteke ostaju dok `scripts/plan-pokrivenost.mjs` ne potvrdi da su njihovi zadaci i odluke preneseni.

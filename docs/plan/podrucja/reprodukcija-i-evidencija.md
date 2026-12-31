@@ -24,7 +24,7 @@ Editor drži površinu pisanja, a ovo područje dokaz iza nje. Tihi znak je E32,
 
 ## Vanjski vremenski žig
 
-Odluke od 27. 11. 2026. ([ISTR-2-TSA](../ISTR-2-TSA.md) §8; Daniel ih je prepustio orkestratoru), stavka M3.9a. Vidi i „Otvoreno” 9.
+Odluke od 27. 11. 2026. ([ISTR-2-TSA](../ISTR-2-TSA.md) §8; Daniel ih je prepustio orkestratoru), stavka M3.9a. Žig dolazi **poslije pilota**, jer ga [DIO 3](../MASTER-5-DIO-3-REPLAY-EVIDENCIJA.md) izričito odgađa (radna odluka orkestratora); odluke O-1 do O-5 vrijede kad se bude radio.
 
 | # | Odluka |
 |---|---|
@@ -41,7 +41,7 @@ Nakon prvog plaćenog pilota, i to uz Danielovu odluku: reprodukcija grupnog rad
 
 ## Redoslijed
 
-Pravilo od 29. 12. 2026.: nema datumskih rokova; radi se po redoslijedu, ovisnostima i valovima.
+Pravilo od 29. 12. 2026.: nema datumskih rokova; radi se po redoslijedu, ovisnostima i valovima. Kao cilj ostaju samo 15. 1. 2027. (tehnička provjera) i 22. 2. 2027. (proba pilota) (radna odluka orkestratora).
 
 1. Temelj povjerenja: registarske stavke R-194, R-203, R-73, R-61, dokazni PR-ovi po valovima, test vjernosti kao kočnica spajanja.
 2. Zapis i sesija: 17 vrsta događaja, kartica sesije i aktivno vrijeme, snimka i lanac hasheva, zapis bez mreže, faze rada, zadržavanje.
@@ -93,8 +93,7 @@ Izlaz je jedan zapis: verzije i kombinacija SHA-ova, rezultat testa vjernosti i 
 | 6 | Proračun i termin penetracijskog testa na zamrznutoj verziji | stvarnih podataka | DIO 3 |
 | 7 | Opseg grupne i tehničke reprodukcije | nakon plaćenog pilota | LOGOVI-REPLAY §13 |
 | 8 | Javna tvrdnja jedinstvenosti traži provjeru tržišta i patenata | prije svake takve tvrdnje | LOGOVI-REPLAY §13 |
-| 9 | ISTR-2-TSA (27. 11.) pokreće korake 1 i 2 žiga odmah, a DIO 3 i LOGOVI-REPLAY odgađaju vanjsko sidrenje za poslije pilota. Ide li žig u pilot? | koraka 3 i 4 žiga | ISTR-2-TSA §9, DIO 3 |
 
 ## Izvori koje ovaj plan zamjenjuje
 
-`MASTER-5-DIO-3-REPLAY-EVIDENCIJA.md`, `PLAN-REPRODUKCIJA-I-EDITOR.md` (dijeli ga s editorom), `LOGOVI-REPLAY-PLAN-IMPLEMENTACIJE.md` (uključujući prilog s 204 funkcije), `LOGOVI-PROCES-RADA.md`, `LOGOVI-REPLAY-ISTRAZIVANJE.md` i `ISTR-2-TSA.md`. Popis svih datoteka je u `POPIS-PLANOVA.md` (PR #392). Nijedna se ne briše dok `scripts/plan-pokrivenost.mjs` ne dokaže da su svi ID-evi i odluke preneseni ili odbačeni s razlogom.
+`MASTER-5-DIO-3-REPLAY-EVIDENCIJA.md`, `PLAN-REPRODUKCIJA-I-EDITOR.md` (dijeli ga s editorom), `LOGOVI-REPLAY-PLAN-IMPLEMENTACIJE.md` (uključujući prilog s 204 funkcije), `LOGOVI-PROCES-RADA.md`, `LOGOVI-REPLAY-ISTRAZIVANJE.md` i `ISTR-2-TSA.md`. Popis svih datoteka je u [POPIS-PLANOVA.md](../POPIS-PLANOVA.md). Nijedna se ne briše dok `scripts/plan-pokrivenost.mjs` ne dokaže da su svi ID-evi i odluke preneseni ili odbačeni s razlogom.
