@@ -2,19 +2,19 @@
 
 Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se upisuju u `razrada/<paket>.jsonl`. Puna kartica je redak u `RED.jsonl`.
 
-- Kartica: 1138 (spremno 110, nepotpuno 1015, već u kodu 13).
+- Kartica: 1138 (spremno 123, nepotpuno 1002, već u kodu 13).
 - Otvorene: 26 u sklopu zadatka od 467, 1099 novih.
-- Model (otvorene): Haiku 1, Sonnet 1068, Opus 56. Svaki PR pregledava Opus.
+- Model (otvorene): Haiku 2, Sonnet 1056, Opus 67. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
 Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 
 1. TEH-49, ED-STUD-VODIC-FOKUS, FAK-14-SRV, TEH-151, GR-85, IDE-B1, IDE-B4, IDE-B9, ED-POB-12, EF-193, ED-POB-77.a, NAR-8, ED-POB-116, R-65, R-15, TEH-135, R-71, R-117, R-203
-2. ED-POB-10.a, IDE-B8, TEH-143, ED-STUD-MANJE-KONTROLA.a, ED-POB-78, R-63, R-16, R-38, R-14, R-57, R-156, R-49, R-61
-3. ED-POB-63-SRV, ED-POB-79, ED-POB-114.a, R-7, OC-49, R-79, R-150, V19, R-132
-4. GR-195, ED-POB-113-SRV, R-145, R-22, OC-83
-5. ED-POB-118-SRV, TEH-51, R-189, R-59
+2. ED-POB-10.a, IDE-B8, TEH-143, ED-STUD-MANJE-KONTROLA.a, ED-POB-78, R-63, R-16, R-38, R-14, R-57, R-156, R-49, R-61, R-18
+3. ED-POB-63-SRV, ED-POB-79, ED-POB-114.a, R-7, OC-49, R-79, R-150, V19, R-132, R-11, R-172
+4. GR-195, ED-POB-113-SRV, R-145, R-22, OC-83, R-21
+5. ED-POB-118-SRV, TEH-51, R-189, R-59, R-77
 6. ED-POB-119-SRV, R-12, OC-248, R-94
 7. ED-POB-120.a, R-8, R-26, R-153
 8. ED-POB-123-SRV, R-9, TEH-245, R-194
@@ -30,8 +30,12 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 18. R-134
 19. OC-317
 20. GR-194
-21. OC-85
-22. OC-245
+21. OC-85, R-155
+22. OC-245, R-4
+23. R-122
+24. R-146
+25. EF-232
+26. EF-217
 
 ## Kartice
 
@@ -167,7 +171,21 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | OC-85 | R9 | spremno | Opus | M | novi |
 | OC-245 | R9 | spremno | Sonnet | S | novi |
 | OS-1 | R9 | spremno | Opus | L | M5-13, SP01 |
+| R-11 | R10 | spremno | Opus | L | novi |
+| R-21 | R10 | spremno | Sonnet | L | novi |
+| R-77 | R10 | spremno | Opus | M | novi |
+| R-155 | R11 | spremno | Opus | M | novi |
+| R-172 | R11 | spremno | Haiku | S | novi |
+| R-3 | R11 | spremno | Opus | L | novi |
+| R-4 | R11 | spremno | Opus | M | novi |
+| R-18 | R11 | spremno | Sonnet | M | novi |
+| R-122 | R11 | spremno | Opus | M | novi |
+| R-146 | R11 | spremno | Opus | M | novi |
+| R-168 | R11 | spremno | Opus | L | novi |
+| EF-232 | R11 | spremno | Opus | M | novi |
+| EF-217 | R11 | spremno | Opus | M | novi |
+| TEH-52 | R11 | nepotpuna | Opus | L | novi |
 
 ## Još nerazrađeno (samo u RED.jsonl)
 
-E1 3, E2 1, E3 14, E4 44, E5 37, E6 22, E7 30, E8 39, E9 30, E10 37, E11 17, E12 35, R10 3, R11 11, E13 44, E14 47, E15 25, E16 49, N1 105, N2 79, N3 27, N4 123, T1 97, T2 35, G1 7, G2 36, G3 9, X 2
+E1 3, E2 1, E3 14, E4 44, E5 37, E6 22, E7 30, E8 39, E9 30, E10 37, E11 17, E12 35, E13 44, E14 47, E15 25, E16 49, N1 105, N2 79, N3 27, N4 123, T1 97, T2 35, G1 7, G2 36, G3 9, X 2
