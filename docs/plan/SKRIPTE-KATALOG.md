@@ -22,6 +22,7 @@ Prije ručnog čitanja ili čekanja potraži posao u tablici i pokreni skriptu. 
 | testova a2tools | `cd scripts && python3 -B -m unittest discover -s a2tools` | `Ran 48 tests … OK` | ne |
 | ručnog spajanja pregledanih PR-ova | `node scripts/straza.mjs <popis.json> --jednom` | nije pokretano | **da, spaja** |
 | ručnog vlaka PR-ova | `node scripts/vlak.mjs sastavi\|zatvori --repo <o/r> --pr <n,m> --mapa <klon>` | nije pokretano | **da** |
+| ručne lokalne probe vlaka (spoji odobrene, pokreni brze provjere, složi opis) | `node scripts/vlak-lokalno.mjs --pr <n,m> --mapa <klon>` | `#2: sukob u shared.txt` … `OPIS <putanja>` (iz testa; na stvarnim PR-ovima još nije pokretano) | samo lokalnu granu u klonu, ne šalje |
 | ručne objave stanja plana | `node scripts/stanje-plana.mjs --objavi` | nije pokretano | **da, objavljuje** |
 
 ## Ne radi u oblaku ili nije potvrđeno
