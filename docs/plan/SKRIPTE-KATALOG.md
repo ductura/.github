@@ -4,6 +4,7 @@ Prije ručnog čitanja ili čekanja potraži posao u tablici i pokreni skriptu. 
 
 | Umjesto | Naredba | Primjer izlaza | Piše? |
 | --- | --- | --- | --- |
+| nalaza koje bi tek pregled našao (prije predaje PR-a) | `node <.github>/scripts/prije-predaje.mjs --repo <klon>` | `PADA catalog coverage: …`, `ISHOD: PADA (1)` | ne |
 | čitanja plana radi izbora zadataka | `node scripts/plan-zadaci.mjs --paketi E2,E3 --iduci 8 --repo <WEB>` | `E2 ED-POB-03 [dio] Brži odabir rečenice…` | ne |
 | pretrage jednog zadatka u planu | `node scripts/plan-zadaci.mjs --id ED-POB-03 --repo <WEB>` | zadatak, `Napomena:`, `Dokaz: …:38` | ne |
 | brojenja otvorenih zadataka | `node scripts/plan-zadaci.mjs --stanje --repo <WEB>` | `E1: 21` | ne |
