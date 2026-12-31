@@ -170,7 +170,8 @@ function posloviNaPosluzitelju(put) {
     });
 }
 
-export function pokrivenost(root, zadrzi = [], povijest = {}) {
+// Dijeli dokumente plana na stare, koji se provjeravaju, i retke onih koji ostaju.
+export function dokumentiPlana(root, zadrzi = []) {
   const plan = join(root, 'docs', 'plan');
   if (!existsSync(join(plan, 'podrucja'))) throw new Error(`nema ${join(plan, 'podrucja')}`);
   const ostaju = [...NOVI, ...zadrzi];
@@ -179,6 +180,11 @@ export function pokrivenost(root, zadrzi = [], povijest = {}) {
   const noviDok = sve.filter((d) => jeNovi(d.ime));
   const novi = noviDok.flatMap((d) => sadrzaj(d.put, true).split('\n')
     .map((redak, i) => ({ mjesto: `${d.ime}:${i + 1}`, ids: idevi(redak, { rasponi: false }), tekst: normaliziraj(redak) })));
+  return { stari: sve.filter((d) => !jeNovi(d.ime) && !IZVAN.includes(d.ime)), noviDok, novi };
+}
+
+export function pokrivenost(root, zadrzi = [], povijest = {}) {
+  const { stari, noviDok, novi } = dokumentiPlana(root, zadrzi);
   const mjestoIda = new Map();
   for (const r of novi) {
     for (const id of r.ids) if (!mjestoIda.has(kljuc(id))) mjestoIda.set(kljuc(id), r.mjesto);
@@ -186,8 +192,7 @@ export function pokrivenost(root, zadrzi = [], povijest = {}) {
   const naPosluzitelju = new Set(noviDok.filter((d) => d.put.endsWith('.jsonl')).flatMap((d) => posloviNaPosluzitelju(d.put)));
   const web = povijestIdeva(povijest.web);
   const srv = povijestIdeva(povijest.srv);
-  return sve
-    .filter((d) => !jeNovi(d.ime) && !IZVAN.includes(d.ime))
+  return stari
     .map(({ put, ime }) => {
       const tekst = sadrzaj(put);
       const jeOznaka = (id) => OZNAKA.test(id) || NIJE_ZADATAK.test(id) || (ime.startsWith('editor-istrazivanje/') && IZVOR.test(id));

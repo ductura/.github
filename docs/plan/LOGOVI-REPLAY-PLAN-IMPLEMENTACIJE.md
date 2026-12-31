@@ -1,5 +1,7 @@
 # Logovi i replay, plan implementacije svega
 
+> Napomena: blokada predaje ispod minimuma riječi, koju ovaj dokument navodi, naknadno je odbijena. Vrijedi upozorenje koje ne blokira predaju.
+
 Datum: 2026-12-24. Izvor: logovi-replay-istrazivanje-2026-12-24.md, 13 krugova, 204 funkcije, pročitano cijelo. Usporedba: logovi-proces-usporedba-2026-12-24.md, logovi-proces-detaljna-razrada-2026-12-24.md, pregled-implementacije-2026-12-23.md, provjera-staging-toka-2026-12-23.md, prototip provjera plagijata.
 
 Načelo, bez iznimke: log je evidencija nastanka rada, ne dokaz krivnje. Bez postotka AI, bez postotka sličnosti kao presude, bez rangiranja studenata, bez nadzora cijelog ekrana, drugih kartica i kamere. Student vidi točno isto što vidi profesor. Svaki znak je razlog za razgovor.
