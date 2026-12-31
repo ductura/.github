@@ -1,5 +1,7 @@
 # Područje 8: poslužitelj, infrastruktura i CI
 
+Prenesene odluke, pravila i preostale stavke: [posluzitelj-infrastruktura-i-ci-odluke.md](posluzitelj-infrastruktura-i-ci-odluke.md).
+
 Jedini plan za poslužitelj, migracije, probno i produkcijsko okruženje, pogon, CI i alate za rad. Cilj, faze i vrata su u [PLAN.md](../PLAN.md).
 
 ## Cilj

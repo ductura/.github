@@ -72,7 +72,11 @@ Skripte iz `_raspored` ne pokreći s `--help`: većina bi izvršila zadanu radnj
 Kvar popravi u alatu, pa u pravilu, pa u memoriji. Zapiši u `_raspored/poboljsanja.md`.
 
 ## 12. Predaja
-Često commitaj i pushaj. Prije sažimanja ili limita piši PREDAJU na #2083: spojeno, grana i head, sljedeća tri koraka, pitanja. Nova sesija čita ovo, ulogu i zadnju PREDAJU. Okidače starog računa ne diraj.
+Trajno pravilo za sve sesije i repozitorije (Daniel, 31. 12. 2026.); ima prednost pred starijim granicama tokena u drugim dokumentima:
+- Srodan zadatak iz istog područja radi ista sesija. Na oko 300 tisuća tokena, između zadataka, sažme razgovor i nastavi sama, bez predaje i bez nove sesije. Pri sažimanju navodi što ostaje: otvoreni PR-ovi i glave, nalazi, idući zadatak.
+- Nova sesija, ili slobodna koja područje već poznaje, dolazi samo kad je idući posao iz drugog područja, kad sesija nakon sažimanja griješi ili ponavlja posao, kad treba neovisan pregled, ili kad je sesija s dugim razgovorom mirovala dulje od sat vremena.
+
+Često commitaj i pushaj. Kad posao prelazi drugoj sesiji ili prije limita računa piši PREDAJU na #2083: spojeno, grana i head, sljedeća tri koraka, pitanja. Nova sesija čita ovo, ulogu i zadnju PREDAJU. Okidače starog računa ne diraj.
 
 ## 13. Izgled
 - Editor slijedi ogledni rad. Predani rad, reprodukcija i Studio za nastavnika moraju biti identični prototipovima u `ductura/.github`, `prototipovi/` (popis i odluke u README-u). Studio za studenta čeka Danielovu odluku. Ostalo slijedi `DIZAJN-PRAVILA.md` (`ductura/.github`). Bez kartica. Namjerno naše: papir kao u Wordu, ikone, logo, motor, spremanje i Word.
