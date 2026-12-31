@@ -18,11 +18,11 @@ Student i nastavnik mogu cijeli akademski tok obaviti na telefonu (responzivni w
 8. Animacije po odabranom prototipu „Moji zadaci”; uvijek poštuju smanjeno kretanje. ([globalne animacije](../globalne-animacije/README.md))
 9. Ikone bočne trake ostaju kakve jesu. ([IKONE](../IKONE.md))
 10. Svi ID-evi zaslona su stabilni; novi zaslon dodaje se na kraj registra uz stvarni scenarij. ([ekrani](../ekrani/README.md), [registar](../ekrani/REGISTAR.md))
-11. Pristupačnost radnog prostora: razdjelnik po obrascu WAI-ARIA „Window Splitter”, svako povlačenje ima zamjenu bez povlačenja, ciljevi najmanje 24×24 px, sve poštuje povećanje do 400 %. ([RADNI-PROSTOR §2](../RADNI-PROSTOR.md))
+11. Pristupačnost radnog prostora: razdjelnik po obrascu WAI-ARIA „Window Splitter”, svako povlačenje ima zamjenu bez povlačenja, mete najmanje 44×44 px (24×24 px je donja granica po WCAG-u, v. „Otvoreno” 2), sve poštuje povećanje do 400 %. ([RADNI-PROSTOR §2](../RADNI-PROSTOR.md))
 12. Interaktivni ekrani (26. 12.) bez bodova, znački, nizova dana i usporedbe studenata; grade se nakon osnovnih funkcija uređivača i reprodukcije. ([interaktivni ekrani](../interaktivni-ekrani/README.md))
 13. Način unosa (diktiranje, čitač zaslona, pomoćna tehnologija, tipkanje na mobitelu) nikad nije znak nepoštenja; nema postotka umjetne inteligencije.
 
-PR za sučelje opisuje zahvaćene zaslone i širine, tipkovnicu, čitač, kontrast i dodirne površine; editor, predaja, komentari, rubrika i Replay provjeravaju se na 390, 768 i 1440 px. Testovi se ne slabe. Vizualna promjena koja traži Danielovu provjeru ne spaja se bez nje.
+PR za sučelje opisuje zahvaćene zaslone i širine, tipkovnicu, čitač, kontrast i dodirne površine; editor, predaja, komentari, rubrika i Replay provjeravaju se na 390, 820 i 1440 px. Testovi se ne slabe. Vizualna promjena koja traži Danielovu provjeru ne spaja se bez nje.
 
 ## Namjerno ne radimo
 
@@ -112,7 +112,7 @@ Posao završava dokazom na stagingu. Dokaz sadrži verziju (SHA), ulogu, uređaj
 | # | Pitanje | Do kada | Izvor |
 |---|---|---|---|
 | 1 | Podržani preglednici i najmanje verzije | uz M01 | DIO 6 §10 |
-| 2 | Interni cilj dodira 44×44 px (pravila dizajna ga navode, WCAG traži 24) | uz M05 | DIO 6 §10 |
+| 2 | Ostaje li 44×44 px kao pravilo? Do odluke vrijedi iz pravila dizajna (mete najmanje 44×44 px); WCAG-ov prag 24×24 px je donja granica, a ispod nje je prepreka kritična | uz M05 | DIO 6 §10 |
 | 3 | Dostupnost Android tableta i iPada za probu | uz M29 | DIO 6 §10 |
 | 4 | Trošak vanjske provjere pristupačnosti | uz M38 | DIO 6 §10 |
 | 5 | Kontakt za prigovor i rok odgovora | uz M35 | DIO 6 §10 |
