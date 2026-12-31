@@ -1,5 +1,11 @@
 # Područje 10: poslije pilota
 
+
+Razrada: [Neodlučene ideje (nisu odluka ni zadatak)](ideje-neodlucene.md).
+
+Razrada: [Copilot: arhitektura](copilot-razrada.md).
+
+Razrada: [Studio: plan i AI za crteže](studio-razrada.md).
 Prenesene odluke, pravila i preostale stavke: [poslije-pilota-odluke.md](poslije-pilota-odluke.md).
 
 Popisi novih funkcija i Danielove odluke o njima: [nove-funkcije-razrada.md](nove-funkcije-razrada.md).

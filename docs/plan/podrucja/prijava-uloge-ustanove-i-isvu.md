@@ -1,5 +1,7 @@
 # Područje 6: prijava, uloge, ustanove i ISVU
 
+
+Razrada: [Uloge i ustanove: arhitektura po ulogama](prijava-uloge-ustanove-razrada.md).
 Jedini plan za prijavu preko AAI@EduHr, uloge i odnose, postavljanje ustanova, podatke o fakultetu, izvještaje za ustanovu i povezivanje s ISVU-om i Merlinom. Cilj, faze i vrata su u [PLAN.md](../PLAN.md).
 
 ## Cilj

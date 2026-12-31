@@ -1,5 +1,7 @@
 # Područje 8: poslužitelj, infrastruktura i CI
 
+
+Razrada: [Faza 3: provjere A01–A10 na stvarnom stogu](faza3-provjere-razrada.md).
 Prenesene odluke, pravila i preostale stavke: [posluzitelj-infrastruktura-i-ci-odluke.md](posluzitelj-infrastruktura-i-ci-odluke.md).
 
 Jedini plan za poslužitelj, migracije, probno i produkcijsko okruženje, pogon, CI i alate za rad. Cilj, faze i vrata su u [PLAN.md](../PLAN.md).
