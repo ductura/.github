@@ -54,7 +54,7 @@ Nakon toga samo popravci i izmjerena poboljšanja; prag znaka kalibrira se tijek
 
 ## Popis zadataka
 
-Kartice s ID-em, datotekama, uvjetom gotovosti, ovisnostima, kritičnošću, modelom i stanjem vodi [REPRODUKCIJA.md](../reprodukcija-i-editor/REPRODUKCIJA.md), skupine R1–R11 (sesija 13). Dok ta mapa nije na mainu, vrijedi donja tablica. Skupine R1–R11, poslovi R01–R36 i registarske stavke s crticom (R-194) tri su različite oznake.
+Kartice s ID-em, datotekama, uvjetom gotovosti, ovisnostima, kritičnošću, modelom i stanjem vodi [REPRODUKCIJA.md](../reprodukcija-i-editor/REPRODUKCIJA.md), skupine R1–R11 (sesija 13).. Skupine R1–R11, poslovi R01–R36 i registarske stavke s crticom (R-194) tri su različite oznake.
 
 ## Prihvat po poslu
 
