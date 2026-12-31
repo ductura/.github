@@ -1,6 +1,6 @@
 # Ductura Global Standard 2.1
 
-Dopuna [§12.1 plana](../PLAN.md#g84-četiri-faze-provjere-ekrana) i [dizajna](../DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji) vrijedi za postojeće i nove ekrane svih uloga. Odobreni opseg ostaje granica izmjene. Pri neslaganju zaustavi prihvat, zapiši razliku i uskladi staru uputu. G86 određuje jednu sesiju za objavu i spajanje.
+Dopuna [§12.1 plana](../RAZRADA-5.0.md#g84-četiri-faze-provjere-ekrana) i [dizajna](../DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji) vrijedi za postojeće i nove ekrane svih uloga. Odobreni opseg ostaje granica izmjene. Pri neslaganju zaustavi prihvat, zapiši razliku i uskladi staru uputu. G86 određuje jednu sesiju za objavu i spajanje.
 
 [Registar](REGISTAR.md) nastaje iz [kataloga](catalog.json) i [dokaza](evidence.json). Sačuvaj stabilne ID-ove, dodaj novi ekran na kraj i navedi stvarni scenarij. Katalog v153 potvrđuje nazive i putanje. Plan 1.0 određuje kontekste provjere, uključujući javne stranice. Pravo pristupa provjeri zasebno sa serverom.
 

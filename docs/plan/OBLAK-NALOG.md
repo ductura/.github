@@ -1,12 +1,12 @@
 # Zajednički nalog za pisca u oblaku
 
-Primijeni [G86](PLAN.md#g86-jedna-sesija-objavljuje-provjerene-izmjene) i [G87–G106](ekrani/README.md). Prije rada provjeri nositelja grane i registar, a prije predaje pokreni `npm run ductura:verify -- <ID>` te zabilježi provjere koje nedostaju. Obuhvati i tablet od 820 px uz 390 i 1440 px, obje teme i relevantne prijelome. Privatne snimke zadrži u zaštićenom prostoru.
+Primijeni [G86](RAZRADA-5.0.md#g86-jedna-sesija-objavljuje-provjerene-izmjene) i [G87–G106](ekrani/README.md). Prije rada provjeri nositelja grane i registar, a prije predaje pokreni `npm run ductura:verify -- <ID>` te zabilježi provjere koje nedostaju. Obuhvati i tablet od 820 px uz 390 i 1440 px, obje teme i relevantne prijelome. Privatne snimke zadrži u zaštićenom prostoru.
 
 Za sve uloge na postojećim i budućim ekranima primijeni [Sky Blue i Moje zadatke · v153, G81–G83](DIZAJN-PRAVILA.md#7-popisi-izbornici-i-dijalozi-u-aplikaciji). Provjeri prvi ulazak, spremljeni prikaz, napredak i kontrast na računalu, tabletu i mobitelu. Starije snimke služe za provjeru funkcija i rasporeda.
 
-Kod svakog postojećeg i budućeg ekrana za sve uloge primijeni [G84 · četiri faze provjere](PLAN.md#g84-četiri-faze-provjere-ekrana). Priloži dokaze za dizajn, WEB, serversku integraciju i završni funkcionalni test. Označi otvorene provjere i zadrži ekran otvorenim dok uvjeti prihvata nisu ispunjeni.
+Kod svakog postojećeg i budućeg ekrana za sve uloge primijeni [G84 · četiri faze provjere](RAZRADA-5.0.md#g84-četiri-faze-provjere-ekrana). Priloži dokaze za dizajn, WEB, serversku integraciju i završni funkcionalni test. Označi otvorene provjere i zadrži ekran otvorenim dok uvjeti prihvata nisu ispunjeni.
 
-Primijeni [G85 · jedna integracija do podudarnosti](PLAN.md#g85-jedna-integracija-do-podudarnosti). U istom nalogu zatvori razlike iz G84 prije spajanja i ponovno provjeri main. Ako dokaz nedostaje, ostavi PR otvoren i zabilježi što nedostaje.
+Primijeni [G85 · jedna integracija do podudarnosti](RAZRADA-5.0.md#g85-jedna-integracija-do-podudarnosti). U istom nalogu zatvori razlike iz G84 prije spajanja i ponovno provjeri main. Ako dokaz nedostaje, ostavi PR otvoren i zabilježi što nedostaje.
 
 
 Prije početka ili nastavka razvoja pročitaj [jedini kanonski plan](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md) na aktualnom mainu. Zabilježi puni SHA, stavku plana i ID zadatka te ih prenesi svakoj sesiji i u predaju. Priloge provjeri na istoj reviziji. Ako izvor nije dostupan, prijavi zapreku i ne određuj prioritete iz kopije. Za neslaganja primijeni §12 plana.
