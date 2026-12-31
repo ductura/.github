@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 
-import { citajRed467, kartica, model, nadredeni, pregled, provjere, skupine, skripte } from './razrada-red.mjs';
+import { citajRazradu, citajRed467, kartica, model, nadredeni, pregled, provjere, skupine, skripte } from './razrada-red.mjs';
 
 const z = (id, dodatno = {}) => ({
   id, tekst: `tekst ${id}`, odluka: 'UVESTI', cilj: '', paket: 'E2', stanje: 'NEMA',
@@ -31,14 +34,26 @@ test('veza s redom traži cijeli ID, a ručni upis ima prednost', () => {
   assert.deepEqual(nadredeni('TEH-9', RED, '6-M08'), ['6-M08']);
 });
 
-test('model: Haiku samo za mali i potpun posao, Opus za kritično', () => {
+test('model: Haiku za mali i potpun posao, Opus samo za L u prijavi, ovlastima, migracijama i dokazima', () => {
   assert.equal(model(z('A'), puna()), 'Haiku');
   assert.equal(model(z('A'), puna({ uzorak: '' })), 'Sonnet');
   assert.equal(model(z('A'), puna({ kriterij: '' })), 'Sonnet');
   assert.equal(model(z('A'), puna({ mjesta: ['web/a.ts', 'web/b.ts', 'web/c.ts'] })), 'Sonnet');
   assert.equal(model(z('A', { server: true }), puna()), 'Sonnet');
-  assert.equal(model(z('A', { kriticno: true }), puna()), 'Opus');
-  assert.equal(model(z('A'), puna({ mape: ['srv/db/main/migrations'] })), 'Opus');
+  assert.equal(model(z('A', { kriticno: true }), puna()), 'Sonnet');
+  assert.equal(model(z('A'), puna({ velicina: 'M', mape: ['srv/db/main/migrations'] })), 'Sonnet');
+  assert.equal(model(z('A'), puna({ velicina: 'L', mape: ['srv/db/main/migrations'] })), 'Opus');
+  assert.equal(model(z('A'), puna({ velicina: 'L' })), 'Sonnet');
+});
+
+test('razrada se čita iz svih datoteka i odbija dvostruki ID', () => {
+  const mapa = mkdtempSync(path.join(tmpdir(), 'razrada-'));
+  writeFileSync(path.join(mapa, 'E1.jsonl'), '{"id":"A"}\n');
+  writeFileSync(path.join(mapa, 'E2.jsonl'), '{"id":"B"}\n');
+  assert.deepEqual([...citajRazradu(mapa).keys()], ['A', 'B']);
+  writeFileSync(path.join(mapa, 'R1.jsonl'), '{"id":"A"}\n');
+  assert.throws(() => citajRazradu(mapa), /Dvostruki ID u razradi: A/);
+  rmSync(mapa, { recursive: true });
 });
 
 test('kartica bez činjenica je nepotpuna i nabraja što joj fali', () => {
