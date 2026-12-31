@@ -3,11 +3,11 @@
 //
 //   node scripts/razrada-red.mjs --repo <web>,<server>[,<hub>] [--provjeri-mjesta]
 //
-// Inputs: registar.jsonl, razrada.jsonl (hand-written facts per item), the 467-task queue.
+// Inputs: registar.jsonl, razrada/<package>.jsonl (hand-written facts per item), the 467-task queue.
 // Outputs: RED.jsonl and RED.md next to the registry.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,7 +20,12 @@ const PAKETI = [
   'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11',
   'E13', 'E14', 'E15', 'E16', 'N1', 'N2', 'N3', 'N4', 'T1', 'T2', 'G1', 'G2', 'G3', 'X',
 ];
-const KRITICNE_MAPE = /(^|\/)(db\/main|migrations|openapi|auth|identity|prijava|login|session|permissions|evidence|submission|contracts?|security|\.github)(\/|$|-)/;
+// Areas where Opus writes regardless of size: sign-in, access, migrations, evidence record and grades.
+const OPUS_MAPE = /(^|\/)db\/main(\/|$)|(^|\/|-)(migrations|auth|identity|prijava|login|session|permissions|access|evidence|forensics|journal|grades|grading|gradebook|ocjene)(\/|$|-|\.)/;
+// Processing untrusted files: import or upload code, unless the card only carries a format through the contracts.
+const DATOTEKE_MAPE = /^srv\/server\/(import|uploads?)(\/|$)|^web\/.*\/(import|sheet-import|import-text|import-repair|lekta-docx)(\/|$)/;
+const osjetljivo = (mape) =>
+  mape.some((m) => OPUS_MAPE.test(m)) || (mape.some((m) => DATOTEKE_MAPE.test(m)) && !mape.some((m) => m.startsWith('srv/server/contracts')));
 
 export function citajRed467(markdown) {
   const zadaci = [];
@@ -111,16 +116,48 @@ export function nedostaje(r) {
 }
 
 export function model(z, r) {
-  if (z.kriticno || (r?.mape ?? []).some((m) => KRITICNE_MAPE.test(m))) return 'Opus';
+  if (r?.opus || osjetljivo(r?.mape ?? [])) return 'Opus';
   const datoteke = new Set((r?.mjesta ?? []).map(datotekaIz));
   const mali =
-    !nedostaje(r).length && r.uKodu !== 'dio' && r.velicina === 'S' && datoteke.size <= 2 && !z.server && Boolean(r.uzorak) &&
-    !(r.mape ?? []).some((m) => m.startsWith('srv/'));
+    !nedostaje(r).length && !r.ceka && r.uKodu !== 'dio' && r.velicina === 'S' && datoteke.size <= 2 && !z.kriticno && !z.server &&
+    Boolean(r.uzorak) && !(r.mape ?? []).some((m) => m.startsWith('srv/'));
   return mali ? 'Haiku' : 'Sonnet';
 }
 
+// A large item is split into parts `ID.a`, `ID.b`…; each part waits for the one before it.
+export const VELICINE = ['S', 'M', 'L'];
+export const MODELI = ['Opus', 'Sonnet', 'Haiku'];
+
+// IDs defined outside the registry: first cell of a table row in the plan documents.
+export function idoviIzTablica(markdown) {
+  return [...markdown.matchAll(/^\|\s*\**([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)\**\s*\|/gm)].map((m) => m[1]).filter((id) => /\d/.test(id));
+}
+
+// Content of filled fields, so swapped or garbled values fail instead of reaching a card.
+export function greskePolja(kartice, { idovi, postoji }) {
+  const greske = [];
+  for (const k of kartice) {
+    const g = (polje, v) => greske.push(`${k.id}: ${polje} ${JSON.stringify(v)}`);
+    if (k.velicina && !VELICINE.includes(k.velicina)) g('velicina', k.velicina);
+    if (k.model && !MODELI.includes(k.model)) g('model', k.model);
+    if (k.kriterij && (k.kriterij.length < 20 || k.kriterij.trim().split(/\s+/).length < 4)) g('kriterij nije rečenica', k.kriterij);
+    for (const m of k.mape ?? []) if (!/^(web|srv)\/\S/.test(m) || (postoji && !postoji(m))) g('mape', m);
+    for (const o of k.ovisnosti ?? []) if (!idovi.has(o)) g('ovisnosti', o);
+  }
+  return greske;
+}
+
+export function dijelovi(z, r) {
+  if (!r?.dijelovi) return [[z, r]];
+  const { dijelovi: popis, ...zajednicko } = r;
+  return popis.map(({ nastavak, ...dio }, i) => [
+    { ...z, id: `${z.id}.${nastavak}`, kriticno: dio.kriticno ?? z.kriticno },
+    { ...zajednicko, ...dio, ovisnosti: [...(zajednicko.ovisnosti ?? []), ...(i ? [`${z.id}.${popis[i - 1].nastavak}`] : [])] },
+  ]);
+}
+
 export function kartica(z, r, { red467, spojene, dio }) {
-  const fali = [...nedostaje(r), ...(r?.uKodu === 'dio' ? ['provjera ostatka u kodu'] : [])];
+  const fali = [...nedostaje(r), ...(r?.uKodu === 'dio' ? ['provjera ostatka u kodu'] : []), ...(r?.ceka ? [r.ceka] : [])];
   const gotovo = r?.gotovo;
   const veze = nadredeni(z.id, red467, r?.zadatak467);
   return {
@@ -144,6 +181,7 @@ export function kartica(z, r, { red467, spojene, dio }) {
     provjere: provjere(r?.mape),
     skripte: skripte(z, r?.mape),
     velicina: r?.velicina ?? '',
+    ...(r?.plan_id ? { plan_id: r.plan_id } : {}),
     kriticno: Boolean(z.kriticno),
     server: Boolean(z.server),
     model: model(z, r),
@@ -174,7 +212,7 @@ export function pregled(kartice) {
     `| ${k.id} | ${k.paket} | ${k.status === 'razrada: nepotpuna' ? 'nepotpuna' : k.status} | ${k.model} | ${k.velicina || '-'} | ${k.zadatak467.join(', ') || 'novi'} |`;
   return `# Red reprodukcije i editora
 
-Generirano: \`node scripts/razrada-red.mjs\`. Ne uređuje se ručno; činjenice se upisuju u \`razrada.jsonl\`. Puna kartica je redak u \`RED.jsonl\`.
+Generirano: \`node scripts/razrada-red.mjs\`. Ne uređuje se ručno; činjenice se upisuju u \`razrada/<paket>.jsonl\`. Puna kartica je redak u \`RED.jsonl\`.
 
 - Kartica: ${kartice.length} (spremno ${broj((k) => k.status === 'spremno')}, nepotpuno ${broj((k) => k.status === 'razrada: nepotpuna')}, već u kodu ${broj((k) => k.status === 'gotovo')}).
 - Otvorene: ${otvorene.filter((k) => !k.novi).length} u sklopu zadatka od 467, ${otvorene.filter((k) => k.novi).length} novih.
@@ -201,6 +239,18 @@ ${[...paketi].map(([p, n]) => `${p} ${n}`).join(', ') || 'Ništa.'}
 const jsonl = (datoteka) =>
   readFileSync(datoteka, 'utf8').split('\n').filter(Boolean).map((r) => JSON.parse(r));
 
+// Each package has its own file, so parallel writers never touch the same one.
+export function citajRazradu(mapa) {
+  const redci = new Map();
+  for (const ime of readdirSync(mapa).filter((f) => f.endsWith('.jsonl')).sort()) {
+    for (const r of jsonl(path.join(mapa, ime))) {
+      if (redci.has(r.id)) throw new Error(`Dvostruki ID u razradi: ${r.id} (${ime})`);
+      redci.set(r.id, r);
+    }
+  }
+  return redci;
+}
+
 function povijest(repozitoriji) {
   const gotovo = new Set();
   const dio = new Set();
@@ -223,18 +273,37 @@ function glavno(argv) {
   const repozitoriji = repo.split(',');
   const registar = citajRegistar(readFileSync(path.join(korijen, MAPA, 'registar.jsonl'), 'utf8'));
   const red467 = citajRed467(readFileSync(path.join(korijen, 'docs/plan/MASTER-5-OPERATIVNI-RED-ZADATAKA.md'), 'utf8'));
-  const rucno = new Map(jsonl(path.join(korijen, MAPA, 'razrada.jsonl')).map((r) => [r.id, r]));
+  const rucno = citajRazradu(path.join(korijen, MAPA, 'razrada'));
   const { gotovo, dio } = povijest([korijen, ...repozitoriji]);
   const otvorene = otvoreni(registar, { gotovo, dio }, PAKETI);
   const spojene = registar.filter((z) => z.odluka === 'SPOJENO');
   // Every open item gets a card; those without a hand-written row stay marked incomplete.
   const trag = tragovi(otvorene.map((z) => z.id), repozitoriji);
-  const kartice = otvorene.map((z) => {
-    const k = kartica(z, rucno.get(z.id), { red467, spojene, dio });
-    return trag.has(z.id) ? { ...k, tragovi: trag.get(z.id) } : k;
-  });
+  const kartice = otvorene.flatMap((z) =>
+    dijelovi(z, rucno.get(z.id)).map(([dio_, r]) => {
+      const k = kartica(dio_, r, { red467, spojene, dio });
+      return trag.has(z.id) ? { ...k, tragovi: trag.get(z.id) } : k;
+    }),
+  );
 
-  if (argv.includes('--provjeri-mjesta')) {
+  const planMapa = path.join(korijen, 'docs/plan');
+  const idovi = new Set([
+    ...[...registar, ...kartice].map((z) => z.id),
+    ...rucno.keys(),
+    ...readdirSync(planMapa, { recursive: true })
+      .filter((f) => f.endsWith('.md') && !f.endsWith('RED.md'))
+      .flatMap((f) => idoviIzTablica(readFileSync(path.join(planMapa, f), 'utf8'))),
+  ]);
+  const provjeri = argv.includes('--provjeri-mjesta');
+  const [webMapa, srvMapa] = repozitoriji;
+  const postoji = provjeri ? (m) => existsSync(path.join(m.startsWith('srv/') ? srvMapa : webMapa, m.replace(/^(web|srv)\//, ''))) : undefined;
+  const sadrzaj = greskePolja(
+    [...kartice, ...[...rucno.values()].filter((r) => r.model).map((r) => ({ id: r.id, model: r.model }))],
+    { idovi, postoji },
+  );
+  if (sadrzaj.length) throw new Error(`Neispravna polja:\n${sadrzaj.join('\n')}`);
+
+  if (provjeri) {
     const [web, srv] = repozitoriji;
     const put = (m) => path.join(m.startsWith('srv/') ? srv : web, datotekaIz(m).replace(/^(web|srv)\//, ''));
     const krivo = kartice.flatMap((k) => k.mjesta.filter((m) => !existsSync(put(m))).map((m) => `${k.id}: ${m}`));
@@ -243,7 +312,7 @@ function glavno(argv) {
 
   writeFileSync(path.join(korijen, MAPA, 'RED.jsonl'), kartice.map((k) => JSON.stringify(k)).join('\n') + '\n');
   writeFileSync(path.join(korijen, MAPA, 'RED.md'), pregled(kartice));
-  const neobradene = [...rucno.keys()].filter((id) => !kartice.some((k) => k.id === id));
+  const neobradene = [...rucno.keys()].filter((id) => !kartice.some((k) => k.id === id || k.id.startsWith(`${id}.`)));
   console.log(`otvorenih ${otvorene.length}, kartica ${kartice.length}${neobradene.length ? `, razrada bez otvorene stavke: ${neobradene.join(' ')}` : ''}`);
 }
 
