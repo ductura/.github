@@ -1,0 +1,10 @@
+{
+  "odluka": "Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.",
+  "odgodeniPaketi": ["N1", "N2", "N3", "N4", "T1", "T2", "G1", "G2", "G3"],
+  "osnovnoOcjenjivanje": [
+    "OC-3", "OC-4", "OC-5", "OC-8", "OC-16", "OC-31", "OC-34", "OC-36", "OC-45", "OC-53", "OC-133",
+    "R-20", "EF-61", "EF-101", "EF-194", "OC-14", "OC-15", "OC-17", "OC-22", "OC-26", "OC-28", "OC-40", "OC-51",
+    "IDE-N1", "IDE-V5", "IDE-T2", "IDE-T7", "IDE-R19", "FAK-15-SRV"
+  ],
+  "zapoceto": ["GR-82", "TEH-190", "TEH-192"]
+}
