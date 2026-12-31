@@ -154,6 +154,7 @@ test('a branch that only lags behind the base contract does not fail', () => {
   const res = check({ repo: dir, run: gh('1.0.0') });
   assert.ok(!has(res.failed, /verzija ugovora/));
   assert.ok(has(res.passed, /ugovor nije diran/));
+  assert.ok(res.passed.includes('generirani ugovor svjež'));
 });
 
 test('contract version taken by an open PR fails; an unreachable API is not a pass', () => {

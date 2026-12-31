@@ -160,11 +160,13 @@ function checkServer(repo, base, files, res, run) {
     }
   }
   const touches = names.includes('server/contracts/version.ts') || names.includes('openapi/v1.json');
-  if (!touches) return res.ok(`ugovor nije diran (baza ${main})`);
-  if (newer(main, mine)) res.fail(`verzija ugovora ${mine} niža je od one na ${base} (${main})`);
-  else if (shapeChanged && !newer(mine, main)) res.fail(`ugovor je promijenjen, a verzija nije porasla iznad ${main}`);
-  else res.ok(`verzija ugovora ${mine} (baza ${main})`);
-  if (newer(mine, main)) checkOpenPrs(repo, mine, res, run);
+  if (!touches) res.ok(`ugovor nije diran (baza ${main})`);
+  else {
+    if (newer(main, mine)) res.fail(`verzija ugovora ${mine} niža je od one na ${base} (${main})`);
+    else if (shapeChanged && !newer(mine, main)) res.fail(`ugovor je promijenjen, a verzija nije porasla iznad ${main}`);
+    else res.ok(`verzija ugovora ${mine} (baza ${main})`);
+    if (newer(mine, main)) checkOpenPrs(repo, mine, res, run);
+  }
 
   if (names.some((f) => /^(server|openapi|scripts)\//.test(f))) {
     if (!existsSync(path.join(repo, 'node_modules'))) res.skipped('svježina ugovora: nema node_modules (pnpm install)');
