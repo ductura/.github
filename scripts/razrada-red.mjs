@@ -20,7 +20,6 @@ const PAKETI = [
   'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11',
   'E13', 'E14', 'E15', 'E16', 'N1', 'N2', 'N3', 'N4', 'T1', 'T2', 'G1', 'G2', 'G3', 'X',
 ];
-// Only large work on these needs the strongest model: sign-in, permissions, migrations, evidence record.
 // Areas where Opus writes regardless of size: sign-in, access, migrations, evidence record and grades.
 const OPUS_MAPE = /(^|\/)db\/main(\/|$)|(^|\/|-)(migrations|auth|identity|prijava|login|session|permissions|access|evidence|forensics|journal|grades|grading|gradebook|ocjene)(\/|$|-|\.)/;
 // Processing untrusted files: import or upload code, unless the card only carries a format through the contracts.
