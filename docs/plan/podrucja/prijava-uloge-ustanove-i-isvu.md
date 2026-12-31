@@ -98,3 +98,5 @@ PLAN-PRIJAVA-ISVU, AAI-ISVU-ISTRAZIVANJE-2026-12-24, ARHITEKTURA-ULOGA, ULOGE-ZA
 `prijava-isvu/stavke.jsonl` ostaje popis zadataka ovog područja.
 
 Popis i sudbina svake datoteke su u [POPIS-PLANOVA.md](../POPIS-PLANOVA.md). Stare datoteke ostaju dok `scripts/plan-pokrivenost.mjs` ne potvrdi da su njihovi zadaci i odluke preneseni.
+
+Daljnje preneseni redci: [prijava-uloge-ustanove-i-isvu-odluke-2.md](prijava-uloge-ustanove-i-isvu-odluke-2.md).
