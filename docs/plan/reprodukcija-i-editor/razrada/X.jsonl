@@ -1,0 +1,17 @@
+{"id":"V9","promjena":"Isti uređivač koristi se od maturalnog rada do doktorata. Dolazi nakon paketa E1 i E8.","stanje":"Nije pronađeno.","mjesta":["srv/server/contracts/routes/auth.ts:17","web/packages/app/src/host/student/WorkEditorPage.tsx:184"],"mape":["srv/server/contracts/routes","web/packages/app/src/host/student"],"kriterij":"Prijava samo AAI@EduHr (D-09); učenik nema pristup visokoškolskim kolegijima; zaseban korak širenja.","ovisnosti":[],"velicina":"L","model":"Sonnet","ceka":"čeka pakete E1 i E8"}
+{"id":"IDE-R20","promjena":"Svaka isključena stavka ima razlog uz sebe umjesto tihog isključivanja.","stanje":"Dio poruka o nedostupnosti postoji po pojedinim zaslonima; nije sustavno.","mjesta":["web/packages/app/src/host/editor/toolbar/messages.hr.ts:6","web/packages/app/src/host/editor/insert-blocks/messages.hr.ts:3","web/packages/app/src/host/editor/format-check/messages.hr.ts:2"],"mape":["web/packages/app/src/host/editor"],"kriterij":"Isključene stavke prikazuju razlog (npr. „još nije dostupno”), bez datuma i obećanja; test pokriva izbornike uređivača.","uKodu":"dio","velicina":"M","model":"Sonnet"}
+{"id":"PL-3R01","plan_id":["3-R01"]}
+{"id":"PL-3R02","plan_id":["3-R02"]}
+{"id":"PL-3R03","plan_id":["3-R03"]}
+{"id":"PL-3R13","plan_id":["3-R13"]}
+{"id":"PL-3R14","plan_id":["3-R14"]}
+{"id":"PL-3R24","plan_id":["3-R24"]}
+{"id":"PL-3R26","plan_id":["3-R26"]}
+{"id":"PL-3R29","plan_id":["3-R29"]}
+{"id":"PL-3R36","plan_id":["3-R36"]}
+{"id":"PL-E03","plan_id":["E03"],"kriterij":"Rad s više poglavlja, skok točan, zbroj po poglavljima jednak ukupnom broju, mobilno radi"}
+{"id":"PL-E09","plan_id":["E09"],"kriterij":"Ponovno otvaranje vraća na mjesto i plan sesije, bez gubitka stanja"}
+{"id":"PL-E12","plan_id":["E12"],"kriterij":"Izmišljen citat označen prije predaje, pravi citat prolazi, poruka je savjet ili blokada prema pravilu kolegija"}
+{"id":"PL-E16","plan_id":["E16"],"kriterij":"Mjerenje otvaranja i unosa na velikom radu zapisano s uređajem i verzijom, bez zastoja pri tipkanju"}
+{"id":"PL-E28","plan_id":["E28"],"kriterij":"Checkpoint spremljen, student i mentor vide istu verziju i vrijeme"}
+{"id":"PL-E33","plan_id":["E33"],"kriterij":"Izvoz traži dodatnu potvrdu, svaki izvoz u dnevniku pristupa koji student vidi"}
