@@ -63,7 +63,7 @@ Danielove odluke 29.12.2026. Dodaju se ideje kojih nema izričito u kodu ni plan
 
 Poglavlja: Dvije staze; Pregled; Faza 0: temelj (gotovo); Faza 1: hrvatska zbirka (u tijeku); Faza 2: brzina i točnost (u tijeku); Faza 2b: bolji agent; Faza 3: cijela provjera na jednom računalu; Faza 4: regija; Faza 5: prijevodi s engleskog; Faza 6: svjetska znanost; Faza 7: usporedba s Turnitinom; Faza 8: ugradnja u Ducturu (čeka uvjete); Faza 9: stalni rad; Odluke koje čekaju Daniela; Kako se plan održava.
 
-### [Provjera podudarnosti s izvorima: analiza tri dokumenta, provjera tvrdnji i prijedlog (PRIJEDLOG)](../PROVJERA-PODUDARNOSTI-ISTR.md)
+### [Provjera podudarnosti s izvorima: analiza tri dokumenta, provjera tvrdnji i prijedlog (PRIJEDLOG)](../istrazivanja/PROVJERA-PODUDARNOSTI-ISTR.md)
 
 Poglavlja: 0. Okvir: D-260 je već odlučen; 1. Što već postoji; 2. Sažetak dokumenata; 3. Provjera tvrdnji (12. 12. 2026.); 4. Slabe točke dokumenata; 5. Prijedlog; 6. Otvorene vlasničke odluke; 7. Izvori.
 

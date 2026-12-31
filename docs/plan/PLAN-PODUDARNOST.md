@@ -6,7 +6,7 @@ Cilj je provjera koja u hrvatskim radovima pronađe prepisane i izmijenjene odlo
 
 - Kod i mjerenja: repozitorij [`Ductura-plagijat-cisto`](https://github.com/ductura/Ductura-plagijat-cisto).
 - Popis svih izvora s veličinama: [`docs/35-plan-svih-izvora.md`](https://github.com/ductura/Ductura-plagijat-cisto/blob/main/docs/35-plan-svih-izvora.md) u tom repozitoriju; do spajanja je u [PR-u 1](https://github.com/ductura/Ductura-plagijat-cisto/pull/1).
-- Ranija analiza i odluke: [PROVJERA-PODUDARNOSTI-ISTR](PROVJERA-PODUDARNOSTI-ISTR.md) i D-260 (`DECISIONS.md` u Ductusu).
+- Ranija analiza i odluke: [PROVJERA-PODUDARNOSTI-ISTR](istrazivanja/PROVJERA-PODUDARNOSTI-ISTR.md) i D-260 (`DECISIONS.md` u Ductusu).
 - Uređuje se samo ovaj dokument. Kopija u `Ductura-plagijat-cisto` je snimka.
 
 ## Dvije staze

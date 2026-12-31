@@ -65,7 +65,7 @@ Fakultet iz prijave (FAK-1 do FAK-28): organizacija iz AAI-ja određuje fakultet
 - Izvještaji za ustanovu ([ANALITIKA-USTANOVA-ISTR.md](../ANALITIKA-USTANOVA-ISTR.md)): SRV-ANALITIKA-USTANOVA (zbirno korištenje, brojevi na 5, skupine ispod 5 prazne, bez teksta i bez osoba), WEB-ANALITIKA-USTANOVA-PLOCA, WEB-ANALITIKA-ZBIRNO-MONTIRANJE, SRV-ANALITIKA-GRUPE, WEB-ANALITIKA-NASTAVNIK-RED, WEB-ANALITIKA-IZVJESCE (izvještaj dekanu, nije ocjena nastavnika ni kolegija). Provjera zbirnih brojki: [istrazivanja/ANALITIKA-ZBIRNO-PROVJERA.md](../istrazivanja/ANALITIKA-ZBIRNO-PROVJERA.md).
 - Kolegiji iz ISVU-a (ISVU-KOLEGIJI-ISTR, val 22): dogovor s ustanovom, sintetički pregled, probna provjera, kontrolirana usporedba koju pregledava administrator, upisi zasebnom odlukom. Ručni unos ostaje i konflikt se ne rješava sam. Dok nema pisane ovlasti, podaci o kolegiju unose se ručno.
 - Poslovi P23 i P29 do P39 (AAI Lab, produkcijska registracija, sjednice i odjava, ISVU put, sinkronizacija): [MASTER-5-DIO-7](../MASTER-5-DIO-7-PRAVNO-GDPR-AAI-ISVU.md). Pravni dio pripada području 7 (sigurnost, privatnost i pravo).
-- Povijesna analiza izvora: [AAI-ISVU-ISTRAZIVANJE-2026-12-24.md](../AAI-ISVU-ISTRAZIVANJE-2026-12-24.md).
+- Povijesna analiza izvora: [AAI-ISVU-ISTRAZIVANJE-2026-12-24.md](../istrazivanja/AAI-ISVU-ISTRAZIVANJE-2026-12-24.md).
 
 ## Prihvat po poslu
 

@@ -38,7 +38,7 @@ Primijeni samo odobreni dio relevantan za stavku plana. Oznake prijedloga i ogra
 - [Plan: sigurnost, zaštita podataka i umjetna inteligencija](../PLAN-SIGURNOST.md)
 - [Pogon prije pilota: proba povrata baze i rollbacka (PRIJEDLOG)](../POGON-PROBA-POVRATA.md)
 - [Produkcijska infrastruktura Ducture (ductura.org)](../PRODUKCIJA-INFRA.md)
-- [Programski jezici za Ducturu](../PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md)
+- [Programski jezici za Ducturu](../istrazivanja/PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md)
 - [Radni prostor po mjeri korisnika (19. 12.)](../RADNI-PROSTOR.md)
 - [Razumijevanje rada bez slanja AI-ju: uloge rečenica i pitanja za obranu](../RAZUMIJEVANJE-RADA-ML.md)
 - [Staging: konfiguracija (nacrt)](../STAGING-KONFIG.md)

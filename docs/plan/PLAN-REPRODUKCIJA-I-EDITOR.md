@@ -176,8 +176,8 @@ Redoslijed za AI nastavniku: prekidač i obavijest studentu (EF-276), nacrt rubr
 
 - [Radni prostor po mjeri](RADNI-PROSTOR.md) (R0 do R9: razvlačive ploče, kartice, podjela zaslona). Ide uz korak 4, kad zasloni budu gotovi. Oznake R0 do R9 ondje nisu iste kao skupine R1 do R11 ovdje.
 - [Lekta kao motor](LEKTA-MOTOR.md), [Studio](STUDIO-PLAN.md), [Verita, Numeris i Replikata](verita-numeris-replikata/README.md) i [arhitektura po ulogama](ARHITEKTURA-ULOGA.md).
-- [Prepoznavanje pisanja programom](PISANJE-PROGRAMOM.md), [vlastiti AI agent](AGENT-MCP.md) i [provjera podudarnosti](PROVJERA-PODUDARNOSTI-ISTR.md).
-- Istraživanja od 24. 12. o [prijavi i ISVU-u](AAI-ISVU-ISTRAZIVANJE-2026-12-24.md) (158), [sigurnosti](SIGURNOST-GDPR-ISTRAZIVANJE-2026-12-24.md) (140) i [prodaji](PREZENTACIJA-PRODAJA-ISTRAZIVANJE-2026-12-24.md) (142). Trebaju zaseban plan.
+- [Prepoznavanje pisanja programom](PISANJE-PROGRAMOM.md), [vlastiti AI agent](AGENT-MCP.md) i [provjera podudarnosti](istrazivanja/PROVJERA-PODUDARNOSTI-ISTR.md).
+- Istraživanja od 24. 12. o [prijavi i ISVU-u](istrazivanja/AAI-ISVU-ISTRAZIVANJE-2026-12-24.md) (158), [sigurnosti](SIGURNOST-GDPR-ISTRAZIVANJE-2026-12-24.md) (140) i [prodaji](PREZENTACIJA-PRODAJA-ISTRAZIVANJE-2026-12-24.md) (142). Trebaju zaseban plan.
 
 ## 9. Što nije utvrđeno
 

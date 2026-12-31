@@ -120,7 +120,7 @@ Doslovno preneseni retci s odlukama, pravilima i otvorenim pitanjima te retci s 
 
 ## [istrazivanja/README.md](../istrazivanja/README.md)
 
-- [AAI@EduHr i ISVU integracije za Ducturu - detaljno istraživanje](../AAI-ISVU-ISTRAZIVANJE-2026-12-24.md)
+- [AAI@EduHr i ISVU integracije za Ducturu - detaljno istraživanje](../istrazivanja/AAI-ISVU-ISTRAZIVANJE-2026-12-24.md)
 - [Editor, detaljno istraživanje, 24.12.2026.](../EDITOR-ISTRAZIVANJE-2026-12-24.md)
 - [Zadaci iz istraživanja javnih repoa, 25. 11. 2026.](../ISTRAZIVANJE-2511.md)
 - [Ocjenjivanje i rubrika za Ducturu, istraživanje](../OCJENJIVANJE-RUBRIKA-ISTRAZIVANJE-2026-12-24.md)
