@@ -1,0 +1,33 @@
+{
+  "packages/ui/src/components/list-controls/Desk.tsx": [
+    "S001",
+    "S003",
+    "S004",
+    "S037",
+    "S113",
+    "S114"
+  ],
+  "packages/ui/src/components/list-controls/Desk.module.css": [
+    "S001"
+  ],
+  "packages/app/src/host/student/home/TaskDesk.tsx": [
+    "S001"
+  ],
+  "packages/app/src/host/student/home/TaskViews.tsx": [
+    "S001"
+  ],
+  "packages/app/src/host/student/home/TaskViews.module.css": [
+    "S001"
+  ],
+  "packages/app/src/host/student/look/Look.tsx": [
+    "S001",
+    "S003",
+    "S004",
+    "S037",
+    "S113",
+    "S114"
+  ],
+  "e2e/sistem/zz-moji-zadaci.sistem.ts": [
+    "S001"
+  ]
+}

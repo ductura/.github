@@ -1227,9 +1227,11 @@ Za sve repozitorije, uloge i faze Ducture vrijedi isto pravilo. Na početku u za
 2. Neposredno prije objave provjeri vrh grane. Ako se promijenio, uskladi izmjene i ponovi pogođene provjere. Pošalji cijeli provjereni skup jednim pushom po grani. Pusti puni CI da završi bez međupusheva.
 3. Ako je potreban novi popravak, prikupi sve nalaze iz istog pokretanja, ispravi ih zajedno i ponovi lokalne provjere prije jedne objedinjene dopune. Za prolaznu grešku infrastrukture ponovi pogođeni posao na istom SHA-u bez praznog commita. Sačuvaj sve obvezne provjere i preglede. Spoji samo odobrenu i provjerenu reviziju te provjeri rezultat na mainu.
 
-### G87–G106 Globalni standard 2.0
+### G87–G106 Globalni standard 2.1
 
 Za sve postojeće i buduće ekrane vrijede [pravila G87–G106](ekrani/README.md) i [registar po ulozi](ekrani/REGISTAR.md). Dopunjuju G81–G86. U istom nalogu primijeni provjere prije objave i potvrdi stanje nakon spajanja. Dodaj rutu i sve kontekste u registar pri uvođenju ekrana. Dokazi vrijede za navedenu reviziju i opseg. Provjera registra ne dokazuje prihvat aplikacije.
+
+Za primjenu na Mojim zadacima slijedi [šest koraka standarda 2.1](ekrani/README.md#pilot-s001). Zajedničke mjere i kontrole iz paketa UI koristi i pri sljedećoj izmjeni usporedivog ekrana. Status dokaza uvijek se vodi zasebno po ulozi.
 
 ## 12.2. Studentska početna stranica
 
