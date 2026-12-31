@@ -2,9 +2,9 @@
 
 Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se upisuju u `razrada/<paket>.jsonl`. Puna kartica je redak u `RED.jsonl`.
 
-- Kartica: 1181 (spremno 961, nepotpuno 178, već u kodu 42).
-- Otvorene: 24 u sklopu zadatka od 467, 1115 novih.
-- Model (otvorene): Haiku 41, Sonnet 758, Opus 340. Svaki PR pregledava Opus.
+- Kartica: 1181 (spremno 960, nepotpuno 178, već u kodu 43).
+- Otvorene: 24 u sklopu zadatka od 467, 1114 novih.
+- Model (otvorene): Haiku 41, Sonnet 758, Opus 339. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
@@ -18,12 +18,12 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 6. ED-POB-119-SRV, ED-POB-45, GR-136, OC-248, R-59, ED-STUD-KONTROLE-IMENA
 7. ED-POB-120.a, GR-137, EF-162, ED-POB-153, TEH-51, R-111, R-94, R-153, R-49, R-18, EF-207, ED-STUD-PRIJE-PREDAJE, OC-133, OC-64, OC-326, OC-25, TEH-160, TEH-231, GR-94.A
 8. ED-POB-123-SRV, GR-142, EF-170, R-12, R-26, R-194, NAR-6, OC-304, GR-23, OC-186, OC-235, TEH-205, TEH-232
-9. ED-POB-101-SRV, ED-POB-112-SRV, R-123, OC-332, R-8, TEH-245, R-96, OC-257, TEH-209, TEH-242
-10. ED-POB-114-SRV, ED-POB-170-SRV, EF-31, ED-POB-156, R-9, R-73, R-152, GR-107, OC-258, TEH-210, TEH-259
-11. ED-POB-116-SRV, GR-44, EF-201, R-190, GR-83, IDE-U2, OC-43, OC-259, TEH-219
-12. ED-POB-117-SRV, IDE-F4, R-10, EF-183, EF-262, OC-209, TEH-213.A
-13. ED-POB-121-SRV, ED-POB-24-SRV, R-22, R-143, R-155, OC-260
-14. ED-POB-124-SRV, ED-NOV-14-SRV, R-169, R-146, OC-262, TEH-224
+9. ED-POB-101-SRV, ED-POB-112-SRV, R-123, OC-332, R-8, TEH-245, R-152, GR-107, OC-257, TEH-209, TEH-242
+10. ED-POB-114-SRV, ED-POB-170-SRV, EF-31, ED-POB-156, R-9, R-73, EF-183, OC-43, OC-258, TEH-210, TEH-259
+11. ED-POB-116-SRV, GR-44, EF-201, R-190, GR-83, IDE-U2, OC-209, TEH-219
+12. ED-POB-117-SRV, IDE-F4, R-10, R-155, EF-262, OC-259, TEH-213.A
+13. ED-POB-121-SRV, ED-POB-24-SRV, R-22, R-143, R-146, OC-260
+14. ED-POB-124-SRV, ED-NOV-14-SRV, R-169, OC-262, TEH-224
 15. ED-POB-125-SRV, EF-221, R-6, OC-263, TEH-226
 16. ED-NOV-15-SRV, ED-POB-108-SRV, ED-POB-34-SRV, R-30, OC-267, TEH-235
 17. OC-337, ED-POB-140, ED-FAK-07, GR-43, OS-1, OC-268, TEH-240
@@ -703,7 +703,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | R-61 | R9 | spremno | Opus | S | M5-18 |
 | R-73 | R9 | spremno | Opus | M | M5-18 |
 | R-6 | R9 | spremno | Opus | M | novi |
-| R-96 | R9 | spremno | Opus | S | novi |
+| R-96 | R9 | gotovo | Opus | S | novi |
 | R-152 | R9 | spremno | Opus | M | novi |
 | EF-183 | R9 | spremno | Opus | M | novi |
 | GR-194 | R9 | spremno | Opus | M | novi |
