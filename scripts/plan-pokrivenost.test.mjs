@@ -63,6 +63,24 @@ for (const [sto, novi, ocekivano] of [
   });
 }
 
+test('dokument bez ID-a je nepokriven i kad ništa ne nedostaje', (t) => {
+  const r = pokreni(stablo(t, NOVI, { 'BEZ-ID.md': '# Bilješka\n\nSamo opis.\n' }));
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /nepokriven: nema nijednog ID-a/);
+  assert.match(r.stdout, /Pokriveno 1 od 2/);
+});
+
+test('pravilo i rok bez ID-a moraju biti preneseni, uz navedeno mjesto', (t) => {
+  const stari = 'ED-01\n\nRad se nikad ne briše bez potvrde.\nPredaja traje do 2027-01-15 u ponoć.\n';
+  const root = stablo(t, NOVI, { 'PRAVILA.md': stari });
+  const dokument = () => pokrivenost(root).find((d) => d.ime === 'PRAVILA.md');
+  assert.deepEqual(dokument().rucno, [3, 4]);
+  assert.equal(dokument().pokriven, false);
+  writeFileSync(join(root, 'docs', 'plan', 'ODLUKE.md'), stari);
+  assert.equal(dokument().pokriven, true);
+  assert.deepEqual(dokument().nadjeno.map(([, m]) => m), ['ODLUKE.md:1', 'ODLUKE.md:3', 'ODLUKE.md:4']);
+});
+
 test('registar JSONL broji samo polje id, a zadržani dokument pokriva', (t) => {
   const registar = `${JSON.stringify({ id: 'R-51', dokaz: 'web/X-99.ts' })}\n`;
   const root = stablo(t, NOVI, { 'r/registar.jsonl': registar });
