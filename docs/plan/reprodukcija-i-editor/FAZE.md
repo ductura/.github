@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 680 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 681 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -154,10 +154,11 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-FAK-04-SRV: Poslužitelj prima i izvozi pravne izvore
 - ED-FAK-05-SRV: Poslužitelj prima i izvozi nove vrste izvora
 
-### E5 (25)
+### E5 (26)
 
 - ED-POB-43: Popis slika i tablica s kratkim naslovom; jasna poruka kad je tablica prevelika
 - ED-NOV-18: Provjera slika za daltoniste i crno-bijeli ispis; kredit i licenca
+- ED-POB-92: Slike iz Worda ostaju pri lijepljenju ili se jasno ponudi dodavanje
 - ED-POB-137: Duga tablica ponavlja zaglavlje, ima „nastavak” i bilješke ispod
 - ED-POB-137-SRV: Ponavljanje zaglavlja i bilješke tablice u izvozu
 - ED-POB-138: Gotovi oblici tablice, oblik brojeva i jednake širine
