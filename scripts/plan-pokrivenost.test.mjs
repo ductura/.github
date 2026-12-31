@@ -95,3 +95,15 @@ test('kartica reprodukcije i editora pokriva stavku i nije stari dokument', (t) 
   assert.deepEqual(dokumenti.map((d) => d.ime), ['STARI.md']);
   assert.deepEqual(dokumenti[0].nedostaje, []);
 });
+
+test('popis zadataka prijave i ISVU-a pokriva izvornu oznaku i nije stari dokument', (t) => {
+  const stavka = `${JSON.stringify({ id: 'AAI-1', izvorno: '[ED-01] Prva stavka' })}\n`;
+  const root = stablo(t, NOVI.replace('ED-01, ', ''), {
+    'prijava-isvu/stavke.jsonl': stavka,
+    'PLAN-PRIJAVA-ISVU.md': '| AAI-1 | prva |\n| IDN-2 | samo ovdje |\n',
+  });
+  const dokumenti = pokrivenost(root);
+  assert.deepEqual(dokumenti.map((d) => d.ime), ['PLAN-PRIJAVA-ISVU.md', 'STARI.md']);
+  assert.deepEqual(dokumenti[0].nedostaje, ['IDN-2']);
+  assert.deepEqual(dokumenti[1].nedostaje, []);
+});

@@ -12,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 
 // Dokumenti u koje se prenosi i oni koji po odluci ostaju (PLAN-MIGRACIJE.md se ne prepisuje u područja).
 // Kartice u reprodukcija-i-editor/ popis su zadataka za područja 1 i 2 i ne prepisuju se u područja.
-const NOVI = ['PLAN.md', 'ODLUKE.md', 'RAZRADA-5.0.md', 'PLAN-MIGRACIJE.md', 'podrucja/', 'reprodukcija-i-editor/'];
+// Popis zadataka prijave i ISVU-a dio je plana područja prijave: izvorne oznake stoje u polju `izvorno`.
+const NOVI = ['PLAN.md', 'ODLUKE.md', 'RAZRADA-5.0.md', 'PLAN-MIGRACIJE.md', 'podrucja/', 'prijava-isvu/', 'reprodukcija-i-editor/'];
 // Upute za sesije nisu planovi.
 const IZVAN = ['UPUTE-SESIJAMA.md', 'OBLAK-NALOG.md'];
 // Nazivi normi, formata i mjera koji izgledaju kao ID.
@@ -86,13 +87,18 @@ function datoteke(mapa) {
 }
 
 // Iz JSONL registra broje se samo njegovi ID-evi, ne putanje i oznake u dokazima.
-function sadrzaj(put) {
+// U novom registru broji se i izvorna oznaka s početka polja `izvorno`, npr. „[AAI-01] …”.
+function sadrzaj(put, novi = false) {
   const tekst = readFileSync(put, 'utf8');
   if (!put.endsWith('.jsonl')) return tekst;
   return tekst
     .split('\n')
     .filter((l) => l.trim())
-    .map((l) => JSON.parse(l).id ?? '')
+    .map((l) => {
+      const { id = '', izvorno = '' } = JSON.parse(l);
+      const oznaka = novi ? String(izvorno).match(/^\[([^\]]+)\]/)?.[1] : undefined;
+      return oznaka ? `${id} ${oznaka}` : id;
+    })
     .join('\n');
 }
 
@@ -102,7 +108,7 @@ export function pokrivenost(root, zadrzi = []) {
   const ostaju = [...NOVI, ...zadrzi];
   const sve = datoteke(plan).map((put) => ({ put, ime: relative(plan, put).split(sep).join('/') }));
   const jeNovi = (ime) => ostaju.some((n) => (n.endsWith('/') ? ime.startsWith(n) : ime === n));
-  const novi = sve.filter((d) => jeNovi(d.ime)).flatMap((d) => sadrzaj(d.put).split('\n')
+  const novi = sve.filter((d) => jeNovi(d.ime)).flatMap((d) => sadrzaj(d.put, true).split('\n')
     .map((redak, i) => ({ mjesto: `${d.ime}:${i + 1}`, ids: idevi(redak), tekst: normaliziraj(redak) })));
   const mjestoIda = new Map();
   for (const r of novi) for (const id of r.ids) if (!mjestoIda.has(id)) mjestoIda.set(id, r.mjesto);
