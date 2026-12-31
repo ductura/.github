@@ -4,6 +4,7 @@ Prije ručnog čitanja ili čekanja potraži posao u tablici i pokreni skriptu. 
 
 | Umjesto | Naredba | Primjer izlaza | Piše? |
 | --- | --- | --- | --- |
+| nalaza koje bi tek pregled našao (prije predaje PR-a) | `node <.github>/scripts/prije-predaje.mjs --repo <klon>` | `PADA catalog coverage: …`, `ISHOD: PADA (1)` | ne |
 | čitanja plana radi izbora zadataka | `node scripts/plan-zadaci.mjs --paketi E2,E3 --iduci 8 --repo <WEB>` | `E2 ED-POB-03 [dio] Brži odabir rečenice…` | ne |
 | pretrage jednog zadatka u planu | `node scripts/plan-zadaci.mjs --id ED-POB-03 --repo <WEB>` | zadatak, `Napomena:`, `Dokaz: …:38` | ne |
 | brojenja otvorenih zadataka | `node scripts/plan-zadaci.mjs --stanje --repo <WEB>` | `E1: 21` | ne |
@@ -21,7 +22,8 @@ Prije ručnog čitanja ili čekanja potraži posao u tablici i pokreni skriptu. 
 | provjere Dependabota | `node scripts/dependabot-check.mjs .github/dependabot.yml` (prije `npm ci --ignore-scripts`) | `matches the Dependabot schema…` | ne |
 | testova a2tools | `cd scripts && python3 -B -m unittest discover -s a2tools` | `Ran 48 tests … OK` | ne |
 | ručnog spajanja pregledanih PR-ova | `node scripts/straza.mjs <popis.json> --jednom` | nije pokretano | **da, spaja** |
-| ručnog vlaka PR-ova | `node scripts/vlak.mjs sastavi\|zatvori --repo <o/r> --pr <n,m> --mapa <klon>` | nije pokretano | **da** |
+| ručnog vlaka PR-ova | `node scripts/vlak.mjs sastavi\|zatvori --repo <o/r> --pr <n,m> --mapa <klon>` (`zatvori` prima i granu `claude/vlak-*`) | nije pokretano | **da** |
+| traženja odobrenih PR-ova za idući vlak | `node scripts/vlak-kandidati.mjs --vlak 3975` | `#3981 <glava> standard …`, na kraju `--pr 3981,3984` | ne |
 | ručne lokalne probe vlaka (spoji odobrene, pokreni brze provjere, složi opis) | `node scripts/vlak-lokalno.mjs --pr <n,m> --mapa <klon>` | `#2: sukob u shared.txt` … `OPIS <putanja>` (iz testa; na stvarnim PR-ovima još nije pokretano) | samo lokalnu granu u klonu, ne šalje |
 | ručne objave stanja plana | `node scripts/stanje-plana.mjs --objavi` | nije pokretano | **da, objavljuje** |
 | ručne provjere jesu li „spremne” kartice već u mainu | `node scripts/razrada-spremne.mjs --repo <WEB>,<SRV>` | `TEH-43\tcommit 1\ttest 1\tkod 2` (kandidati, ne dokaz) | ne (bez `--bez-dohvata` radi `git fetch`) |
