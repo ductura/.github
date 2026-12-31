@@ -4,7 +4,7 @@ Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se
 
 - Kartica: 1240 (spremno 1101, nepotpuno 81, već u kodu 57, otpalo 1).
 - Otvorene: 20 u sklopu zadatka od 467, 1162 novih.
-- Model (otvorene): Haiku 38, Sonnet 772, Opus 372. Svaki PR pregledava Opus.
+- Model (otvorene): Haiku 38, Sonnet 771, Opus 373. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
@@ -700,7 +700,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | GR-140 | E12 | spremno | Sonnet | L | novi |
 | GR-144 | E12 | spremno | Sonnet | M | novi |
 | GR-150 | E12 | spremno | Sonnet | M | novi |
-| V40 | E12 | spremno | Sonnet | M | novi |
+| V40 | E12 | spremno | Opus | M | novi |
 | V43 | E12 | nepotpuna | Sonnet | L | novi |
 | PRAZ-33 | E12 | spremno | Sonnet | M | novi |
 | R-63 | R1 | spremno | Sonnet | M | novi |
