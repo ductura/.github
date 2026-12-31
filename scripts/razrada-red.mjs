@@ -159,15 +159,17 @@ export function dijelovi(z, r) {
 export function kartica(z, r, { red467, spojene, dio }) {
   const fali = [...nedostaje(r), ...(r?.uKodu === 'dio' ? ['provjera ostatka u kodu'] : []), ...(r?.ceka ? [r.ceka] : [])];
   const gotovo = r?.gotovo;
+  const otpalo = r?.otpalo;
   const veze = nadredeni(z.id, red467, r?.zadatak467);
   return {
     id: z.id,
     paket: z.paket,
     naziv: z.naziv === z.id ? z.tekst.slice(0, 80) : z.naziv,
     spojeno: spojene.filter((s) => s.cilj === z.id).map((s) => s.id),
-    status: gotovo ? 'gotovo' : fali.length ? 'razrada: nepotpuna' : 'spremno',
-    ...(gotovo ? { dokaz_gotovosti: gotovo } : {}),
-    ...(!gotovo && fali.length ? { nedostaje: fali } : {}),
+    status: otpalo ? 'otpalo' : gotovo ? 'gotovo' : fali.length ? 'razrada: nepotpuna' : 'spremno',
+    ...(otpalo ? { razlog_otpadanja: otpalo } : {}),
+    ...(!otpalo && gotovo ? { dokaz_gotovosti: gotovo } : {}),
+    ...(!otpalo && !gotovo && fali.length ? { nedostaje: fali } : {}),
     ...(dio.has(z.id) ? { provjeri_u_kodu: 'postoji Task: redak za dio ili prije 26. 12.' } : {}),
     promjena: r?.promjena ?? z.tekst,
     stanje: r?.stanje ?? `${z.stanje}${z.napomena ? `: ${z.napomena}` : ''}`,
@@ -207,14 +209,14 @@ export function pregled(kartice) {
   const paketi = new Map();
   for (const k of kartice.filter((k) => !razradena(k))) paketi.set(k.paket, (paketi.get(k.paket) ?? 0) + 1);
   const broj = (f) => kartice.filter(f).length;
-  const otvorene = kartice.filter((k) => k.status !== 'gotovo');
+  const otvorene = kartice.filter((k) => k.status !== 'gotovo' && k.status !== 'otpalo');
   const red = (k) =>
     `| ${k.id} | ${k.paket} | ${k.status === 'razrada: nepotpuna' ? 'nepotpuna' : k.status} | ${k.model} | ${k.velicina || '-'} | ${k.zadatak467.join(', ') || 'novi'} |`;
   return `# Red reprodukcije i editora
 
 Generirano: \`node scripts/razrada-red.mjs\`. Ne uređuje se ručno; činjenice se upisuju u \`razrada/<paket>.jsonl\`. Puna kartica je redak u \`RED.jsonl\`.
 
-- Kartica: ${kartice.length} (spremno ${broj((k) => k.status === 'spremno')}, nepotpuno ${broj((k) => k.status === 'razrada: nepotpuna')}, već u kodu ${broj((k) => k.status === 'gotovo')}).
+- Kartica: ${kartice.length} (spremno ${broj((k) => k.status === 'spremno')}, nepotpuno ${broj((k) => k.status === 'razrada: nepotpuna')}, već u kodu ${broj((k) => k.status === 'gotovo')}${kartice.some((k) => k.status === 'otpalo') ? `, otpalo ${broj((k) => k.status === 'otpalo')}` : ''}).
 - Otvorene: ${otvorene.filter((k) => !k.novi).length} u sklopu zadatka od 467, ${otvorene.filter((k) => k.novi).length} novih.
 - Model (otvorene): Haiku ${otvorene.filter((k) => k.model === 'Haiku').length}, Sonnet ${otvorene.filter((k) => k.model === 'Sonnet').length}, Opus ${otvorene.filter((k) => k.model === 'Opus').length}. Svaki PR pregledava Opus.
 
