@@ -4,22 +4,22 @@ Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se
 
 - Kartica: 1138 (spremno 144, nepotpuno 981, već u kodu 13).
 - Otvorene: 26 u sklopu zadatka od 467, 1099 novih.
-- Model (otvorene): Haiku 2, Sonnet 1046, Opus 77. Svaki PR pregledava Opus.
+- Model (otvorene): Haiku 2, Sonnet 1045, Opus 78. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
 Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 
 1. TEH-49, ED-STUD-VODIC-FOKUS, FAK-14-SRV, TEH-151, GR-85, IDE-B1, IDE-B4, TEH-87, TEH-158, IDE-B9, ED-POB-12, EF-193, NAR-10, ED-POB-77.a, NAR-8, ED-POB-116, ED-POB-70, TEH-117, R-15, R-71, R-117
-2. ED-POB-10.a, TEH-157, IDE-B8, ED-POB-97, ED-POB-78, R-63, R-16, R-65, R-38, R-14, R-57, R-156, TEH-135, R-203, R-61
-3. ED-POB-63-SRV, TEH-143, ED-STUD-MANJE-KONTROLA.a, ED-POB-79, ED-POB-114.a, R-7, OC-49, R-79, R-150, V19, R-132, R-49, R-21, R-172, R-18
-4. GR-195, ED-POB-82, ED-POB-113-SRV, TEH-51, R-22, OC-83, R-77
-5. ED-POB-118-SRV, R-145, R-189, R-59, R-11
-6. ED-POB-119-SRV, R-12, OC-248, R-94
-7. ED-POB-120.a, R-8, R-26, R-153
-8. ED-POB-123-SRV, R-9, TEH-245, R-194
-9. ED-POB-101-SRV, R-97, R-190, R-73, R-96
-10. ED-POB-114-SRV, OC-60, R-143, R-152
+2. ED-POB-10.a, TEH-157, IDE-B8, ED-POB-97, ED-POB-78, R-63, R-16, R-65, R-38, R-14, R-57, R-156, TEH-135, R-61
+3. ED-POB-63-SRV, TEH-143, ED-STUD-MANJE-KONTROLA.a, ED-POB-79, ED-POB-114.a, R-7, OC-49, R-79, R-150, V19, R-132, R-203, R-21, R-172
+4. GR-195, ED-POB-82, ED-POB-113-SRV, TEH-51, R-22, OC-83, R-49, R-77, R-18
+5. ED-POB-118-SRV, R-145, R-189, R-11
+6. ED-POB-119-SRV, R-12, OC-248, R-59
+7. ED-POB-120.a, R-8, R-94, R-153
+8. ED-POB-123-SRV, R-9, R-26, R-194
+9. ED-POB-101-SRV, R-97, R-190, TEH-245, R-96
+10. ED-POB-114-SRV, OC-60, R-143, R-73, R-152
 11. ED-POB-116-SRV, R-10, OC-50, EF-183
 12. ED-POB-117-SRV, R-30
 13. ED-POB-121-SRV, R-193
@@ -188,7 +188,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | EF-183 | R9 | spremno | Opus | M | novi |
 | GR-194 | R9 | spremno | Opus | M | novi |
 | OC-85 | R9 | spremno | Opus | M | novi |
-| OC-245 | R9 | spremno | Sonnet | S | novi |
+| OC-245 | R9 | spremno | Opus | S | novi |
 | OS-1 | R9 | spremno | Opus | L | M5-13, SP01 |
 | R-11 | R10 | spremno | Opus | L | novi |
 | R-21 | R10 | spremno | Sonnet | L | novi |
