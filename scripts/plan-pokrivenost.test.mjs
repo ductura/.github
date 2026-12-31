@@ -106,3 +106,42 @@ test('popis zadataka prijave i ISVU-a pokriva izvornu oznaku i nije stari dokume
   assert.deepEqual(dokumenti.map((d) => d.ime), ['STARI.md']);
   assert.deepEqual(dokumenti[0].nedostaje, []);
 });
+
+const kartica = (id, server = false) => JSON.stringify({ id, server, mape: ['web/a'] });
+const stari = (t, tekst, novi = 'X-1\n', dodatno = {}, klonovi = []) => {
+  const root = stablo(t, novi, { 'STARI.md': tekst, ...dodatno });
+  return pokrivenost(root, [], klonovi).find((d) => d.ime === 'STARI.md');
+};
+
+test('kratica, vodeća nula, raspon i popis znače isti zadatak', (t) => {
+  const red = { 'reprodukcija-i-editor/RED.jsonl': ['03', '04', '05', '07'].map((n) => kartica(`ED-ABC-${n}`)).join('\n') };
+  const d = stari(t, 'ABC-3 do 5, zatim ABC-07 i ZZZ-07.\n', 'X-1\n', red);
+  assert.deepEqual(d.nedostaje, ['ZZZ-07']);
+  assert.deepEqual([...idevi('ABC-38, 42 i 74, a 3 dana')].sort(), ['ABC-38', 'ABC-42', 'ABC-74']);
+  assert.deepEqual([...idevi('ABC-38, 40 dana')], ['ABC-38']);
+});
+
+test('SRV par pokriva kartica s poslom na poslužitelju, inače je zaseban manjak', (t) => {
+  const red = { 'reprodukcija-i-editor/RED.jsonl': `${kartica('ED-ABC-01', true)}\n${kartica('ED-ABC-02')}` };
+  const d = stari(t, 'ED-ABC-01-SRV, ABC-02-SRV\n', 'X-1\n', red);
+  assert.deepEqual(d.nedostaje, ['ABC-02-SRV']);
+  assert.deepEqual(d.srvBezPosla, ['ABC-02-SRV']);
+});
+
+test('ID iz naslova commita je gotov i ima SHA', (t) => {
+  const klon = mkdtempSync(join(tmpdir(), 'klon-'));
+  t.after(() => rmSync(klon, { recursive: true, force: true }));
+  const git = (...a) => spawnSync('git', ['-C', klon, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { encoding: 'utf8' });
+  git('init', '-q');
+  git('commit', '-q', '--allow-empty', '-m', 'feat: izmisljeno (ED-ABC-07)', '-m', 'slijedi ED-ABC-08');
+  const d = stari(t, 'ED-ABC-7, ED-ABC-08\n', 'X-1\n', {}, [klon]);
+  assert.deepEqual(d.nedostaje, ['ED-ABC-08']);
+  assert.match(d.gotovo[0].join(' '), /^ED-ABC-7 klon-[^@]+@[0-9a-f]{7,}$/);
+});
+
+test('oznake valova, izvora i odjeljaka broje se odvojeno', (t) => {
+  const tekst = 'Val M7 i odjeljak R2.\n\n| Zadatak | Val | Pokriva |\n|---|---|---|\n| ED-ABC-09 | M8 | Q-15, ED-ABC-10 |\n\nSam zadatak Q-16. Karta: Q-15 ED-ABC-09.\n';
+  const d = stari(t, tekst);
+  assert.deepEqual(d.oznake.sort(), ['M7', 'M8', 'Q-15', 'R2']);
+  assert.deepEqual(d.nedostaje, ['ED-ABC-09', 'ED-ABC-10', 'Q-16']);
+});
