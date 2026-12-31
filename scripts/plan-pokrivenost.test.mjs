@@ -88,3 +88,10 @@ test('registar JSONL broji samo polje id, a zadržani dokument pokriva', (t) => 
   writeFileSync(join(root, 'docs', 'plan', 'PLAN-MIGRACIJE.md'), 'R-51\n');
   assert.deepEqual(pokrivenost(root).flatMap((d) => d.nedostaje), []);
 });
+
+test('kartica reprodukcije i editora pokriva stavku i nije stari dokument', (t) => {
+  const root = stablo(t, NOVI.replace('ED-01, ', ''), { 'reprodukcija-i-editor/RED.md': '### ED-01 · prvi\n' });
+  const dokumenti = pokrivenost(root);
+  assert.deepEqual(dokumenti.map((d) => d.ime), ['STARI.md']);
+  assert.deepEqual(dokumenti[0].nedostaje, []);
+});
