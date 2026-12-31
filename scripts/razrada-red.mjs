@@ -22,9 +22,9 @@ const PAKETI = [
 ];
 // Only large work on these needs the strongest model: sign-in, permissions, migrations, evidence record.
 // Areas where Opus writes regardless of size: sign-in, access, migrations, evidence record and grades.
-const OPUS_MAPE = /(^|\/)db\/main(\/|$)|(^|\/|-)(migrations|auth|identity|prijava|login|session|permissions|access|evidence|grades|grading|ocjene)(\/|$|-|\.)/;
+const OPUS_MAPE = /(^|\/)db\/main(\/|$)|(^|\/|-)(migrations|auth|identity|prijava|login|session|permissions|access|evidence|forensics|journal|grades|grading|gradebook|ocjene)(\/|$|-|\.)/;
 // Processing untrusted files: import or upload code, unless the card only carries a format through the contracts.
-const DATOTEKE_MAPE = /^srv\/server\/(import|uploads?)(\/|$)/;
+const DATOTEKE_MAPE = /^srv\/server\/(import|uploads?)(\/|$)|^web\/.*\/(import|sheet-import|import-text|import-repair|lekta-docx)(\/|$)/;
 const osjetljivo = (mape) =>
   mape.some((m) => OPUS_MAPE.test(m)) || (mape.some((m) => DATOTEKE_MAPE.test(m)) && !mape.some((m) => m.startsWith('srv/server/contracts')));
 
@@ -117,7 +117,7 @@ export function nedostaje(r) {
 }
 
 export function model(z, r) {
-  if (osjetljivo(r?.mape ?? [])) return 'Opus';
+  if (r?.opus || osjetljivo(r?.mape ?? [])) return 'Opus';
   const datoteke = new Set((r?.mjesta ?? []).map(datotekaIz));
   const mali =
     !nedostaje(r).length && !r.ceka && r.uKodu !== 'dio' && r.velicina === 'S' && datoteke.size <= 2 && !z.kriticno && !z.server &&

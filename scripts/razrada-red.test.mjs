@@ -36,6 +36,10 @@ test('veza s redom traži cijeli ID, a ručni upis ima prednost', () => {
 
 test('model: Haiku za mali i potpun posao, Opus za prijavu, ovlasti, migracije, dokaze i nepouzdane datoteke', () => {
   assert.equal(model(z('A'), puna()), 'Haiku');
+  for (const mapa of ['web/packages/editor-core/src/journal', 'web/packages/app/src/host/teacher/gradebook', 'web/src/components/editor/import']) {
+    assert.equal(model(z('A'), puna({ mape: [mapa] })), 'Opus', mapa);
+  }
+  assert.equal(model(z('A'), puna({ opus: 'ocjene' })), 'Opus');
   assert.equal(model(z('A'), puna({ uzorak: '' })), 'Sonnet');
   assert.equal(model(z('A'), puna({ kriterij: '' })), 'Sonnet');
   assert.equal(model(z('A'), puna({ mjesta: ['web/a.ts', 'web/b.ts', 'web/c.ts'] })), 'Sonnet');
