@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 // Dokumenti u koje se prenosi i oni koji po odluci ostaju (PLAN-MIGRACIJE.md se ne prepisuje u područja).
 // Kartice u reprodukcija-i-editor/ popis su zadataka za područja 1 i 2 i ne prepisuju se u područja.
 // Popis zadataka prijave i ISVU-a dio je plana područja prijave: izvorne oznake stoje u polju `izvorno`.
-const NOVI = ['PLAN.md', 'ODLUKE.md', 'RAZRADA-5.0.md', 'PLAN-MIGRACIJE.md', 'PLAN-PRIJAVA-ISVU.md', 'podrucja/', 'prijava-isvu/', 'reprodukcija-i-editor/'];
+const NOVI = ['PLAN.md', 'ODLUKE.md', 'RAZRADA-5.0.md', 'PLAN-MIGRACIJE.md', 'podrucja/', 'prijava-isvu/', 'reprodukcija-i-editor/'];
 // Upute za sesije nisu planovi.
 const IZVAN = ['UPUTE-SESIJAMA.md', 'OBLAK-NALOG.md'];
 // Nazivi normi, formata i mjera koji izgledaju kao ID.
