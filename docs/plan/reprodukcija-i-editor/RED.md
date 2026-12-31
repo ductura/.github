@@ -2,15 +2,15 @@
 
 Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se upisuju u `razrada/<paket>.jsonl`. Puna kartica je redak u `RED.jsonl`.
 
-- Kartica: 1278 (spremno 1007, nepotpuno 229, već u kodu 42).
-- Otvorene: 26 u sklopu zadatka od 467, 1210 novih.
-- Model (otvorene): Haiku 41, Sonnet 824, Opus 371. Svaki PR pregledava Opus.
+- Kartica: 1243 (spremno 1005, nepotpuno 196, već u kodu 42).
+- Otvorene: 24 u sklopu zadatka od 467, 1177 novih.
+- Model (otvorene): Haiku 41, Sonnet 790, Opus 370. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
 Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 
-1. TEH-49, ED-STUD-VODIC-FOKUS, FAK-14-SRV, TEH-151, GR-85, IDE-B1, IDE-B4, TEH-87, TEH-158, IDE-B9, ED-POB-12, EF-193, NAR-10, ED-POB-77.a, NAR-8, ED-POB-116, ED-POB-70, TEH-117, ED-POB-26-SRV, ED-POB-109, EF-155, TEH-18, TEH-249, OC-347, IDE-R1, ED-FAK-02, ED-NOV-10, TEH-254, TEH-8, ED-POB-22-SRV, ED-POB-171, PRAZ-36, TEH-94, ED-POB-13, TEH-50, ED-POB-59, IDE-S1, ED-POB-181, OC-302, TEH-106, IDE-N12, ED-POB-159, EF-223, R-15, R-117, ED-POB-07, ED-NOV-12, TEH-11, TEH-46, EF-242, TEH-183, GR-79, GR-153, ED-POB-25, TEH-54, TEH-88, TEH-134, TEH-140, TEH-159, IDE-U8, GR-28, IDE-V5, IDE-T2, ED-POB-61.A, TEH-40, TEH-186, TEH-189, TEH-30, IDN-14-SRV, IDN-13, IDN-16
+1. TEH-49, ED-STUD-VODIC-FOKUS, FAK-14-SRV, TEH-151, GR-85, IDE-B1, IDE-B4, TEH-87, TEH-158, IDE-B9, ED-POB-12, EF-193, NAR-10, ED-POB-77.a, NAR-8, ED-POB-116, ED-POB-70, TEH-117, ED-POB-26-SRV, ED-POB-109, EF-155, TEH-18, TEH-249, OC-347, IDE-R1, ED-FAK-02, ED-NOV-10, TEH-254, TEH-8, ED-POB-22-SRV, ED-POB-171, PRAZ-36, TEH-94, ED-POB-13, TEH-50, ED-POB-59, IDE-S1, ED-POB-181, OC-302, TEH-106, IDE-N12, ED-POB-159, EF-223, R-15, R-117, ED-POB-07, TEH-11, TEH-46, EF-242, TEH-183, GR-79, GR-153, ED-POB-25, TEH-54, TEH-88, TEH-134, TEH-140, TEH-159, IDE-U8, GR-28, IDE-V5, IDE-T2, ED-POB-61.A, TEH-40, TEH-186, TEH-189, TEH-30, IDN-14-SRV, IDN-13, IDN-16
 2. ED-POB-10.a, TEH-157, IDE-B8, ED-POB-97, ED-POB-78, ED-POB-107-SRV, TEH-164, OC-345, ED-NOV-18, TEH-161, ED-NOV-13, EF-100, EF-191, IDE-S8, ED-POB-55, ED-POB-57, TEH-2, GR-144, GR-150, R-63, R-16, R-65, R-38, R-14, R-57, R-156, R-71, R-61, OC-90, OC-311, EF-286, TEH-131, GR-86, OC-225, FAK-25, TEH-163, EF-126, TEH-141, TEH-150, FAK-18, OC-34, EF-233, OC-35, EF-194, OC-199, TEH-70, TEH-75.A, TEH-190, TEH-198.A, GR-56, IDN-2-SRV
 3. ED-POB-63-SRV, TEH-143, ED-STUD-MANJE-KONTROLA.a, ED-POB-79, ED-POB-114.a, OC-342, IDE-V8, ED-NOV-20, GR-47, V22, IDE-R6, V40, PRAZ-33, TEH-135, R-77, IDE-T3, IDE-T5, GR-84, OC-216, OC-305, V10, FAK-3-SRV, GR-98, GR-157, OC-36, TEH-13.A, TEH-192, TEH-199, TEH-228
 4. GR-195, ED-POB-82, ED-POB-113-SRV, OC-344, ED-POB-49, ED-NOV-14, ED-POB-115, IDE-V4, ED-POB-103, R-7, OC-49, R-79, R-150, OC-83, R-132, R-203, R-21, R-172, ED-POB-06, GR-80, TEH-95, IDE-T10, OC-31, OC-51, IDE-T7, GR-82, TEH-92, TEH-196, TEH-215.A
@@ -416,7 +416,6 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | ED-POB-112 | E4 | spremno | Opus | L | novi |
 | ED-POB-112-SRV | E4 | spremno | Sonnet | M | novi |
 | ED-POB-170-SRV | E4 | spremno | Sonnet | M | novi |
-| TEH-19 | E4 | spremno | Opus | M | novi |
 | TEH-93 | E4 | spremno | Sonnet | M | novi |
 | TEH-250 | E4 | spremno | Sonnet | L | novi |
 | TEH-254 | E4 | spremno | Sonnet | M | novi |
@@ -766,7 +765,6 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | ED-POB-07 | E13 | spremno | Sonnet | M | novi |
 | ED-POB-08 | E13 | spremno | Sonnet | M | novi |
 | ED-NOV-01 | E13 | spremno | Sonnet | M | novi |
-| ED-NOV-12 | E13 | spremno | Sonnet | S | novi |
 | ED-POB-60 | E13 | spremno | Sonnet | S | novi |
 | TEH-11 | E13 | spremno | Sonnet | M | novi |
 | TEH-46 | E13 | spremno | Sonnet | S | novi |
@@ -775,6 +773,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | OC-311 | E13 | spremno | Sonnet | S | novi |
 | ED-STUD-MOBITEL-PRIJELOM | E13 | gotovo | Sonnet | S | novi |
 | NAR-6 | E13 | spremno | Haiku | S | novi |
+| IDE-B10 | E13 | gotovo | Haiku | S | novi |
 | IDE-P7 | E13 | gotovo | Sonnet | M | novi |
 | IDE-T1 | E13 | spremno | Sonnet | S | novi |
 | IDE-T3 | E13 | spremno | Sonnet | S | novi |
@@ -803,7 +802,6 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | OC-305 | E13 | spremno | Sonnet | L | novi |
 | OC-309 | E13 | spremno | Sonnet | M | novi |
 | V10 | E13 | spremno | Sonnet | L | novi |
-| IDE-B10 | E13 | gotovo | Haiku | S | novi |
 | IDE-T10 | E13 | spremno | Sonnet | M | novi |
 | ED-FAK-10 | E13 | spremno | Sonnet | L | novi |
 | ED-POB-30 | E14 | nepotpuna | Sonnet | M | novi |
@@ -1524,4 +1522,4 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 
 ## Još nerazrađeno (samo u RED.jsonl)
 
-E1 3, E2 13, E3 2, E4 5, E8 1, E9 2, R1 2, R2 3, R9 1, R11 1, E16 1, X 33
+E16 1, X 33
