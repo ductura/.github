@@ -33,3 +33,50 @@ Nemojte na ove naredbe računati bez nove provjere.
 - `a2tools.path_check` i `a2tools.evidence`: provjeren je samo `--help` i testovi; trebaju privatne snimke stanja.
 - `token-report.mjs` iz WEB-a: u ovoj sesiji u oblaku nalazi 0 transkripata.
 - `plan-zadaci.mjs` bez `--repo` traži klonove uz `.github`; ako ih nema, ispisuje `UPOZORENJE` i ne računa spojene zadatke.
+- Naredbe iz WEB-a koje navodi [zajednički nalog #383](https://github.com/ductura/.github/issues/383) (`e2e-povezano.mjs --popis`, `pnpm ci:quick`, `pnpm ci:local --changed`, `pnpm run mrtvi-kod`, `pnpm run tekst:lint`, `pnpm uzor:usporedi`) ovdje nisu pokretane.
+
+Skripta ne zamjenjuje pregled kritičnog diffa: on se čita cijeli. `--spoji`, `straza` i `vlak` pokreće samo orkestrator.
+
+## U izradi (PR-ovi)
+
+Nakon spajanja redak ide u gornju tablicu. Ušteda: ono što bi model čitao prije → poslije.
+
+| PR | Naredba | Umjesto | Ušteda |
+| --- | --- | --- | --- |
+| #387 | `node scripts/ci-uzrok.mjs --pr <n> [--repo <o/r>]` (ili `--run`, `--job`) | čitanja CI loga | 115.755 → 226 bajtova |
+| #388 | `node scripts/pr-sazetak.mjs <n> [--repo <o/r>] [--kartica "src/a/**"] [--diff <datoteka>]` | čitanja cijelog diffa | 17.023 → 3.932 bajta |
+| #389 | `node scripts/snimke.mjs /ruta --baza <adresa> [--sirine 390,820,1440]` | otvaranja snimki jedne po jedne | oko 6000 → 1500 tokena (procjena) |
+| #390 | `node scripts/tokeni-izvjestaj.mjs [--dana 7] [--top 10]` | čitanja transkripata | 5,7 MB → 458 bajtova |
+
+## Planirano, nije izgrađeno
+
+Preuzeto iz dosadašnjih planova skripti. Gradi se kad ručni posao postane vidljiv u `tokeni-izvjestaj`.
+
+| Područje | Skripta: što radi → što dobiva model |
+| --- | --- |
+| Red i napredak | `red-parse.py`: red u JSON zadataka, broj po valu; `red-status.py`: spremno, blokirano, zatvoreno i razlog; `red-duplikati.py`: parovi preklapanja za ljudsku potvrdu; `red-dnevni.py`: popis po sesiji i modelu. Dio već rade `plan-zadaci` i `a2tools`. |
+| PR i CI | `pr-ovisnosti.py`: server prije klijenta, ugovor, sukobi → predloženi val spajanja. |
+| Staging i dokaz | `staging-sha.mjs`: SHA weba i servera, vrijeme, sklad ugovora; `dokaz-paket.py`: dokaz zadatka istim oblikom, s nedostacima; `e2e-izbor.mjs`: testovi prema promijenjenim datotekama, puni prolaz ostaje zasebna provjera. |
+| Editor, Replay, evidencija | `replay-vjernost.py`: prolaz ili prva razlika; `log-rupe.py`: rupe, duplikati i redoslijed, bez zaključka o krivnji; `performanse.mjs`: medijan, P95, uređaj i verzija; `pristupacnost.mjs`: kritični axe nalazi (automatika nije cijela pristupačnost). |
+| Citiranje i činjenice | `citatnice.py`: nedostaje, necitirano, kriv oblik; `referenca-dohvat.py`: Crossref, OpenAlex, Hrčak, povlačenje; `tablice-provjera.py`: zbrojevi, postoci, p vrijednosti; `tvrdnje-izvlacenje.py`: samo sporne tvrdnje za jak model. |
+| Dokumenti, registar, mail | `dokumenti-indeks.py`, `poveznice-provjera.py`, `registar-usporedba.py` (osobni podaci ostaju lokalno), `mail-sažetak.py` (ništa ne šalje). |
+| Kontekst i predmemorija | `kontekst-sazetak.py`: kartica s poveznicom na izvor; `predmemorija-dohvata.py`: predmemorija GitHub, Crossref i web dohvata s rokom. |
+
+Provjera citata i činjenica radi dok student piše: deterministički dio javlja odmah uz odlomak, dohvat izvora ide u pozadini s predmemorijom, a jak model gleda samo spornu tvrdnju unutar AI razine kolegija. Pravila fakulteta primjenjuju se automatski i mogu se prilagoditi. Nalaz je tihi prijedlog, ne presuda, ne AI postotak i ne ocjena.
+
+Planovi `plan-popis.mjs` i `plan-pokrivenost.mjs` pripadaju sesiji „15”.
+
+## Odbačeno
+
+| Što | Zašto |
+| --- | --- |
+| prijenos `evidence`, `merge-ready`, `pr-metrics` iz Ductusova `scripts/orchestrator/` | vezani uz Ductusova vrata spajanja |
+| prijenos `failure-capsule` i `pr-brief` | preuzeta je samo ideja; `ci-uzrok` i `pr-sazetak` pisani su za ducturu |
+| `tokeni-izvjestaj.py`, `ci-uzrok` i `pr-diff-sazetak` kao novi zasebni alati | izgrađeni kao `.mjs` u #390, #387 i #388 |
+| `pr-stanje.mjs` i `mobilno-snimke.mjs` | posao rade `oblak-stanje` i `snimke` (širine 390, 820, 1440) |
+
+Ductusov `pr-overlap.mjs` nije prenesen ni provjeren za ducturu; polazište je za `pr-ovisnosti`.
+
+## Pravila za novu skriptu
+
+Deterministički posao radi Node ili Python skripta bez modela; Haiku razvrstava, jak model samo odlučuje, planira i pregledava kritično. Skripta ima ulaz, kratak JSON ili Markdown izlaz, test na izmišljenim podacima, verziju i izvor podataka. Dugi log ostaje u datoteci. Kad podatak nije dostupan, to pošteno javlja. Ne ispisuje tajne. Sama ne spaja, ne šalje, ne briše i ne mijenja produkciju (postojeće skripte koje pišu označene su gore). Ne odlučuje o cijeni, pravu, ocjeni ni sumnji. Uštedu dokazuje mjerenjem (obrađeno prema poslanom modelu; inače NEIZMJERENO), s ciljem da model vidi najviše 10 % stavki.
