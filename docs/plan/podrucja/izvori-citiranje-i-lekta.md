@@ -1,5 +1,7 @@
 # Područje 3: izvori, citiranje i Lekta
 
+Prenesene odluke, pravila i preostale stavke: [izvori-citiranje-i-lekta-odluke.md](izvori-citiranje-i-lekta-odluke.md).
+
 Jedini plan za biblioteku izvora, citiranje, provjeru izvora, profile citiranja, Lektu u editoru i pretragu Hrčka. Cilj, faze i vrata su u [PLAN.md](../PLAN.md).
 
 ## Cilj

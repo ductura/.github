@@ -1,5 +1,7 @@
 # Područje 1: editor
 
+Prenesene odluke, pravila i preostale stavke: [editor-odluke.md](editor-odluke.md).
+
 Jedini plan za editor za pisanje. Cilj, faze i vrata su u [PLAN.md](../PLAN.md). Reprodukcija i evidencija imaju vlastito područje.
 
 ## Cilj

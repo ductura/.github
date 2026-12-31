@@ -1,5 +1,7 @@
 # Područje 5: izgled, mobitel i pristupačnost
 
+Prenesene odluke, pravila i preostale stavke: [izgled-mobitel-i-pristupacnost-odluke.md](izgled-mobitel-i-pristupacnost-odluke.md).
+
 Jedini plan za izgled svih zaslona, rad na telefonu i pristupačnost. Cilj, faze i vrata su u [PLAN.md](../PLAN.md).
 
 ## Cilj
