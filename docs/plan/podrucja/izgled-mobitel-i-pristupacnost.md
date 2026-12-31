@@ -48,7 +48,7 @@ Prvo editor i reprodukcija (Danielova izmjena u PLAN.md): „izgled se doslovno 
 
 ## Popis zadataka
 
-Puni opisi i ovisnosti: [DIO 6 §6](../MASTER-5-DIO-6-MOBILNO-PRISTUPACNOST.md). Prijedlozi po zaslonima (oko 90 WEB/SRV zadataka, odobreni 19. 12.) su u [EKRANI-ZADACI](../EKRANI-ZADACI.md), studijski zaslon u [STUDIO-UGRADNJA](../STUDIO-UGRADNJA.md), radni prostor s karticama i podjelom zaslona u [RADNI-PROSTOR](../RADNI-PROSTOR.md), operaterski zasloni (prijedlog) u [OPERATER-EKRANI](../OPERATER-EKRANI.md), usporedba i paritet u [V3-VIZ](../V3-VIZ.md).
+Puni opisi i ovisnosti: [DIO 6 §6](../MASTER-5-DIO-6-MOBILNO-PRISTUPACNOST.md). Kartice su u [ekrani-kartice.md](ekrani-kartice.md). Prijedlozi po zaslonima (oko 90 WEB/SRV zadataka, odobreni 19. 12.) su u [EKRANI-ZADACI](../EKRANI-ZADACI.md), studijski zaslon u [STUDIO-UGRADNJA](../STUDIO-UGRADNJA.md), radni prostor s karticama i podjelom zaslona u [RADNI-PROSTOR](../RADNI-PROSTOR.md), operaterski zasloni (prijedlog) u [OPERATER-EKRANI](../OPERATER-EKRANI.md), usporedba i paritet u [V3-VIZ](../V3-VIZ.md).
 
 | ID | Zadatak |
 |---|---|
