@@ -8,7 +8,7 @@ Prilog planu [prijava-uloge-ustanove-i-isvu.md](prijava-uloge-ustanove-i-isvu.md
 **Opseg:** student, nastavnik i mentor, admin ustanove, mrežni inženjer, operater, admin aplikacije i reprodukcija. Editor je izvan opsega.
 **Repozitoriji:** Institution_server (SRV), Institution_front_web_chrome (WEB), Aplication_server i Aplication_front (APS, APF), Preloader, Lab. Pregled je samo čitao kod: SRV `bab681d8`, WEB `e641ab6`.
 
-Ovaj dokument je dijagnoza i prijedlog redoslijeda. Nije novi red zadataka: orkestrator ID-eve `ARH-*` mapira na postojeći `red.json` i na zadatke u [EKRANI-ZADACI](../EKRANI-ZADACI.md), [ULOGE-ZADACI](../ULOGE-ZADACI.md) i [MASTER-PLAN-2.0](../MASTER-PLAN-2.0.md) (03-B, 01-C).
+Ovaj dokument je dijagnoza i prijedlog redoslijeda. Nije novi red zadataka: orkestrator ID-eve `ARH-*` mapira na postojeći `red.json` i na zadatke u [EKRANI-ZADACI](../EKRANI-ZADACI.md), [ULOGE-ZADACI](../ULOGE-ZADACI.md) i [MASTER-PLAN-2.0](https://github.com/ductura/.github/blob/b608941523d8c00c1a91e83003b2b30cdb201a8a/docs/plan/MASTER-PLAN-2.0.md) (03-B, 01-C).
 
 Sigurnosni nalazi ovog pregleda nisu ovdje. U ovom dokumentu imaju samo ID i neutralan opis popravka, a pojedinosti su u privatnom `ductura/sigurnosni-nalazi`, `arh/ARH-ULOGE-2012.md`.
 
