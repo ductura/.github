@@ -10,7 +10,7 @@ Ukupno: 522 datoteka, 25847 KB.
 
 | Repozitorij | Revizija | Datoteka | KB | ostaje | spojiti | izbrisati | prijedlog |
 |---|---|---|---|---|---|---|---|
-| ductura/.github | 04cb70e3ba | 347 | 21268 | 22 | 306 | 4 | 15 |
+| ductura/.github | 04cb70e3ba | 347 | 21268 | 23 | 305 | 4 | 15 |
 | ductura/Institution_front_web_chrome | 9d2a0e1ac2 | 66 | 2613 | 49 | 17 | 0 | 0 |
 | ductura/Institution_server | f759080bb5 | 45 | 664 | 25 | 20 | 0 | 0 |
 | ductura/studio | 3d7e7e5e00 | 5 | 88 | 2 | 3 | 0 | 0 |
@@ -310,7 +310,7 @@ Ukupno: 522 datoteka, 25847 KB.
 | docs/plan/orkestrator/README.md | 1.1 | 2026-12-30 | U | spojiti: UPUTE-SESIJAMA.md |  |
 | docs/plan/podaci-i-izracuni/README.md | 6.7 | 2026-12-26 | 10 | spojiti: podrucja/ (10 · poslije pilota) |  |
 | docs/plan/podaci-i-izracuni/uzorak.html | 50 | 2026-12-26 | 10 | ostaje: odobreni prototip | dok.: 1 |
-| docs/plan/prijava-isvu/stavke.jsonl | 98 | 2026-12-24 | 6 | spojiti: podrucja/ (6 · prijava, uloge, ustanove i ISVU) | dok.: 1 |
+| docs/plan/prijava-isvu/stavke.jsonl | 98 | 2026-12-24 | 6 | ostaje: popis zadataka područja prijave i ISVU-a | dok.: 1 |
 | docs/plan/reprodukcija-i-editor/EDITOR.md | 119 | 2026-12-27 | 2 | ostaje: kartice su u tijeku; poslije postaju popis zadataka područja 1 i 2 | dok.: 16 |
 | docs/plan/reprodukcija-i-editor/GRUPA-I-OCJENJIVANJE.md | 68 | 2026-12-26 | 2 | ostaje: kartice su u tijeku; poslije postaju popis zadataka područja 1 i 2 | dok.: 1 |
 | docs/plan/reprodukcija-i-editor/ISTODOBNO-PISANJE.md | 23 | 2026-12-25 | 10 | ostaje: kartice su u tijeku; poslije postaju popis zadataka područja 1 i 2 | iz: Institution_server; dok.: 6 |

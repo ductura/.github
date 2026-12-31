@@ -118,6 +118,7 @@ export function sudbina({ repo, putanja, bajtova, tekst = '', kod = 0 }) {
   if (/registar\.jsonl$/.test(putanja)) return ostaje('registar koji čitaju skripte');
   if (/docs\/plan\/reprodukcija-i-editor\//.test(putanja))
     return ostaje('kartice su u tijeku; poslije postaju popis zadataka područja 1 i 2');
+  if (/docs\/plan\/prijava-isvu\/stavke\.jsonl$/.test(putanja)) return ostaje('popis zadataka područja prijave i ISVU-a');
   if (/DPIA|misljenj|mišljenj|privacy|privatnost|uvjeti-koristenja/i.test(putanja))
     return ostaje('pravni ili privatnosni dokument');
   if (/(^|\/)(evidence|snimke|results|provjera)\//.test(putanja) || /pilot-provjera/.test(putanja))

@@ -93,6 +93,8 @@ Vanjska čekanja: Srce (registracija, Lab, spremanje atributa, drugi faktor, ISV
 
 ## Izvori koje ovaj plan zamjenjuje
 
-PLAN-PRIJAVA-ISVU, AAI-ISVU-ISTRAZIVANJE-2026-12-24, ARHITEKTURA-ULOGA, ULOGE-ZADACI, FAKULTET-AUTOMATSKI, ANALITIKA-USTANOVA-ISTR, istrazivanja/ANALITIKA-ZBIRNO-PROVJERA, prijava-isvu/stavke.jsonl te ISVU dio MASTER-5-DIO-7. Iz drugih repozitorija: nalazi o operateru i administraciji (web) i istraživanje kolegija iz ISVU-a (poslužitelj).
+PLAN-PRIJAVA-ISVU, AAI-ISVU-ISTRAZIVANJE-2026-12-24, ARHITEKTURA-ULOGA, ULOGE-ZADACI, FAKULTET-AUTOMATSKI, ANALITIKA-USTANOVA-ISTR, istrazivanja/ANALITIKA-ZBIRNO-PROVJERA te ISVU dio MASTER-5-DIO-7. Iz drugih repozitorija: nalazi o operateru i administraciji (web) i istraživanje kolegija iz ISVU-a (poslužitelj).
+
+`prijava-isvu/stavke.jsonl` ostaje popis zadataka ovog područja.
 
 Popis i sudbina svake datoteke su u [POPIS-PLANOVA.md](../POPIS-PLANOVA.md). Stare datoteke ostaju dok `scripts/plan-pokrivenost.mjs` ne potvrdi da su njihovi zadaci i odluke preneseni.
