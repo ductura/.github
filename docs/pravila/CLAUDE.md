@@ -64,6 +64,8 @@ Slobodni RAM na DESKTOP-LJMIVR9: 1,5 GB za sve, 4 GB za teško. Na DESKTOP-4ESPO
 ## 9. Brzina
 Čitaj samo dijelove datoteka koje trebaš, a duge ispise šalji u datoteku. Podijeli i pokreni usporedno. Dulje od 10 s ide u pozadinu (`run_in_background`), a ti radiš dalje. Puni testovi idu u CI. Uspjeh je broj zadataka u `main`.
 
+Trajno pravilo za sve sesije i repozitorije (Daniel, 31. 12. 2026.): **skripta prije modela**. Prije ručnog čitanja CI loga, cijelog diffa, snimki, plana ili čekanja CI-ja pokreni gotovu Node ili Python skriptu iz `docs/plan/SKRIPTE-KATALOG.md`. Radnja ponovljena dvaput postaje skripta, a korisna svima ide u katalog. CI se ne čeka petljom `sleep`. Skripta ne zamjenjuje provjere ni čitanje cijelog kritičnog diffa.
+
 ## 10. Modeli
 Opus 5.6 high: kritično, ugovori, njihov pregled; medium: krug i odluke. Sonnet 5.6 medium: običan kod i testovi. Haiku medium: čitanje i nadzor. Dva promašaja: razina više. Savjetnik je Fable. Brojke samo iz `brojke.mjs`.
 
