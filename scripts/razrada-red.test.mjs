@@ -122,6 +122,8 @@ test('veliki posao dijeli se na dijelove koji čekaju prethodni', () => {
   assert.deepEqual([a[0].id, b[0].id], ['A.a', 'A.b']);
   assert.deepEqual(b[1].ovisnosti, ['A.a']);
   assert.equal(b[1].velicina, 'S');
+  const [, c] = dijelovi(z('A'), puna({ dijelovi: [{ nastavak: 'a' }, { nastavak: 'b', ovisnosti: ['X-SRV'] }] }));
+  assert.deepEqual(c[1].ovisnosti, ['X-SRV', 'A.a']);
 });
 
 test('posao koji čeka odluku ostaje nepotpun i kaže što čeka', () => {
