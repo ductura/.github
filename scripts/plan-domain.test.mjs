@@ -54,6 +54,8 @@ export const foreignDomainsInBytes = (bytes) => {
  * "ductura." stands alone, so this file never names a finding itself.
  */
 const STORAGE_NAMES = new Set([
+  // WEB stores the chosen theme under this key; the screenshot script sets it.
+  ["scripts/snimke.mjs", "theme"],
   ["prototipovi/editor-nastavnik-predano/dist/predaja/reader.js", "final-reader.v1.lana"],
   ["prototipovi/editor-nastavnik-predano/dist/predaja/reader.js", "final-look"],
   ["prototipovi/editor-nastavnik-predano/dist/studio/assessment.js", "d30.assessment.sets"],
