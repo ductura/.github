@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 641 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 637 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -312,14 +312,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - V49: Vođeni program diplomskog u 90 dana s fazama i skupinom
 - IDE-V4: Prsten cilja po poglavlju
 
-### E11 (15)
+### E11 (14)
 
 - ED-POB-54: Usporedba bilo kojih dviju verzija i imenovane verzije s bilješkom
 - ED-POB-55: Usporedba pokazuje promjene formula, slika, tablica i premještene odlomke
 - ED-POB-56: Rok uz obvezni komentar, privatna bilješka mentora, promjene po danu
 - ED-POB-56-SRV: Poslužitelj čuva rokove uz komentar i promjene po autoru
 - ED-POB-57: Komentar na sliku, tablicu, formulu ili bilješku i bolji filtri
-- ED-POB-72: „Moje izmjene” u samom tekstu od zadnje predane ili pregledane verzije
 - ED-POB-73: Praćene izmjene: prijedlog u tekstu, prihvaćanje po izmjeni, izvoz u Word
 - ED-POB-73-SRV: Poslužitelj za umetanje, više odlomaka i Word praćene izmjene
 - TEH-175: Komentari s vrstom, rokom i ponovnim otvaranjem kad se element promijeni
@@ -433,7 +432,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-233: Student izvozi vjerodajnicu i bira s kim je dijeli
 - OC-241: Objavljena ocjena ima potpisani otisak paketa evidencije
 
-### R9 (16)
+### R9 (14)
 
 - R-117: Jasno je što se iz zapisa koliko čuva, a zapis u korist studenta ne briše se
 - R-132: Prikaz kaže do kada je potpun, a kasno pristigle promjene vide se s oba vremena
@@ -441,10 +440,8 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - R-153: Pristup radu samo po potrebi i s rokom; hitni pristup je vidljiv studentu
 - R-169: Uz svaku promjenu čuvaju se vrijeme uređaja, vrijeme poslužitelja i redni broj
 - R-194: Sustav ne dopušta nemoguća stanja rada, a kvar zapisa nikad se ne tumači protiv studenta
-- R-203: Kad je zapis pokvaren, ne prikazuje se nikakva izvedena činjenica i rad ide zamjenskim postupkom
 - R-49: Prije predaje student vidi koliko se verzija čuva, koliko dugo i kad se briše
 - R-61: Praznina zaustavlja reprodukciju s oznakom nepoznato i svaka tvrdnja ima razinu dokaza
-- R-73: Ako se rekonstrukcija ne slaže sa spremljenim tekstom, prikaz stane i pokaže gdje
 - R-6: Student vidi svaki pristup svom radu u istoj crti kao i pisanje
 - R-152: U postupku se ništa ne briše, a uskraćena stavka vidi se s vrstom, datumom i temeljem
 - EF-183: Bilježi se samo ono što treba za svrhu zadatka
@@ -510,7 +507,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - IDE-T10: Način samo za čitanje na posuđenom ili javnom uređaju
 - ED-FAK-10: Pisanje zdesna nalijevo (arapski, hebrejski) i pisma: ćirilica, grčki, kineski, japanski
 
-### E14 (46)
+### E14 (45)
 
 - ED-POB-30: Stilovi navođenja potvrđeni s fakultetom i pravilan popis literature
 - ED-POB-52: Oblik fakulteta jednak u PDF-u, Wordu i LaTeXu
@@ -533,7 +530,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - FAK-20: Naslovnica na listu iz predloška fakulteta, popunjena sama
 - FAK-21: Rad se odmah otvara s naslovnicom, sadržajem i literaturom
 - FAK-22: Novi prazan rad otvara se već s dijelovima i izjavom
-- FAK-25: Uz naslovnicu list nema suvišno zaglavlje ni poruku o slanju
 - ED-NOV-16: Upozorenje kad vrsta izvora nije dopuštena prema uputama fakulteta
 - TEH-21: Predložak proračunskog elaborata iz pravila fakulteta
 - TEH-149: Predložak i skup simbola prenose se među kolegijima uz vidljivog autora i izmjene
