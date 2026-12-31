@@ -2,7 +2,7 @@
 
 Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se upisuju u `razrada/<paket>.jsonl`. Puna kartica je redak u `RED.jsonl`.
 
-- Kartica: 1153 (spremno 729, nepotpuno 403, već u kodu 21).
+- Kartica: 1153 (spremno 730, nepotpuno 402, već u kodu 21).
 - Otvorene: 25 u sklopu zadatka od 467, 1107 novih.
 - Model (otvorene): Haiku 41, Sonnet 854, Opus 237. Svaki PR pregledava Opus.
 
@@ -311,7 +311,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | ED-POB-83 | E2 | gotovo | Sonnet | - | novi |
 | ED-POB-133 | E2 | gotovo | Sonnet | M | novi |
 | NAR-8 | E2 | spremno | Sonnet | L | novi |
-| NAR-9 | E2 | nepotpuna | Sonnet | M | novi |
+| NAR-9 | E2 | spremno | Sonnet | M | novi |
 | ED-KRUG-03 | E2 | spremno | Sonnet | L | novi |
 | ED-KRUG-04 | E2 | gotovo | Sonnet | M | novi |
 | ED-POB-113 | E3 | spremno | Sonnet | M | novi |
