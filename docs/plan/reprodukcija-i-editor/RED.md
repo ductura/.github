@@ -2,9 +2,9 @@
 
 Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se upisuju u `razrada/<paket>.jsonl`. Puna kartica je redak u `RED.jsonl`.
 
-- Kartica: 1241 (spremno 1102, nepotpuno 81, već u kodu 57, otpalo 1).
-- Otvorene: 20 u sklopu zadatka od 467, 1163 novih.
-- Model (otvorene): Haiku 38, Sonnet 772, Opus 373. Svaki PR pregledava Opus.
+- Kartica: 1241 (spremno 1103, nepotpuno 81, već u kodu 56, otpalo 1).
+- Otvorene: 20 u sklopu zadatka od 467, 1164 novih.
+- Model (otvorene): Haiku 39, Sonnet 772, Opus 373. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
@@ -846,7 +846,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | FAK-5 | E14 | spremno | Sonnet | S | novi |
 | FAK-6 | E14 | spremno | Haiku | S | novi |
 | FAK-20 | E14 | spremno | Sonnet | S | novi |
-| FAK-21 | E14 | gotovo | Haiku | S | novi |
+| FAK-21 | E14 | spremno | Haiku | S | novi |
 | FAK-22 | E14 | spremno | Sonnet | S | novi |
 | FAK-25 | E14 | gotovo | Haiku | S | novi |
 | ED-NOV-16 | E14 | spremno | Haiku | S | novi |

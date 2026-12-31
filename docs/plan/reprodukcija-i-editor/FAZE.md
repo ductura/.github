@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 636 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 637 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -507,7 +507,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - IDE-T10: Način samo za čitanje na posuđenom ili javnom uređaju
 - ED-FAK-10: Pisanje zdesna nalijevo (arapski, hebrejski) i pisma: ćirilica, grčki, kineski, japanski
 
-### E14 (44)
+### E14 (45)
 
 - ED-POB-30: Stilovi navođenja potvrđeni s fakultetom i pravilan popis literature
 - ED-POB-52: Oblik fakulteta jednak u PDF-u, Wordu i LaTeXu
@@ -528,6 +528,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - FAK-5: Znak, naziv i pozdrav fakulteta za sve uloge
 - FAK-6: Obrazac predloška rada bez zadanog tuđeg fakulteta
 - FAK-20: Naslovnica na listu iz predloška fakulteta, popunjena sama
+- FAK-21: Rad se odmah otvara s naslovnicom, sadržajem i literaturom
 - FAK-22: Novi prazan rad otvara se već s dijelovima i izjavom
 - ED-NOV-16: Upozorenje kad vrsta izvora nije dopuštena prema uputama fakulteta
 - TEH-21: Predložak proračunskog elaborata iz pravila fakulteta
