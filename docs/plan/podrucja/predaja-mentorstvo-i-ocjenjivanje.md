@@ -33,7 +33,7 @@ Nastavnik u 30 sekundi vidi što ga čeka, a u dvije minute što se promijenilo 
 
 Pravilo od 29. 12. 2026.: zadaci nemaju datumske rokove, radi se po redoslijedu, prioritetu, ovisnostima i valovima ([DIO 3](../MASTER-5-DIO-3-REPLAY-EVIDENCIJA.md)). Vanjski rokovi natječaja, konferencija i HZZ-a ostaju. Kao cilj ostaju i dvije točke: 15. 1. 2027. (tehnička provjera) i 22. 2. 2027. (proba pilota); drugih rokova nema (radna odluka orkestratora).
 
-1. **Do prve kontrolne točke:** pregled rada i kartica Mentor ([DIO 1](../MASTER-5-DIO-1-STUDENT-EDITOR.md) t. 26 i 27), demo nastavnik s kolegijima, popravak općeg komentara, rubrika s kriterijima na stagingu. Točka traži potvrđeno mentorstvo, potvrdu o predaji i nula P0.
+1. **Do prve kontrolne točke:** pregled rada i kartica Mentor ([DIO 1](../MASTER-5-DIO-1-40-STAVKI.md) t. 26 i 27), demo nastavnik s kolegijima, popravak općeg komentara, rubrika s kriterijima na stagingu. Točka traži potvrđeno mentorstvo, potvrdu o predaji i nula P0.
 2. **Zatvoreni tijek ocjenjivanja**, jezgra F0 (13 funkcija).
 3. **Val mentorstva:** promjene od zadnjeg čitanja, komentari do zatvaranja, prijedlozi izmjena, dorada, povijest odlomka.
 4. **Brzina nastavnika i proba:** red za ocjenjivanje, hrvatska banka komentara, skupna objava, izvoz za Merlin/ISVU, ocjenjivanje na mobitelu, pristupačnost, generalna proba i zamrzavanje kandidata. Fakultetska proba je druga kontrolna točka.
