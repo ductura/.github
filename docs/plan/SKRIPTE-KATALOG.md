@@ -10,7 +10,7 @@ Prije ručnog čitanja ili čekanja potraži posao u tablici i pokreni skriptu. 
 | pretrage jednog zadatka u planu | `node scripts/plan-zadaci.mjs --id ED-POB-03 --repo <WEB>` | zadatak, `Napomena:`, `Dokaz: …:38` | ne |
 | brojenja otvorenih zadataka | `node scripts/plan-zadaci.mjs --stanje --repo <WEB>` | `E1: 21` | ne |
 | provjere postoji li kartica već (spojen PR, otvoren PR, grana) | `node scripts/red-gotovo.mjs --zauzeto TEH-54` | `otvoren PR srv#…`, `ZAUZETO`; izlaz 1 zauzeto, 0 slobodno | ne |
-| ručnog označavanja gotovih kartica iz spojenih PR-ova | `node scripts/red-gotovo.mjs --repo <WEB>,<SRV> [--upisi --potvrdi ID,ID]` | `PRIJEDLOG`, `PROVJERI`, `DIO` uz PR i squash SHA; `--upisi` mijenja RED i FAZE | ne |
+| ručnog označavanja gotovih kartica iz spojenih PR-ova | `node scripts/red-gotovo.mjs --repo <WEB>,<SRV> [--upisi --potvrdi ID,ID]` | `PRIJEDLOG`, `PROVJERI`, `DIO` uz PR i squash SHA; `KOD` kad je ID samo u nazivu datoteke ili kodu na mainu (ručna provjera, ne zatvara se); `--upisi` mijenja RED i FAZE | ne |
 | čitanja cijele kartice reda | `cd scripts && python3 -B -m a2tools.context_card 3-R01` | JSON: `id`, `title`, `scope`, `owner` | ne |
 | pregleda svih PR-ova | `node scripts/oblak-stanje.mjs --repo ductura/.github --sve` | `#377 NACRT \| 680c5229 \| docs(plan): …` | GitHub ne; `--spoji` **spaja** |
 | čekanja CI-ja | `python3 -I scripts/lokalno/ci.py cekaj gh#292 --max 30` | `gh#292: isteklo 1 min, još traje` (uz `--max 1`) | ne |
