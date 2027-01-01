@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 593 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 588 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -165,7 +165,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-FAK-07: Pseudokod i algoritmi s brojem i upućivanjem iz teksta
 - PRAZ-31: Crtež opisan u TikZ-u i matematički dijagrami sa strelicama
 
-### E7 (22)
+### E7 (21)
 
 - ED-POB-20: Pravila fakulteta i gramatika provjeravaju se nad tekstom rada dok se piše
 - ED-POB-21: Nalazi podcrtani uz mjesto u tekstu, s popravkom, zanemarivanjem i isključivanjem
@@ -176,7 +176,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-166: Svaki nalaz u „Provjeri rad” vodi na mjesto u radu
 - ED-POB-167: Podcrtavanje i kartica Provjere kažu isto o stilu
 - ED-POB-168: Usporedba s vlastitim izvorima: doslovni tekst bez navoda i brojke
-- ED-POB-175: Savjet kad tablica ili slika nije spomenuta ili objašnjena
 - ED-POB-176: Ravnoteža izvora po poglavlju
 - OC-61: Mjesta podudaranja s izvorima uz kriterij izvora, bez postotka
 - OC-62: Provjera postoje li citirani izvori, uz kriterij izvora
@@ -433,14 +432,11 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - EF-217: Nastavnik bira što se zbraja, a student taj izbor vidi
 - TEH-52: Isti nacrt, tablica ili formula u dva rada prikazani kao činjenica s izjavom
 
-### E13 (32)
+### E13 (29)
 
-- ED-POB-06: Čitač zaslona javlja spremanje, promjene i broj nalaza
 - ED-POB-07: Uređivač dostupan čitaču zaslona, tipkovnici i visokom kontrastu
 - ED-POB-08: Pisanje na mobitelu: tipkovnica ne zaklanja tekst, prozori stanu na uski zaslon
 - ED-NOV-01: Provjera pristupačnosti dokumenta s popravkom
-- ED-POB-60: Zapamćeno povećanje, objašnjen razmak za disleksiju, bolje čitanje naglas
-- TEH-11: Na mobitelu tipkovnica simbola, a formula se ne lomi na malom ekranu
 - GR-80: Komentari, prijedlozi, verzije i doprinos dostupni samo tipkovnicom
 - OC-90: Ocjenjivanje na mobitelu bez vodoravnog pomicanja
 - OC-311: Student na prvi pogled nalazi rok, opseg i kriterije
@@ -468,10 +464,9 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - IDE-T10: Način samo za čitanje na posuđenom ili javnom uređaju
 - ED-FAK-10: Pisanje zdesna nalijevo (arapski, hebrejski) i pisma: ćirilica, grčki, kineski, japanski
 
-### E14 (45)
+### E14 (44)
 
 - ED-POB-30: Stilovi navođenja potvrđeni s fakultetom i pravilan popis literature
-- ED-POB-52: Oblik fakulteta jednak u PDF-u, Wordu i LaTeXu
 - EF-10: Naslovnica i struktura rada same prema fakultetu s AAI prijave
 - EF-208: Kratak sažetak pravila jednostavnim riječima i poveznica na pravilnik
 - TEH-148: Uz zadatak je zaključana verzija pravila i predloška fakulteta
