@@ -1,13 +1,13 @@
 # Ductura: živo stanje
 
-Generirano 2026-12-31 12:33 UTC skriptom `scripts/stanje-plana.mjs`. Ne uređuje se ručno. Pravila i odluke su u [PLAN.md](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md).
+Generirano 2027-01-01 13:00 UTC skriptom `scripts/stanje-plana.mjs`. Ne uređuje se ručno. Pravila i odluke su u [PLAN.md](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md).
 
 ## Staging
 
 | Servis | Stanje |
 |---|---|
-| database | ok |
-| storage | ok |
+| database | nedostupno |
+| storage | nedostupno |
 | signing | ok |
 
 `ok` znači da je servis spreman, a ne da tokovi A01–A10 prolaze.
@@ -16,9 +16,9 @@ Generirano 2026-12-31 12:33 UTC skriptom `scripts/stanje-plana.mjs`. Ne uređuje
 
 | Repo | Grana | Glava | Otvoreni PR-ovi | Od toga nacrti |
 |---|---|---|---|---|
-| .github | `main` | `04cb70e3bae8` | 4 | 3 |
-| Institution_server | `main` | `f759080bb5e4` | 5 | 4 |
-| Institution_front_web_chrome | `main` | `fd3b0be5bf7c` | 38 | 32 |
+| .github | `main` | `72156f4983fa` | 0 | 0 |
+| Institution_server | `main` | `2aa72c83e2c7` | 8 | 8 |
+| Institution_front_web_chrome | `main` | `5111ef09d91c` | 89 | 88 |
 | Preloader | `main` | `eeb56e6d8d2e` | 1 | 0 |
 | Institution_web_mobile | `main` | `797789714f85` | 0 | 0 |
 | Web_other | `main` | `00351766fc17` | 0 | 0 |
@@ -40,6 +40,8 @@ Generirano 2026-12-31 12:33 UTC skriptom `scripts/stanje-plana.mjs`. Ne uređuje
 | D3: računi i tajne za objavu (produkcija); otvorena pitanja su u `PRODUKCIJA-INFRA.md` §6 | 22. 2. 2027. |
 | D7: DPIA (pravno mišljenje je u C16); ostale odluke D1–D8 su u `PLAN-MIGRACIJE.md`, „Faze nakon V2” | 22. 2. 2027. |
 | Potvrda teksta dopuna Ustava P-2, P-3 i P-4 (§6b) | bez roka, za kasnije |
+| Izvoz studentova zapisa za nastavnika: smije li ga nastavnik iznijeti i u kojem opsegu; do odluke nema kartice | bez roka |
+| Izvoz studentova zapisa za nastavnika: smije li ga nastavnik iznijeti i u kojem opsegu; do odluke nema kartice | bez roka |
 
 ## Što u planu treba pogledati
 
