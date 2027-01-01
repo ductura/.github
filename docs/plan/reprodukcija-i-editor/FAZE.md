@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 607 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 618 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -50,8 +50,9 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - NAR-9: Kratka stalna traka i gumbi prema fazi rada
 - ED-KRUG-03: Jedan izbornik umjesto alatne trake i ploča
 
-### E3 (29)
+### E3 (30)
 
+- ED-POB-101-SRV: Novi redak u odlomku se sprema, uvozi i izvozi
 - ED-POB-113: Više vrsta i boja podcrtavanja
 - ED-POB-113-SRV: Oblik i boja podcrtavanja se spremaju i izvoze
 - ED-POB-114.a: Boja slova i marker iz iste palete čitljivih boja
@@ -150,10 +151,11 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-78: Slika uzorka s mjernom trakom, oznakama i povećanjem, izvornik netaknut
 - OC-343: Slika bez izvora i prava uporabe označena je prije predaje
 
-### E6 (18)
+### E6 (19)
 
 - ED-POB-44: Jasne pogreške u formuli, kopiranje kao LaTeX ili slika, vlastite oznake
 - ED-POB-46: Isticanje redaka koda, ispis u crno-bijelom i prijelom dugih redaka
+- ED-POB-145: Poravnane jednadžbe, sustavi, brojevi (1a) i kretanje kroz matricu
 - ED-POB-147: Svi traženi programski jezici u jednom popisu
 - ED-POB-147-SRV: Prošireni popis jezika koda u spremanju i izvozu
 - ED-POB-151: Strukturne kemijske formule i sheme reakcija na listu
@@ -171,13 +173,15 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-FAK-07: Pseudokod i algoritmi s brojem i upućivanjem iz teksta
 - PRAZ-31: Crtež opisan u TikZ-u i matematički dijagrami sa strelicama
 
-### E7 (22)
+### E7 (24)
 
 - ED-POB-20: Pravila fakulteta i gramatika provjeravaju se nad tekstom rada dok se piše
 - ED-POB-21: Nalazi podcrtani uz mjesto u tekstu, s popravkom, zanemarivanjem i isključivanjem
 - ED-POB-23: Provjera sažetka i ključnih riječi prema pravilu fakulteta
 - ED-NOV-03: Brojanje po pravilu fakulteta: znakovi, kartice, autorski arak, izjava o broju riječi
 - ED-NOV-09: Nalazi za statistiku, prejake tvrdnje, jedinice i brojeve
+- ED-NOV-11: Upozorenje studentu kad je parafraza preblizu izvoru
+- ED-POB-163: Savjet o prvom licu navodi pravilo vlastitog fakulteta
 - ED-POB-164: Bolja hrvatska gramatika iz Lekte, podcrtana u tekstu kad je pouzdana
 - ED-POB-166: Svaki nalaz u „Provjeri rad” vodi na mjesto u radu
 - ED-POB-167: Podcrtavanje i kartica Provjere kažu isto o stilu
@@ -196,10 +200,11 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - V25: Uz engleski pojam predlaže se hrvatski stručni naziv
 - PRAZ-36: Latinski nazivi vrsta pišu se kurzivom i provjerava se njihov oblik
 
-### E8 (36)
+### E8 (37)
 
 - ED-POB-36: Uvoz s komentarima, većim datotekama i izvještajem što i gdje je izostalo
 - ED-POB-62: Uvoz Worda unosi i tablice, slike, formule i fusnote
+- ED-POB-62-SRV: Poslužitelj potvrđuje puni uvoz bez dvostrukog unosa
 - ED-POB-160: Pristupačan PDF s provjerom prije preuzimanja
 - ED-POB-160-SRV: Označeni PDF s poslužitelja i njegova provjera
 - ED-POB-161: Radna kopija s oznakom „NACRT”, rasponom i dvije stranice na listu
@@ -265,12 +270,14 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-50: Student upisuje odakle je element; bez upisa stoji podsjetnik, bez bodova
 - ED-POB-182-SRV: Indeks i eksponent u fusnoti na poslužitelju
 
-### E10 (23)
+### E10 (26)
 
 - R-123: Plan rada na početku, promjene s razlogom i usporedba plana s ostvarenim
 - ED-NOV-13: Dvojezični pojmovnik rada s provjerom dosljednosti
+- ED-POB-59: Izbor položaja retka, fokus na rečenicu i tihi podsjetnik na odmor
 - ED-POB-172: Usporedba najavljenog u uvodu s poglavljima i zaključkom
 - EF-31: Kostur rada složen iz rubrike, s pitanjem za svako poglavlje
+- EF-100: Pitanje poglavlja stalno je vidljivo dok se piše
 - EF-191: Popis koraka za prvi rad na oglednom primjeru
 - EF-201: Vježba citata, parafraze i sažetka prije prvog rada
 - V22: Kad student zapne, uređivač predloži najmanji sljedeći korak
@@ -283,6 +290,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-NOV-14: Povezane bilješke među odlomcima i izvorima, izvan predaje
 - ED-NOV-14-SRV: Poslužitelj čuva veze među bilješkama
 - ED-POB-115: Boje kojima student da značenje, skok po njima i čist izvoz
+- ED-POB-178: Moje česte greške: osobni popis samo na uređaju studenta
 - EF-162: Provjera odgovara li naslov sadržaju rada
 - EF-170: Dnevnik odluka: student zapiše zašto je promijenio strukturu ili metodu
 - EF-221: Refleksivni dnevnik s privatnim i podijeljenim dijelom
@@ -371,12 +379,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - R-8: Svaki izvor kroz vrijeme: kad je dodan, gdje citiran, je li nađen u katalogu i je li uklonjen
 - R-9: Po odlomcima kroz vrijeme vidi se prijedlog iz AI pomoćnika, prihvaćeno, odbijeno i izjava
 
-### R6 (6)
+### R6 (7)
 
 - R-10: Komentar mentora, dorada prije i poslije i zatvaranje kao nit u reprodukciji
 - R-30: Mentor složi popis trenutaka za razgovor, a student ga vidi unaprijed
 - R-22: Nastavnik prati pisanje uživo, student to vidi, a poslije se reproducira
 - R-38: Student jednim klikom javlja mentoru da je zapeo
+- OC-50: Od kriterija do odlomka i njegove povijesti
 - R-193: Mentor planira intervencije s razlogom i ostavlja izvještaj zamjeni
 - EF-172: Nastavnik postavi pitanje uz točan trenutak reprodukcije rada
 
@@ -529,7 +538,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - FAK-28: Kad prijevod nije dopušten, engleski dio ostaje prazan uz razlog
 - PRAZ-26: Posveta, zahvala i životopis kao gotovi dijelovi rada
 
-### E15 (15)
+### E15 (16)
 
 - TEH-56: Pravila kolegija o AI pomoći vrijede i za crteže i formule, uz izjavu
 - TEH-163: Izjava o AI pomoći po elementu: alat, verzija, što je napravljeno i kako provjereno
@@ -541,13 +550,14 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-223: Student navodi alat ili model samo ako to pravilo fakulteta traži
 - IDE-F6: Dva jezika jedan uz drugi i pomoć pri prijevodu kad zadatak to dopušta
 - FAK-27-SRV: Prijevod sažetka samo kad zadatak to dopušta
+- EF-126: Student prvo sam kaže što ne valja, pa tek onda dobiva prijedlog pomoćnika
 - OC-48: AI pomoćnik studentu daje povratnu informaciju po kriteriju, bez bodova
 - OC-222: Promjena AI pravila usred kolegija ne vrijedi unatrag za započete radove
 - V18: Pomoćnik odgovara samo iz studentovih PDF-ova, s brojem stranice
 - FAK-10-SRV: Tekst o uporabi alata dolazi od vlastitog fakulteta
 - FAK-27: Engleski sažetak pojavljuje se uz hrvatski i ulazi u rad kad ga student potvrdi
 
-### E16 (40)
+### E16 (41)
 
 - ED-POB-25: Jedan zaslon „spremno za predaju” s popisom svega otvorenog
 - EF-207: Predaja vođena korak po korak, jedna radnja po koraku
@@ -571,6 +581,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-244: Student traži uvid i ispravak podataka o ocjenjivanju, uz rok i odgovornu osobu
 - OC-249: Student zna što se briše s računom, a što fakultet mora čuvati
 - OC-251: Svaki pristup radovima i ocjenama vidi se u dnevniku
+- ED-STUD-PRIJE-PREDAJE: Prozor prije predaje jasno kaže može li se predati i što samo upozorava
 - IDE-U8: Obrasci prijave i obrane popunjeni iz rada
 - IDE-U9: Fakultet postavlja koliko se čuvaju nacrti i komentari nakon obrane
 - TEH-167: Gubitak računa ili promjena ustanove ne briše predani rad
