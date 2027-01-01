@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 604 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 602 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -236,7 +236,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-413: Isti kriterij i ishod imaju isti identifikator u svim sustavima
 - V15: Iz rada nastaju pristupačne inačice: EPUB, zvuk i sažetak lakim jezikom
 
-### E9 (27)
+### E9 (26)
 
 - ED-POB-38: Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti
 - ED-POB-39: Upućivanje na fusnotu i ploča svih bilješki s uređivanjem
@@ -246,7 +246,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-48-SRV: Word sadržaj kao pravo polje i poglavlja bez broja
 - ED-POB-50: Puni nazivi kratica spremljeni u rad i upozorenja o njihovoj uporabi
 - ED-POB-127-SRV: Raspon, više ciljeva i oznaka mjesta kao polja u Wordu
-- ED-POB-128: Skok na cilj i povratak; vidi se gdje se tablica ili slika spominje
 - ED-POB-129: Popisi formula, koda, priloga, propisa i sudske prakse
 - ED-POB-131: Kazalo pojmova i imena iz označenih mjesta u tekstu
 - ED-POB-132: Polja koja se sama osvježe: datum, naslov, poglavlje, mentor, broj stranica
@@ -434,8 +433,9 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - R-21: Grupna reprodukcija po autoru: tko je što pisao i gradio na čijem odlomku
 - R-77: Istodobne i vremenski nesigurne promjene stoje jedna uz drugu, bez izmišljenog redoslijeda
 
-### R11 (9)
+### R11 (10)
 
+- R-155: Rad se uvijek čita po pravilima koja su vrijedila kad je zadatak počeo
 - R-172: Uz svaki broj piše na koji se zadatak, vrstu rada, način unosa i pravilo o AI-ju odnosi
 - R-3: Uz veći umetak vidi se njegova priča: umetnut, dorađen, objašnjen i razgovor
 - R-4: Student uz točan trenutak pričvrsti objašnjenje prije predaje, a nastavnik ga vidi prije razgovora
@@ -481,11 +481,10 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - IDE-T10: Način samo za čitanje na posuđenom ili javnom uređaju
 - ED-FAK-10: Pisanje zdesna nalijevo (arapski, hebrejski) i pisma: ćirilica, grčki, kineski, japanski
 
-### E14 (44)
+### E14 (43)
 
 - ED-POB-30: Stilovi navođenja potvrđeni s fakultetom i pravilan popis literature
 - EF-10: Naslovnica i struktura rada same prema fakultetu s AAI prijave
-- EF-208: Kratak sažetak pravila jednostavnim riječima i poveznica na pravilnik
 - TEH-148: Uz zadatak je zaključana verzija pravila i predloška fakulteta
 - OC-283: Student prije pisanja vidi uvjete: izvore, suradnju, AI razinu i vrijeme
 - OC-284: Opseg rada s rasponom, obrazloženjem i objavljenim pravilom prekoračenja
@@ -547,7 +546,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - FAK-10-SRV: Tekst o uporabi alata dolazi od vlastitog fakulteta
 - FAK-27: Engleski sažetak pojavljuje se uz hrvatski i ulazi u rad kad ga student potvrdi
 
-### E16 (40)
+### E16 (39)
 
 - ED-POB-25: Jedan zaslon „spremno za predaju” s popisom svega otvorenog
 - EF-207: Predaja vođena korak po korak, jedna radnja po koraku
@@ -564,7 +563,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - GR-174: Prije roka provjera nedostaje li dio, izjava ili literatura
 - GR-197: Nakon studija rok za čitanje i izvoz vlastitih radova s najavom prije isteka
 - GR-200: Vidi se tko je iz uprave pristupio podacima grupe, kada i zašto
-- OC-43: Provjera prije predaje vezana na rubriku: opseg, citati, izjava
 - OC-86: Arhiva ocjena s rokom čuvanja, brisanje ostavlja trag
 - OC-243: Ovlasti ocjenjivača i administratora povremeno se provjeravaju i uklanjaju
 - OC-244: Student traži uvid i ispravak podataka o ocjenjivanju, uz rok i odgovornu osobu
