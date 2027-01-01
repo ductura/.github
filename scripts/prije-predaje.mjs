@@ -134,6 +134,14 @@ function checkWeb(repo, base, files, res, run) {
   if (css) runCheck(res, 'css-uzora --provjeri', 'node', ['scripts/css-uzora/cli.mjs', '--provjeri'], repo, run);
 }
 
+/** Testovi čuvari (#383). Dok naredbe nema, preskok nije pad ni neizvedena provjera. */
+function checkGuards(repo, res, run) {
+  const file = path.join(repo, 'package.json');
+  if (!existsSync(file) || !JSON.parse(readFileSync(file, 'utf8')).scripts?.cuvari) return res.ok('cuvari: naredbe pnpm cuvari još nema, preskočeno');
+  if (!existsSync(path.join(repo, 'node_modules'))) return res.skipped('cuvari: nema node_modules (pnpm install)');
+  return runCheck(res, 'cuvari', 'pnpm', ['cuvari'], repo, run);
+}
+
 const VERSION = /API_VERSION\s*=\s*"(\d+\.\d+\.\d+)"/;
 const readVersion = (s) => s.match(VERSION)?.[1];
 export const newer = (a, b) => a.localeCompare(b, 'en', { numeric: true }) > 0;
@@ -319,6 +327,7 @@ export function check({ repo, base = 'origin/main', web, srv, run = tool }) {
     checkShared(root, base, files, res);
     if (kind === 'web') checkWeb(root, base, files, res, run);
     if (kind === 'srv') checkServer(root, base, files, res, run);
+    if (kind === 'web' || kind === 'srv') checkGuards(root, res, run);
     if (kind === '.github') {
       checkCards(root, base, files, res, {
         web: web ?? findClone(root, 'institution_front_web_chrome'),
