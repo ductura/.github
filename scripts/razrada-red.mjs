@@ -159,7 +159,7 @@ export function dijelovi(z, r) {
 
 export function kartica(z, r, { red467, spojene, dio }) {
   const fali = [...nedostaje(r), ...(r?.uKodu === 'dio' ? ['provjera ostatka u kodu'] : []), ...(r?.ceka ? [r.ceka] : [])];
-  const gotovo = r?.gotovo;
+  const gotovo = r?.nijeGotovo ? undefined : r?.gotovo;
   const otpalo = r?.otpalo;
   const veze = nadredeni(z.id, red467, r?.zadatak467);
   return {

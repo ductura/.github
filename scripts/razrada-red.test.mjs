@@ -170,3 +170,9 @@ test('nijeGotovo drži otvorenom stavku koju povijest proglašava gotovom', () =
   assert.deepEqual([...p.gotovo], ['A-2']);
   assert.deepEqual([...p.dio], ['A-1']);
 });
+
+test('nijeGotovo nadjačava raniji dokaz gotovosti u razradi', () => {
+  const k = kartica(z('A-1'), { id: 'A-1', gotovo: 'web#1', nijeGotovo: 'web' }, { red467: [], spojene: [], dio: new Set() });
+  assert.notEqual(k.status, 'gotovo');
+  assert.equal(k.dokaz_gotovosti, undefined);
+});
