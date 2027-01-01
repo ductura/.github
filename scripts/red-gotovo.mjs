@@ -158,6 +158,58 @@ export function zauzece(idovi, repo, prs, grane) {
   return nadeno;
 }
 
+// A card without a PR claim may still be built: its ID in a file name or in code on main is only a hint for a manual check.
+// Each run of words joined by - _ . is read once; every span of it is looked up among the IDs, so the cost does not grow with the card count.
+export function uKodu(kartice, datoteke, redci) {
+  const kljuc = (v) => v.toLowerCase().replace(/[-_.]/g, '');
+  const idovi = kartice.flatMap((k) => [k.id, ...(k.spojeno ?? [])]);
+  const trazeni = new Set(idovi.map(kljuc));
+  const najdulji = Math.max(0, ...idovi.map((id) => id.split(/[-.]/).length));
+  const mjesta = new Map();
+  const dodaj = (tekst, mjesto) => {
+    for (const [niz] of tekst.toLowerCase().matchAll(/[a-z0-9čćšžđ]+(?:[-_.][a-z0-9čćšžđ]+)*/g)) {
+      const dijelovi = niz.split(/[-_.]/);
+      for (let i = 0; i < dijelovi.length; i += 1) {
+        let k = '';
+        for (let j = i; j < Math.min(dijelovi.length, i + najdulji); j += 1) {
+          k += dijelovi[j];
+          // A following number means a longer ID.
+          if (!trazeni.has(k) || /^\d/.test(dijelovi[j + 1] ?? '')) continue;
+          if (!mjesta.has(k)) mjesta.set(k, new Set());
+          mjesta.get(k).add(mjesto);
+        }
+      }
+    }
+  };
+  for (const d of datoteke) dodaj(d.put, `${d.repo}:${d.put}`);
+  for (const r of redci) dodaj(r.tekst, `${r.repo}:${r.put}`);
+  return kartice.flatMap((k) => {
+    const nadeno = [...new Set([k.id, ...(k.spojeno ?? [])].flatMap((id) => [...(mjesta.get(kljuc(id)) ?? [])]))];
+    return nadeno.length ? [{ k, mjesta: nadeno }] : [];
+  });
+}
+
+const git = (klon, args) => {
+  try {
+    return execFileSync('git', ['-C', klon, ...args], { maxBuffer: 1e9, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+  } catch (greska) {
+    // git grep exits with 1 when nothing matches.
+    if (args[0] === 'grep' && greska.status === 1) return '';
+    throw greska;
+  }
+};
+
+const datotekeMaina = (klonovi) => Object.entries(klonovi).flatMap(([repo, klon]) =>
+  git(klon, ['ls-tree', '-r', '-z', '--name-only', 'origin/main']).split('\0').filter(Boolean).map((put) => ({ repo, put })));
+
+// All lines: git grep with many patterns is far slower than reading everything once.
+const redciMaina = (klonovi) => Object.entries(klonovi).flatMap(([repo, klon]) =>
+  git(klon, ['grep', '-I', '-z', '-e', '', 'origin/main', '--', '.', ':(exclude)*.md', ':(exclude)*lock*'])
+    .split('\n').filter(Boolean).map((r) => {
+      const [put, tekst] = r.split('\0');
+      return { repo, put: put.replace(/^origin\/main:/, ''), tekst: tekst ?? '' };
+    }));
+
 function svihStranica(put) {
   const sve = [];
   for (let stranica = 1; ; stranica += 1) {
@@ -243,6 +295,12 @@ function glavno(argv) {
     console.log(`${zasto ? 'PROVJERI' : 'PRIJEDLOG'} ${c.k.id}: ${dokazTekst(c.dokazi)}${zasto ? ` [${zasto}]` : ''}`);
   }
   for (const d of djelomicne) console.log(`DIO ${d.k.id}: ${dokazTekst(d.dokazi)}`);
+  const sPR = new Set([...cijele, ...djelomicne].map((x) => x.k.id));
+  const ostale = kartice.filter((k) => k.status !== 'gotovo' && k.status !== 'otpalo' && !sPR.has(k.id));
+  for (const { k, mjesta } of uKodu(ostale, datotekeMaina(klonovi), redciMaina(klonovi))) {
+    const jos = mjesta.length > 3 ? ` i još ${mjesta.length - 3}` : '';
+    console.log(`KOD ${k.id}: ${mjesta.slice(0, 3).join(', ')}${jos} [ručno provjeri]`);
+  }
   if (!argv.includes('--upisi')) return undefined;
 
   const dokazi = new Map(upisive.map((c) => [c.k.id, dokazTekst(c.dokazi)]));

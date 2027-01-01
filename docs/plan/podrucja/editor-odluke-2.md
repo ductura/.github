@@ -246,7 +246,7 @@ Doslovno preneseni retci s odlukama, pravilima i otvorenim pitanjima te retci s 
 | [Ocjenjivanje i rubrika](../OCJENJIVANJE-RUBRIKA-ISTRAZIVANJE-2026-12-24.md) (OC) | 416 |
 
 - [Radni prostor po mjeri](../RADNI-PROSTOR.md) (R0 do R9: razvlačive ploče, kartice, podjela zaslona). Ide uz korak 4, kad zasloni budu gotovi. Oznake R0 do R9 ondje nisu iste kao skupine R1 do R11 ovdje.
-- Istraživanja od 24. 12. o [prijavi i ISVU-u](../AAI-ISVU-ISTRAZIVANJE-2026-12-24.md) (158), [sigurnosti](../SIGURNOST-GDPR-ISTRAZIVANJE-2026-12-24.md) (140) i [prodaji](../PREZENTACIJA-PRODAJA-ISTRAZIVANJE-2026-12-24.md) (142). Trebaju zaseban plan.
+- Istraživanja od 24. 12. o [prijavi i ISVU-u](../istrazivanja/AAI-ISVU-ISTRAZIVANJE-2026-12-24.md) (158), [sigurnosti](../SIGURNOST-GDPR-ISTRAZIVANJE-2026-12-24.md) (140) i [prodaji](../PREZENTACIJA-PRODAJA-ISTRAZIVANJE-2026-12-24.md) (142). Trebaju zaseban plan.
 
 ## [RAZUMIJEVANJE-RADA-ML.md](../RAZUMIJEVANJE-RADA-ML.md)
 

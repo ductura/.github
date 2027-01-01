@@ -208,6 +208,7 @@ Usklađeno 26. 12. 2026.; rokove je tada postavio Daniel.
 | D3: računi i tajne za objavu (produkcija); otvorena pitanja su u `PRODUKCIJA-INFRA.md` §6 | 22. 2. 2027. |
 | D7: DPIA (pravno mišljenje je u C16); ostale odluke D1–D8 su u `PLAN-MIGRACIJE.md`, „Faze nakon V2” | 22. 2. 2027. |
 | Potvrda teksta dopuna Ustava P-2, P-3 i P-4 (§6b) | bez roka, za kasnije |
+| Izvoz studentova zapisa za nastavnika: smije li ga nastavnik iznijeti i u kojem opsegu; do odluke nema kartice | bez roka |
 
 **Riješeno:** D-71, ključ za potpis u KMS-u (staging, 29. 11. 2026.); D3 u dijelu za staging; potvrda P-1 (26. 11. 2026.); Q-10, AI pružatelj (D-316, 26. 11. 2026.).
 
@@ -285,8 +286,8 @@ Novu vrstu posla poveži sa stavkom plana ili prvo predloži dopunu PR-om prije 
 - [Dio 8: pilot i prodaja fakultetima](MASTER-5-DIO-8-PILOT-PRODAJA.md) — izvršna razrada ovoga plana, dio Master plana 5.0, prilog uz PLAN.md.
 - [Dio 9: tvrtka, HZZ i novac](MASTER-5-DIO-9-TVRTKA-HZZ-NOVAC.md) — izvršna razrada ovoga plana, dio Master plana 5.0, prilog uz PLAN.md.
 - [Dio 10: sigurnost i pouzdanost](MASTER-5-DIO-10-SIGURNOST-POUZDANOST.md) — izvršna razrada ovoga plana, dio Master plana 5.0, prilog uz PLAN.md.
-- [Programski jezici za Ducturu](PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md) — prilog Master planu 5.0. Odluka integracije: TypeScript ostaje glavni, Bun za skripte i testove, Python za podatke, Rust samo za izmjereni vrući modul, Blood samo alat sa strane, ne u produkciju.
-- [Test svih programskih jezika, Blood i Rattle](TEST-BLOOD-RATTLE-2026-12-29.md) — prilog Master planu 5.0, izmjereni test na istim zadacima, Blood najbrži ali pre-alpha, Rattle nije pokrenut.
+- [Programski jezici za Ducturu](istrazivanja/PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md) — prilog Master planu 5.0. Odluka integracije: TypeScript ostaje glavni, Bun za skripte i testove, Python za podatke, Rust samo za izmjereni vrući modul, Blood samo alat sa strane, ne u produkciju.
+- [Test svih programskih jezika, Blood i Rattle](istrazivanja/TEST-BLOOD-RATTLE-2026-12-29.md) — prilog Master planu 5.0, izmjereni test na istim zadacima, Blood najbrži ali pre-alpha, Rattle nije pokrenut.
 
 ---
 
@@ -1232,6 +1233,8 @@ Za sve repozitorije, uloge i faze Ducture vrijedi isto pravilo. Na početku u za
 ### G87–G106 Globalni standard 2.1
 
 Za sve postojeće i buduće ekrane vrijede [pravila G87–G106](ekrani/README.md) i [registar po ulozi](ekrani/REGISTAR.md). Dopunjuju G81–G86. U istom nalogu primijeni provjere prije objave i potvrdi stanje nakon spajanja. Dodaj rutu i sve kontekste u registar pri uvođenju ekrana. Dokazi vrijede za navedenu reviziju i opseg. Provjera registra ne dokazuje prihvat aplikacije.
+
+Za svih 156 ekrana i sve uloge obvezno je i [G107 – podekrani i povratak](ekrani/README.md#g107-podekrani-i-povratak). Obuhvati cijelu bočnu navigaciju, Obavijesti i Izgled, uključujući ugniježđene dijaloge.
 
 Za primjenu na Mojim zadacima slijedi [šest koraka standarda 2.1](ekrani/README.md#pilot-s001). Zajedničke mjere i kontrole iz paketa UI koristi i pri sljedećoj izmjeni usporedivog ekrana. Status dokaza uvijek se vodi zasebno po ulozi.
 

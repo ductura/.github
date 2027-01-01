@@ -7,7 +7,7 @@ const root = new URL('../docs/plan/ekrani/', import.meta.url);
 const read = file => readFileSync(new URL(file,root),'utf8');
 export const catalog = JSON.parse(read('catalog.json'));
 export const history = JSON.parse(read('evidence.json'));
-export const rules = Array.from({length:20},(_,i)=>'G'+(87+i));
+export const rules = Array.from({length:21},(_,i)=>'G'+(87+i));
 export const stages = ['design','web','server','database','qa','main','production'];
 const roles = new Set(['Student','Nastavnik','Administrator ustanove','Operater','Javnost','Mrežni inženjer','Administrator aplikacije']);
 const sha = /^[a-f0-9]{40}$/;
@@ -97,6 +97,23 @@ export function audit(report,row,expected){
   check('G103',text(report.method)&&text(report.costNote),'izvršenje');
   check('G104',Array.isArray(report.decisions)&&report.decisions.every(d=>rules.includes(d.rule)&&link(d.test)&&link(d.plan)),'odluke');
   check('G105',sha.test(report.main)&&link(report.postMerge)&&report.deployed===report.main&&link(report.liveCheck),'main ili objava');
+  const surfaces=new Map(a.filter(x=>x.opens===true).map(x=>[x.id,x]));
+  function rooted(x) {
+    const seen=new Set();
+    while(x && !seen.has(x.id)){
+      seen.add(x.id);
+      if(x.parent===null)return true;
+      x=surfaces.get(x.parent);
+    }
+    return false;
+  }
+  check('G107',link(report.inventory)&&all(a,x=>typeof x.opens==='boolean'),'inventar otvaranja');
+  for(const x of surfaces.values()){
+    const shots=list(x.captures);
+    check('G107',rooted(x)&&list(report.returns).some(r=>r.id===x.id),'putanja i povratak '+x.id);
+    check('G107',all(shots,s=>link(s.pair)&&link(s.back)&&text(s.review)&&s.approved===true)
+      && all(views,v=>shots.some(s=>s.width===v.width&&s.theme===v.theme)),'otvoreno stanje '+x.id);
+  }
   return errors;
 }
 

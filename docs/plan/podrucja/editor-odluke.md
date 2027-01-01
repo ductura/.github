@@ -17,7 +17,7 @@ Doslovno preneseni retci s odlukama, pravilima i otvorenim pitanjima te retci s 
 - Prilog uz [PLAN.md](../PLAN.md), razrada Mastera 5.0. Ne širi opseg i nije zaseban plan. Temelj: plan editora i reprodukcije od 29.12.2026., ovdje samo editor dio, poslovi 23 do 56 tog plana. Reprodukcija je dio 3.
 - Kontrolne točke: 15.1.2027. tehnička spremnost, 22.2.2027. proba na fakultetu, ljetni semestar 2027. prvi formalni pilot. Rokovi u tablici završavaju dokazom na stagingu, ne spajanjem PR-a.
 
-## [PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md](../PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md)
+## [PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md](../istrazivanja/PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md)
 
 - AI agenti dobro rade Rust kad imaju testove i poruke prevoditelja, ali vlasništvo i životni vijek i dalje uzrokuju više krugova popravaka nego u TypeScriptu, Pythonu ili Gou. Zato Rust modul mora biti malen, s jasnim ulazom i izlazom, jakim testovima i mjerenjem prije i poslije.
 - Ekosustav je manji od Nodea, a kompatibilnost s npm paketima nije uvijek bez trenja. Za glavni Ductura poslužitelj nema dovoljnu prednost. Za sigurno pokretanje tuđih ili generiranih skripti može biti koristan.

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import {
   clanovi, dokazTekst, gotovaKartica, obrazacID, potvrdjene, prijedlozi, spomeni, upisiURazradu, zadaciIzOpisa, zauzece,
-  serijaliziraj,
+  serijaliziraj, uKodu,
 } from './red-gotovo.mjs';
 
 const SHA = 'a'.repeat(40);
@@ -86,4 +86,11 @@ test('otvoren PR s istom karticom traži provjeru', () => {
   const svi = [{ id: 'A-1', dio: false, repo: 'web', pr: 1, sha: 'a'.repeat(40), spojen: '2026-12-31' }];
   const { cijele } = prijedlozi([{ id: 'A-1', status: 'spremno' }], svi, new Map(), [{ id: 'A-1', repo: 'web', pr: 2 }]);
   assert.match(cijele[0].upozorenja.join(), /otvoren PR web#2/);
+});
+
+test('an ID in a file name or in code is found regardless of case, a longer number is not', () => {
+  const datoteke = [{ repo: 'web', put: 'e2e/editor-gr80.spec.ts' }, { repo: 'web', put: 'e2e/gr801.spec.ts' }];
+  const redci = [{ repo: 'srv', put: 'a.ts', tekst: '// Gr-80 keyboard' }, { repo: 'srv', put: 'b.ts', tekst: 'GR-800' }];
+  const nadeno = uKodu([{ id: 'GR-80' }, { id: 'GR-9' }], datoteke, redci);
+  assert.deepEqual(nadeno.map((x) => [x.k.id, x.mjesta]), [['GR-80', ['web:e2e/editor-gr80.spec.ts', 'srv:a.ts']]]);
 });

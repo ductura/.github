@@ -23,6 +23,6 @@ Doslovno preneseni retci s odlukama, pravilima i otvorenim pitanjima te retci s 
 | Prostor iznad 100 GB: vlastiti disk ili plaćena arhiva | fazu 4 |
 | Dvadeset radova uz pristanak i pristup Turnitinu | fazu 7 |
 
-## [TEST-BLOOD-RATTLE-2026-12-29.md](../TEST-BLOOD-RATTLE-2026-12-29.md)
+## [TEST-BLOOD-RATTLE-2026-12-29.md](../istrazivanja/TEST-BLOOD-RATTLE-2026-12-29.md)
 
 - Datum: 29.12.2026. Stroj: Linux x86-64, 4 jezgre, 8 GB RAM. Izolirano, bez produkcije, Ductura kod nije diran. Kod svih programa: `test-svi-jezici-kod/` uz ovaj izvještaj.

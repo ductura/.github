@@ -63,7 +63,7 @@ Ukupno: 522 datoteka, 25847 KB.
 | docs/plan/A2-CLAUDE_ONLY.md | 4.5 | 2026-12-30 | U | spojiti: UPUTE-SESIJAMA.md | dok.: 2 |
 | docs/plan/A2-CODEX_ONLY.md | 4.5 | 2026-12-30 | U | spojiti: UPUTE-SESIJAMA.md | dok.: 2 |
 | docs/plan/A2-DUAL.md | 4.8 | 2026-12-30 | U | spojiti: UPUTE-SESIJAMA.md | dok.: 2 |
-| docs/plan/AAI-ISVU-ISTRAZIVANJE-2026-12-24.md | 81 | 2026-12-24 | 6 | spojiti: podrucja/ (6 · prijava, uloge, ustanove i ISVU) | dok.: 4 |
+| docs/plan/istrazivanja/AAI-ISVU-ISTRAZIVANJE-2026-12-24.md | 81 | 2026-12-24 | 6 | spojiti: podrucja/ (6 · prijava, uloge, ustanove i ISVU) | dok.: 4 |
 | docs/plan/AGENT-MCP.md | 9.5 | 2026-12-16 | 10 | spojiti: podrucja/ (10 · poslije pilota) | dok.: 3 |
 | docs/plan/ANALITIKA-USTANOVA-ISTR.md | 17 | 2026-12-11 | 6 | spojiti: podrucja/ (6 · prijava, uloge, ustanove i ISVU) | dok.: 2 |
 | docs/plan/ARHITEKTURA-ULOGA.md | 24 | 2026-12-24 | 6 | spojiti: podrucja/ (6 · prijava, uloge, ustanove i ISVU); u istom PR-u popraviti skripte i testove | kod: stavke.jsonl; dok.: 5 |
@@ -94,7 +94,7 @@ Ukupno: 522 datoteka, 25847 KB.
 | docs/plan/LEKTA-MOTOR.md | 21 | 2026-12-22 | 3 | spojiti: podrucja/ (3 · izvori, citiranje i Lekta) | iz: Institution_server; dok.: 10 |
 | docs/plan/LEKTA-PORUKA-FAKULTETIMA.md | 3.8 | 2026-12-19 | 3 | spojiti: podrucja/ (3 · izvori, citiranje i Lekta) | dok.: 1 |
 | docs/plan/LOGOVI-PROCES-RADA.md | 23 | 2026-12-24 | 2 | spojiti: podrucja/ (2 · reprodukcija i evidencija) | iz privatnih: 1; dok.: 2 |
-| docs/plan/LOGOVI-REPLAY-ISTRAZIVANJE.md | 214 | 2026-12-24 | 2 | spojiti: podrucja/ (2 · reprodukcija i evidencija) | iz privatnih: 1; dok.: 2 |
+| docs/plan/istrazivanja/LOGOVI-REPLAY-ISTRAZIVANJE.md | 214 | 2026-12-24 | 2 | spojiti: podrucja/ (2 · reprodukcija i evidencija) | iz privatnih: 1; dok.: 2 |
 | docs/plan/LOGOVI-REPLAY-PLAN-IMPLEMENTACIJE.md | 29 | 2026-12-24 | 2 | spojiti: podrucja/ (2 · reprodukcija i evidencija) | iz privatnih: 2; dok.: 2 |
 | docs/plan/MASTER-5-DIO-1-40-STAVKI.md | 12 | 2026-12-30 | 8 | spojiti: podrucja/ (8 · poslužitelj, infrastruktura i CI) | dok.: 8 |
 | docs/plan/MASTER-5-DIO-10-SIGURNOST-POUZDANOST.md | 34 | 2026-12-30 | 7 | spojiti: podrucja/ (7 · sigurnost, privatnost i pravo); u istom PR-u popraviti skripte i testove | kod: .gitleaksignore; dok.: 5 |
@@ -139,8 +139,8 @@ Ukupno: 522 datoteka, 25847 KB.
 | docs/plan/PRIJEDLOZI-2411.md | 6.2 | 2026-11-26 | V | spojiti: po zadacima u više područja | dok.: 3 |
 | docs/plan/PRIJEDLOZI-2611.md | 2.5 | 2026-11-26 | V | spojiti: po zadacima u više područja | dok.: 3 |
 | docs/plan/PRODUKCIJA-INFRA.md | 23 | 2026-12-26 | 8 | spojiti: podrucja/ (8 · poslužitelj, infrastruktura i CI); u istom PR-u popraviti skripte i testove | kod: stavke.jsonl; dok.: 2 |
-| docs/plan/PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md | 19 | 2026-12-30 | 8 | spojiti: podrucja/ (8 · poslužitelj, infrastruktura i CI) | dok.: 3 |
-| docs/plan/PROVJERA-PODUDARNOSTI-ISTR.md | 28 | 2026-12-12 | 10 | spojiti: podrucja/ (10 · poslije pilota) | dok.: 5 |
+| docs/plan/istrazivanja/PROGRAMSKI-JEZICI-DUCTURA-2026-12-29.md | 19 | 2026-12-30 | 8 | spojiti: podrucja/ (8 · poslužitelj, infrastruktura i CI) | dok.: 3 |
+| docs/plan/istrazivanja/PROVJERA-PODUDARNOSTI-ISTR.md | 28 | 2026-12-12 | 10 | spojiti: podrucja/ (10 · poslije pilota) | dok.: 5 |
 | docs/plan/RADNI-PROSTOR.md | 14 | 2026-12-19 | 5 | spojiti: podrucja/ (5 · izgled, mobitel i pristupačnost) | dok.: 3 |
 | docs/plan/RAZUMIJEVANJE-RADA-ML.md | 15 | 2026-12-26 | 10 | spojiti: podrucja/ (10 · poslije pilota) | iz: Institution_server; dok.: 7 |
 | docs/plan/README.md | 0.9 | 2026-12-30 | P | spojiti: PLAN.md | dok.: 1 |
@@ -155,7 +155,7 @@ Ukupno: 522 datoteka, 25847 KB.
 | docs/plan/STUDIO-UGRADNJA.md | 8.3 | 2026-12-22 | 10 | spojiti: podrucja/ (10 · poslije pilota) | dok.: 3 |
 | docs/plan/STUDIO-V12-CONNECT.md | 25 | 2026-12-24 | 10 | spojiti: podrucja/ (10 · poslije pilota) | iz: studio; dok.: 4 |
 | docs/plan/TEHNICKO-PISANJE-ISTRAZIVANJE-2026-12-24.md | 113 | 2026-12-24 | 1 | spojiti: podrucja/ (1 · editor) | dok.: 2 |
-| docs/plan/TEST-BLOOD-RATTLE-2026-12-29.md | 7.2 | 2026-12-30 | 8 | spojiti: podrucja/ (8 · poslužitelj, infrastruktura i CI) | dok.: 2 |
+| docs/plan/istrazivanja/TEST-BLOOD-RATTLE-2026-12-29.md | 7.2 | 2026-12-30 | 8 | spojiti: podrucja/ (8 · poslužitelj, infrastruktura i CI) | dok.: 2 |
 | docs/plan/ULOGE-ZADACI.md | 13 | 2026-12-22 | 6 | spojiti: podrucja/ (6 · prijava, uloge, ustanove i ISVU) | dok.: 4 |
 | docs/plan/V3-VIZ.md | 7.0 | 2026-12-30 | 5 | spojiti: podrucja/ (5 · izgled, mobitel i pristupačnost) | dok.: 3 |
 | docs/plan/VELIKE-IDEJE.md | 11 | 2026-12-19 | 10 | spojiti: podrucja/ (10 · poslije pilota) | dok.: 4 |
