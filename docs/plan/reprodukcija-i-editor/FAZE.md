@@ -4,8 +4,8 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše. Daniel, 1. 1. 2027.: prije probe ostaje samo bitno, ostalo su zadaci poslije probe ([popis](PROBA-22-2.md)).
 
-- Prva verzija: 493 otvorenih kartica. Samo se one sada rade.
-- Poslije probe: 659 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
+- Prva verzija: 492 otvorenih kartica. Samo se one sada rade.
+- Poslije probe: 658 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
 
@@ -360,13 +360,12 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-245: Strojno čitljiv izvoz podrijetla rada za druge sustave
 - OC-241: Objavljena ocjena ima potpisani otisak paketa evidencije
 
-### R9 (11)
+### R9 (10)
 
 - R-117: Jasno je što se iz zapisa koliko čuva, a zapis u korist studenta ne briše se
 - R-132: Prikaz kaže do kada je potpun, a kasno pristigle promjene vide se s oba vremena
 - R-143: Uz prazninu u zapisu piše mogući uzrok: pad, bez mreže, uvoz, drugi uređaj ili nepoznato
 - R-153: Pristup radu samo po potrebi i s rokom; hitni pristup je vidljiv studentu
-- R-169: Uz svaku promjenu čuvaju se vrijeme uređaja, vrijeme poslužitelja i redni broj
 - R-194: Sustav ne dopušta nemoguća stanja rada, a kvar zapisa nikad se ne tumači protiv studenta
 - R-49: Prije predaje student vidi koliko se verzija čuva, koliko dugo i kad se briše
 - R-152: U postupku se ništa ne briše, a uskraćena stavka vidi se s vrstom, datumom i temeljem
@@ -1344,9 +1343,8 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - GR-06: Premješten odlomak vidi se kao premještanje, a ne kao brisanje i novo pisanje
 - OC-364: Svaki član vlastitim riječima izjavljuje svoj doprinos
 
-### X (8)
+### X (7)
 
-- PL-3R13: Paritet pogleda studenta i profesora
 - PL-3R36: Refleksija i dosje nastanka bez ocjene procesa
 - PL-E12: Provjera izmišljenog citata prije predaje
 - PL-E33: Izvoz evidencije uz dodatnu potvrdu, trag u dnevniku

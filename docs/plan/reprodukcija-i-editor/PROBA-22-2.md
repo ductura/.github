@@ -119,7 +119,7 @@ Sve je premješteno u „Poslije probe”.
 |---|---|---|---|---|---|
 | IDE-T1 | web | S | – | nema | Čitanje i komentiranje na mobitelu |
 
-## C. Poslije probe (odluka vlasnika 1. 1. 2027.) (85)
+## C. Poslije probe (odluka vlasnika 1. 1. 2027.) (84)
 
 ### C1 Obrana i mentorstvo
 
@@ -210,7 +210,6 @@ Sve je premješteno u „Poslije probe”.
 | OC-223 | web | S | FAK-10-SRV | nema | Student navodi alat ili model samo ako to pravilo fakulteta traži |
 | GR-159 | web+srv | L | – | nema | Dopuštena razina AI-ja može biti različita po fazi zadatka, vidljivo prije početka |
 | PL-3R36 | web | L | – | djelomično | Refleksija i dosje nastanka bez ocjene procesa |
-| PL-3R13 | web | M | – | djelomično | Paritet pogleda studenta i profesora |
 | ED-POB-73 | web | L | ED-POB-73-SRV | djelomično | Praćene izmjene: prijedlog u tekstu, prihvaćanje po izmjeni, izvoz u Word |
 | PL-E33 | web | M | – | nema | Izvoz evidencije uz dodatnu potvrdu, trag u dnevniku |
 | R-57 | web+srv | L | – | djelomično | Predaja ulazi u dnevni zapis ustanove koji student može sam provjeriti |
