@@ -45,7 +45,7 @@ Ukupno 27: ima 6, dio 14, nema 6, provjeriti 1.
 | 4 | ED-POB-18 | Tipkanje ostaje brzo i u radu od 300 stranica | dio |  |  |  | Proračun brzine postoji na oko 15000 riječi; nema mjerenja na 100, 200, 300 stranica ni prekida provjere pri tipkanju. Mjeri aplikaciju, ne studenta. | EF-59, EF-85, EF-86 |
 | 5 | R-51 | Jasno piše je li rad spremljen, čeka li vezu i kad je zadnje potvrđen | dio |  | da |  | Stanja postoje; uz njih nisam našao vrijeme zadnje potvrde poslužitelja. |  |
 | 6 | IDE-B1 | Alati se učitavaju tek kad se otvore | dio |  |  |  | Učitavanje po potrebi postoji na nekoliko mjesta; dodaj: svi teški dijelovi (tablice, formule, ispravci). Mjeriti proračunom brzine. |  |
-| 7 | IDE-B6 | Manje knjižnica u prvom učitavanju | dio |  |  |  | PDF čitač se učitava po potrebi; provjeru veličine paketa nisam našao (tražio bundle size). Dodaj: granica veličine u provjerama. |  |
+| 7 | IDE-B6 | Manje knjižnica u prvom učitavanju | dio |  |  |  | PDF čitač se učitava po potrebi; provjeru veličine paketa nisam našao (tražio bundle size). Dodaj: granica veličine u provjerama. web#4336: odgođeno učitavanje, oko 88 KB manje; cilj od 150 KB nije ostvaren. |  |
 | 8 | IDE-B8 | Rad se otvara trenutačno i bez mreže | dio |  | da |  | Ljuska je u predmemoriji i otvara se lokalna kopija; „trenutačno” nije izmjereno. |  |
 | 9 | ED-POB-63-SRV | Poslužitelj otvara nove radove u inačici 5 | nema | da | da |  |  |  |
 | 10 | ED-POB-63 | Novi radovi imaju sve nove alate; stariji kažu zašto alat nije dostupan | dio | da | da | ED-POB-63-SRV | Poruke „traži novi oblik” postoje kod nekih alata; novi radovi još su v4. | IDE-K8 |
@@ -117,7 +117,7 @@ Ukupno 45: ima 12, dio 21, nema 11, provjeriti 1.
 | 38 | NAR-9 | Kratka stalna traka i gumbi prema fazi rada | nema |  |  |  | U obliku: uskladiti s trakom po oglednom radu (vlasnikov vizualni ugovor) prije gradnje. |  |
 | 39 | ED-POB-05 | Traženje i zamjena i bez kvačica te u fusnotama | ima |  |  |  |  | EF-50 |
 | 40 | ED-POB-81 | Pomicanje, dupliciranje i brisanje bilo kojeg bloka | ima |  | da |  |  |  |
-| 41 | ED-POB-102 | Klik između dviju tablica ili slika otvara mjesto za pisanje | ima |  |  | ED-POB-80 | Spojeno (#2931). „+” s krugom na tom mjestu ovisi o krugu (drugi zadaci). |  |
+| 41 | ED-POB-102 | Klik između dviju tablica ili slika otvara mjesto za pisanje | ima |  |  | ED-POB-80 | Spojeno (#2931). web#4330: tipkanje se više ne gubi dok je blok odabran. „+” s krugom na tom mjestu ovisi o krugu (drugi zadaci). |  |
 | 42 | ED-KRUG-01 | Točka i krug za odabrani tekst na listu | ima |  | da | ED-POB-76 | Točka i krug za odabrani tekst rade po uzoru prototipovi/editor-krug (web#3384, web#3397). Dodir na stvarnom telefonu nije isproban. |  |
 | 43 | ED-KRUG-02 | Krug za prazan redak i ćeliju tablice | dio |  | da | ED-KRUG-01 | Ukloni pita gdje je bio pokazivač (web#3407), a krug se otvara i u praznom retku (web#3408, web#3417). U izradi: krug u ćeliji tablice. |  |
 | 44 | ED-KRUG-03 | Jedan izbornik umjesto alatne trake i ploča | nema |  |  | ED-KRUG-02 | Uzor: prototipovi/editor-krug. |  |
