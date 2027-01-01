@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 616 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 614 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -83,7 +83,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-125-SRV: Tekstni okvir se sprema, uvozi i izvozi
 - TEH-117: Provjera prije tiska velikih formata: crte, sivi tonovi, margine, mjerilo
 
-### E4 (39)
+### E4 (38)
 
 - ED-POB-26-SRV: Poslužitelj prima nova polja izvora i nepotpune izvore
 - ED-NOV-15: Arhivska poveznica i automatski datum pristupa mrežnom izvoru
@@ -117,7 +117,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-340: Upozorenje na mogući predatorski časopis s putem provjere
 - OC-341: Uz svaki izvor vidi se je li znanstveni, stručni, novinski ili podatkovni
 - OC-344: Uz tvrdnju se vidi lanac do izvornog izvora
-- OC-345: Uz izvor se bilježi financiranje i sukob interesa kad je poznat
 - OC-346: Upozorenje na star izvor prema pravilu kolegija
 - OC-350: Mrtva poveznica ili DOI izvora označeni su studentu prije predaje
 - V16: Članak se otvara kroz pretplate fakultetske knjižnice
@@ -453,13 +452,12 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - EF-217: Nastavnik bira što se zbraja, a student taj izbor vidi
 - TEH-52: Isti nacrt, tablica ili formula u dva rada prikazani kao činjenica s izjavom
 
-### E13 (32)
+### E13 (31)
 
 - ED-POB-06: Čitač zaslona javlja spremanje, promjene i broj nalaza
 - ED-POB-07: Uređivač dostupan čitaču zaslona, tipkovnici i visokom kontrastu
 - ED-POB-08: Pisanje na mobitelu: tipkovnica ne zaklanja tekst, prozori stanu na uski zaslon
 - ED-NOV-01: Provjera pristupačnosti dokumenta s popravkom
-- ED-POB-60: Zapamćeno povećanje, objašnjen razmak za disleksiju, bolje čitanje naglas
 - GR-80: Komentari, prijedlozi, verzije i doprinos dostupni samo tipkovnicom
 - OC-90: Ocjenjivanje na mobitelu bez vodoravnog pomicanja
 - OC-311: Student na prvi pogled nalazi rok, opseg i kriterije

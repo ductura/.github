@@ -2,17 +2,17 @@
 
 Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se upisuju u `razrada/<paket>.jsonl`. Puna kartica je redak u `RED.jsonl`.
 
-- Kartica: 1242 (spremno 1083, nepotpuno 80, već u kodu 78, otpalo 1).
-- Otvorene: 19 u sklopu zadatka od 467, 1144 novih.
-- Model (otvorene): Haiku 36, Sonnet 758, Opus 369. Svaki PR pregledava Opus.
+- Kartica: 1242 (spremno 1081, nepotpuno 80, već u kodu 80, otpalo 1).
+- Otvorene: 19 u sklopu zadatka od 467, 1142 novih.
+- Model (otvorene): Haiku 36, Sonnet 756, Opus 369. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
 Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 
 1. TEH-49, FAK-14-SRV, TEH-151, GR-85, IDE-B1, IDE-B4, IDE-B8, TEH-87, IDE-B9, NAR-10, ED-STUD-MANJE-KONTROLA.a, ED-POB-77.a, ED-POB-116.a, ED-POB-70, TEH-117, ED-POB-26-SRV, ED-POB-107-SRV, ED-POB-109, EF-155, TEH-18, TEH-249, OC-347, ED-FAK-02, ED-NOV-10, ED-POB-46, ED-POB-151, TEH-8, ED-NOV-09, ED-POB-22-SRV, EF-253, OC-415, TEH-94, ED-POB-128, ED-POB-13, TEH-50, ED-POB-59, EF-191, GR-47, OC-302, ED-POB-57, IDE-N12, ED-POB-159, EF-223, R-15, R-117, ED-POB-07, EF-242, TEH-183, GR-79, OC-225, GR-153, TEH-54, TEH-88, TEH-134, TEH-140, TEH-141, TEH-159, IDE-U8, GR-28, TEH-40, TEH-186, TEH-189, TEH-28, PL-3R26, PL-E16, IDN-14-SRV, IDN-16
-2. ED-POB-10.a, TEH-157, TEH-158, TEH-143, NAR-8, TEH-164, IDE-R1, TEH-254, OC-345, ED-NOV-18, ED-POB-148, ED-POB-21, ED-POB-163, OC-62, TEH-161, ED-POB-161, EF-100, V22, IDE-S1, ED-POB-55, TEH-2, GR-144, GR-150, R-63, R-16, R-65, R-111, R-38, R-14, R-57, R-94, R-71, R-21, ED-POB-08, GR-80, OC-90, OC-311, EF-286, TEH-131, GR-86, TEH-163, EF-126, ED-POB-25, TEH-150, FAK-18, OC-34, EF-233, OC-35, EF-101, EF-194, IDE-V5, OC-199, OC-380, ED-POB-61.A, TEH-70, TEH-75.A, TEH-190, TEH-198.A, GR-56, PL-3R13, IDN-2-SRV, IDN-13
-3. ED-POB-63-SRV, ED-POB-82, ED-POB-114.a, OC-342, V5, TEH-89, ED-POB-23, PRAZ-36, ED-NOV-13, ED-POB-49, ED-NOV-14, ED-POB-115, ED-POB-178, ED-POB-103, V40, PRAZ-33, R-49, R-77, R-18, GR-84, OC-216, V10, FAK-3-SRV, GR-98, GR-157, EF-207, ED-STUD-PRIJE-PREDAJE, TEH-156, OC-36, TEH-13.A, TEH-192, TEH-199, TEH-228, PL-3R29, PL-3R36, PL-E12, PL-E33, ZAKLJ-IZVOZ
+2. ED-POB-10.a, TEH-157, TEH-158, TEH-143, NAR-8, TEH-164, IDE-R1, TEH-254, ED-NOV-18, ED-POB-148, ED-POB-21, ED-POB-163, OC-62, TEH-161, ED-POB-161, EF-100, V22, IDE-S1, ED-NOV-14, ED-POB-55, TEH-2, GR-144, GR-150, R-63, R-16, R-65, R-111, R-38, R-14, R-57, R-94, R-71, R-21, ED-POB-08, GR-80, OC-90, OC-311, EF-286, TEH-131, GR-86, TEH-163, EF-126, ED-POB-25, TEH-150, FAK-18, OC-34, EF-233, OC-35, EF-101, EF-194, IDE-V5, OC-199, OC-380, ED-POB-61.A, TEH-70, TEH-75.A, TEH-190, TEH-198.A, GR-56, PL-3R13, PL-E12, IDN-2-SRV, IDN-13
+3. ED-POB-63-SRV, ED-POB-82, ED-POB-114.a, OC-342, V5, TEH-89, ED-POB-23, PRAZ-36, ED-NOV-13, ED-POB-49, ED-POB-115, ED-POB-178, ED-POB-103, V40, PRAZ-33, R-49, R-77, R-18, GR-84, OC-216, V10, FAK-3-SRV, GR-98, GR-157, EF-207, ED-STUD-PRIJE-PREDAJE, TEH-156, OC-36, TEH-13.A, TEH-192, TEH-199, TEH-228, PL-3R29, PL-3R36, PL-E33, ZAKLJ-IZVOZ
 4. GR-195, ED-POB-101-SRV, ED-POB-112-SRV, ED-POB-92, OC-343, R-123, IDE-S8, EF-170, R-7, OC-49, R-150, R-156, R-132, R-172, ED-POB-06, IDE-T5, TEH-95, IDE-F3, GR-23, OC-31, OC-37, OC-51, IDE-T7, GR-82, TEH-92, TEH-196, TEH-208, TEH-215.A, TEH-30, PL-E09
 5. ED-POB-113-SRV, OC-344, EF-162, R-145, R-189, R-11, OC-89, ED-STUD-KONTROLE-IMENA, OC-305, IDE-T10, OC-283, OC-53, OC-52, OC-326, OC-200, TEH-256, TEH-195, TEH-231, PL-E03
 6. ED-POB-117-SRV, ED-POB-45, ED-POB-24-SRV, OC-248, R-59
@@ -453,7 +453,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | OC-340 | E4 | nepotpuna | Sonnet | S | novi |
 | OC-341 | E4 | spremno | Sonnet | M | novi |
 | OC-344 | E4 | spremno | Sonnet | M | novi |
-| OC-345 | E4 | spremno | Sonnet | S | novi |
+| OC-345 | E4 | gotovo | Sonnet | S | novi |
 | OC-346 | E4 | spremno | Opus | M | novi |
 | OC-350 | E4 | spremno | Sonnet | M | novi |
 | V16 | E4 | nepotpuna | Sonnet | M | novi |
@@ -788,7 +788,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | ED-POB-07 | E13 | spremno | Sonnet | M | novi |
 | ED-POB-08 | E13 | spremno | Sonnet | M | novi |
 | ED-NOV-01 | E13 | spremno | Sonnet | M | novi |
-| ED-POB-60 | E13 | spremno | Sonnet | S | novi |
+| ED-POB-60 | E13 | gotovo | Sonnet | S | novi |
 | TEH-11 | E13 | gotovo | Sonnet | M | novi |
 | TEH-46 | E13 | gotovo | Sonnet | S | novi |
 | GR-80 | E13 | spremno | Sonnet | M | novi |
