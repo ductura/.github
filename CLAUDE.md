@@ -15,7 +15,7 @@ Odluka vlasnika 26. 12. 2026.; razrada [pravila Ducture](https://github.com/duct
 
 ## Red PR-ova (trajno pravilo)
 
-Odluka vlasnika 1. 1. 2027. Vrijedi za svaku sesiju koja piše, u svim repozitorijima Ducture.
+Odluka vlasnika 1. 1. 2027. Vrijedi za svaku sesiju koja piše, u svim repozitorijima Ducture. Zamjenjuje ograničenja broja poslova i PR-ova iz docs/pravila/CLAUDE.md dok se ona ne usklade.
 
 - Svaka sesija ima najviše jedan otvoren PR. Sljedeću karticu ne počinje dok prethodni PR nije u mainu.
 - Ukupno je najviše 12 otvorenih PR-ova.

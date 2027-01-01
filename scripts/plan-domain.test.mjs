@@ -181,4 +181,7 @@ test("plan documents use only ductura.org and no rejected TLD", () => {
     assert.deepEqual(rejectedTldMentions(text), [], file);
     assert.ok(/`(?:[a-z0-9-]+\.)*ductura\.org`/.test(text), `${file} names ductura.org`);
   }
+  // The rationale moved out of PLAN.md keeps the same TLD check.
+  const moved = "docs/plan/RAZRADA-5.0.md";
+  assert.deepEqual(rejectedTldMentions(readFileSync(join(ROOT, moved), "utf8")), [], moved);
 });

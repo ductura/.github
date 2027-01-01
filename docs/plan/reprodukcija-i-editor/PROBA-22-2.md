@@ -125,6 +125,7 @@ Sve je premješteno u „Poslije probe”.
 
 | Kartica | Vrsta | Vel. | Ovisnost | Stanje | Što |
 |---|---|---|---|---|---|
+| GR-86 | web+srv | M | – | nema | Recenzija na mobitelu: jedan odlomak, jedna odluka, velike tipke |
 | R-134 | web+srv | L | – | nema | Drugi nastavnik čita činjenice bez prvog zaključka, a treći presuđuje neslaganje |
 | R-135 | web+srv | L | – | nema | Razgovor počinje slobodnim studentovim iskazom, a zapis razgovora student vidi i ispravlja |
 | OC-192 | web+srv | L | – | nema | Zapis obrane i odluke povjerenstva odvojen od ocjene teksta |
@@ -210,7 +211,6 @@ Sve je premješteno u „Poslije probe”.
 | OC-223 | web | S | FAK-10-SRV | nema | Student navodi alat ili model samo ako to pravilo fakulteta traži |
 | GR-159 | web+srv | L | – | nema | Dopuštena razina AI-ja može biti različita po fazi zadatka, vidljivo prije početka |
 | PL-3R36 | web | L | – | djelomično | Refleksija i dosje nastanka bez ocjene procesa |
-| PL-3R13 | web | M | – | djelomično | Paritet pogleda studenta i profesora |
 | ED-POB-73 | web | L | ED-POB-73-SRV | djelomično | Praćene izmjene: prijedlog u tekstu, prihvaćanje po izmjeni, izvoz u Word |
 | PL-E33 | web | M | – | nema | Izvoz evidencije uz dodatnu potvrdu, trag u dnevniku |
 | R-57 | web+srv | L | – | djelomično | Predaja ulazi u dnevni zapis ustanove koji student može sam provjeriti |
