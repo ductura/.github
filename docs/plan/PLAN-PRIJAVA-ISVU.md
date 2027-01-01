@@ -1,6 +1,6 @@
 # Plan: prijava AAI@EduHr i podaci iz ISVU-a
 
-Izvor stavki: `docs/plan/AAI-ISVU-ISTRAZIVANJE-2026-12-24.md` (158 stavki, ovdje AAI-1 do AAI-158 istim redom). Strojni popis je u `prijava-isvu/stavke.jsonl`. Stanje koda i vanjski izvori pregledani su 24. 12. 2026.
+Izvor stavki: `docs/plan/istrazivanja/AAI-ISVU-ISTRAZIVANJE-2026-12-24.md` (158 stavki, ovdje AAI-1 do AAI-158 istim redom). Strojni popis je u `prijava-isvu/stavke.jsonl`. Stanje koda i vanjski izvori pregledani su 24. 12. 2026.
 
 ## 1. Kratko
 
