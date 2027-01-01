@@ -4,8 +4,8 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 613 otvorenih kartica. Samo se one sada rade.
-- Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
+- Prva verzija: 609 otvorenih kartica. Samo se one sada rade.
+- Poslije probe: 550 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
 
@@ -50,7 +50,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - NAR-9: Kratka stalna traka i gumbi prema fazi rada
 - ED-KRUG-03: Jedan izbornik umjesto alatne trake i ploča
 
-### E3 (30)
+### E3 (29)
 
 - ED-POB-101-SRV: Novi redak u odlomku se sprema, uvozi i izvozi
 - ED-POB-113: Više vrsta i boja podcrtavanja
@@ -63,7 +63,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-118: Prored, razmaci, uvlake, obrub i podloga odlomka
 - ED-POB-118-SRV: Svojstva odlomka se spremaju, uvoze i izvoze
 - ED-POB-119: Naslov ne ostaje sam na dnu i odlomci se drže na okupu
-- ED-POB-119-SRV: Pravila tijeka teksta prenose se u izvoz
 - ED-POB-120.a: Popisi s a), (i), 1.1, vlastitim znakom i početnim brojem
 - ED-POB-120.b: Popisi s a), (i), 1.1, vlastitim znakom i početnim brojem
 - ED-POB-120.c: Popisi s a), (i), 1.1, vlastitim znakom i početnim brojem
@@ -419,7 +418,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-233: Student izvozi vjerodajnicu i bira s kim je dijeli
 - OC-241: Objavljena ocjena ima potpisani otisak paketa evidencije
 
-### R9 (12)
+### R9 (11)
 
 - R-117: Jasno je što se iz zapisa koliko čuva, a zapis u korist studenta ne briše se
 - R-132: Prikaz kaže do kada je potpun, a kasno pristigle promjene vide se s oba vremena
@@ -432,7 +431,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - EF-183: Bilježi se samo ono što treba za svrhu zadatka
 - OC-85: Nova potvrda identiteta prije izvoza zapisa i promjene ocjene
 - OC-245: Prigovor na točnost zapisa nastanka odvojen je od žalbe na ocjenu
-- OS-1: Nakon odbijenog slanja student zadržava tekst i nastavlja, a prekid se vidi u reprodukciji
 
 ### R10 (3)
 
@@ -554,7 +552,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - FAK-10-SRV: Tekst o uporabi alata dolazi od vlastitog fakulteta
 - FAK-27: Engleski sažetak pojavljuje se uz hrvatski i ulazi u rad kad ga student potvrdi
 
-### E16 (41)
+### E16 (40)
 
 - ED-POB-25: Jedan zaslon „spremno za predaju” s popisom svega otvorenog
 - EF-207: Predaja vođena korak po korak, jedna radnja po koraku
@@ -562,7 +560,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-55: Provjera tehničkog rada prije predaje: natpisi, upućivanja, jedinice, izjave, opisi slika
 - TEH-88: Iz fotografija se uklanjaju skriveni podaci, a student vidi što je uklonjeno
 - TEH-134: Embargo i povjerljivi prilog tvrtke: javna verzija s uklonjenim sadržajem
-- TEH-140: Student preuzima sve: tekst, elemente, tablice, crteže, priloge i povijest
 - TEH-141: Rokovi čuvanja i brisanja po vrsti zapisa, s izvozom prije brisanja
 - TEH-147: Izvezene datoteke bez osobnih podataka koje pravila fakulteta ne traže
 - TEH-159: Sigurnosna kopija cijelog rada s probnim vraćanjem i provjerom otiskom
@@ -640,12 +637,11 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-190: Mohrova kružnica s koracima konstrukcije
 - TEH-192: Smithov dijagram s točkom impedancije
 
-### X (78)
+### X (77)
 
 - PL-3R01: Spajanje dokaznih PR-ova po valovima
 - PL-3R02: 17 vrsta događaja u logu radnji
 - PL-3R03: Kartica sesije i aktivno vrijeme
-- PL-3R13: Paritet pogleda studenta i profesora
 - PL-3R24: Događaji s filterima i CSV izvoz
 - PL-3R26: Životni ciklus znaka
 - PL-3R29: Proračun lažnih znakova i pauza pravila
@@ -731,6 +727,11 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 
 - GR-44: Grupa odbacuje izvor uz razlog svakog člana, i manjinski ostaje vidljiv
 - GR-90: Jedan član doda izvor, drugi potvrdi navod u izvorniku
+
+### E5 (2)
+
+- ED-POB-142-PONISTI: Poništavanje zamućivanja slike prije predaje
+- ED-POB-142-PONISTI-SRV: Poslužitelj vraća izvornik zamućene slike prije predaje
 
 ### E6 (2)
 
