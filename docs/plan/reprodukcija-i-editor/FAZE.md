@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 634 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 593 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -36,9 +36,8 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - IDE-S9: Gumb „nastavi ovdje” za prelazak s drugog uređaja
 - IDE-B9: Sljedeći vjerojatni rad priprema se u mirovanju
 
-### E2 (14)
+### E2 (11)
 
-- ED-POB-12: Desni klik nudi popravak nalaza, obično lijepljenje, izvor i pitanje nastavniku
 - TEH-143: Traženje po formulama, simbolima, vrijednostima i oznakama unutar svojih radova
 - NAR-10: Sitnice: savjet o prečacu, brzo poništavanje, veće mete
 - ED-STUD-MANJE-KONTROLA.a: Manje gumba na zaslonu i poruka „Za provjeru” na jednom mjestu
@@ -46,16 +45,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-77.a: Klik na ručku ili plus otvara krug s radnjama za taj blok
 - ED-POB-77.b: Klik na ručku ili plus otvara krug s radnjama za taj blok
 - ED-POB-77.c: Klik na ručku ili plus otvara krug s radnjama za taj blok
-- ED-POB-78: Drugi krug s pregledom promjene na listu prije potvrde
-- ED-POB-79: Krug po mjeri: student bira svojih pet radnji
 - ED-POB-82: Povlačenje jednog ili više blokova uz crtu koja pokazuje mjesto
 - NAR-8: Sve površine pune se iz jednog popisa naredbi
 - NAR-9: Kratka stalna traka i gumbi prema fazi rada
 - ED-KRUG-03: Jedan izbornik umjesto alatne trake i ploča
 
-### E3 (30)
+### E3 (28)
 
-- ED-POB-101-SRV: Novi redak u odlomku se sprema, uvozi i izvozi
 - ED-POB-113: Više vrsta i boja podcrtavanja
 - ED-POB-113-SRV: Oblik i boja podcrtavanja se spremaju i izvoze
 - ED-POB-114.a: Boja slova i marker iz iste palete čitljivih boja
@@ -77,7 +73,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-114-SRV: Boja slova se sprema, uvozi i izvozi
 - ED-POB-116-SRV: Kapitalke i razmak slova se spremaju i izvoze
 - ED-POB-117: Stilovi odlomka: jedna promjena mijenja sve odlomke tog stila
-- ED-POB-117-SRV: Stilovi odlomka kao pravi stilovi u Wordu i ODT-u
 - ED-POB-121: Tabulatori s točkicama i vodoravna crta
 - ED-POB-121-SRV: Tabulatori i crta se spremaju i izvoze
 - ED-POB-124: Tekst u dva ili tri stupca i brojevi redaka
@@ -86,14 +81,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-125-SRV: Tekstni okvir se sprema, uvozi i izvozi
 - TEH-117: Provjera prije tiska velikih formata: crte, sivi tonovi, margine, mjerilo
 
-### E4 (39)
+### E4 (36)
 
 - ED-POB-26-SRV: Poslužitelj prima nova polja izvora i nepotpune izvore
 - ED-NOV-15: Arhivska poveznica i automatski datum pristupa mrežnom izvoru
 - ED-POB-107: Navodi i popis literature po potvrđenom stilu fakulteta
 - ED-POB-107-SRV: Poslužitelj šalje stil fakulteta i isti koristi u izvozu
 - ED-POB-108: Popis literature ima red i skupine po pravilu stila
-- ED-POB-109: PDF povučen na literaturu postaje izvor s priloženom datotekom
 - ED-POB-170: Hrvatske knjige i članci provjeravaju se i na Hrčku i Dabru
 - EF-155: Tablica literature: pitanje, metoda, nalaz i ograničenje po izvoru
 - TEH-18: Norma se navodi oznakom i člankom kao izvor
@@ -105,7 +99,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - IDE-R1: Bilješka o rupi (mjesto bez izvora) dolazi i na drugi uređaj
 - ED-FAK-02: Više stilova navođenja: MLA, Harvard, ISO 690 i drugi
 - ED-FAK-03: Bilješke po Chicagu: prvi navod puni, zatim kratki i „isto”
-- ED-FAK-05: Još vrsta izvora: arhivska građa, norma, patent, podaci, program, intervju, umjetničko djelo, film i zvuk
 - ED-NOV-10: Isticanja i bilješke u PDF izvoru ostaju na mjestu i idu u bilježnicu
 - ED-NOV-15-SRV: Poslužitelj prima arhivsku poveznicu izvora
 - ED-POB-108-SRV: Isti red i skupine literature u izvozu u Word, ODT i PDF
@@ -125,10 +118,9 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-350: Mrtva poveznica ili DOI izvora označeni su studentu prije predaje
 - V16: Članak se otvara kroz pretplate fakultetske knjižnice
 - ED-FAK-04: Zakoni, presude i drugi pravni izvori s vlastitim poljima i hrvatskim pravnim stilom
-- ED-FAK-04-SRV: Poslužitelj prima i izvozi pravne izvore
 - ED-FAK-05-SRV: Poslužitelj prima i izvozi nove vrste izvora
 
-### E5 (24)
+### E5 (22)
 
 - ED-POB-43: Popis slika i tablica s kratkim naslovom; jasna poruka kad je tablica prevelika
 - ED-NOV-18: Provjera slika za daltoniste i crno-bijeli ispis; kredit i licenca
@@ -143,7 +135,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-42-SRV: Word izvoz poravnanja po stupcu
 - ED-POB-90: Izbor obruba tablice
 - ED-POB-90-SRV: Obrubi tablice se spremaju i prenose u Word i ODT
-- ED-POB-91: Slika se povuče s računala ili zalijepi s Ctrl+V
 - ED-POB-136: U ćeliji se može oblikovati, umetnuti formulu, navod i fusnotu
 - ED-POB-136-SRV: Bogat sadržaj ćelije se sprema, uvozi i izvozi
 - ED-POB-139: Računi u tablici rada koji se sami osvježe
@@ -153,20 +144,17 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-142: Strelice, kote, uvećanje i zamućivanje na slici
 - ED-POB-142-SRV: Oznake slike se spremaju i izvoze
 - TEH-78: Slika uzorka s mjernom trakom, oznakama i povećanjem, izvornik netaknut
-- OC-343: Slika bez izvora i prava uporabe označena je prije predaje
 
-### E6 (19)
+### E6 (17)
 
 - ED-POB-44: Jasne pogreške u formuli, kopiranje kao LaTeX ili slika, vlastite oznake
 - ED-POB-46: Isticanje redaka koda, ispis u crno-bijelom i prijelom dugih redaka
-- ED-POB-145: Poravnane jednadžbe, sustavi, brojevi (1a) i kretanje kroz matricu
 - ED-POB-147: Svi traženi programski jezici u jednom popisu
 - ED-POB-147-SRV: Prošireni popis jezika koda u spremanju i izvozu
 - ED-POB-151: Strukturne kemijske formule i sheme reakcija na listu
 - TEH-4: Proračun u više poravnatih redaka, mentor komentira pojedini korak
 - TEH-8: Zalijepljena slika formule vodi se kao slika, ne kao formula
 - TEH-89: Ćelija koda koja se može ponoviti: podaci, verzije, sjeme i izlaz
-- ED-POB-45: Vizualni unos formula bez poznavanja TeX-a
 - ED-POB-47: Naslov teorema, znak kraja dokaza i izbor brojača
 - ED-POB-47-SRV: Word izvoz naslova teorema i brojača
 - ED-POB-144: Dijagrami koji se crtaju i uređuju na listu
@@ -177,28 +165,23 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-FAK-07: Pseudokod i algoritmi s brojem i upućivanjem iz teksta
 - PRAZ-31: Crtež opisan u TikZ-u i matematički dijagrami sa strelicama
 
-### E7 (27)
+### E7 (22)
 
 - ED-POB-20: Pravila fakulteta i gramatika provjeravaju se nad tekstom rada dok se piše
 - ED-POB-21: Nalazi podcrtani uz mjesto u tekstu, s popravkom, zanemarivanjem i isključivanjem
 - ED-POB-23: Provjera sažetka i ključnih riječi prema pravilu fakulteta
 - ED-NOV-03: Brojanje po pravilu fakulteta: znakovi, kartice, autorski arak, izjava o broju riječi
 - ED-NOV-09: Nalazi za statistiku, prejake tvrdnje, jedinice i brojeve
-- ED-NOV-11: Upozorenje studentu kad je parafraza preblizu izvoru
-- ED-POB-163: Savjet o prvom licu navodi pravilo vlastitog fakulteta
 - ED-POB-164: Bolja hrvatska gramatika iz Lekte, podcrtana u tekstu kad je pouzdana
 - ED-POB-166: Svaki nalaz u „Provjeri rad” vodi na mjesto u radu
 - ED-POB-167: Podcrtavanje i kartica Provjere kažu isto o stilu
 - ED-POB-168: Usporedba s vlastitim izvorima: doslovni tekst bez navoda i brojke
 - ED-POB-175: Savjet kad tablica ili slika nije spomenuta ili objašnjena
 - ED-POB-176: Ravnoteža izvora po poglavlju
-- ED-POB-179: Popravi u 15 minuta: nalazi poredani po trudu, popravak odjednom
-- EF-269: Tipografski savjet o obliku, bez ikakve oznake o studentu
 - OC-61: Mjesta podudaranja s izvorima uz kriterij izvora, bez postotka
 - OC-62: Provjera postoje li citirani izvori, uz kriterij izvora
 - OC-63: Jezik i pravopis kao kriterij uz Lektine prijedloge
 - ED-POB-22-SRV: Vlastiti rječnik prati studenta na drugi uređaj
-- ED-POB-171: Student vidi napredak od zadnje provjere: riješeno, ostalo, novo
 - ED-POB-173: Brojke, metoda i nazivi u sažetku slažu se s tekstom rada
 - ED-POB-174: Savjet kad se u zaključku prvi put pojavi nešto novo
 - ED-POB-180: Savjet kad se kroz rad miješaju lice i vrijeme
@@ -207,15 +190,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - V25: Uz engleski pojam predlaže se hrvatski stručni naziv
 - PRAZ-36: Latinski nazivi vrsta pišu se kurzivom i provjerava se njihov oblik
 
-### E8 (38)
+### E8 (34)
 
 - ED-POB-36: Uvoz s komentarima, većim datotekama i izvještajem što i gdje je izostalo
 - ED-POB-62: Uvoz Worda unosi i tablice, slike, formule i fusnote
-- ED-POB-62-SRV: Poslužitelj potvrđuje puni uvoz bez dvostrukog unosa
 - ED-POB-160: Pristupačan PDF s provjerom prije preuzimanja
 - ED-POB-160-SRV: Označeni PDF s poslužitelja i njegova provjera
 - ED-POB-161: Radna kopija s oznakom „NACRT”, rasponom i dvije stranice na listu
-- EF-253: Uvoz PDF-a jasno označen kao rekonstrukcija
 - TEH-252: Prije izvoza popis što se u formuli izgubi u Wordu
 - OC-411: Uvoz studenata i grupa iz Merlina s pregledom prije primjene
 - OC-415: Fakultet vidi što je poslano vanjskom sustavu, kome i kada
@@ -231,8 +212,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-53-SRV: Poslužitelj izvozi odabrani dio rada
 - ED-NOV-21: Izvezena datoteka dobiva naziv po pravilu repozitorija
 - ED-NOV-21-SRV: Poslužitelj imenuje datoteku po pravilu repozitorija
-- ED-POB-75-SRV: Provjera da izvoz i ponovni uvoz ne gube sadržaj
-- ED-POB-161-SRV: Oznaka i raspored stranica u PDF-u
 - EF-249: Izvoz članka u znanstvenom zapisu JATS uz provjeru ispravnosti
 - EF-250: Izvoz humanističkog rada u zapisu TEI
 - TEH-27: Izvoz sheme u vektorsku i običnu sliku te u zapis za LaTeX
@@ -248,9 +227,8 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-413: Isti kriterij i ishod imaju isti identifikator u svim sustavima
 - V15: Iz rada nastaju pristupačne inačice: EPUB, zvuk i sažetak lakim jezikom
 
-### E9 (27)
+### E9 (26)
 
-- ED-POB-38: Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti
 - ED-POB-39: Upućivanje na fusnotu i ploča svih bilješki s uređivanjem
 - ED-POB-40: Više oblika upućivanja i popis pokvarenih upućivanja s popravkom
 - ED-POB-41: Upućivanje na dokaz, sažetak i priloge; pametni oblik u LaTeXu
@@ -278,15 +256,12 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-50: Student upisuje odakle je element; bez upisa stoji podsjetnik, bez bodova
 - ED-POB-182-SRV: Indeks i eksponent u fusnoti na poslužitelju
 
-### E10 (28)
+### E10 (23)
 
 - R-123: Plan rada na početku, promjene s razlogom i usporedba plana s ostvarenim
 - ED-NOV-13: Dvojezični pojmovnik rada s provjerom dosljednosti
-- ED-POB-59: Izbor položaja retka, fokus na rečenicu i tihi podsjetnik na odmor
-- ED-NOV-20: Pregled poglavlja kao redovi sa sažetkom i premještanjem
 - ED-POB-172: Usporedba najavljenog u uvodu s poglavljima i zaključkom
 - EF-31: Kostur rada složen iz rubrike, s pitanjem za svako poglavlje
-- EF-100: Pitanje poglavlja stalno je vidljivo dok se piše
 - EF-191: Popis koraka za prvi rad na oglednom primjeru
 - EF-201: Vježba citata, parafraze i sažetka prije prvog rada
 - V22: Kad student zapne, uređivač predloži najmanji sljedeći korak
@@ -299,8 +274,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-NOV-14: Povezane bilješke među odlomcima i izvorima, izvan predaje
 - ED-NOV-14-SRV: Poslužitelj čuva veze među bilješkama
 - ED-POB-115: Boje kojima student da značenje, skok po njima i čist izvoz
-- ED-POB-178: Moje česte greške: osobni popis samo na uređaju studenta
-- ED-POB-181: Uz česte mentorove komentare objašnjenje što se traži i pitanja za provjeru
 - EF-162: Provjera odgovara li naslov sadržaju rada
 - EF-170: Dnevnik odluka: student zapiše zašto je promijenio strukturu ili metodu
 - EF-221: Refleksivni dnevnik s privatnim i podijeljenim dijelom
@@ -326,7 +299,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-41: Komentar na ćeliju ili redak i usporedba tablice po ćelijama
 - TEH-260: Izvoz mentorovih komentara u otvoren standard čitljiv izvan aplikacije
 
-### E12 (30)
+### E12 (29)
 
 - ED-NOV-19: Blok-citat po pravilu o duljini i zaglavlje za recenziju knjige
 - ED-POB-150: Stranice A3, položene stranice i ploče sa slikama
@@ -353,7 +326,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-158: Stihovi s brojevima, izvornik uz prijevod i kritički aparat
 - ED-POB-158-SRV: Stihovi, usporedni tekst i aparat u izvozu
 - ED-POB-159: Notni primjer s potpisom i brojem
-- EF-223: Predložak tehničkog izvještaja: problem, rješenje, provjera, ograničenja
 - GR-144: Poslovni slučaj u kojem preporuka pokazuje na kojim pretpostavkama stoji
 - V40: Nastavnici pišu vlastite članke u istom uređivaču
 - V43: Isti uređivač za pravne podneske i službene dokumente
@@ -369,14 +341,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - R-16: Nekoliko ključnih trenutaka nastanka rada, svaki s poveznicom u reprodukciju
 - OC-49: Sažetak nastanka rada uz rubriku
 
-### R3 (6)
+### R3 (5)
 
 - R-79: Za svaku promjenu vidi se što, kada, gdje i kako je nastala, od izvora do cijelog rada
 - R-145: Diktiranje i pomoćna tehnologija prikazuju se kao ravnopravan način unosa
 - R-74: Slojevi teksta, navoda, izjave, komentara i objašnjenja pale se i gase u reprodukciji
 - R-150: Za odlomak se vidi na čemu se temelji i što o njemu ovisi, uz upozorenje na prekinutu vezu
 - R-97: Svaki prijedlog ima stanje: predložen, prihvaćen, odbijen, povučen, ugrađen
-- TEH-51: Uvezeni element je označen, a vidi se što je dorađeno u aplikaciji
 
 ### R4 (4)
 
@@ -390,13 +361,12 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - R-8: Svaki izvor kroz vrijeme: kad je dodan, gdje citiran, je li nađen u katalogu i je li uklonjen
 - R-9: Po odlomcima kroz vrijeme vidi se prijedlog iz AI pomoćnika, prihvaćeno, odbijeno i izjava
 
-### R6 (7)
+### R6 (6)
 
 - R-10: Komentar mentora, dorada prije i poslije i zatvaranje kao nit u reprodukciji
 - R-30: Mentor složi popis trenutaka za razgovor, a student ga vidi unaprijed
 - R-22: Nastavnik prati pisanje uživo, student to vidi, a poslije se reproducira
 - R-38: Student jednim klikom javlja mentoru da je zapeo
-- OC-50: Od kriterija do odlomka i njegove povijesti
 - R-193: Mentor planira intervencije s razlogom i ostavlja izvještaj zamjeni
 - EF-172: Nastavnik postavi pitanje uz točan trenutak reprodukcije rada
 
@@ -429,16 +399,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-233: Student izvozi vjerodajnicu i bira s kim je dijeli
 - OC-241: Objavljena ocjena ima potpisani otisak paketa evidencije
 
-### R9 (14)
+### R9 (11)
 
 - R-117: Jasno je što se iz zapisa koliko čuva, a zapis u korist studenta ne briše se
-- R-132: Prikaz kaže do kada je potpun, a kasno pristigle promjene vide se s oba vremena
 - R-143: Uz prazninu u zapisu piše mogući uzrok: pad, bez mreže, uvoz, drugi uređaj ili nepoznato
 - R-153: Pristup radu samo po potrebi i s rokom; hitni pristup je vidljiv studentu
 - R-169: Uz svaku promjenu čuvaju se vrijeme uređaja, vrijeme poslužitelja i redni broj
 - R-194: Sustav ne dopušta nemoguća stanja rada, a kvar zapisa nikad se ne tumači protiv studenta
-- R-49: Prije predaje student vidi koliko se verzija čuva, koliko dugo i kad se briše
-- R-61: Praznina zaustavlja reprodukciju s oznakom nepoznato i svaka tvrdnja ima razinu dokaza
 - R-6: Student vidi svaki pristup svom radu u istoj crti kao i pisanje
 - R-152: U postupku se ništa ne briše, a uskraćena stavka vidi se s vrstom, datumom i temeljem
 - EF-183: Bilježi se samo ono što treba za svrhu zadatka
@@ -466,7 +433,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - EF-217: Nastavnik bira što se zbraja, a student taj izbor vidi
 - TEH-52: Isti nacrt, tablica ili formula u dva rada prikazani kao činjenica s izjavom
 
-### E13 (35)
+### E13 (32)
 
 - ED-POB-06: Čitač zaslona javlja spremanje, promjene i broj nalaza
 - ED-POB-07: Uređivač dostupan čitaču zaslona, tipkovnici i visokom kontrastu
@@ -477,9 +444,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - GR-80: Komentari, prijedlozi, verzije i doprinos dostupni samo tipkovnicom
 - OC-90: Ocjenjivanje na mobitelu bez vodoravnog pomicanja
 - OC-311: Student na prvi pogled nalazi rok, opseg i kriterije
-- NAR-6: Prečaci rade na hrvatskoj tipkovnici
 - IDE-T1: Čitanje i komentiranje na mobitelu
-- IDE-T3: Bilješka fotografijom ili glasom za kasnije
 - IDE-T5: Instalacija na uređaj kao aplikacija
 - OC-89: Ocjenjivanje radi s čitačem zaslona, dobrim kontrastom i tipkovnicom
 - ED-STUD-KONTROLE-IMENA: Svaka kontrola ima ime i dovoljno veliku metu
@@ -494,7 +459,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-183: Prijevod tehničkog rada koji čuva formule i brojeve, kao nova verzija
 - GR-79: Čitljiv popis tko je što promijenio od zadnjeg čitanja, i za čitač ekrana
 - GR-86: Recenzija na mobitelu: jedan odlomak, jedna odluka, velike tipke
-- OC-216: Čitač zaslona i druga pomoć pristupačnosti ne računaju se kao AI
 - OC-225: Rubrika na više jezika s označenom mjerodavnom verzijom
 - OC-226: Prijevod opisa razina objavljuje se tek nakon stručne potvrde
 - OC-236: Rječnik kriterija za jezike regije uz lokalnu provjeru
@@ -552,7 +516,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - FAK-28: Kad prijevod nije dopušten, engleski dio ostaje prazan uz razlog
 - PRAZ-26: Posveta, zahvala i životopis kao gotovi dijelovi rada
 
-### E15 (16)
+### E15 (15)
 
 - TEH-56: Pravila kolegija o AI pomoći vrijede i za crteže i formule, uz izjavu
 - TEH-163: Izjava o AI pomoći po elementu: alat, verzija, što je napravljeno i kako provjereno
@@ -564,14 +528,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-223: Student navodi alat ili model samo ako to pravilo fakulteta traži
 - IDE-F6: Dva jezika jedan uz drugi i pomoć pri prijevodu kad zadatak to dopušta
 - FAK-27-SRV: Prijevod sažetka samo kad zadatak to dopušta
-- EF-126: Student prvo sam kaže što ne valja, pa tek onda dobiva prijedlog pomoćnika
 - OC-48: AI pomoćnik studentu daje povratnu informaciju po kriteriju, bez bodova
 - OC-222: Promjena AI pravila usred kolegija ne vrijedi unatrag za započete radove
 - V18: Pomoćnik odgovara samo iz studentovih PDF-ova, s brojem stranice
 - FAK-10-SRV: Tekst o uporabi alata dolazi od vlastitog fakulteta
 - FAK-27: Engleski sažetak pojavljuje se uz hrvatski i ulazi u rad kad ga student potvrdi
 
-### E16 (42)
+### E16 (40)
 
 - ED-POB-25: Jedan zaslon „spremno za predaju” s popisom svega otvorenog
 - EF-207: Predaja vođena korak po korak, jedna radnja po koraku
@@ -595,14 +558,12 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-244: Student traži uvid i ispravak podataka o ocjenjivanju, uz rok i odgovornu osobu
 - OC-249: Student zna što se briše s računom, a što fakultet mora čuvati
 - OC-251: Svaki pristup radovima i ocjenama vidi se u dnevniku
-- ED-STUD-PRIJE-PREDAJE: Prozor prije predaje jasno kaže može li se predati i što samo upozorava
 - IDE-U8: Obrasci prijave i obrane popunjeni iz rada
 - IDE-U9: Fakultet postavlja koliko se čuvaju nacrti i komentari nakon obrane
 - TEH-167: Gubitak računa ili promjena ustanove ne briše predani rad
 - ED-NOV-02: Podaci o radu za repozitorij (sažeci, ključne riječi, licenca, pristup)
 - ED-NOV-02-SRV: Poslužiteljska podloga za podatke o radu za repozitorij
 - ED-NOV-05: Studenta upozori da ponavlja tekst iz svog ranije predanog rada
-- ED-NOV-05-SRV: Poslužiteljska usporedba s vlastitim ranijim predajama
 - EF-14: Kratak studentov osvrt uz predaju povezan s komentarima i izmjenama
 - EF-78: Tri jasno odvojena načina pisanja s pravilima objavljenima unaprijed
 - TEH-150: Arhiva ostaje čitljiva: otvoreni format uz izvor i povremena provjera otisaka
@@ -630,7 +591,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-9: Sustav sam zbraja bodove rubrike i računa postotak
 - OC-31: Gotovi hrvatski predlošci rubrika za seminar, esej, istraživački i završni rad
 
-### N2 (16)
+### N2 (14)
 
 - R-20: Nastavnik vidi radove po vremenu predaje i filtrira po činjenicama, bez rangiranja
 - EF-101: Zajednički kalendar točaka s mentorom: plan, nacrt, konačna verzija, obrana
@@ -646,8 +607,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - IDE-V5: Vremenska crta mentorstva od teme do predaje
 - IDE-T7: Vertikalni pregled komentara za nastavnika na mobitelu
 - GR-82: Upute zadatka provjere se na jednostavnost, a rok i rubrika su na jednom mjestu
-- OC-28: Obavijest studentu da je ocjena objavljena, bez ocjene u poruci
-- IDE-T2: Brzi odgovor mentoru bez otvaranja cijelog uređivača
 
 ### N4 (2)
 
