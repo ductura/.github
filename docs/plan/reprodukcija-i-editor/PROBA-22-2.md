@@ -239,7 +239,7 @@ Stanje 1. 1. 2027.: srv main `ea48795dc`, web main `1be8a8e9`, otvoreni PR-ovi. 
 | FAK-3-SRV | IDE-U1, FAK-11, TEH-148, FAK-3 | Djelomično u mainu (#2002–#2014). Web FAK-3 ima tri dijela u mainu (#3053, #3055, #3093). |
 | FAK-3, FAK-20 | EF-10, TEH-21 | Web dijelovi su u mainu (FAK-20 #2932), a kartice su još otvorene: provjeriti kriterij. |
 | FAK-10-SRV | OC-223 | U mainu (#1977, #1988); kartica otvorena: provjeriti kriterij. |
-| ED-POB-160-SRV | ED-POB-160 | U mainu traženje oznaka (#2172). Provjeru veraPDF iz kriterija nisam našao. |
+| ED-POB-160-SRV | ED-POB-160 | U mainu traženje oznaka (#2172). verapdf.yml u CI-ju provjerava profil PDF/A-2u; provjeru profila PDF/UA-1 iz kriterija nisam našao. |
 | ED-POB-130-SRV, ED-POB-130 | TEH-137 | Otvoreni nacrti: srv #2329, #2332; web #4256, #4292. |
 | ED-POB-142-SRV | ED-POB-142 | Otvoren nacrt srv #2321. |
 | FAK-26-SRV | FAK-28 | Nema u mainu ni PR-a. |
