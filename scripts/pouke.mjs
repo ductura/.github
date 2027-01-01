@@ -16,6 +16,14 @@ const BAD = new Set(["failure", "timed_out"]);
 const MAX_RUNS = 100;
 const DEADLINE_MS = 45_000;
 const MAX_READING = 10;
+// Koje retke čita pojedino područje, i kad ih u popisu još nema.
+export const AREAS = {
+  editor: ["editor", "web", "svi"],
+  reprodukcija: ["reprodukcija", "web", "svi"],
+  web: ["web", "svi"],
+  posluzitelj: ["posluzitelj", "svi"],
+  svi: ["svi"],
+};
 
 export function parseArgs(argv) {
   const opts = { repos: [], dana: 3 };
@@ -42,10 +50,9 @@ export const readLessons = (file = LESSONS) =>
 
 /** Pouke za čitanje: one s automatskom provjerom izlaze iz popisa. */
 export function reading(lessons, podrucje) {
-  const known = [...new Set(lessons.map((l) => l.podrucje))];
-  if (!known.includes(podrucje)) throw new Error(`nepoznato područje ${podrucje}; postoje: ${known.sort().join(", ")}`);
+  if (!Object.hasOwn(AREAS, podrucje)) throw new Error(`nepoznato područje ${podrucje}; postoje: ${Object.keys(AREAS).join(", ")}`);
   return lessons
-    .filter((l) => !l.automatska && (l.podrucje === podrucje || l.podrucje === "svi"))
+    .filter((l) => !l.automatska && AREAS[podrucje].includes(l.podrucje))
     .sort((a, b) => b.datum.localeCompare(a.datum))
     .slice(0, MAX_READING)
     .map((l) => `- ${l.dogodilo} → ${l.zastita}`);
@@ -59,7 +66,7 @@ export function verdicts(comments) {
     .filter((c) => /^[\s*>#-]*Presuda:[\s*]*TRAŽI/m.test(c.body ?? ""))
     .map((c) => ({
       pr: Number(c.issue_url.split("/").pop()),
-      uzrok: plain(c.body.match(/^[\s*>-]*Uzrok:(.*)$/m)?.[1] ?? "") || null,
+      uzrok: plain(c.body.match(/^[\s*>-]*Uzrok:(.*)$/m)?.[1].replace(/\s\(.*$/, "") ?? "") || null,
     }));
 }
 
@@ -192,7 +199,7 @@ export async function main(argv, { api = ghText, flaky = flakyJobs, now = Date.n
     const unstable = jobs && Object.entries(jobs);
     if (!jobs) lines.push("nestabilni poslovi: NIJE PROČITANO");
     else if (unstable.length) lines.push(`nestabilni poslovi na mainu: ${unstable.map(([j, n]) => `${j} ${n}×`).join(", ")}`);
-    if (!talk || !ci) unread = true;
+    if (!talk || !ci || !jobs) unread = true;
     return lines.join("\n");
   }));
   out(reports.join("\n\n"));

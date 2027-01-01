@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { causeReport, ciFailures, main, parseArgs, reading, readLessons, testReport, verdicts, testNames } from "./pouke.mjs";
+import { AREAS, causeReport, ciFailures, main, parseArgs, reading, readLessons, testReport, verdicts, testNames } from "./pouke.mjs";
 
 const comment = (pr, body) => ({ issue_url: `https://api.github.com/repos/o/r/issues/${pr}`, body });
 const lesson = (over) => ({ podrucje: "web", dogodilo: "x", zastita: "y", automatska: false, datum: "2026-01-01", ...over });
@@ -14,6 +15,11 @@ test("verdicts: cita uzrok i oznacava presudu bez njega", () => {
     comment(4, "Sesija piše o „Presuda: TRAŽI” usred rečenice"),
   ]);
   assert.deepEqual(found, [{ pr: 1, uzrok: "brza-provjera" }, { pr: 2, uzrok: null }]);
+});
+
+test("verdicts: napomena u zagradi ne radi zaseban uzrok", () => {
+  const body = "Presuda: TRAŽI IZMJENE\nUzrok: brza-provjera (provjereno samo dio)";
+  assert.equal(verdicts([{ body, issue_url: "x/1" }])[0].uzrok, "brza-provjera");
 });
 
 test("causeReport: broji, navodi PR-ove i ponovljeno bez zastite", () => {
@@ -46,6 +52,14 @@ test("reading: bez automatskih, najvise 10, ukljucuje svi", () => {
   assert.equal(lines[0], "- zajednicka → y");
   assert.doesNotMatch(lines.join(), /auto|tudja/);
   assert.throws(() => reading(lessons, "nema"), /nepoznato područje/);
+});
+
+test("svako područje iz uputa radi nad stvarnim NAUCENO.jsonl", async () => {
+  const docs = ["UPUTE-SESIJAMA.md", "SKRIPTE-KATALOG.md"].map((f) => readFileSync(new URL(`../docs/plan/${f}`, import.meta.url), "utf8")).join("\n");
+  const named = [...docs.matchAll(/pouke\.mjs --podrucje <?([a-z\\|…]+)/g)].flatMap((m) => m[1].split(/[\\|…]+/)).filter(Boolean);
+  assert.ok(named.includes("editor") && named.includes("reprodukcija"), named.join(","));
+  for (const area of new Set([...named, ...Object.keys(AREAS)])) assert.equal(await main(["--podrucje", area], { out: () => {} }), 0, area);
+  for (const l of readLessons()) assert.ok(Object.hasOwn(AREAS, l.podrucje), l.podrucje);
 });
 
 test("NAUCENO.jsonl: svaki redak ima sva polja", () => {
