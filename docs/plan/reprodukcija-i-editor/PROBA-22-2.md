@@ -119,12 +119,13 @@ Sve je premješteno u „Poslije probe”.
 |---|---|---|---|---|---|
 | IDE-T1 | web | S | – | nema | Čitanje i komentiranje na mobitelu |
 
-## C. Poslije probe (odluka vlasnika 1. 1. 2027.) (84)
+## C. Poslije probe (odluka vlasnika 1. 1. 2027.) (85)
 
 ### C1 Obrana i mentorstvo
 
 | Kartica | Vrsta | Vel. | Ovisnost | Stanje | Što |
 |---|---|---|---|---|---|
+| GR-86 | web+srv | M | – | nema | Recenzija na mobitelu: jedan odlomak, jedna odluka, velike tipke |
 | R-134 | web+srv | L | – | nema | Drugi nastavnik čita činjenice bez prvog zaključka, a treći presuđuje neslaganje |
 | R-135 | web+srv | L | – | nema | Razgovor počinje slobodnim studentovim iskazom, a zapis razgovora student vidi i ispravlja |
 | OC-192 | web+srv | L | – | nema | Zapis obrane i odluke povjerenstva odvojen od ocjene teksta |
