@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 593 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 594 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 550 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -234,7 +234,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-413: Isti kriterij i ishod imaju isti identifikator u svim sustavima
 - V15: Iz rada nastaju pristupačne inačice: EPUB, zvuk i sažetak lakim jezikom
 
-### E9 (24)
+### E9 (25)
 
 - ED-POB-38: Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti
 - ED-POB-39: Upućivanje na fusnotu i ploča svih bilješki s uređivanjem
@@ -260,6 +260,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-132-SRV: Polja se spremaju i izvoze
 - TEH-50: Student upisuje odakle je element; bez upisa stoji podsjetnik, bez bodova
 - ED-POB-182-SRV: Indeks i eksponent u fusnoti na poslužitelju
+- ED-POB-131-PDF: Kazalo pojmova u PDF-u s brojevima stranica
 
 ### E10 (24)
 

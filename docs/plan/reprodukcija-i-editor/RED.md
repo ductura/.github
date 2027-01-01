@@ -2,9 +2,9 @@
 
 Generirano: `node scripts/razrada-red.mjs`. Ne uređuje se ručno; činjenice se upisuju u `razrada/<paket>.jsonl`. Puna kartica je redak u `RED.jsonl`.
 
-- Kartica: 1247 (spremno 1064, nepotpuno 78, već u kodu 104, otpalo 1).
-- Otvorene: 19 u sklopu zadatka od 467, 1123 novih.
-- Model (otvorene): Haiku 33, Sonnet 738, Opus 371. Svaki PR pregledava Opus.
+- Kartica: 1248 (spremno 1065, nepotpuno 78, već u kodu 104, otpalo 1).
+- Otvorene: 19 u sklopu zadatka od 467, 1124 novih.
+- Model (otvorene): Haiku 33, Sonnet 739, Opus 371. Svaki PR pregledava Opus.
 
 ## Skupine koje mogu istodobno
 
@@ -56,22 +56,22 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 44. ED-POB-130-SRV, R-134
 45. ED-POB-132-SRV, OC-317
 46. ED-POB-182-SRV, R-4
-47. ED-POB-73-SRV
-48. ED-POB-58-SRV
-49. TEH-260, R-122
-50. ED-POB-150-SRV, EF-232
-51. ED-NOV-06-SRV, EF-217
-52. ED-NOV-07-SRV, FAK-23-SRV
-53. ED-NOV-08-SRV, GR-16
-54. ED-NOV-17-SRV
-55. ED-NOV-19-SRV, GR-159
-56. ED-POB-154-SRV, FAK-27-SRV
-57. ED-POB-155-SRV, OC-48
-58. ED-POB-157-SRV, V18
-59. ED-POB-158-SRV, FAK-10-SRV
-60. TEH-139, GR-200
-61. GR-96
-62. OC-243
+47. ED-POB-131-PDF, R-122
+48. ED-POB-73-SRV
+49. ED-POB-58-SRV
+50. TEH-260, EF-232
+51. ED-POB-150-SRV, EF-217
+52. ED-NOV-06-SRV, FAK-23-SRV
+53. ED-NOV-07-SRV, GR-16
+54. ED-NOV-08-SRV, GR-159
+55. ED-NOV-17-SRV
+56. ED-NOV-19-SRV, FAK-27-SRV
+57. ED-POB-154-SRV, OC-48
+58. ED-POB-155-SRV, V18
+59. ED-POB-157-SRV, FAK-10-SRV
+60. ED-POB-158-SRV, GR-200
+61. TEH-139, OC-243
+62. GR-96
 63. OC-244
 64. ED-NOV-02-SRV
 65. EF-14
@@ -622,6 +622,7 @@ Samo spremne kartice bez ovisnosti; unutar skupine mape se ne preklapaju.
 | TEH-50 | E9 | spremno | Sonnet | S | novi |
 | IDE-V8 | E9 | gotovo | Sonnet | M | novi |
 | ED-POB-182-SRV | E9 | spremno | Sonnet | S | novi |
+| ED-POB-131-PDF | E9 | spremno | Sonnet | L | novi |
 | R-123 | E10 | spremno | Sonnet | M | novi |
 | ED-NOV-13 | E10 | spremno | Sonnet | M | novi |
 | ED-POB-59 | E10 | spremno | Sonnet | M | novi |
