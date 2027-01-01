@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 610 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 601 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 550 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -174,13 +174,11 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-FAK-07: Pseudokod i algoritmi s brojem i upućivanjem iz teksta
 - PRAZ-31: Crtež opisan u TikZ-u i matematički dijagrami sa strelicama
 
-### E7 (23)
+### E7 (21)
 
 - ED-POB-20: Pravila fakulteta i gramatika provjeravaju se nad tekstom rada dok se piše
 - ED-POB-21: Nalazi podcrtani uz mjesto u tekstu, s popravkom, zanemarivanjem i isključivanjem
 - ED-POB-23: Provjera sažetka i ključnih riječi prema pravilu fakulteta
-- ED-NOV-03: Brojanje po pravilu fakulteta: znakovi, kartice, autorski arak, izjava o broju riječi
-- ED-NOV-09: Nalazi za statistiku, prejake tvrdnje, jedinice i brojeve
 - ED-NOV-11: Upozorenje studentu kad je parafraza preblizu izvoru
 - ED-POB-163: Savjet o prvom licu navodi pravilo vlastitog fakulteta
 - ED-POB-164: Bolja hrvatska gramatika iz Lekte, podcrtana u tekstu kad je pouzdana
@@ -270,7 +268,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-50: Student upisuje odakle je element; bez upisa stoji podsjetnik, bez bodova
 - ED-POB-182-SRV: Indeks i eksponent u fusnoti na poslužitelju
 
-### E10 (26)
+### E10 (24)
 
 - R-123: Plan rada na početku, promjene s razlogom i usporedba plana s ostvarenim
 - ED-NOV-13: Dvojezični pojmovnik rada s provjerom dosljednosti
@@ -291,10 +289,8 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-NOV-14-SRV: Poslužitelj čuva veze među bilješkama
 - ED-POB-115: Boje kojima student da značenje, skok po njima i čist izvoz
 - ED-POB-178: Moje česte greške: osobni popis samo na uređaju studenta
-- EF-162: Provjera odgovara li naslov sadržaju rada
 - EF-170: Dnevnik odluka: student zapiše zašto je promijenio strukturu ili metodu
 - EF-221: Refleksivni dnevnik s privatnim i podijeljenim dijelom
-- OC-302: Okvirni raspon sati za zadatak iz opsega i vrste
 - OC-332: Studentova bilješka o strategiji pisanja prije nacrta
 - V33: Knjižnica dobrih radova fakulteta po metodi
 - V49: Vođeni program diplomskog u 90 dana s fazama i skupinom
@@ -418,7 +414,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-233: Student izvozi vjerodajnicu i bira s kim je dijeli
 - OC-241: Objavljena ocjena ima potpisani otisak paketa evidencije
 
-### R9 (11)
+### R9 (10)
 
 - R-117: Jasno je što se iz zapisa koliko čuva, a zapis u korist studenta ne briše se
 - R-132: Prikaz kaže do kada je potpun, a kasno pristigle promjene vide se s oba vremena
@@ -426,7 +422,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - R-153: Pristup radu samo po potrebi i s rokom; hitni pristup je vidljiv studentu
 - R-169: Uz svaku promjenu čuvaju se vrijeme uređaja, vrijeme poslužitelja i redni broj
 - R-194: Sustav ne dopušta nemoguća stanja rada, a kvar zapisa nikad se ne tumači protiv studenta
-- R-49: Prije predaje student vidi koliko se verzija čuva, koliko dugo i kad se briše
 - R-152: U postupku se ništa ne briše, a uskraćena stavka vidi se s vrstom, datumom i temeljem
 - EF-183: Bilježi se samo ono što treba za svrhu zadatka
 - OC-85: Nova potvrda identiteta prije izvoza zapisa i promjene ocjene
@@ -452,7 +447,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - EF-217: Nastavnik bira što se zbraja, a student taj izbor vidi
 - TEH-52: Isti nacrt, tablica ili formula u dva rada prikazani kao činjenica s izjavom
 
-### E13 (31)
+### E13 (29)
 
 - ED-POB-06: Čitač zaslona javlja spremanje, promjene i broj nalaza
 - ED-POB-07: Uređivač dostupan čitaču zaslona, tipkovnici i visokom kontrastu
@@ -462,7 +457,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-90: Ocjenjivanje na mobitelu bez vodoravnog pomicanja
 - OC-311: Student na prvi pogled nalazi rok, opseg i kriterije
 - IDE-T1: Čitanje i komentiranje na mobitelu
-- IDE-T5: Instalacija na uređaj kao aplikacija
 - OC-89: Ocjenjivanje radi s čitačem zaslona, dobrim kontrastom i tipkovnicom
 - ED-STUD-KONTROLE-IMENA: Svaka kontrola ima ime i dovoljno veliku metu
 - IDE-P6: Provjera da uređivač radi pri povećanju od 200 %
@@ -475,7 +469,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-139: Dvojezični natpisi i sažetak; decimalni zarez ili točka mijenja se samo u izvozu
 - TEH-183: Prijevod tehničkog rada koji čuva formule i brojeve, kao nova verzija
 - GR-79: Čitljiv popis tko je što promijenio od zadnjeg čitanja, i za čitač ekrana
-- GR-86: Recenzija na mobitelu: jedan odlomak, jedna odluka, velike tipke
 - OC-216: Čitač zaslona i druga pomoć pristupačnosti ne računaju se kao AI
 - OC-225: Rubrika na više jezika s označenom mjerodavnom verzijom
 - OC-226: Prijevod opisa razina objavljuje se tek nakon stručne potvrde
@@ -552,7 +545,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - FAK-10-SRV: Tekst o uporabi alata dolazi od vlastitog fakulteta
 - FAK-27: Engleski sažetak pojavljuje se uz hrvatski i ulazi u rad kad ga student potvrdi
 
-### E16 (41)
+### E16 (39)
 
 - ED-POB-25: Jedan zaslon „spremno za predaju” s popisom svega otvorenog
 - EF-207: Predaja vođena korak po korak, jedna radnja po koraku
@@ -576,7 +569,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-244: Student traži uvid i ispravak podataka o ocjenjivanju, uz rok i odgovornu osobu
 - OC-249: Student zna što se briše s računom, a što fakultet mora čuvati
 - OC-251: Svaki pristup radovima i ocjenama vidi se u dnevniku
-- ED-STUD-PRIJE-PREDAJE: Prozor prije predaje jasno kaže može li se predati i što samo upozorava
 - IDE-U8: Obrasci prijave i obrane popunjeni iz rada
 - IDE-U9: Fakultet postavlja koliko se čuvaju nacrti i komentari nakon obrane
 - TEH-167: Gubitak računa ili promjena ustanove ne briše predani rad
@@ -594,7 +586,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-306: Izbor pisanog, zvučnog ili video oblika predaje s istom rubrikom
 - OC-308: Jednak prozor roka za sve, objavljen unaprijed
 - V37: Izjave i suglasnost mentora potpisane digitalno
-- FAK-18: Jasan prelazak na drugi fakultet i uvoz starog nacrta
 
 ### N1 (11)
 
@@ -763,11 +754,12 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 
 - GR-194: Student ospori zapis o tome tko je što napravio, a ispravak se doda uz nastavnikovu odluku
 
-### E13 (3)
+### E13 (4)
 
 - GR-81: Član se nikad ne označava samo bojom: uz boju idu ime i uzorak
 - GR-83: Bilješke ostaju na jeziku člana, a prijevod nosi ime prevoditelja i izvornik
 - GR-84: Titlovi i prijepis za zvučne i video priloge grupe, s autorom i ispravcima
+- GR-86: Recenzija na mobitelu: jedan odlomak, jedna odluka, velike tipke
 
 ### E14 (1)
 
@@ -790,7 +782,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - GR-121: Rad se nastavlja sljedeći semestar kao nova verzija vezana uz staru predaju
 - OC-316: Alternativa za grupni i usmeni oblik planirana unaprijed
 
-### N1 (93)
+### N1 (92)
 
 - TEH-100: Ocjena po koraku proračuna i elementu prema mjerilima nastavnika
 - TEH-113: Više mentora ocjenjuje isti ogledni rad radi usklađivanja kriterija
@@ -821,7 +813,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - GR-170: Unaprijed objavljen nasumični uzorak za usmenu obranu, s jednakom zamjenom
 - OC-10: Kriterij koji nije primjenjiv izuzima se po vidljivom pravilu, nikad tiha nula
 - OC-11: Obavezni kriteriji i uvjeti prolaza prije objave ocjene
-- OC-35: Savjet studentu kad nedostaje zaključak, izvori ili naslovnica
 - OC-37: Student nakon objave vidi gdje se njegova procjena razlikuje od nastavnikove
 - OC-52: Kriterij izvora pokazuje citate bez zapisa i zapise bez citata
 - OC-58: Ocjena obrane kao dio ocjene rada, težina vidljiva prije predaje

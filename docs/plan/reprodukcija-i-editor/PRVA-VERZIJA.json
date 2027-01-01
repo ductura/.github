@@ -2,6 +2,7 @@
   "odluka": "Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.",
   "odgodeniPaketi": ["N1", "N2", "N3", "N4", "T1", "T2", "G1", "G2", "G3"],
   "odgodeneKartice": [
+    "GR-86",
     "GR-44", "GR-90", "GR-136", "GR-142", "GR-43", "GR-47", "GR-129", "GR-186", "GR-134", "GR-139", "GR-140", "GR-143", "GR-150",
     "GR-81", "GR-83", "GR-84", "GR-16", "GR-96", "GR-156", "GR-157", "GR-158", "GR-26", "GR-28", "GR-119", "GR-120", "GR-121",
     "GR-194", "GR-195", "OC-316", "OC-408", "V24", "V38", "ED-POB-142-PONISTI", "ED-POB-142-PONISTI-SRV"
