@@ -7,7 +7,7 @@ Sažetak uputa za sesiju koja radi po planu. Ne zamjenjuje [PLAN.md](PLAN.md), [
 1. Pročitaj [PLAN.md](PLAN.md) na aktualnom mainu i zabilježi puni SHA, stavku i ID zadatka.
 2. Kreni sa svježe grane od maina.
 3. Zadatak pročitaj skriptom: `node scripts/plan-zadaci.mjs --id <ID>`.
-4. Prije pisanja provjeri što već postoji (`git grep -n`, `git log`) i preklapaju li se otvoreni PR-ovi.
+4. Prije pisanja pokreni `node scripts/red-gotovo.mjs --zauzeto <ID>` (spojen PR, otvoren PR ili grana bez PR-a), zatim provjeri što već postoji (`git grep -n`, `git log`) i preklapaju li se otvoreni PR-ovi.
 
 ## Rad
 

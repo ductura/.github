@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 
-import { greskePolja, idoviIzTablica, citajRazradu, citajRed467, dijelovi, kartica, model, nadredeni, pregled, provjere, skupine, skripte, tragoviIz } from './razrada-red.mjs';
+import { greskePolja, idoviIzTablica, citajRazradu, citajRed467, dijelovi, ispraviPovijest, kartica, model, nadredeni, pregled, provjere, skupine, skripte, tragoviIz } from './razrada-red.mjs';
 
 const z = (id, dodatno = {}) => ({
   id, tekst: `tekst ${id}`, odluka: 'UVESTI', cilj: '', paket: 'E2', stanje: 'NEMA',
@@ -162,4 +162,17 @@ test('model, mape i ovisnosti izvan popisa padaju', () => {
 
 test('ID-evi se čitaju iz prvog stupca tablica', () => {
   assert.deepEqual(idoviIzTablica('| ID | Naziv |\n|---|---|\n| **IP-12** | x |\n| ADM-ZNK-1-SRV | y |'), ['IP-12', 'ADM-ZNK-1-SRV']);
+});
+
+test('nijeGotovo drži otvorenom stavku koju povijest proglašava gotovom', () => {
+  const redci = new Map([['A-1', { id: 'A-1', nijeGotovo: 'web' }], ['A-2', { id: 'A-2' }], ['A-3', { id: 'A-3', nijeGotovo: 'web' }]]);
+  const p = ispraviPovijest({ gotovo: new Set(['A-1', 'A-2']), dio: new Set() }, redci);
+  assert.deepEqual([...p.gotovo], ['A-2']);
+  assert.deepEqual([...p.dio], ['A-1']);
+});
+
+test('nijeGotovo nadjačava raniji dokaz gotovosti u razradi', () => {
+  const k = kartica(z('A-1'), { id: 'A-1', gotovo: 'web#1', nijeGotovo: 'web' }, { red467: [], spojene: [], dio: new Set() });
+  assert.notEqual(k.status, 'gotovo');
+  assert.equal(k.dokaz_gotovosti, undefined);
 });

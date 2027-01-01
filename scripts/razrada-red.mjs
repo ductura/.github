@@ -159,7 +159,7 @@ export function dijelovi(z, r) {
 
 export function kartica(z, r, { red467, spojene, dio }) {
   const fali = [...nedostaje(r), ...(r?.uKodu === 'dio' ? ['provjera ostatka u kodu'] : []), ...(r?.ceka ? [r.ceka] : [])];
-  const gotovo = r?.gotovo;
+  const gotovo = r?.nijeGotovo ? undefined : r?.gotovo;
   const otpalo = r?.otpalo;
   const veze = nadredeni(z.id, red467, r?.zadatak467);
   return {
@@ -254,6 +254,16 @@ export function citajRazradu(mapa) {
   return redci;
 }
 
+// A merged `Task:` line can claim more than the code does. A row with `nijeGotovo` (what is still
+// missing) keeps such an item open, otherwise it would silently drop out of the queue.
+export function ispraviPovijest({ gotovo, dio }, redci) {
+  const otvorene = new Set([...redci.values()].filter((r) => r.nijeGotovo).map((r) => r.id));
+  return {
+    gotovo: new Set([...gotovo].filter((id) => !otvorene.has(id))),
+    dio: new Set([...dio, ...[...otvorene].filter((id) => gotovo.has(id))]),
+  };
+}
+
 function povijest(repozitoriji) {
   const gotovo = new Set();
   const dio = new Set();
@@ -277,7 +287,7 @@ function glavno(argv) {
   const registar = citajRegistar(readFileSync(path.join(korijen, MAPA, 'registar.jsonl'), 'utf8'));
   const red467 = citajRed467(readFileSync(path.join(korijen, 'docs/plan/MASTER-5-OPERATIVNI-RED-ZADATAKA.md'), 'utf8'));
   const rucno = citajRazradu(path.join(korijen, MAPA, 'razrada'));
-  const { gotovo, dio } = povijest([korijen, ...repozitoriji]);
+  const { gotovo, dio } = ispraviPovijest(povijest([korijen, ...repozitoriji]), rucno);
   const otvorene = otvoreni(registar, { gotovo, dio }, PAKETI);
   const spojene = registar.filter((z) => z.odluka === 'SPOJENO');
   // Every open item gets a card; those without a hand-written row stay marked incomplete.
