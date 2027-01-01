@@ -70,6 +70,14 @@ Razlikuj uzor, WEB SHA, spojeni main, staging i produkciju. Potvrdi ID objave, o
 ### G106 Registar
 Vodi po jedan redak za svaki par ekrana i uloge. Poveži dokaz s provjerenom revizijom i opsegom. Kada se promijeni relevantan kod ili ugovor, spremi stari dokaz u povijest PR-a i ukloni zastarjeli status prije ponovne provjere. Ne izračunavaj postotak dovršenosti cijele aplikacije.
 
+### G107 Podekrani i povratak
+Za svih 156 ekrana, svaku primjenjivu ulogu i buduće ekrane popiši radnje do zadnje razine. Kreni od zaključanog prototipa i usporedi inventar s WEB-om. Uključi bočnu navigaciju, pretraživanje, profil, sve kategorije postavki, Obavijesti i Izgled. Uključi i panele, izbornike, birače, dugi pritisak, potvrde, prazna stanja i pogreške. Provjeri prava i stvarno spremanje. Ogledni podaci ne potvrđuju rad poslužitelja.
+
+U izvješću za audit navedi poveznicu `inventory` na pregledani inventar prototipa. Za svaku radnju u `actions` navedi `opens` (true za nov prikaz, false za radnju bez novog prikaza). Za svako otvaranje navedi `parent` (ID roditeljske radnje ili null za početnu razinu) i `captures`. Svaki zapis sadrži `width`, `theme`, privatne poveznice `pair` i `back` za otvoreno stanje i povratak, `review` s odlukom pregledavatelja i `approved: true` tek nakon provjere. Obuhvati sve kombinacije G89 u obje teme. Isti prikaz otvoren iz dva konteksta zahtijeva dvije provjere. Posebno provjeri pomicanje, fokus, odabir, tipkovnicu, dodir, Escape, X, Natrag, animaciju i vrijeme povratka. Poveži svaki povratak s radnjom preko `returns[].id` prema G95.
+
+Nedostajući podekran, mrtva radnja ili odstupanje bez odobrenja prema G85 zaustavlja prihvat. Provjera strukture izvješća ne može otkriti prešućenu radnju. Neovisni pregledavatelj uspoređuje inventar i snimke s prototipom. Novim pravilom ne mijenjaj povijesne dokaze.
+
+
 ## Pokretanje iz korijena repozitorija
 
 ```sh
