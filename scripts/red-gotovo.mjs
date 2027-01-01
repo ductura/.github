@@ -18,8 +18,11 @@ export const REPOZITORIJI = { web: 'ductura/institution_front_web_chrome', srv: 
 const ID = /(?<![A-Za-zČĆŠŽĐčćšžđ0-9])([A-ZČĆŠŽĐ][A-ZČĆŠŽĐ0-9]*(?:-[A-ZČĆŠŽĐ0-9]+)+(?:\.[a-z0-9]+)?)/g;
 
 // IDs from the `Task:` lines of one PR body; `dio` marks a claim of only a part.
+const OZNAKE = /^(paket\b|plan\b|skupina\b|RED\.jsonl|[\w-]+\.md\b)/i;
+
 export function zadaciIzOpisa(opis) {
   const nadeni = new Map();
+  const nejasni = new Map();
   for (const [, redak] of (opis ?? '').matchAll(/^[ \t>*-]*Task:[ \t]*(.+)$/gm)) {
     // A train's own line repeats its members, whose bodies are read one by one.
     if (/^vlak\b/i.test(redak)) continue;
@@ -31,13 +34,16 @@ export function zadaciIzOpisa(opis) {
       const dio = dijelovi.some(([a, b]) => z.index > a && z.index < b)
         || /^\s*\([^()]*(\bdio\b|djelomi)[^()]*\)/i.test(iza)
         || /^\s*[,–-]?\s*(dio\b|djelomi)/i.test(iza);
+      // A bracket right after the ID may narrow the claim; only known labels are ignored.
+      const zagrada = iza.match(/^\s*\(([^()]*)\)/)?.[1].trim();
+      if (!dio && zagrada && !OZNAKE.test(zagrada)) nejasni.set(z[1], `(${zagrada})`);
       nadeni.set(z[1], dio || (nadeni.get(z[1]) ?? false));
     }
   }
-  return [...nadeni].map(([id, dio]) => ({ id, dio }));
+  return [...nadeni].map(([id, dio]) => ({ id, dio, ...(!dio && nejasni.has(id) ? { nejasno: nejasni.get(id) } : {}) }));
 }
 
-export const clanovi = (opis) => [...(opis ?? '').matchAll(/^- #(\d+) ([0-9a-f]{40})\b/gm)].map((z) => Number(z[1]));
+export const clanovi = (opis) => [...(opis ?? '').matchAll(/^- #(\d+) [@`]?[0-9a-f]{7,40}\b/gm)].map((z) => Number(z[1]));
 
 // One mention per (PR, ID). A train member's proof is the train's squash commit, which is what is on main.
 export function spomeni(repo, prs) {
@@ -61,7 +67,7 @@ export function spomeni(repo, prs) {
 // One proof per PR: a PR carried by two trains has two squash commits.
 const poPr = (dokazi) => [...new Map(dokazi.map((d) => [`${d.repo}#${d.pr}`, d])).values()];
 
-export function prijedlozi(kartice, svi) {
+export function prijedlozi(kartice, svi, nijeGotovo = new Map()) {
   const djelomicne = [];
   const cijele = [];
   for (const k of kartice.filter((c) => c.status !== 'gotovo' && c.status !== 'otpalo')) {
@@ -77,6 +83,8 @@ export function prijedlozi(kartice, svi) {
     const dokazi = poPr(izravni.filter((s) => !s.dio));
     const repo = new Set(izravni.map((s) => s.repo));
     const upozorenja = [
+      ...(nijeGotovo.has(k.id) ? [`nije gotovo: ${nijeGotovo.get(k.id)}`] : []),
+      ...izravni.filter((s) => s.nejasno).map((s) => `${s.repo}#${s.pr} piše ${s.nejasno}`),
       ...(k.nedostaje?.includes('provjera ostatka u kodu') ? ['razrada traži provjeru ostatka'] : []),
       ...(k.nedostaje ?? []).filter((n) => /čeka|ceka|odluk/i.test(n)),
       ...(k.mape?.some((m) => m.startsWith('web/')) && !repo.has('web') ? ['nema PR-a weba'] : []),
@@ -209,7 +217,10 @@ function glavno(argv) {
 
   const red = path.join(korijen, MAPA, 'RED.jsonl');
   const kartice = jsonl(red);
-  const { cijele, djelomicne } = prijedlozi(kartice, svi);
+  const mapaRazrade = path.join(korijen, MAPA, 'razrada');
+  const datoteke = new Map(readdirSync(mapaRazrade).filter((f) => f.endsWith('.jsonl')).map((f) => [f, jsonl(path.join(mapaRazrade, f))]));
+  const nijeGotovo = new Map([...datoteke.values()].flat().filter((r) => r.nijeGotovo).map((r) => [r.id, r.nijeGotovo]));
+  const { cijele, djelomicne } = prijedlozi(kartice, svi, nijeGotovo);
   const izuzete = new Set((arg('--izuzmi') ?? '').split(',').filter(Boolean));
   const upisive = cijele.filter((c) => !c.upozorenja.length && !izuzete.has(c.k.id));
 
@@ -222,8 +233,6 @@ function glavno(argv) {
   if (!argv.includes('--upisi')) return undefined;
 
   const dokazi = new Map(upisive.map((c) => [c.k.id, dokazTekst(c.dokazi)]));
-  const mapaRazrade = path.join(korijen, MAPA, 'razrada');
-  const datoteke = new Map(readdirSync(mapaRazrade).filter((f) => f.endsWith('.jsonl')).map((f) => [f, jsonl(path.join(mapaRazrade, f))]));
   const promijenjene = new Set();
   for (const { k } of upisive) {
     let ime = [...datoteke].find(([, redci]) => upisiURazradu(redci, k.id, dokazi.get(k.id)))?.[0];

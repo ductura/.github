@@ -62,3 +62,14 @@ test('unchanged rows keep their text and changed rows keep the file spacing', ()
   const out = serijaliziraj(staro, [{ id: 'A', x: [1, 2] }, { id: 'B', x: [], gotovo: 'g' }]);
   assert.equal(out, '{"id": "A", "x": [1, 2]}\n{"id": "B", "x": [], "gotovo": "g"}\n');
 });
+
+test('unknown bracket after an ID and a nijeGotovo row are left for a check', () => {
+  assert.deepEqual(zadaciIzOpisa('Task: ED-1 (priprema prikaza), ED-2 (paket E7)'), [
+    { id: 'ED-1', dio: false, nejasno: '(priprema prikaza)' },
+    { id: 'ED-2', dio: false },
+  ]);
+  const kartica = (id) => ({ id, status: 'spremno', mape: [] });
+  const spomen = (id, nejasno) => ({ id, dio: false, nejasno, repo: 'web', pr: 1, sha: 'a'.repeat(40), spojen: '2027-01-01' });
+  const { cijele } = prijedlozi([kartica('ED-1'), kartica('ED-2')], [spomen('ED-1', '(x)'), spomen('ED-2')], new Map([['ED-2', 'nema testa']]));
+  assert.deepEqual(cijele.map((c) => c.upozorenja), [['web#1 piše (x)'], ['nije gotovo: nema testa']]);
+});

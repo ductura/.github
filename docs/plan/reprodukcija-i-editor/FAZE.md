@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 593 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 598 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -81,7 +81,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-125-SRV: Tekstni okvir se sprema, uvozi i izvozi
 - TEH-117: Provjera prije tiska velikih formata: crte, sivi tonovi, margine, mjerilo
 
-### E4 (36)
+### E4 (37)
 
 - ED-POB-26-SRV: Poslužitelj prima nova polja izvora i nepotpune izvore
 - ED-NOV-15: Arhivska poveznica i automatski datum pristupa mrežnom izvoru
@@ -99,6 +99,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - IDE-R1: Bilješka o rupi (mjesto bez izvora) dolazi i na drugi uređaj
 - ED-FAK-02: Više stilova navođenja: MLA, Harvard, ISO 690 i drugi
 - ED-FAK-03: Bilješke po Chicagu: prvi navod puni, zatim kratki i „isto”
+- ED-FAK-05: Još vrsta izvora: arhivska građa, norma, patent, podaci, program, intervju, umjetničko djelo, film i zvuk
 - ED-NOV-10: Isticanja i bilješke u PDF izvoru ostaju na mjestu i idu u bilježnicu
 - ED-NOV-15-SRV: Poslužitelj prima arhivsku poveznicu izvora
 - ED-POB-108-SRV: Isti red i skupine literature u izvozu u Word, ODT i PDF
@@ -120,7 +121,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-FAK-04: Zakoni, presude i drugi pravni izvori s vlastitim poljima i hrvatskim pravnim stilom
 - ED-FAK-05-SRV: Poslužitelj prima i izvozi nove vrste izvora
 
-### E5 (22)
+### E5 (23)
 
 - ED-POB-43: Popis slika i tablica s kratkim naslovom; jasna poruka kad je tablica prevelika
 - ED-NOV-18: Provjera slika za daltoniste i crno-bijeli ispis; kredit i licenca
@@ -144,8 +145,9 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-142: Strelice, kote, uvećanje i zamućivanje na slici
 - ED-POB-142-SRV: Oznake slike se spremaju i izvoze
 - TEH-78: Slika uzorka s mjernom trakom, oznakama i povećanjem, izvornik netaknut
+- OC-343: Slika bez izvora i prava uporabe označena je prije predaje
 
-### E6 (17)
+### E6 (18)
 
 - ED-POB-44: Jasne pogreške u formuli, kopiranje kao LaTeX ili slika, vlastite oznake
 - ED-POB-46: Isticanje redaka koda, ispis u crno-bijelom i prijelom dugih redaka
@@ -155,6 +157,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-4: Proračun u više poravnatih redaka, mentor komentira pojedini korak
 - TEH-8: Zalijepljena slika formule vodi se kao slika, ne kao formula
 - TEH-89: Ćelija koda koja se može ponoviti: podaci, verzije, sjeme i izlaz
+- ED-POB-45: Vizualni unos formula bez poznavanja TeX-a
 - ED-POB-47: Naslov teorema, znak kraja dokaza i izbor brojača
 - ED-POB-47-SRV: Word izvoz naslova teorema i brojača
 - ED-POB-144: Dijagrami koji se crtaju i uređuju na listu
@@ -227,8 +230,9 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-413: Isti kriterij i ishod imaju isti identifikator u svim sustavima
 - V15: Iz rada nastaju pristupačne inačice: EPUB, zvuk i sažetak lakim jezikom
 
-### E9 (26)
+### E9 (27)
 
+- ED-POB-38: Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti
 - ED-POB-39: Upućivanje na fusnotu i ploča svih bilješki s uređivanjem
 - ED-POB-40: Više oblika upućivanja i popis pokvarenih upućivanja s popravkom
 - ED-POB-41: Upućivanje na dokaz, sažetak i priloge; pametni oblik u LaTeXu
@@ -433,7 +437,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - EF-217: Nastavnik bira što se zbraja, a student taj izbor vidi
 - TEH-52: Isti nacrt, tablica ili formula u dva rada prikazani kao činjenica s izjavom
 
-### E13 (32)
+### E13 (33)
 
 - ED-POB-06: Čitač zaslona javlja spremanje, promjene i broj nalaza
 - ED-POB-07: Uređivač dostupan čitaču zaslona, tipkovnici i visokom kontrastu
@@ -459,6 +463,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-183: Prijevod tehničkog rada koji čuva formule i brojeve, kao nova verzija
 - GR-79: Čitljiv popis tko je što promijenio od zadnjeg čitanja, i za čitač ekrana
 - GR-86: Recenzija na mobitelu: jedan odlomak, jedna odluka, velike tipke
+- OC-216: Čitač zaslona i druga pomoć pristupačnosti ne računaju se kao AI
 - OC-225: Rubrika na više jezika s označenom mjerodavnom verzijom
 - OC-226: Prijevod opisa razina objavljuje se tek nakon stručne potvrde
 - OC-236: Rječnik kriterija za jezike regije uz lokalnu provjeru
