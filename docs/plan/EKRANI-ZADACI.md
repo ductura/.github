@@ -64,7 +64,7 @@ Linija u obliku „X + DS” znači da X radi logiku i ugovor, a Design Studio i
 
 | ID | Ruta | Što | Linija | K | Ovisi o |
 |---|---|---|---|---|---|
-| STE-ZAD-1 | `/student/moji-zadaci` | Filtar „Samo ovaj tjedan / Sve” koji se pamti; „Otvori upute” u prozoru | STD + DS | | – |
+| STE-ZAD-1 | `/student/moji-zadaci` | Filtar „Samo ovaj tjedan / Sve” koji se pamti; „Otvori upute” u prozoru. Gotovo (web#4327) | STD + DS | | – |
 | STE-TJE-1 | `/student/moj-tjedan` | Klik na prazan dan → „Dodaj termin pisanja” | STD + DS | | – |
 | STE-RAD-1 | `/student/moji-radovi` | Filtri (kolegij, stanje, godina); pretraga po naslovu i sadržaju; vlastite oznake | STD + DS | | STE-RAD-1-SRV (pretraga) |
 | STE-NAS-1 | `/student/nastavi-pisati` | Zadnje mjesto u radu i ulaz točno tamo; „+420 riječi, 2 nova komentara” | STD + DS | | LE izlaže zadnje mjesto |
