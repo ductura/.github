@@ -13,6 +13,14 @@ Odluka vlasnika 26. 12. 2026.; razrada [pravila Ducture](https://github.com/duct
 - **Malo konteksta.** Svaki poziv ponovno čita cijeli razgovor, pa je broj poziva puta duljina razgovora najveći trošak. Neovisne naredbe idu u jednom potezu, čitaju se samo potrebni retci, a dugi ispisi idu u datoteku. Sesija dobiva samo repozitorije koje njezin posao traži. Srodan posao radi ista sesija: na oko 300 tisuća tokena, između zadataka, sažme razgovor i nastavi sama. Nova sesija samo za drugo područje, nakon ponovljenih pogrešaka, za neovisan pregled ili nakon mirovanja duljeg od sat vremena ([pravila Ducture](https://github.com/ductura/.github/blob/main/docs/pravila/CLAUDE.md) §12).
 - **Poruka budi model.** Gotov PR, nova glava i „CI teče” ne javljaju se porukom: PR izlazi iz nacrta, a u opisu ima `Risk:` i putanju snimki. Druga sesija javlja se samo za odluku, zapreku, hitno, TRAŽI IZMJENE i predaju, sve u jednoj poruci na kraju poteza.
 
+## Red PR-ova (trajno pravilo)
+
+Odluka vlasnika 1. 1. 2027. Vrijedi za svaku sesiju koja piše, u svim repozitorijima Ducture.
+
+- Svaka sesija ima najviše jedan otvoren PR. Sljedeću karticu ne počinje dok prethodni PR nije u mainu.
+- Ukupno je najviše 12 otvorenih PR-ova.
+- Kad je red pun, pisci pomažu da PR-ovi uđu (provjere, pregled, sukobi) ili stoje.
+
 ## Jezik
 
 Dokumenti na hrvatskom. Kod, identifikatori i commit poruke na engleskom.
