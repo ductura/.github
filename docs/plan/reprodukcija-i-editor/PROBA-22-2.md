@@ -235,7 +235,7 @@ Sve je premješteno u „Poslije probe”.
 
 Poslužiteljski dijelovi, kartice koje ovise o premještenima i kartice koje je vlasnik imenovao:
 
-IDE-R1, TEH-78, PRAZ-31, ED-FAK-08, TEH-165, TEH-257, FAK-8-SRV, ED-POB-124-SRV, ED-POB-125-SRV, ED-POB-112-SRV, ED-POB-136-SRV, ED-POB-144-SRV, ED-POB-160-SRV, ED-POB-127-SRV, ED-POB-74-SRV, ED-POB-73-SRV, ED-NOV-17-SRV, ED-POB-155-SRV, FAK-7-SRV, FAK-9-SRV, FAK-26-SRV, FAK-27-SRV, ED-NOV-05-SRV, ADM-ZNK-1-SRV, IDN-5-SRV.
+IDE-R1, TEH-78, PRAZ-31, ED-FAK-08, TEH-165, TEH-257, FAK-8-SRV, ED-POB-124-SRV, ED-POB-125-SRV, ED-POB-112-SRV, ED-POB-136-SRV, ED-POB-144-SRV, ED-POB-160-SRV, ED-POB-127-SRV, ED-POB-74-SRV, ED-POB-73-SRV, ED-NOV-17-SRV, ED-POB-155-SRV, FAK-7-SRV, FAK-9-SRV, FAK-26-SRV, FAK-27-SRV, ADM-ZNK-1-SRV, IDN-5-SRV.
 
 Kartice ostaju cijele. Što je već u mainu ostaje zapisano u stanju kartice; prenosi se samo ostatak. Otvoreni rad u trenutku odluke: web#4307 (GR-98, prvi od tri dijela), web#4306 i srv#2321 (ED-POB-142), srv#2337 (IDE-R1).
 
