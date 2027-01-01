@@ -34,6 +34,7 @@ Prije ručnog čitanja ili čekanja potraži posao u tablici i pokreni skriptu. 
 | čitanja cijelog diffa radi pregleda opsega | `node scripts/pr-sazetak.mjs <n> [--repo <o/r>] [--kartica "src/a/**"] [--diff <datoteka>]` | datoteke po području i popis kritičnih (17.023 → 3.932 bajta) | ne |
 | otvaranja snimki jedne po jedne | `node scripts/snimke.mjs /ruta --baza <adresa> [--sirine 390,820,1440]` | jedna složena slika obiju tema | sliku |
 | čitanja transkripata radi potrošnje | `node scripts/tokeni-izvjestaj.mjs [--dana 7] [--top 10]` | potrošnja po modelu, zadatku i sesiji | ne |
+| traženja idućeg PR-a za pregled (recenzent sam, bez poruka) | `node scripts/red-pregleda.mjs --moj 20 --razina opus\|sonnet`; broj čekanja: `--stanje` | `…#4063 …`, `Glava …`, `Rizik critical · samo razlika od …`, datoteke | komentar rezervacija na #383 (`--stanje` ništa) |
 
 ## Ne radi u oblaku ili nije potvrđeno
 
