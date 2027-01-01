@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
-  clanovi, dokazTekst, gotovaKartica, obrazacID, prijedlozi, spomeni, upisiURazradu, zadaciIzOpisa, zauzece,
+  clanovi, dokazTekst, gotovaKartica, obrazacID, potvrdjene, prijedlozi, spomeni, upisiURazradu, zadaciIzOpisa, zauzece,
   serijaliziraj,
 } from './red-gotovo.mjs';
 
@@ -72,4 +72,12 @@ test('unknown bracket after an ID and a nijeGotovo row are left for a check', ()
   const spomen = (id, nejasno) => ({ id, dio: false, nejasno, repo: 'web', pr: 1, sha: 'a'.repeat(40), spojen: '2027-01-01' });
   const { cijele } = prijedlozi([kartica('ED-1'), kartica('ED-2')], [spomen('ED-1', '(x)'), spomen('ED-2')], new Map([['ED-2', 'nema testa']]));
   assert.deepEqual(cijele.map((c) => c.upozorenja), [['web#1 piše (x)'], ['nije gotovo: nema testa']]);
+});
+
+test('only a named card without a warning is closed', () => {
+  const cijele = [{ k: { id: 'EF-1' }, upozorenja: [] }, { k: { id: 'EF-2' }, upozorenja: ['nema PR-a weba'] }];
+  assert.deepEqual(potvrdjene(cijele, []), []);
+  assert.deepEqual(potvrdjene(cijele, ['EF-1']), [cijele[0]]);
+  assert.throws(() => potvrdjene(cijele, ['EF-2']), /ne može se potvrditi/);
+  assert.throws(() => potvrdjene(cijele, ['EF-3']), /nema prijedloga/);
 });

@@ -2,7 +2,8 @@
 // Evidence of finished work: merged web and srv PRs (train members included) against the cards in RED.jsonl,
 // and a check before starting a card. It never removes a card; see SKRIPTE-KATALOG.md.
 //
-//   node scripts/red-gotovo.mjs --repo <web>,<srv> [--upisi] [--izuzmi ID,ID]
+//   node scripts/red-gotovo.mjs --repo <web>,<srv> [--upisi --potvrdi ID,ID]
+// A merged PR is not proof by itself: a card is closed only after a look at the code, by naming it in --potvrdi.
 //   node scripts/red-gotovo.mjs --zauzeto <ID>
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -93,6 +94,16 @@ export function prijedlozi(kartice, svi, nijeGotovo = new Map()) {
     cijele.push({ k, dokazi, upozorenja });
   }
   return { cijele, djelomicne };
+}
+
+// Only cards a person or agent has checked and named are closed; a warning cannot be confirmed away.
+export function potvrdjene(cijele, idovi) {
+  return idovi.map((id) => {
+    const c = cijele.find((x) => x.k.id === id);
+    if (!c) throw new Error(`${id}: nema prijedloga za tu karticu.`);
+    if (c.upozorenja.length) throw new Error(`${id}: ne može se potvrditi (${c.upozorenja.join('; ')}).`);
+    return c;
+  });
 }
 
 export const dokazTekst = (dokazi) => dokazi.map((d) => `${d.repo}#${d.pr} (squash ${d.sha.slice(0, 12)})`).join(', ');
@@ -221,13 +232,12 @@ function glavno(argv) {
   const datoteke = new Map(readdirSync(mapaRazrade).filter((f) => f.endsWith('.jsonl')).map((f) => [f, jsonl(path.join(mapaRazrade, f))]));
   const nijeGotovo = new Map([...datoteke.values()].flat().filter((r) => r.nijeGotovo).map((r) => [r.id, r.nijeGotovo]));
   const { cijele, djelomicne } = prijedlozi(kartice, svi, nijeGotovo);
-  const izuzete = new Set((arg('--izuzmi') ?? '').split(',').filter(Boolean));
-  const upisive = cijele.filter((c) => !c.upozorenja.length && !izuzete.has(c.k.id));
+  const upisive = potvrdjene(cijele, (arg('--potvrdi') ?? '').split(',').filter(Boolean));
 
-  console.log(`cijele: ${cijele.length} (za upis ${upisive.length}), djelomične: ${djelomicne.length}`);
+  console.log(`cijele: ${cijele.length} (potvrđeno ${upisive.length}), djelomične: ${djelomicne.length}`);
   for (const c of cijele) {
-    const zasto = izuzete.has(c.k.id) ? 'izuzeto' : c.upozorenja.join('; ');
-    console.log(`${zasto ? 'PROVJERI' : 'GOTOVO'} ${c.k.id}: ${dokazTekst(c.dokazi)}${zasto ? ` [${zasto}]` : ''}`);
+    const zasto = c.upozorenja.join('; ');
+    console.log(`${zasto ? 'PROVJERI' : 'PRIJEDLOG'} ${c.k.id}: ${dokazTekst(c.dokazi)}${zasto ? ` [${zasto}]` : ''}`);
   }
   for (const d of djelomicne) console.log(`DIO ${d.k.id}: ${dokazTekst(d.dokazi)}`);
   if (!argv.includes('--upisi')) return undefined;
