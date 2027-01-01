@@ -834,6 +834,8 @@ Njih treba proširivati, stabilizirati i regresijski potvrđivati.
 
 ## 7.5. Dodatno zatvorene stavke prema Git registru
 
+Napomena 1. 1. 2027.: R-25, R-139, OS-2 i OC-54 niže ponovno su otvorene kartice jer kriterij prema kodu nije ispunjen (nedostatak piše u `razrada/`). Redak ostaje kao trag Git registra.
+
 | ID | Funkcionalnost |
 |---|---|
 | R-51 | Jasno stanje spremanja |
