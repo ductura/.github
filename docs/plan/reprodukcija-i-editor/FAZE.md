@@ -4,8 +4,8 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 611 otvorenih kartica. Samo se one sada rade.
-- Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
+- Prva verzija: 610 otvorenih kartica. Samo se one sada rade.
+- Poslije probe: 550 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
 
@@ -638,12 +638,11 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-190: Mohrova kružnica s koracima konstrukcije
 - TEH-192: Smithov dijagram s točkom impedancije
 
-### X (78)
+### X (77)
 
 - PL-3R01: Spajanje dokaznih PR-ova po valovima
 - PL-3R02: 17 vrsta događaja u logu radnji
 - PL-3R03: Kartica sesije i aktivno vrijeme
-- PL-3R13: Paritet pogleda studenta i profesora
 - PL-3R24: Događaji s filterima i CSV izvoz
 - PL-3R26: Životni ciklus znaka
 - PL-3R29: Proračun lažnih znakova i pauza pravila
@@ -729,6 +728,11 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 
 - GR-44: Grupa odbacuje izvor uz razlog svakog člana, i manjinski ostaje vidljiv
 - GR-90: Jedan član doda izvor, drugi potvrdi navod u izvorniku
+
+### E5 (2)
+
+- ED-POB-142-PONISTI: Poništavanje zamućivanja slike prije predaje
+- ED-POB-142-PONISTI-SRV: Poslužitelj vraća izvornik zamućene slike prije predaje
 
 ### E6 (2)
 
