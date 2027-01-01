@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 610 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 609 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 550 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -552,7 +552,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - FAK-10-SRV: Tekst o uporabi alata dolazi od vlastitog fakulteta
 - FAK-27: Engleski sažetak pojavljuje se uz hrvatski i ulazi u rad kad ga student potvrdi
 
-### E16 (41)
+### E16 (40)
 
 - ED-POB-25: Jedan zaslon „spremno za predaju” s popisom svega otvorenog
 - EF-207: Predaja vođena korak po korak, jedna radnja po koraku
@@ -560,7 +560,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-55: Provjera tehničkog rada prije predaje: natpisi, upućivanja, jedinice, izjave, opisi slika
 - TEH-88: Iz fotografija se uklanjaju skriveni podaci, a student vidi što je uklonjeno
 - TEH-134: Embargo i povjerljivi prilog tvrtke: javna verzija s uklonjenim sadržajem
-- TEH-140: Student preuzima sve: tekst, elemente, tablice, crteže, priloge i povijest
 - TEH-141: Rokovi čuvanja i brisanja po vrsti zapisa, s izvozom prije brisanja
 - TEH-147: Izvezene datoteke bez osobnih podataka koje pravila fakulteta ne traže
 - TEH-159: Sigurnosna kopija cijelog rada s probnim vraćanjem i provjerom otiskom
