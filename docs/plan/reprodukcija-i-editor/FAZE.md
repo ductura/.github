@@ -361,10 +361,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - V43: Isti uređivač za pravne podneske i službene dokumente
 - PRAZ-33: Vremenska crta za povijesne radove
 
-### R1 (1)
-
-- R-63: Stanje se vidi prelaskom preko trake, a vježba obrane na kopiji ne dira predani rad
-
 ### R2 (3)
 
 - R-7: Svako poglavlje ima svoju traku i otvara se njegova reprodukcija, vidi se redoslijed nastanka
