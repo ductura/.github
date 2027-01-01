@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 594 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 593 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 550 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -337,10 +337,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - GR-144: Poslovni slučaj u kojem preporuka pokazuje na kojim pretpostavkama stoji
 - V40: Nastavnici pišu vlastite članke u istom uređivaču
 - V43: Isti uređivač za pravne podneske i službene dokumente
-
-### R1 (1)
-
-- R-63: Stanje se vidi prelaskom preko trake, a vježba obrane na kopiji ne dira predani rad
 
 ### R2 (2)
 
