@@ -199,7 +199,7 @@ Paket = jedan PR po repozitoriju (`web+srv` su dva PR-a). Veličina S/M/L. Ovisn
 | EF-78 | web+srv | M | – | nema | Tri jasno odvojena načina pisanja s pravilima objavljenima unaprijed |
 | EF-221 | web+srv | L | – | nema | Refleksivni dnevnik s privatnim i podijeljenim dijelom |
 | TEH-2 | web | M | – | nema | Skup simbola u formulama prema struci i fakultetu |
-| PRAZ-36 | web | M | – | nema | Latinski nazivi vrsta pišu se kurzivom i provjerava se njihov oblik |
+| PRAZ-36 | web | M | – | gotovo | Latinski nazivi vrsta pišu se kurzivom i provjerava se njihov oblik |
 | TEH-182 | web | L | – | nema | Rječnik struke kolegija koji nastavnik odobrava, za dosljedne pojmove |
 | TEH-89 | web | L | – | djelomično | Ćelija koda koja se može ponoviti: podaci, verzije, sjeme i izlaz |
 | TEH-87 | web+srv | L | – | nema | Bilježenje mjerenja i fotografija na terenu bez mreže, sukob se vidi |
@@ -287,7 +287,7 @@ Prijedlog je da ovo dođe poslije probe. Odgovorite brojem ako neku stavku treba
 | 19 | EF-78 načini pisanja | Nastavnik ne može unaprijed zadati jedan od tri jasna načina pisanja. |
 | 20 | EF-221 dnevnik | Student nema dnevnik s privatnim i podijeljenim dijelom. |
 | 21 | TEH-2 simboli | Student svoje stručne simbole mora tražiti među svima. |
-| 22 | PRAZ-36 latinski nazivi | Student ne dobiva upozorenje za krivo napisan naziv vrste. |
+| 22 | PRAZ-36 latinski nazivi | Gotovo (web#4240), za popis poznatih vrsta; nazivi izvan popisa se ne provjeravaju. |
 | 23 | TEH-182 rječnik struke | Nastavnik ne može zadati jedinstvene pojmove kolegija. |
 | 24 | TEH-89 ćelija koda | Nastavnik ne može ponoviti studentov izračun iz rada. |
 | 25 | TEH-87 teren | Student bez mreže ne može upisati mjerenja i fotografije u rad. |
