@@ -45,6 +45,19 @@ Prije predaje na pregled iz klona: `node <.github>/scripts/prije-predaje.mjs`. `
 - Drugoj sesiji javi se samo za odluku, zapreku, hitno, TRAŽI IZMJENE i predaju, sve u jednoj poruci.
 - PREDAJA ide kao komentar na #383.
 
+## Red i broj sesija
+
+- Najviše 12 sesija istodobno.
+- Jedna sesija ima najviše jedan otvoren PR.
+- Novi zadatak počinje tek kad je prethodni u mainu.
+
+## Paket (vlak)
+
+- To što je glava člana predak paketa nije dokaz da je njegov sadržaj ušao. Dodani redci svakog člana moraju postojati u stablu paketa.
+- Nad članom nema spajanja s ručno zadanom osnovom ni `git merge -s ours`.
+- Sadržaj vraćen revertom ulazi samo revertom tog reverta.
+- Članove zatvara samo orkestrator, nakon usporedbe redaka.
+
 ## Granice
 
 Bez deploya, stagea i produkcije, bez force pusha, rebasea, `--no-verify` i `git add -A`, bez oslabljenih testova. Repozitorij je javan: bez imena, adresa, sigurnosnih nalaza i pojedinosti privatnih repozitorija.
