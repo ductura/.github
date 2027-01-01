@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše. Daniel, 1. 1. 2027.: prije probe ostaje samo bitno, ostalo su zadaci poslije probe ([popis](PROBA-22-2.md)). ED-KRUG-03 (zaglavlje sa samo tri naredbe i uklanjanje stare trake) ide poslije probe jer se kosi s odlukom vlasnika od 31. 12. da traka ostaje puna.
 
-- Prva verzija: 378 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 374 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 659 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -32,7 +32,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - NAR-8: Sve površine pune se iz jednog popisa naredbi
 - NAR-9: Kratka stalna traka i gumbi prema fazi rada
 
-### E3 (16)
+### E3 (14)
 
 - ED-POB-101-SRV: Novi redak u odlomku se sprema, uvozi i izvozi
 - ED-POB-113: Više vrsta i boja podcrtavanja
@@ -41,9 +41,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-114-SRV: Boja slova se sprema, uvozi i izvozi
 - ED-POB-116-SRV: Kapitalke i razmak slova se spremaju i izvoze
 - ED-POB-117-SRV: Stilovi odlomka kao pravi stilovi u Wordu i ODT-u
-- ED-POB-118: Prored, razmaci, uvlake, obrub i podloga odlomka
 - ED-POB-118-SRV: Svojstva odlomka se spremaju, uvoze i izvoze
-- ED-POB-119: Naslov ne ostaje sam na dnu i odlomci se drže na okupu
 - ED-POB-123: Zaglavlje s poglavljem, „stranica X od Y”, parne i neparne, rub za uvez
 - ED-FAK-09: Odjeljci stranice: svoje zaglavlje, rimski brojevi na početku, položena stranica
 - ED-POB-70: Dvije stranice jedna uz drugu
@@ -81,7 +79,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-FAK-04: Zakoni, presude i drugi pravni izvori s vlastitim poljima i hrvatskim pravnim stilom
 - ED-FAK-04-SRV: Poslužitelj prima i izvozi pravne izvore
 
-### E5 (15)
+### E5 (13)
 
 - ED-POB-43: Popis slika i tablica s kratkim naslovom; jasna poruka kad je tablica prevelika
 - ED-POB-92: Slike iz Worda ostaju pri lijepljenju ili se jasno ponudi dodavanje
@@ -96,8 +94,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-42: Poravnanje brojeva po stupcu i vjerna tablica u LaTeXu
 - ED-POB-90: Izbor obruba tablice
 - ED-POB-139: Računi u tablici rada koji se sami osvježe
-- ED-POB-141: Više slika u jednoj s potpisima (a), (b), (c)
-- OC-343: Slika bez izvora i prava uporabe označena je prije predaje
 
 ### E6 (9)
 
