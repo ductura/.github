@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše. Daniel, 1. 1. 2027.: prije probe ostaje samo bitno, ostalo su zadaci poslije probe ([popis](PROBA-22-2.md)). ED-KRUG-03 (zaglavlje sa samo tri naredbe i uklanjanje stare trake) ide poslije probe jer se kosi s odlukom vlasnika od 31. 12. da traka ostaje puna.
 
-- Prva verzija: 374 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 368 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 659 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -49,7 +49,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-121: Tabulatori s točkicama i vodoravna crta
 - ED-POB-121-SRV: Tabulatori i crta se spremaju i izvoze
 
-### E4 (27)
+### E4 (25)
 
 - ED-NOV-15: Arhivska poveznica i automatski datum pristupa mrežnom izvoru
 - ED-POB-107: Navodi i popis literature po potvrđenom stilu fakulteta
@@ -63,8 +63,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-347: Student traži hrvatsku literaturu (Hrčak, CROSBI) iz uređivača
 - V5: Svaki doslovni navod ima isječak stranice izvora kao potvrdu
 - ED-FAK-02: Više stilova navođenja: MLA, Harvard, ISO 690 i drugi
-- ED-FAK-05: Još vrsta izvora: arhivska građa, norma, patent, podaci, program, intervju, umjetničko djelo, film i zvuk
-- ED-FAK-05-SRV: Poslužitelj prima i izvozi nove vrste izvora
 - ED-POB-108-SRV: Isti red i skupine literature u izvozu u Word, ODT i PDF
 - ED-POB-170-SRV: Pretraga domaćih radova samo po podacima izvora
 - TEH-93: Norma se navodi bez kopiranja njezina teksta, izvadak samo uz licencu fakulteta
@@ -161,20 +159,17 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-413: Isti kriterij i ishod imaju isti identifikator u svim sustavima
 - V15: Iz rada nastaju pristupačne inačice: EPUB, zvuk i sažetak lakim jezikom
 
-### E9 (14)
+### E9 (11)
 
 - ED-POB-38: Kurziv, indeks, poveznica i navod iz popisa izvora u fusnoti
 - ED-POB-39: Upućivanje na fusnotu i ploča svih bilješki s uređivanjem
 - ED-POB-40: Više oblika upućivanja i popis pokvarenih upućivanja s popravkom
 - ED-POB-41: Upućivanje na dokaz, sažetak i priloge; pametni oblik u LaTeXu
 - ED-POB-48: Poglavlja bez broja i sadržaj s brojevima stranica
-- ED-POB-48-SRV: Word sadržaj kao pravo polje i poglavlja bez broja
 - ED-POB-50: Puni nazivi kratica spremljeni u rad i upozorenja o njihovoj uporabi
 - ED-POB-129: Popisi formula, koda, priloga, propisa i sudske prakse
 - ED-POB-132: Polja koja se sama osvježe: datum, naslov, poglavlje, mentor, broj stranica
-- ED-POB-132-SRV: Polja se spremaju i izvoze
 - TEH-146: PDF s klikabilnim popisima i provjera slomljenih poveznica prije predaje
-- ED-POB-182-SRV: Indeks i eksponent u fusnoti na poslužitelju
 - ED-POB-130-SRV: Prilog kao vrsta poglavlja u spremanju i izvozu
 - ED-POB-131-PDF: Kazalo pojmova u PDF-u s brojevima stranica
 
@@ -384,14 +379,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-308: Jednak prozor roka za sve, objavljen unaprijed
 - V37: Izjave i suglasnost mentora potpisane digitalno
 
-### N1 (7)
+### N1 (6)
 
 - OC-3: Nastavnik slaže rubriku: kriteriji, opisi i razine s bodovima
 - OC-4: Tri vrste rubrike: bodovi, postoci s težinom ili samo opis
 - OC-8: Bodovanje kriterij po kriterij uz vidljiv opis razine
 - OC-45: Kasna predaja po unaprijed objavljenom pravilu, bez skrivene kazne
 - OC-53: Izjava o AI-ju vidljiva uz ocjenjivanje, ista rubrika za sve
-- OC-133: Opisna ocjena bez brojke, s autorom
 - OC-9: Sustav sam zbraja bodove rubrike i računa postotak
 
 ### N2 (7)
