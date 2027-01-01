@@ -5,7 +5,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
 - Prva verzija: 602 otvorenih kartica. Samo se one sada rade.
-- Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
+- Poslije probe: 550 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
 
@@ -47,7 +47,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - NAR-9: Kratka stalna traka i gumbi prema fazi rada
 - ED-KRUG-03: Jedan izbornik umjesto alatne trake i ploča
 
-### E3 (29)
+### E3 (28)
 
 - ED-POB-101-SRV: Novi redak u odlomku se sprema, uvozi i izvozi
 - ED-POB-113: Više vrsta i boja podcrtavanja
@@ -59,7 +59,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-118: Prored, razmaci, uvlake, obrub i podloga odlomka
 - ED-POB-118-SRV: Svojstva odlomka se spremaju, uvoze i izvoze
 - ED-POB-119: Naslov ne ostaje sam na dnu i odlomci se drže na okupu
-- ED-POB-119-SRV: Pravila tijeka teksta prenose se u izvoz
 - ED-POB-120.a: Popisi s a), (i), 1.1, vlastitim znakom i početnim brojem
 - ED-POB-120.b: Popisi s a), (i), 1.1, vlastitim znakom i početnim brojem
 - ED-POB-120.c: Popisi s a), (i), 1.1, vlastitim znakom i početnim brojem
@@ -79,7 +78,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-125-SRV: Tekstni okvir se sprema, uvozi i izvozi
 - TEH-117: Provjera prije tiska velikih formata: crte, sivi tonovi, margine, mjerilo
 
-### E4 (39)
+### E4 (38)
 
 - ED-POB-26-SRV: Poslužitelj prima nova polja izvora i nepotpune izvore
 - ED-NOV-15: Arhivska poveznica i automatski datum pristupa mrežnom izvoru
@@ -113,7 +112,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-340: Upozorenje na mogući predatorski časopis s putem provjere
 - OC-341: Uz svaki izvor vidi se je li znanstveni, stručni, novinski ili podatkovni
 - OC-344: Uz tvrdnju se vidi lanac do izvornog izvora
-- OC-345: Uz izvor se bilježi financiranje i sukob interesa kad je poznat
 - OC-346: Upozorenje na star izvor prema pravilu kolegija
 - OC-350: Mrtva poveznica ili DOI izvora označeni su studentu prije predaje
 - V16: Članak se otvara kroz pretplate fakultetske knjižnice
@@ -132,6 +130,9 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-140: Više vrsta grafikona s osima, greškama i regresijom
 - ED-POB-143: Primaju se SVG, PDF, TIFF, HEIC i GIF uz okretanje i svjetlinu
 - ED-POB-143-SRV: Sigurna obrada novih vrsta slika i vektorska slika u izvozu
+- SL-3: Manja inačica slike za čitanje na ekranu i pamćenje u pregledniku
+- SL-4: Manje slike u izvezenom Wordu i PDF-u
+- SL-5: Trajno spremište slika i sigurnosna kopija prije objave
 - ED-POB-42: Poravnanje brojeva po stupcu i vjerna tablica u LaTeXu
 - ED-POB-42-SRV: Word izvoz poravnanja po stupcu
 - ED-POB-90: Izbor obruba tablice
@@ -146,12 +147,10 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-142-SRV: Oznake slike se spremaju i izvoze
 - TEH-78: Slika uzorka s mjernom trakom, oznakama i povećanjem, izvornik netaknut
 - OC-343: Slika bez izvora i prava uporabe označena je prije predaje
-- SL-3: Manja inačica slike za čitanje na ekranu i pamćenje u pregledniku
-- SL-4: Manje slike u izvezenom Wordu i PDF-u
-- SL-5: Trajno spremište slika i sigurnosna kopija prije objave
 
-### E6 (18)
+### E6 (19)
 
+- ED-POB-44: Jasne pogreške u formuli, kopiranje kao LaTeX ili slika, vlastite oznake
 - ED-POB-46: Isticanje redaka koda, ispis u crno-bijelom i prijelom dugih redaka
 - ED-POB-145: Poravnane jednadžbe, sustavi, brojevi (1a) i kretanje kroz matricu
 - ED-POB-147: Svi traženi programski jezici u jednom popisu
@@ -197,9 +196,10 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - V25: Uz engleski pojam predlaže se hrvatski stručni naziv
 - PRAZ-36: Latinski nazivi vrsta pišu se kurzivom i provjerava se njihov oblik
 
-### E8 (36)
+### E8 (37)
 
 - ED-POB-36: Uvoz s komentarima, većim datotekama i izvještajem što i gdje je izostalo
+- ED-POB-36-SRV: Poslužitelj uvozi komentare iz Worda i prima veće datoteke
 - ED-POB-62: Uvoz Worda unosi i tablice, slike, formule i fusnote
 - ED-POB-62-SRV: Poslužitelj potvrđuje puni uvoz bez dvostrukog unosa
 - ED-POB-160: Pristupačan PDF s provjerom prije preuzimanja
@@ -311,11 +311,12 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-41: Komentar na ćeliju ili redak i usporedba tablice po ćelijama
 - TEH-260: Izvoz mentorovih komentara u otvoren standard čitljiv izvan aplikacije
 
-### E12 (29)
+### E12 (30)
 
 - ED-NOV-19: Blok-citat po pravilu o duljini i zaglavlje za recenziju knjige
 - ED-POB-150: Stranice A3, položene stranice i ploče sa slikama
 - ED-POB-150-SRV: Veličina stranice po odjeljku u izvozu
+- ED-POB-153: Ispis iz SPSS-a, R-a ili Excela postaje tablica po obliku fakulteta
 - TEH-2: Skup simbola u formulama prema struci i fakultetu
 - ED-NOV-06: Disertacija od članaka: status objave, doprinos, dozvole
 - ED-NOV-06-SRV: Poslužiteljska podloga za rad od članaka
@@ -412,7 +413,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-233: Student izvozi vjerodajnicu i bira s kim je dijeli
 - OC-241: Objavljena ocjena ima potpisani otisak paketa evidencije
 
-### R9 (12)
+### R9 (11)
 
 - R-117: Jasno je što se iz zapisa koliko čuva, a zapis u korist studenta ne briše se
 - R-132: Prikaz kaže do kada je potpun, a kasno pristigle promjene vide se s oba vremena
@@ -425,7 +426,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - EF-183: Bilježi se samo ono što treba za svrhu zadatka
 - OC-85: Nova potvrda identiteta prije izvoza zapisa i promjene ocjene
 - OC-245: Prigovor na točnost zapisa nastanka odvojen je od žalbe na ocjenu
-- OS-1: Nakon odbijenog slanja student zadržava tekst i nastavlja, a prekid se vidi u reprodukciji
 
 ### R10 (3)
 
@@ -446,13 +446,12 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - EF-217: Nastavnik bira što se zbraja, a student taj izbor vidi
 - TEH-52: Isti nacrt, tablica ili formula u dva rada prikazani kao činjenica s izjavom
 
-### E13 (32)
+### E13 (31)
 
 - ED-POB-06: Čitač zaslona javlja spremanje, promjene i broj nalaza
 - ED-POB-07: Uređivač dostupan čitaču zaslona, tipkovnici i visokom kontrastu
 - ED-POB-08: Pisanje na mobitelu: tipkovnica ne zaklanja tekst, prozori stanu na uski zaslon
 - ED-NOV-01: Provjera pristupačnosti dokumenta s popravkom
-- ED-POB-60: Zapamćeno povećanje, objašnjen razmak za disleksiju, bolje čitanje naglas
 - GR-80: Komentari, prijedlozi, verzije i doprinos dostupni samo tipkovnicom
 - OC-90: Ocjenjivanje na mobitelu bez vodoravnog pomicanja
 - OC-311: Student na prvi pogled nalazi rok, opseg i kriterije
@@ -630,7 +629,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-190: Mohrova kružnica s koracima konstrukcije
 - TEH-192: Smithov dijagram s točkom impedancije
 
-### X (77)
+### X (78)
 
 - PL-3R01: Spajanje dokaznih PR-ova po valovima
 - PL-3R02: 17 vrsta događaja u logu radnji
@@ -671,6 +670,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - IDN-6: Dijalog potvrde na ta tri mjesta
 - IDN-13: Proba cijelog puta s lažnom prijavom: poveznica na zadaću, istek usred pisanja, povratak na isti tekst;
 - IDN-16: Popis neprevedenih ekrana i njihov engleski tekst, najprije prijava, predaja i rokovi
+- ZAKLJ-IZVOZ: Preuzimanje objavljenog zaključnog osvrta kao datoteke
 - V9: Isti uređivač od maturalnog rada do doktorata
 - IDE-R20: Pregled što još čeka poslužitelj, umjesto tihih isključenih stavki
 - ADM-KOR-3-SRV: Pozivnica s unaprijed dodijeljenom ulogom; prijava i dalje isključivo AAI
@@ -720,6 +720,11 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 
 - GR-44: Grupa odbacuje izvor uz razlog svakog člana, i manjinski ostaje vidljiv
 - GR-90: Jedan član doda izvor, drugi potvrdi navod u izvorniku
+
+### E5 (2)
+
+- ED-POB-142-PONISTI: Poništavanje zamućivanja slike prije predaje
+- ED-POB-142-PONISTI-SRV: Poslužitelj vraća izvornik zamućene slike prije predaje
 
 ### E6 (2)
 
