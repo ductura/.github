@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 614 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 613 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -153,8 +153,9 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - SL-4: Manje slike u izvezenom Wordu i PDF-u
 - SL-5: Trajno spremište slika i sigurnosna kopija prije objave
 
-### E6 (18)
+### E6 (19)
 
+- ED-POB-44: Jasne pogreške u formuli, kopiranje kao LaTeX ili slika, vlastite oznake
 - ED-POB-46: Isticanje redaka koda, ispis u crno-bijelom i prijelom dugih redaka
 - ED-POB-145: Poravnane jednadžbe, sustavi, brojevi (1a) i kretanje kroz matricu
 - ED-POB-147: Svi traženi programski jezici u jednom popisu
@@ -200,9 +201,10 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - V25: Uz engleski pojam predlaže se hrvatski stručni naziv
 - PRAZ-36: Latinski nazivi vrsta pišu se kurzivom i provjerava se njihov oblik
 
-### E8 (36)
+### E8 (37)
 
 - ED-POB-36: Uvoz s komentarima, većim datotekama i izvještajem što i gdje je izostalo
+- ED-POB-36-SRV: Poslužitelj uvozi komentare iz Worda i prima veće datoteke
 - ED-POB-62: Uvoz Worda unosi i tablice, slike, formule i fusnote
 - ED-POB-62-SRV: Poslužitelj potvrđuje puni uvoz bez dvostrukog unosa
 - ED-POB-160: Pristupačan PDF s provjerom prije preuzimanja
@@ -315,11 +317,12 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-41: Komentar na ćeliju ili redak i usporedba tablice po ćelijama
 - TEH-260: Izvoz mentorovih komentara u otvoren standard čitljiv izvan aplikacije
 
-### E12 (29)
+### E12 (30)
 
 - ED-NOV-19: Blok-citat po pravilu o duljini i zaglavlje za recenziju knjige
 - ED-POB-150: Stranice A3, položene stranice i ploče sa slikama
 - ED-POB-150-SRV: Veličina stranice po odjeljku u izvozu
+- ED-POB-153: Ispis iz SPSS-a, R-a ili Excela postaje tablica po obliku fakulteta
 - TEH-2: Skup simbola u formulama prema struci i fakultetu
 - ED-NOV-06: Disertacija od članaka: status objave, doprinos, dozvole
 - ED-NOV-06-SRV: Poslužiteljska podloga za rad od članaka
@@ -416,7 +419,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-233: Student izvozi vjerodajnicu i bira s kim je dijeli
 - OC-241: Objavljena ocjena ima potpisani otisak paketa evidencije
 
-### R9 (13)
+### R9 (12)
 
 - R-117: Jasno je što se iz zapisa koliko čuva, a zapis u korist studenta ne briše se
 - R-132: Prikaz kaže do kada je potpun, a kasno pristigle promjene vide se s oba vremena
@@ -425,7 +428,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - R-169: Uz svaku promjenu čuvaju se vrijeme uređaja, vrijeme poslužitelja i redni broj
 - R-194: Sustav ne dopušta nemoguća stanja rada, a kvar zapisa nikad se ne tumači protiv studenta
 - R-49: Prije predaje student vidi koliko se verzija čuva, koliko dugo i kad se briše
-- R-6: Student vidi svaki pristup svom radu u istoj crti kao i pisanje
 - R-152: U postupku se ništa ne briše, a uskraćena stavka vidi se s vrstom, datumom i temeljem
 - EF-183: Bilježi se samo ono što treba za svrhu zadatka
 - OC-85: Nova potvrda identiteta prije izvoza zapisa i promjene ocjene
@@ -638,21 +640,18 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-190: Mohrova kružnica s koracima konstrukcije
 - TEH-192: Smithov dijagram s točkom impedancije
 
-### X (81)
+### X (78)
 
 - PL-3R01: Spajanje dokaznih PR-ova po valovima
 - PL-3R02: 17 vrsta događaja u logu radnji
 - PL-3R03: Kartica sesije i aktivno vrijeme
 - PL-3R13: Paritet pogleda studenta i profesora
-- PL-3R14: Što se ne bilježi i što log ne dokazuje
 - PL-3R24: Događaji s filterima i CSV izvoz
 - PL-3R26: Životni ciklus znaka
 - PL-3R29: Proračun lažnih znakova i pauza pravila
 - PL-3R36: Refleksija i dosje nastanka bez ocjene procesa
-- PL-E03: Outline, skok na poglavlje, broj riječi ukupno i po poglavlju
 - PL-E09: Plan sesije i nastavak gdje je student stao
 - PL-E12: Provjera izmišljenog citata prije predaje
-- PL-E16: Performanse na radu od 100 stranica, izmjereno
 - PL-E28: Draft checkpoint vidljiv oboma
 - PL-E33: Izvoz evidencije uz dodatnu potvrdu, trag u dnevniku
 - ADM-KOR-2-SRV: Promjena uloge (mentor, asistent, demonstrator, admin), razlog, trag
