@@ -121,13 +121,12 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-FAK-04-SRV: Poslužitelj prima i izvozi pravne izvore
 - ED-FAK-05-SRV: Poslužitelj prima i izvozi nove vrste izvora
 
-### E5 (26)
+### E5 (25)
 
 - ED-POB-43: Popis slika i tablica s kratkim naslovom; jasna poruka kad je tablica prevelika
 - ED-NOV-18: Provjera slika za daltoniste i crno-bijeli ispis; kredit i licenca
 - ED-POB-92: Slike iz Worda ostaju pri lijepljenju ili se jasno ponudi dodavanje
 - ED-POB-137: Duga tablica ponavlja zaglavlje, ima „nastavak” i bilješke ispod
-- ED-POB-137-SRV: Ponavljanje zaglavlja i bilješke tablice u izvozu
 - ED-POB-138: Gotovi oblici tablice, oblik brojeva i jednake širine
 - ED-POB-140: Više vrsta grafikona s osima, greškama i regresijom
 - ED-POB-143: Primaju se SVG, PDF, TIFF, HEIC i GIF uz okretanje i svjetlinu
@@ -354,12 +353,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - R-150: Za odlomak se vidi na čemu se temelji i što o njemu ovisi, uz upozorenje na prekinutu vezu
 - R-97: Svaki prijedlog ima stanje: predložen, prihvaćen, odbijen, povučen, ugrađen
 
-### R4 (4)
+### R4 (5)
 
 - R-12: Obrisani odlomci mogu se pregledati i vratiti kao nova verzija
 - R-65: Čitanje po verziji i po danu; vraćanje stvara novu verziju, a predana se ne mijenja
 - R-111: Alternativna inačica argumenta kao grana koju se može usporediti i spojiti
 - OC-60: Usporedba dviju poslanih verzija grupirana po kriterijima rubrike
+- R-205: Vraćeni odlomak u zapisu i reprodukciji nosi oznaku „vraćeno”
 
 ### R5 (2)
 
