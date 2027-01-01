@@ -171,6 +171,7 @@ export function kartica(z, r, { red467, spojene, dio }) {
     ...(otpalo ? { razlog_otpadanja: otpalo } : {}),
     ...(!otpalo && gotovo ? { dokaz_gotovosti: gotovo } : {}),
     ...(!otpalo && !gotovo && fali.length ? { nedostaje: fali } : {}),
+    ...(!otpalo && r?.nijeGotovo ? { nijeGotovo: r.nijeGotovo } : {}),
     ...(dio.has(z.id) ? { provjeri_u_kodu: 'postoji Task: redak za dio ili prije 26. 12.' } : {}),
     promjena: r?.promjena ?? z.tekst,
     stanje: r?.stanje ?? `${z.stanje}${z.napomena ? `: ${z.napomena}` : ''}`,
