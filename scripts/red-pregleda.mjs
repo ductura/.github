@@ -45,7 +45,7 @@ export const ready = (pr) => /^\s*da\b/i.test(line(pr.body, "Spremno za pregled"
 /** Hrvatski nazivi niskog i srednjeg rizika nisu kritični; sve ostalo nepoznato jest. */
 export const risk = (body) => (/^\W*(nisk|nizak|srednj)/i.test(line(body, "Risk")) ? "standard" : riskOf(body));
 export const own = (pr, moj, sessionId = "") =>
-  new RegExp(`(?<!\\d)${moj}(?!\\d)`).test(line(pr.body, "Agent")) ||
+  (line(pr.body, "Agent").match(/\d+/g) ?? []).includes(String(moj)) ||
   (sessionId !== "" && (pr.body ?? "").includes(`session_${sessionId.replace(/^[a-z]+_/, "")}`));
 export const urgent = (pr) =>
   /(^|\/)vlak[/-]/.test(pr.head.ref) ||
