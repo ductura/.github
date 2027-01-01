@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše.
 
-- Prva verzija: 613 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 615 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 548 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -453,11 +453,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - EF-217: Nastavnik bira što se zbraja, a student taj izbor vidi
 - TEH-52: Isti nacrt, tablica ili formula u dva rada prikazani kao činjenica s izjavom
 
-### E13 (30)
+### E13 (32)
 
+- ED-POB-06: Čitač zaslona javlja spremanje, promjene i broj nalaza
 - ED-POB-07: Uređivač dostupan čitaču zaslona, tipkovnici i visokom kontrastu
 - ED-POB-08: Pisanje na mobitelu: tipkovnica ne zaklanja tekst, prozori stanu na uski zaslon
 - ED-NOV-01: Provjera pristupačnosti dokumenta s popravkom
+- ED-POB-60: Zapamćeno povećanje, objašnjen razmak za disleksiju, bolje čitanje naglas
 - GR-80: Komentari, prijedlozi, verzije i doprinos dostupni samo tipkovnicom
 - OC-90: Ocjenjivanje na mobitelu bez vodoravnog pomicanja
 - OC-311: Student na prvi pogled nalazi rok, opseg i kriterije

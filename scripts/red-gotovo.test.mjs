@@ -81,3 +81,9 @@ test('only a named card without a warning is closed', () => {
   assert.throws(() => potvrdjene(cijele, ['EF-2']), /ne može se potvrditi/);
   assert.throws(() => potvrdjene(cijele, ['EF-3']), /nema prijedloga/);
 });
+
+test('otvoren PR s istom karticom traži provjeru', () => {
+  const svi = [{ id: 'A-1', dio: false, repo: 'web', pr: 1, sha: 'a'.repeat(40), spojen: '2026-12-31' }];
+  const { cijele } = prijedlozi([{ id: 'A-1', status: 'spremno' }], svi, new Map(), [{ id: 'A-1', repo: 'web', pr: 2 }]);
+  assert.match(cijele[0].upozorenja.join(), /otvoren PR web#2/);
+});

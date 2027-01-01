@@ -68,7 +68,7 @@ export function spomeni(repo, prs) {
 // One proof per PR: a PR carried by two trains has two squash commits.
 const poPr = (dokazi) => [...new Map(dokazi.map((d) => [`${d.repo}#${d.pr}`, d])).values()];
 
-export function prijedlozi(kartice, svi, nijeGotovo = new Map()) {
+export function prijedlozi(kartice, svi, nijeGotovo = new Map(), otvoreni = []) {
   const djelomicne = [];
   const cijele = [];
   for (const k of kartice.filter((c) => c.status !== 'gotovo' && c.status !== 'otpalo')) {
@@ -85,6 +85,7 @@ export function prijedlozi(kartice, svi, nijeGotovo = new Map()) {
     const repo = new Set(izravni.map((s) => s.repo));
     const upozorenja = [
       ...(nijeGotovo.has(k.id) ? [`nije gotovo: ${nijeGotovo.get(k.id)}`] : []),
+      ...otvoreni.filter((s) => s.id === k.id).map((s) => `otvoren PR ${s.repo}#${s.pr} ima istu karticu`),
       ...izravni.filter((s) => s.nejasno).map((s) => `${s.repo}#${s.pr} piše ${s.nejasno}`),
       ...(k.nedostaje?.includes('provjera ostatka u kodu') ? ['razrada traži provjeru ostatka'] : []),
       ...(k.nedostaje ?? []).filter((n) => /čeka|ceka|odluk/i.test(n)),
@@ -222,8 +223,10 @@ function glavno(argv) {
   const [web, srv] = arg('--repo').split(',');
   const klonovi = { web, srv };
   for (const klon of [web, srv]) execFileSync('git', ['-C', klon, 'fetch', '--quiet', 'origin', 'main']);
-  const svi = Object.entries(REPOZITORIJI)
-    .flatMap(([ime, repo]) => spomeni(ime, citajPR(repo)))
+  const prs = Object.entries(REPOZITORIJI).map(([ime, repo]) => [ime, citajPR(repo)]);
+  const otvoreni = prs.flatMap(([repo, popis]) => popis.filter((p) => p.otvoren).flatMap((p) => zadaciIzOpisa(p.opis).map((z) => ({ id: z.id, repo, pr: p.broj }))));
+  const svi = prs
+    .flatMap(([ime, popis]) => spomeni(ime, popis))
     .filter((s) => naMainu(klonovi[s.repo], s.sha));
 
   const red = path.join(korijen, MAPA, 'RED.jsonl');
@@ -231,7 +234,7 @@ function glavno(argv) {
   const mapaRazrade = path.join(korijen, MAPA, 'razrada');
   const datoteke = new Map(readdirSync(mapaRazrade).filter((f) => f.endsWith('.jsonl')).map((f) => [f, jsonl(path.join(mapaRazrade, f))]));
   const nijeGotovo = new Map([...datoteke.values()].flat().filter((r) => r.nijeGotovo).map((r) => [r.id, r.nijeGotovo]));
-  const { cijele, djelomicne } = prijedlozi(kartice, svi, nijeGotovo);
+  const { cijele, djelomicne } = prijedlozi(kartice, svi, nijeGotovo, otvoreni);
   const upisive = potvrdjene(cijele, (arg('--potvrdi') ?? '').split(',').filter(Boolean));
 
   console.log(`cijele: ${cijele.length} (potvrđeno ${upisive.length}), djelomične: ${djelomicne.length}`);
