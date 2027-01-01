@@ -229,3 +229,91 @@ Paket = jedan PR po repozitoriju (`web+srv` su dva PR-a). Veličina S/M/L. Ovisn
 | TEH-246 | web+srv | S | – | nema | Identifikatori osobe, ustanove i objavljenog rada u metapodacima uz provjeru oblika |
 | V46 | web+srv | S | – | nema | Javna oznaka fakulteta s provjerenim pravilima |
 | OC-251 | web | S | GR-200 | nema | Svaki pristup radovima i ocjenama vidi se u dnevniku |
+
+## Blokade skupine B
+
+Stanje 1. 1. 2027.: srv main `ea48795dc`, web main `1be8a8e9`, otvoreni PR-ovi. Traženo po ID-u kartice u commitima i PR-ovima; kod prema kriteriju nije provjeren.
+
+| Blokira | Čeka | Stanje |
+|---|---|---|
+| FAK-3-SRV | IDE-U1, FAK-11, TEH-148, FAK-3 | Djelomično u mainu (#2002–#2014). Web FAK-3 ima tri dijela u mainu (#3053, #3055, #3093). |
+| FAK-3, FAK-20 | EF-10, TEH-21 | Web dijelovi su u mainu (FAK-20 #2932), a kartice su još otvorene: provjeriti kriterij. |
+| FAK-10-SRV | OC-223 | U mainu (#1977, #1988); kartica otvorena: provjeriti kriterij. |
+| ED-POB-160-SRV | ED-POB-160 | U mainu traženje oznaka (#2172). Provjeru veraPDF iz kriterija nisam našao. |
+| ED-POB-130-SRV, ED-POB-130 | TEH-137 | Otvoreni nacrti: srv #2329, #2332; web #4256, #4292. |
+| ED-POB-142-SRV | ED-POB-142 | Otvoren nacrt srv #2321. |
+| FAK-26-SRV | FAK-28 | Nema u mainu ni PR-a. |
+| FAK-7-SRV, FAK-8-SRV, FAK-9-SRV, IDN-5-SRV | FAK-7, FAK-8, FAK-9, IDN-5 | Nema u mainu ni PR-a. |
+| ED-POB-73-SRV, -74-SRV, -112-SRV, -136-SRV | ED-POB-73, -74, -112, -136 | Nema u mainu ni PR-a. |
+| ED-FAK-02 | ED-FAK-03 | Nema PR-a za samu karticu (srv #2261 i web #4165 pripadaju FAK-4). |
+| TEH-163, TEH-164, ED-POB-25 | TEH-248, TEH-56, TEH-250, TEH-55 | Nema u mainu ni PR-a (web i srv). |
+
+## Skupina C za Daniela
+
+Prijedlog je da ovo dođe poslije probe. Odgovorite brojem ako neku stavku treba pomaknuti naprijed.
+
+**Obrana i mentorstvo**
+
+| # | Stavka | Bez nje |
+|---|---|---|
+| 1 | R-134 drugo čitanje | Nastavnik ne može dobiti neovisnu drugu ocjenu kad se dvojica ne slažu. |
+| 2 | R-135 razgovor | Student ne može vidjeti ni ispraviti zapisnik razgovora o svom radu. |
+| 3 | OC-192 zapis obrane | Povjerenstvo ne može upisati odluku obrane odvojeno od ocjene teksta. |
+| 4 | OC-317 postavke obrane | Student ne može tražiti mirnu prostoriju ili obranu na daljinu. |
+| 5 | IDE-U8 obrasci | Student mora ručno prepisivati podatke rada u obrasce prijave i obrane. |
+| 6 | R-193 plan mentora | Mentor nema kamo zapisati planirane poticaje ni predati ih zamjeni. |
+| 7 | R-71 dokaz o nastanku | Student ne može pokazati dio dokaza o nastanku bez cijelog teksta i zapisa. |
+| 8 | OC-233 vjerodajnica | Student ne može ponijeti potvrdu o radu i sam birati komu je pokazuje. |
+
+**Prijevod, AI pomoć, uzorni radovi**
+
+| # | Stavka | Bez nje |
+|---|---|---|
+| 9 | TEH-183 prijevod | Student mora prevedeni tehnički rad sam štititi od krivih brojeva i formula. |
+| 10 | IDE-F6 dva jezika | Student ne vidi sažetak na dva jezika usporedno uz prijedlog prijevoda. |
+| 11 | FAK-27 engleski sažetak | Student mora engleski sažetak pisati i ubacivati sam. |
+| 12 | V10 dvojezični rad | Student ne vidi koji je odlomak prijevoda zastario. |
+| 13 | V33 knjižnica radova | Student nema ogledne radove svog fakulteta po metodi. |
+| 14 | OC-255 pristanak za primjer | Student ne može dati ni povući dopuštenje da mu rad bude primjer. |
+| 15 | OC-48 AI povratna informacija | Student ne može dobiti primjedbe po kriteriju prije predaje. |
+| 16 | GR-153 AI kritičar | Student nema sugovornika koji ispituje argument bez pisanja u rad. |
+
+**Posebni sadržaji i oblici predaje**
+
+| # | Stavka | Bez nje |
+|---|---|---|
+| 17 | OC-305 upute zvukom | Nastavnik ne može dati upute zadatka kao snimku s titlovima. |
+| 18 | OC-306 oblik predaje | Student ne može rad predati kao zvuk ili video. |
+| 19 | EF-78 načini pisanja | Nastavnik ne može unaprijed zadati jedan od tri jasna načina pisanja. |
+| 20 | EF-221 dnevnik | Student nema dnevnik s privatnim i podijeljenim dijelom. |
+| 21 | TEH-2 simboli | Student svoje stručne simbole mora tražiti među svima. |
+| 22 | PRAZ-36 latinski nazivi | Student ne dobiva upozorenje za krivo napisan naziv vrste. |
+| 23 | TEH-182 rječnik struke | Nastavnik ne može zadati jedinstvene pojmove kolegija. |
+| 24 | TEH-89 ćelija koda | Nastavnik ne može ponoviti studentov izračun iz rada. |
+| 25 | TEH-87 teren | Student bez mreže ne može upisati mjerenja i fotografije u rad. |
+| 26 | ED-POB-144 dijagrami | Student dijagram mora crtati drugdje i umetati kao sliku. |
+| 27 | ED-POB-146 grafovi | Student graf ili skicu ne može kasnije urediti. |
+| 28 | ED-POB-151 kemija | Student ne može nacrtati strukturnu formulu u radu. |
+| 29 | ED-FAK-07 pseudokod | Student nema numerirane algoritme na koje se može pozvati. |
+| 30 | TEH-95 olovka studenta | Student ne može pisati formule i skice olovkom na tabletu. |
+| 31 | EF-245 olovka nastavnika | Nastavnik ne može rukom pisati komentare po radu. |
+| 32 | ED-POB-124 stupci | Student ne može složiti tekst u stupce ni numerirati retke. |
+| 33 | ED-POB-125 okvir | Student ne može izdvojiti definiciju u okvir uz tekst. |
+| 34 | ED-POB-155 pravni radovi | Student prava nema brojeve odlomaka ni navođenje inačice propisa. |
+| 35 | ED-NOV-17 plakat | Student plakat mora raditi u drugom programu. |
+| 36 | ED-FAK-10 pisma | Student ne može uredno pisati arapski, hebrejski ili istočnoazijska pisma. |
+| 37 | IDE-U2 rječnik izraza | Student ne dobiva upozorenje za izraze koje fakultet ne prihvaća. |
+| 38 | TEH-149 prijenos predloška | Nastavnik predložak drugog kolegija mora slagati iznova. |
+| 39 | TEH-184 održavanje predložaka | Nitko ne može probati ni povući neispravan predložak prije štete. |
+
+**Objava i poslije studija**
+
+| # | Stavka | Bez nje |
+|---|---|---|
+| 40 | GR-197 rok nakon studija | Student nakon studija može ostati bez radova jer nema najavljenog roka za izvoz. |
+| 41 | TEH-134 embargo | Student s povjerljivim prilogom tvrtke nema javnu verziju rada. |
+| 42 | ED-NOV-02 repozitorij | Student podatke za repozitorij mora sastaviti ručno. |
+| 43 | TEH-156 vodeni žig | Nastavnik ne može označiti tko je gledao povjerljivi prilog. |
+| 44 | TEH-246 identifikatori | Student ne može upisati provjeren ORCID, ROR ili DOI. |
+| 45 | V46 javna oznaka | Fakultet ne može javno pokazati da su mu pravila provjerena. |
+| 46 | OC-251 dnevnik pristupa | Nitko ne uočava pristup radovima i ocjenama bez razloga. |
