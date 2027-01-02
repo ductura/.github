@@ -45,6 +45,16 @@ U izvođenju 53247055206 na WEB-u `772326e5aa504829914f4ced9558f470fb35bcda` sa�
 | 820 × 1180 | 2242,90 / 2462,90 | 30,45 / 49,00 | 950,50 / 957,00 |
 | 390 × 844 | 2188,55 / 2383,50 | 26,45 / 33,30 | 946,10 / 955,20 |
 
+**AR0.3 · Lokalni stog.** WEB `096f82c2803a7ccc858ef52571cdc70d6e4d4a39`, server `59a7ab208ea32af08ba8b8c3b06fe43463f7ea34`, Preloader `eeb56e6d8d2eb68875cb0a6df42172c8bad2ccbc`. QA je s lokalnim proširenjem testa reprodukcije u Chromiumu 161.0.8219.4 na istoj mreži i istom oglednom radu provjerio vidljivost prvog znaka i stvarni pomak teksta. [Sirovi uzorci](arhitektura-ar0-uzorci.csv) sadrže 60 valjanih pokušaja i 15 neuspjelih pokušaja prije ponavljanja. Sva tri prikaza su emulirana. Opterećenje stroja mijenjalo se tijekom provjere. Ovaj presjek ne dokazuje ubrzanje ni prolaz fizičkih uređaja.
+
+| Prikaz | Hladno otvaranje | Prva izmjena | Reprodukcija |
+|---|---:|---:|---:|
+| 1440 × 900 | 7829,4 / 12057,1 | 77,65 / 557,5 | 1106,0 / 1261,2 |
+| 820 × 1180 | 6790,35 / 10789,2 | 62,8 / 126,5 | 1013,55 / 1256,9 |
+| 390 × 844 | 7143,65 / 11395,3 | 54,35 / 128 | 998,55 / 1787,9 |
+
+Vrijednosti su medijan i p95 u milisekundama. U svakom retku je 20 valjanih pokušaja. U zasebnom presjeku WEB-a `f9a95cf5a1e8eb2a2d5ff52b501686fb39b9930f` uz isti server i Preloader, [INT-10](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53256932746) prošao je 16 provjera. [WEB #4383](https://github.com/ductura/Institution_front_web_chrome/pull/4383) donosi dokaz za taj presjek. Prije prihvata provjeriti sve tri glave, obvezni CI i tok AR0.2.
+
 ## AR1 · API ugovori
 Prioritet: P0
 Nositelj: Server, WEB i CI
