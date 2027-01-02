@@ -29,7 +29,7 @@ Preduvjeti: —
 Cilj: Dobiti ponovljive rezultate prije bilo koje izmjene. Sačuvati usporedivu probu na istim podacima.
 
 - [x] AR0.1 Zabilježiti pune SHA za WEB, server i Preloader, verzije klijenta, OpenAPI i zaključanih paketa. Provjeriti V1 i postojeći dokaz V2. Ako nedostaje, prijaviti blokadu i pokrenuti postojeću provjeru. [Dokaz · V1 i V2 na 55b80e81](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53314595400)
-- [x] AR0.2 Na izmišljenom radu pripremiti studenta, mentora i nepovezanog korisnika. Snimiti tok pisanja, predaje, pregleda, dorade i ponovne predaje te očekivane ovlasti za svaki korak. [Dokaz · stvarni stog](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53315086059/job/165110734356)
+- [x] AR0.2 Na izmišljenom radu pripremiti studenta, mentora i nepovezanog korisnika. Snimiti tok pisanja, predaje, pregleda, dorade i ponovne predaje te očekivane ovlasti za svaki korak. [Dokaz · stvarni stog](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53330716890/job/165160391919)
 - [x] AR0.3 Izvesti popis operacija, rubova uvoza i ciklusa. Na računalu, tabletu i mobitelu mjeriti hladno otvaranje, prvu izmjenu i reprodukciju po 20 puta uz isti dokument, mrežu i verziju preglednika. [Dokaz · 60 pokušaja na 55b80e81](arhitektura-ar0-uzorci-55b80e81.csv)
 
 Prihvat: Priloženi su manifest, provjere V1 i V2, sirova mjerenja, medijan i p95 po uređaju te očekivani rezultati. Nedostupne provjere ostaju otvorene.
@@ -61,7 +61,9 @@ Za WEB `832e33d6` sačuvane su serije uz [SRV 8314576b](arhitektura-ar0-uzorci-8
 
 **AR0.1 · Ponovljena provjera.** WEB `55b80e81de60fdc9fab2aa0524c5a06f48b37d2d`, SRV `a855cc5809182e278529506c61870c7baf3abb7c` i Preloader `eeb56e6d8d2eb68875cb0a6df42172c8bad2ccbc`. [INT-10](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53314595400) prošao je sva četiri dijela. Na sve tri grane main obvezni ci-ok je prošao. Lokalni Node 24.22.3 i pnpm 10.33.0. OpenAPI servera 1.673.0 i klijentski paket 3.3.0. Artefakt 18473255616 potvrđuje 16 prolaza i podudaranje dokumenta, revizije, teksta i otiska u čistom kontekstu nakon ponovnog pokretanja poslužitelja. Zamjena bilo koje revizije poništila je dokaz. [WEB #4383](https://github.com/ductura/Institution_front_web_chrome/pull/4383) čeka zajednički pregled nakon AR0.2.
 
-**AR0.2 · Provjera na predloženim izmjenama.** WEB `396e379b26bb5fd64c63cbc548e69add44e26fab`, SRV `6c05cb99e0ca7750790478b57ae8b8139a8726ca` i gornji Preloader. Nakon neovisnog pregleda dodane su provjere početnog stanja i ponovne prijave. U testu dorade potvrđeno je svih 15 kombinacija pet prijelaza i triju uloga. Zapis opažanja je privatan. Ovaj rezultat ne potvrđuje da je promjena već na mainu.
+**AR0.2 · Provjera na predloženim izmjenama.** WEB `396e379b26bb5fd64c63cbc548e69add44e26fab`, SRV `c99d2d45cfd59b8753bf2c7e1e6d952b55b8381f` i gornji Preloader. Nakon neovisnog pregleda dodane su provjere početnog stanja i ponovne prijave. U testu dorade potvrđeno je svih 15 kombinacija pet prijelaza i triju uloga. Opažanja su privatna. Promjene još čekaju spajanje.
+
+Vlasnik je odobrio da izvoz ustanove trajno izostavi razgovore i prijedloge vezane uz imenovano dijeljenje nacrta. Izuzeće vrijedi i nakon opoziva. Obični razgovori i nepovezane stavke plana ostaju u izvozu. U [SRV #2384](https://github.com/ductura/Institution_server/pull/2384) prošle su sve 172 provjere izvoza. [Zajednički stog AR0 i AR2](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53330802166) prošao je svih 49 provjera na WEB `ff597222` i SRV `aacc842b`. Na toj je osnovi prošlo još 519 provjera u sedam povezanih SQL datoteka.
 
 **AR0.3 · Mjerenje u CI-ju.** [Izvođenje 53314599707](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53314599707) koristi gornji SRV i Preloader. QA revizija WEB-a `b69bb80c0ce6a5f50850ba51e28ba79ae8935f74` razlikuje se od gornje revizije samo u testu reprodukcije. U artefaktu 18471979220 ima 60 valjanih pokušaja, neuspjelih 0. Svaki je počeo u svježem kontekstu s istim oglednim dokumentom. Provjeren je vidljivi unos znaka. Od klika za reprodukciju bilježi se prijelaz s početnog lista na prvi tekst prije sljedeće izmjene. Brojevi su medijan i p95 u milisekundama. Svaki redak ima 20 pokušaja u Chromiumu 161.0.8219.4 na lokalnom stogu GitHub Actions. Sva tri prikaza su emulirana. Fizički uređaji ostaju neprovjereni.
 
@@ -86,7 +88,7 @@ Cilj: Razjasniti 76 operacija izvan dva klijentska opisa. U presjeku je 1.024 se
 Prihvat: Svaka operacija ima klasifikaciju. Nema neobjašnjenih razlika ni novih neodobrenih lomova ugovora. Uz PR priložiti izvještaj po ID-u i rezultate pozitivnih i negativnih testova.
 Povrat: Vratiti zadnju kompatibilnu verziju klijenta i dopunu za pogođenu skupinu. Zadržati podršku za postojeće klijente i provjeru u CI-ju.
 
-**AR1.1 · U radu.** Na revizijama iz AR0.1 OpenAPI 1.673.0 opisuje 1 027 operacija. Paket 3.3.0 ima 427, dopuna 951, a 426 je u oba izvora. Za 75 operacija izvan njih pregled je potvrdio šest izravnih poziva i 17 dokumentiranih slučajeva. Za 52 još treba utvrditi tko ih poziva. Do tada ostaju u ugovoru.
+**AR1.1 · U radu.** Na revizijama iz AR0.1 OpenAPI 1.673.0 opisuje 1 027 operacija. Paket 3.3.0 ima 427, dopuna 951, a 426 je u oba izvora. Za 75 operacija izvan njih pregled je potvrdio šest izravnih poziva i 17 dokumentiranih slučajeva. Za 52 još treba utvrditi tko ih poziva. Dodatni izvori objašnjavaju namjenu njih 25. Pozivi iz simulatora ne potvrđuju uporabu u podržanom klijentu. Sve 52 ostaju u ugovoru.
 
 ## AR2 · Predaja i oporavak
 Prioritet: P0
