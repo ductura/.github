@@ -162,7 +162,7 @@ Ukupno 113: ima 8, dio 26, nema 79, provjeriti 0.
 | 59 | GR-102 | Primjeri ocijenjenih radova uz dopuštenje autora, za uvježbavanje prije rada | nema | da | da |  |  |  |
 | 60 | GR-145 | Dvije ustanove ocjenjuju isti grupni rad, svaka svoje studente | nema | da | da |  | traži odluku o radu preko dviju ustanova (C-23); u obliku: nakon GR-151 |  |
 | 61 | GR-170 | Unaprijed objavljen nasumični uzorak za usmenu obranu, s jednakom zamjenom | nema | da | da |  | u obliku: uzorak nasumičan, ne po oznaci sumnje |  |
-| 62 | OC-9 | Sustav sam zbraja bodove rubrike i računa postotak | nema | da | da |  | u obliku: zbroj je pomoć, ocjenu upisuje nastavnik; sukob s PG-10 (bez zbroja i računanja), traži Danielovu potvrdu |  |
+| 62 | OC-9 | Sustav sam zbraja bodove rubrike i računa postotak | nema | da | da |  | u obliku: zbroj je pomoć, ocjenu upisuje nastavnik; odluka vlasnika 2. 1. 2027.: zbroj i oduzimanje za kašnjenje samo ako ih nastavnik uključi (zamjenjuje PG-10 u tom dijelu) |  |
 | 63 | OC-10 | Kriterij koji nije primjenjiv izuzima se po vidljivom pravilu, nikad tiha nula | nema | da |  |  |  |  |
 | 64 | OC-11 | Obavezni kriteriji i uvjeti prolaza prije objave ocjene | nema | da |  |  |  |  |
 | 65 | OC-31 | Gotovi hrvatski predlošci rubrika za seminar, esej, istraživački i završni rad | nema | da |  |  |  | EF-196, EF-198 |
