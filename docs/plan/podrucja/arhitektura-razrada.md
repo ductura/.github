@@ -35,6 +35,16 @@ Cilj: Dobiti ponovljive rezultate prije bilo koje izmjene. Sačuvati usporedivu 
 Prihvat: Priloženi su manifest, provjere V1 i V2, sirova mjerenja, medijan i p95 po uređaju te očekivani rezultati. Nedostupne provjere ostaju otvorene.
 Povrat: Ako se glave ili uvjeti promijene, ponoviti usporedbu na istoj osnovi i sačuvati prijašnji izvještaj.
 
+**Provjera AR0 od 2. 1. 2027.** U izvođenjima 53246846386, 53247055206, 53247241572 i 53247827251 prošla su sva četiri dijela sistemskih testova. Svaki je koristio server `dc56faeb519dec3b9216d08b213ae7a9b72a4e1c`. Nakon promjene servera na `3b1a0b7854ce8016d1f154c6a8d95a73162b15a2` za V2 treba uskladiti sve tri revizije. U prvom pokušaju CI-ja 53247913999 na novom serveru pala je provjera povrata dvaju privitaka. Prije prihvata provjeriti i ponovljivost povrata.
+
+U izvođenju 53247055206 na WEB-u `772326e5aa504829914f4ced9558f470fb35bcda` sačuvano je po 20 pokušaja za tri veličine prikaza u Chromiumu 161.0.8219.4. To su emulacije. Za novi presjek treba potvrditi i prijelaz s početnog teksta na prvu vidljivu promjenu pri reprodukciji. Povijesne vrijednosti u milisekundama prikazuju medijan i p95.
+
+| Prikaz | Hladno otvaranje | Prva izmjena | Reprodukcija |
+|---|---:|---:|---:|
+| 1440 × 900 | 2910,55 / 3106,50 | 29,35 / 33,10 | 961,15 / 967,00 |
+| 820 × 1180 | 2242,90 / 2462,90 | 30,45 / 49,00 | 950,50 / 957,00 |
+| 390 × 844 | 2188,55 / 2383,50 | 26,45 / 33,30 | 946,10 / 955,20 |
+
 ## AR1 · API ugovori
 Prioritet: P0
 Nositelj: Server, WEB i CI
