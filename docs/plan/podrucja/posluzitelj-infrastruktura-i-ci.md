@@ -1,6 +1,8 @@
 # Područje 8: poslužitelj, infrastruktura i CI
 
 
+[Poboljšanja arhitekture u sedam faza](arhitektura-razrada.md) · API, predaja, jezgra editora, uloge i performanse.
+
 Razrada: [Faza 3: provjere A01–A10 na stvarnom stogu](faza3-provjere-razrada.md).
 Prenesene odluke, pravila i preostale stavke: [posluzitelj-infrastruktura-i-ci-odluke.md](posluzitelj-infrastruktura-i-ci-odluke.md).
 
