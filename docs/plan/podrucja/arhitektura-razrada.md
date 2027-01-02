@@ -4,6 +4,8 @@ Razrada [područja 8](posluzitelj-infrastruktura-i-ci.md) za [PLAN.md](../PLAN.m
 
 **Polazište 2. 1. 2027.** Plan 7cc103d56a74c10dac463e45529ad388f9edd67c, WEB 8dbfca6807bfaa12ba0594710a18b3637097d0fa, server c61c55df310c013fbdba75b170e7395cc91748c7. Prije provedbe ponoviti mjerenja na novim glavama i vezati izvještaj uz SHA. Broj uvoza mjeri povezanost. Brzinu i ispravnost treba izmjeriti zasebno.
 
+[Izvedba svih 21 zadatka](arhitektura-zadaci.md) obuhvaća radne korake, provjere i očekivane dokaze. Napredak se bilježi samo ovdje.
+
 ## Redoslijed i paralelni rad
 
 ```mermaid
