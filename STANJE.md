@@ -1,13 +1,13 @@
 # Ductura: živo stanje
 
-Generirano 2027-01-01 13:00 UTC skriptom `scripts/stanje-plana.mjs`. Ne uređuje se ručno. Pravila i odluke su u [PLAN.md](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md).
+Generirano 2027-01-02 11:39 UTC skriptom `scripts/stanje-plana.mjs`. Ne uređuje se ručno. Pravila i odluke su u [PLAN.md](https://github.com/ductura/.github/blob/main/docs/plan/PLAN.md).
 
 ## Staging
 
 | Servis | Stanje |
 |---|---|
-| database | nedostupno |
-| storage | nedostupno |
+| database | ok |
+| storage | ok |
 | signing | ok |
 
 `ok` znači da je servis spreman, a ne da tokovi A01–A10 prolaze.
@@ -16,9 +16,9 @@ Generirano 2027-01-01 13:00 UTC skriptom `scripts/stanje-plana.mjs`. Ne uređuje
 
 | Repo | Grana | Glava | Otvoreni PR-ovi | Od toga nacrti |
 |---|---|---|---|---|
-| .github | `main` | `72156f4983fa` | 0 | 0 |
-| Institution_server | `main` | `2aa72c83e2c7` | 8 | 8 |
-| Institution_front_web_chrome | `main` | `5111ef09d91c` | 89 | 88 |
+| .github | `main` | `c679e7d360d4` | 1 | 1 |
+| Institution_server | `main` | `a578a385beb7` | 9 | 3 |
+| Institution_front_web_chrome | `main` | `3f49bedf571e` | 17 | 6 |
 | Preloader | `main` | `eeb56e6d8d2e` | 1 | 0 |
 | Institution_web_mobile | `main` | `797789714f85` | 0 | 0 |
 | Web_other | `main` | `00351766fc17` | 0 | 0 |
