@@ -28,9 +28,9 @@ Nositelj: Orkestrator i QA
 Preduvjeti: —
 Cilj: Dobiti ponovljive rezultate prije bilo koje izmjene. Sačuvati usporedivu probu na istim podacima.
 
-- [x] AR0.1 Zabilježiti pune SHA za WEB, server i Preloader, verzije klijenta, OpenAPI i zaključanih paketa. Provjeriti V1 i postojeći dokaz V2. Ako nedostaje, prijaviti blokadu i pokrenuti postojeću provjeru. [Dokaz · V1 i V2 na af9fb2fe](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53284089753)
+- [x] AR0.1 Zabilježiti pune SHA za WEB, server i Preloader, verzije klijenta, OpenAPI i zaključanih paketa. Provjeriti V1 i postojeći dokaz V2. Ako nedostaje, prijaviti blokadu i pokrenuti postojeću provjeru. [Dokaz · V1 i V2 na 3f49bedf](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53288896402)
 - [x] AR0.2 Na izmišljenom radu pripremiti studenta, mentora i nepovezanog korisnika. Snimiti tok pisanja, predaje, pregleda, dorade i ponovne predaje te očekivane ovlasti za svaki korak. [Dokaz · stvarni stog](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53282440058/job/165011373165)
-- [x] AR0.3 Izvesti popis operacija, rubova uvoza i ciklusa. Na računalu, tabletu i mobitelu mjeriti hladno otvaranje, prvu izmjenu i reprodukciju po 20 puta uz isti dokument, mrežu i verziju preglednika. [Dokaz · 60 pokušaja na af9fb2fe](arhitektura-ar0-uzorci-af9fb2fe.csv)
+- [x] AR0.3 Izvesti popis operacija, rubova uvoza i ciklusa. Na računalu, tabletu i mobitelu mjeriti hladno otvaranje, prvu izmjenu i reprodukciju po 20 puta uz isti dokument, mrežu i verziju preglednika. [Dokaz · 60 pokušaja na 3f49bedf](arhitektura-ar0-uzorci-3f49bedf.csv)
 
 Prihvat: Priloženi su manifest, provjere V1 i V2, sirova mjerenja, medijan i p95 po uređaju te očekivani rezultati. Nedostupne provjere ostaju otvorene.
 Povrat: Ako se glave ili uvjeti promijene, ponoviti usporedbu na istoj osnovi i sačuvati prijašnji izvještaj.
@@ -57,17 +57,17 @@ Vrijednosti su medijan i p95 u milisekundama. U svakom retku je 20 valjanih poku
 
 Prethodni WEB `58533c6f724725dd0b979e2ce7dc6a0c233dcdeb` ima zasebne [uzorke](arhitektura-ar0-uzorci-58533c6f.csv), [mjerenje](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53269458750) i [INT-10](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53269415141). Promjena reprodukcije u WEB #4384 zahtijevala je novu provjeru.
 
-**AR0.1 · Ponovljena provjera.** WEB `af9fb2fe7a598b2ccc3be23869e9b55a33affb70`, SRV `a578a385beb7b306ecd72b46320fd64da1d8b9b0` i Preloader `eeb56e6d8d2eb68875cb0a6df42172c8bad2ccbc`. [INT-10](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53284089753) prošao je sva četiri dijela. Na sve tri grane main obvezni ci-ok je prošao. Lokalni Node 24.22.3 i pnpm 10.33.0. OpenAPI servera 1.670.0 i klijentski paket 3.3.0. Artefakt 18460072862 potvrđuje 16 prolaza i podudaranje dokumenta, revizije, teksta i otiska u čistom kontekstu nakon ponovnog pokretanja poslužitelja. Zamjena bilo koje revizije poništila je dokaz. [WEB #4383](https://github.com/ductura/Institution_front_web_chrome/pull/4383) čeka zajednički pregled nakon AR0.2.
+**AR0.1 · Ponovljena provjera.** WEB `3f49bedf571e595f088764d2f0439676bb367ebd`, SRV `a578a385beb7b306ecd72b46320fd64da1d8b9b0` i Preloader `eeb56e6d8d2eb68875cb0a6df42172c8bad2ccbc`. [INT-10](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53288896402) prošao je sva četiri dijela. Na sve tri grane main obvezni ci-ok je prošao. Lokalni Node 24.22.3 i pnpm 10.33.0. OpenAPI servera 1.670.0 i klijentski paket 3.3.0. Artefakt 18462057303 potvrđuje 16 prolaza i podudaranje dokumenta, revizije, teksta i otiska u čistom kontekstu nakon ponovnog pokretanja poslužitelja. Zamjena bilo koje revizije poništila je dokaz. [WEB #4383](https://github.com/ductura/Institution_front_web_chrome/pull/4383) čeka zajednički pregled nakon AR0.2.
 
 **AR0.2 · Provjera na predloženim izmjenama.** WEB `c88c4fa483d140269420c20352b80f4f3f327513`, SRV `ee0ba2a553b0224da33e17813a6375c42d5ec115` i gornji Preloader. Nakon neovisnog pregleda dodane su provjere početnog stanja i ponovne prijave. U testu dorade potvrđeno je svih 15 kombinacija pet prijelaza i triju uloga. Zapis opažanja je privatan. Ovaj rezultat ne potvrđuje da je promjena već na mainu.
 
-**AR0.3 · Mjerenje u CI-ju.** [Izvođenje 53284092882](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53284092882) koristi gornji SRV i Preloader. QA revizija WEB-a `e59c72a01ff319a65e001e9a1c00567ae66f8ca8` razlikuje se od gornje revizije samo u testu reprodukcije. U artefaktu 18459664407 ima 60 valjanih pokušaja, neuspjelih 0. Svaki je počeo u svježem kontekstu s istim oglednim dokumentom. Provjeren je vidljivi unos znaka. Od klika za reprodukciju bilježi se prijelaz s početnog lista na prvi tekst prije sljedeće izmjene. Brojevi su medijan i p95 u milisekundama. Svaki redak ima 20 pokušaja u Chromiumu 161.0.8219.4 na lokalnom stogu GitHub Actions. Sva tri prikaza su emulirana. Fizički uređaji ostaju neprovjereni.
+**AR0.3 · Mjerenje u CI-ju.** [Izvođenje 53288901499](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53288901499) koristi gornji SRV i Preloader. QA revizija WEB-a `ae323c67ed754a4ea2e559732046b2dccc7d2229` razlikuje se od gornje revizije samo u testu reprodukcije. U artefaktu 18461639922 ima 60 valjanih pokušaja, neuspjelih 0. Svaki je počeo u svježem kontekstu s istim oglednim dokumentom. Provjeren je vidljivi unos znaka. Od klika za reprodukciju bilježi se prijelaz s početnog lista na prvi tekst prije sljedeće izmjene. Brojevi su medijan i p95 u milisekundama. Svaki redak ima 20 pokušaja u Chromiumu 161.0.8219.4 na lokalnom stogu GitHub Actions. Sva tri prikaza su emulirana. Fizički uređaji ostaju neprovjereni.
 
 | Prikaz | Hladno otvaranje | Prva izmjena | Reprodukcija |
 |---|---:|---:|---:|
-| 1440 × 900 | 2015 / 2151,7 | 33,55 / 53,7 | 950,85 / 958,1 |
-| 820 × 1180 | 1815,25 / 1947,4 | 23,5 / 31,2 | 937,75 / 940,5 |
-| 390 × 844 | 1634,1 / 1846,3 | 23,35 / 32,4 | 934,8 / 939 |
+| 1440 × 900 | 2177,65 / 2301,1 | 36,75 / 44,9 | 951,55 / 959,9 |
+| 820 × 1180 | 1876 / 2058,4 | 26,2 / 31,1 | 939,15 / 941,4 |
+| 390 × 844 | 1909,7 / 1968,5 | 23,3 / 26,6 | 937,5 / 943,7 |
 
 Različita okruženja ne daju osnovu za postotak ubrzanja. Na istom WEB-u analiza 9023 datoteka nalazi 30 885 usmjerenih parova i 55 višestrukih jako povezanih komponenti. Bez uvoza koji služe samo tipovima ostaje 27 262 parova i osam takvih komponenti. Za 60 doslovnih putanja i 23 izraza odredište nije razriješeno. Prije prihvata ponovno provjeriti sve tri glave i obvezne provjere.
 
@@ -84,6 +84,8 @@ Cilj: Razjasniti 76 operacija izvan dva klijentska opisa. U presjeku je 1.024 se
 Prihvat: Svaka operacija ima klasifikaciju. Nema neobjašnjenih razlika ni novih neodobrenih lomova ugovora. Uz PR priložiti izvještaj po ID-u i rezultate pozitivnih i negativnih testova.
 Povrat: Vratiti zadnju kompatibilnu verziju klijenta i dopunu za pogođenu skupinu. Zadržati podršku za postojeće klijente i provjeru u CI-ju.
 
+**AR1.1 · U radu.** Na revizijama iz AR0.1 OpenAPI 1.670.0 opisuje 1 027 operacija. Paket 3.3.0 ima 427, dopuna 951, a 426 je u oba izvora. Za 75 operacija izvan njih pregled je potvrdio šest izravnih poziva i 17 dokumentiranih slučajeva. Za 52 još treba utvrditi tko ih poziva. Do tada ostaju u ugovoru.
+
 ## AR2 · Predaja i oporavak
 Prioritet: P0
 Nositelj: WEB, server i integracijski QA
@@ -96,6 +98,8 @@ Cilj: Dokazati da se pri prekidu veze ne gube nacrti, ne udvostručuju predaje i
 
 Prihvat: Za svaki scenarij priložiti broj upisa, reviziju, primitak i rezultat nakon ponovnog otvaranja. Nula izgubljenih nacrta, dvostrukih predaja i potvrda prije primitka. INT-10 prolazi na stvarnom stogu.
 Povrat: Zaustaviti automatska ponavljanja za sporne stavke, zadržati red slanja i obje revizije. Prvo uskladiti stanje s poslužiteljem pa vratiti prethodni tok.
+
+**AR2.1 · U radu.** [WEB #4394](https://github.com/ductura/Institution_front_web_chrome/pull/4394) odvaja zakašnjelu potvrdu ranije verzije od novijeg lokalnog nacrta. Na WEB-u `d2b6e799` [stvarni stog](https://github.com/ductura/Institution_front_web_chrome/actions/runs/53289404371) prošao je 47 provjera, uključujući otvaranje rada i preuzimanje novijeg teksta nakon prekida. Nakon toga izmijenjena je testna ovisnost. Otvoreno je razlikovanje dvaju pokušaja predaje iste revizije.
 
 ## AR3 · Jezgra editora
 Prioritet: P1
