@@ -4,7 +4,7 @@ Generirano: `node scripts/faze.mjs`. Ne uređuje se ručno; iznimke su u `PRVA-V
 
 Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno ocjenjivanje. Ostalo dolazi poslije probe na fakultetu i ništa se ne briše. Daniel, 1. 1. 2027.: prije probe ostaje samo bitno, ostalo su zadaci poslije probe ([popis](PROBA-22-2.md)). ED-KRUG-03 (zaglavlje sa samo tri naredbe i uklanjanje stare trake) ide poslije probe jer se kosi s odlukom vlasnika od 31. 12. da traka ostaje puna.
 
-- Prva verzija: 368 otvorenih kartica. Samo se one sada rade.
+- Prva verzija: 362 otvorenih kartica. Samo se one sada rade.
 - Poslije probe: 659 otvorenih kartica. Ostaju u planu i uzimaju se nakon probe.
 
 ## Prva verzija
@@ -15,11 +15,9 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - FAK-14-SRV: Ista korisnička oznaka nikad ne otvara tuđi stari račun
 - FAK-16-SRV: Student s dva studija ima pravo na mentora po svakom
 
-### E1 (8)
+### E1 (6)
 
-- ED-POB-10.b: Nastavak pisanja ondje gdje se stalo
 - ED-POB-63: Novi radovi imaju sve nove alate; stariji kažu zašto alat nije dostupan
-- TEH-151: Datoteke se provjeravaju po sadržaju i granicama, opasna se odbija bez rušenja
 - TEH-157: Složene datoteke obrađuju se odvojeno, uz granice i pokusne zlonamjerne datoteke
 - ED-POB-19: Vrlo dugi radovi prikazuju se brže
 - TEH-158: Zastarjele izvedene slike se ne prikazuju, a brisanje ih ne dira izvornik
@@ -28,8 +26,8 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 
 ### E2 (3)
 
-- ED-POB-82: Povlačenje jednog ili više blokova uz crtu koja pokazuje mjesto
 - NAR-8: Sve površine pune se iz jednog popisa naredbi
+- ED-POB-82: Povlačenje jednog ili više blokova uz crtu koja pokazuje mjesto
 - NAR-9: Kratka stalna traka i gumbi prema fazi rada
 
 ### E3 (14)
@@ -125,7 +123,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-161: Upozorenje na zastarjelo izdanje norme, programa, karte ili podataka
 - V25: Uz engleski pojam predlaže se hrvatski stručni naziv
 
-### E8 (31)
+### E8 (30)
 
 - ED-POB-36: Uvoz s komentarima, većim datotekama i izvještajem što i gdje je izostalo
 - ED-POB-36-SRV: Poslužitelj uvozi komentare iz Worda i prima veće datoteke
@@ -137,7 +135,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - OC-415: Fakultet vidi što je poslano vanjskom sustavu, kome i kada
 - FAK-24-SRV: Preuzeti Word i PDF imaju istu naslovnicu, sadržaj, literaturu i izjave kao list
 - ED-POB-35: Uvoz čuva indekse, poveznice, podcrtano, popise i potpise slika
-- ED-POB-35-SRV: Poslužitelj pri uvozu čuva preostalo oblikovanje
 - ED-POB-51: Popis kratica u PDF-u, Wordu i LaTeXu, i bez zagrade
 - ED-POB-53: Ono na zaslonu jednako je PDF-u; izvoz samo jednog poglavlja
 - ED-POB-53-SRV: Poslužitelj izvozi odabrani dio rada
@@ -173,14 +170,13 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-130-SRV: Prilog kao vrsta poglavlja u spremanju i izvozu
 - ED-POB-131-PDF: Kazalo pojmova u PDF-u s brojevima stranica
 
-### E10 (16)
+### E10 (15)
 
 - R-123: Plan rada na početku, promjene s razlogom i usporedba plana s ostvarenim
 - ED-NOV-13: Dvojezični pojmovnik rada s provjerom dosljednosti
 - ED-POB-172: Usporedba najavljenog u uvodu s poglavljima i zaključkom
 - EF-100: Pitanje poglavlja stalno je vidljivo dok se piše
 - EF-201: Vježba citata, parafraze i sažetka prije prvog rada
-- V22: Kad student zapne, uređivač predloži najmanji sljedeći korak
 - IDE-S1: Student vidi koliko je kojeg dana napisao po poglavlju
 - IDE-F4: Pretraga kroz sve vlastite radove i bilješke
 - IDE-V6: Stablo argumenta: teza, tvrdnje i dokazi
@@ -204,7 +200,7 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - TEH-41: Komentar na ćeliju ili redak i usporedba tablice po ćelijama
 - TEH-260: Izvoz mentorovih komentara u otvoren standard čitljiv izvan aplikacije
 
-### E12 (22)
+### E12 (21)
 
 - ED-NOV-19: Blok-citat po pravilu o duljini i zaglavlje za recenziju knjige
 - ED-POB-150: Stranice A3, položene stranice i ploče sa slikama
@@ -212,7 +208,6 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - ED-POB-153: Ispis iz SPSS-a, R-a ili Excela postaje tablica po obliku fakulteta
 - ED-NOV-06: Disertacija od članaka: status objave, doprinos, dozvole
 - ED-NOV-06-SRV: Poslužiteljska podloga za rad od članaka
-- ED-NOV-07: Vremenska crta slučaja, izjava o pristanku i sažetak sa zaglavljima
 - ED-NOV-07-SRV: Word izvoz vremenske crte i strukturiranog sažetka
 - ED-NOV-08: Tablica mjerenja s nesigurnošću; etički blok i vremenski plan
 - ED-NOV-08-SRV: Word izvoz mjerenja i etičkog bloka
@@ -359,11 +354,10 @@ Daniel, 31. 12. 2026.: prva verzija je editor, reprodukcija, predaja i osnovno o
 - V18: Pomoćnik odgovara samo iz studentovih PDF-ova, s brojem stranice
 - FAK-10-SRV: Tekst o uporabi alata dolazi od vlastitog fakulteta
 
-### E16 (17)
+### E16 (16)
 
 - TEH-88: Iz fotografija se uklanjaju skriveni podaci, a student vidi što je uklonjeno
 - TEH-141: Rokovi čuvanja i brisanja po vrsti zapisa, s izvozom prije brisanja
-- TEH-147: Izvezene datoteke bez osobnih podataka koje pravila fakulteta ne traže
 - TEH-159: Sigurnosna kopija cijelog rada s probnim vraćanjem i provjerom otiskom
 - TEH-173: Popis predanih listova i priloga s potvrdom primitka točne verzije
 - GR-23: Predaja za grupu bilježi tko je predao, i svaki član dobije potvrdu
